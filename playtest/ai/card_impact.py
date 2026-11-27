@@ -1,18 +1,20 @@
-"""Card impact and human choice ranking analysis tool.
+"""Card impact, lethality, human choice ranking, and win rate lift analysis tool.
 
 Ingests one or more exported NetFrame game logs (`netframe.game-export/1` JSON)
 and generates comprehensive card performance tables:
 - Most chosen cards and Bayesian-estimated human choice probability
+- Deck-level selection rate (how often chosen when in deck)
+- Hand-level pick rate (how often chosen when drawn into hand)
 - Win rate lift and VP margin delta compared to baseline
 - Offensive output (damage dealt, hits landed, damage per play)
-- Defensive utility (blocks used, damage absorbed)
+- Defensive utility (blocks used, attacks blocked)
 - Lethality (kills scored, kill conversion rate)
 - Composite impact scoring
 
 Usable as:
-    python card_impact.py logs/*.json
+    python card_impact.py playtestlogs/*.json
     python -m playtest.ai.card_impact --dir path/to/logs/
-    python card_impact.py --sort lift --markdown game.json
+    python card_impact.py --sort lift --markdown playtestlogs/*.json
 """
 
 from __future__ import annotations
@@ -41,6 +43,7 @@ from ..engine import (
     new_game,
     scores,
 )
+from ..engine.cards import DECK_DIR, load_deck
 from ..engine.types import Card
 
 # Regex patterns for event log parsing
@@ -79,9 +82,13 @@ class CardStats:
     group: str = ""
     card_type: str = "unknown"
 
-    # Choice opportunities & selections
+    # Deck opportunities
+    games_in_deck: int = 0
+
+    # Choice opportunities & selections in hand
     offered: int = 0
-    chosen: int = 0
+    chosen_when_offered: int = 0
+    chosen: int = 0  # Total times chosen across all games
 
     # Game outcomes when card was chosen at least once
     games_chosen: int = 0
@@ -98,15 +105,26 @@ class CardStats:
     no_target: int = 0
 
     @property
+    def deck_pick_rate_raw(self) -> float:
+        """Percentage of games where card was in deck that it was chosen at least once."""
+        return (self.games_chosen / self.games_in_deck) if self.games_in_deck > 0 else 0.0
+
+    def deck_pick_rate_est(self, global_mean: float, m: float = 2.0) -> float:
+        """Smoothed deck pick rate toward global average."""
+        if self.games_in_deck <= 0:
+            return 0.0
+        return (self.games_chosen + m * global_mean) / (self.games_in_deck + m)
+
+    @property
     def pick_rate_raw(self) -> Optional[float]:
-        """Raw pick rate: chosen / offered, or None if offers unknown."""
-        return (self.chosen / self.offered) if self.offered > 0 else None
+        """Raw hand pick rate: chosen_when_offered / offered, or None if offers unknown."""
+        return (self.chosen_when_offered / self.offered) if self.offered > 0 else None
 
     def pick_rate_est(self, global_mean: float, m: float = 3.0) -> Optional[float]:
-        """Bayesian shrinkage pick rate toward global average: (chosen + m*mu) / (offered + m)."""
+        """Bayesian shrinkage pick rate toward global average: (chosen_when_offered + m*mu) / (offered + m)."""
         if self.offered <= 0:
             return None
-        return (self.chosen + m * global_mean) / (self.offered + m)
+        return (self.chosen_when_offered + m * global_mean) / (self.offered + m)
 
     @property
     def win_rate_raw(self) -> float:
@@ -199,7 +217,8 @@ class AnalysisReport:
     baseline_vp_margin: float
     total_turns: int
     card_stats: dict[str, CardStats]
-    global_choice_rate: float
+    global_hand_choice_rate: float
+    global_deck_choice_rate: float
     side_filter: str
 
 
@@ -381,7 +400,6 @@ def analyze_game_events(
         if m:
             victim = m.group("who")
             victim_seat = seat_of_frame.get(victim)
-            # Find the card responsible (either current resolving card or looking back 1-2 lines)
             killer_card = current_resolving_card
             killer_seat = current_resolving_seat
 
@@ -409,6 +427,7 @@ def try_replay_game(
     stats: dict[str, CardStats],
     target_seats: set[int],
     catalogue: Mapping[str, Card],
+    track_offers: bool = True,
 ) -> tuple[bool, list[str]]:
     """Replay transcript through the engine to track exact offered options."""
     transcript = list(doc.get("transcript") or ())
@@ -449,7 +468,7 @@ def try_replay_game(
             return False, problems
 
         # When at commit_actions, track offered hand options and chosen picks
-        if pending.kind == "commit_actions" and pending.seat in target_seats:
+        if pending.kind == "commit_actions" and pending.seat in target_seats and track_offers:
             offered_keys = [
                 opt["key"] for opt in (pending.options or ()) if "key" in opt
             ]
@@ -467,7 +486,7 @@ def try_replay_game(
             for key in chosen_keys:
                 if key not in stats:
                     stats[key] = _init_card_stats(key, catalogue)
-                stats[key].chosen += 1
+                stats[key].chosen_when_offered += 1
 
         try:
             state = apply_command(
@@ -499,10 +518,30 @@ def analyze_single_doc(
 
     if side == "human":
         target_seats = {human_seat}
+        target_decks = list(doc.get("config", {}).get("playerDecks") or ())
     elif side == "ai":
         target_seats = {ai_seat}
+        target_decks = list(doc.get("config", {}).get("aiDecks") or ())
     else:
         target_seats = {human_seat, ai_seat}
+        target_decks = list(doc.get("config", {}).get("playerDecks") or ()) + list(
+            doc.get("config", {}).get("aiDecks") or ()
+        )
+
+    # Track games in brought decks
+    brought_cards: set[str] = set()
+    for d in target_decks:
+        try:
+            cards = load_deck(d, catalogue)
+            for c in cards:
+                brought_cards.add(c.key)
+        except Exception:
+            pass
+
+    for key in brought_cards:
+        if key not in stats:
+            stats[key] = _init_card_stats(key, catalogue)
+        stats[key].games_in_deck += 1
 
     scores_dict = {
         int(k): int(v) for k, v in (doc.get("scores") or {}).items()
@@ -512,36 +551,44 @@ def analyze_single_doc(
     human_won = human_score > ai_score
     human_vp_margin = human_score - ai_score
 
-    # Determine which cards were chosen by human and all seats in this game
+    # Determine which cards were chosen by target seat(s)
     human_chosen: set[str] = set()
     all_chosen: set[str] = set()
 
+    # Check if this transcript already explicitly recorded offered cards
+    has_transcript_offers = False
     for entry in doc.get("transcript") or ():
         if entry.get("kind") == "commit_actions":
             seat = int(entry.get("seat", -1))
             cards = list(entry.get("cards") or ())
+            if seat in target_seats:
+                for k in cards:
+                    if k not in stats:
+                        stats[k] = _init_card_stats(k, catalogue)
+                    stats[k].chosen += 1
+                if "offered" in entry:
+                    has_transcript_offers = True
+                    for off_k in entry.get("offered") or ():
+                        if off_k not in stats:
+                            stats[off_k] = _init_card_stats(off_k, catalogue)
+                        stats[off_k].offered += 1
+                    for ch_k in cards:
+                        stats[ch_k].chosen_when_offered += 1
             if seat == human_seat:
                 human_chosen.update(cards)
             all_chosen.update(cards)
 
-    # Replay or fallback for offer counts
+    # Replay if requested and offers weren't already directly in transcript
     replayed = False
     problems: list[str] = []
     if try_replay:
         replayed, problems = try_replay_game(
-            doc, stats, target_seats, catalogue
+            doc,
+            stats,
+            target_seats,
+            catalogue,
+            track_offers=not has_transcript_offers,
         )
-
-    # If replay was not possible, record chosen counts from transcript
-    if not replayed:
-        for entry in doc.get("transcript") or ():
-            if entry.get("kind") == "commit_actions":
-                seat = int(entry.get("seat", -1))
-                if seat in target_seats:
-                    for key in entry.get("cards") or ():
-                        if key not in stats:
-                            stats[key] = _init_card_stats(key, catalogue)
-                        stats[key].chosen += 1
 
     # Extract event actions (damage, kills, blocks) from the public log
     analyze_game_events(doc, stats, target_seats, catalogue)
@@ -616,11 +663,18 @@ def analyze_games(
     baseline_vp_margin = (sum(margins) / len(margins)) if margins else 0.0
     total_turns = sum(s.turn for s in summaries)
 
-    # Calculate global choice rate for Bayesian shrinkage
-    total_offered = sum(cs.offered for cs in stats.values())
-    total_chosen = sum(cs.chosen for cs in stats.values())
-    global_choice_rate = (
-        (total_chosen / total_offered) if total_offered > 0 else 0.28
+    # Global hand choice rate
+    total_hand_offered = sum(cs.offered for cs in stats.values())
+    total_hand_chosen = sum(cs.chosen_when_offered for cs in stats.values())
+    global_hand_choice_rate = (
+        (total_hand_chosen / total_hand_offered) if total_hand_offered > 0 else 0.28
+    )
+
+    # Global deck choice rate
+    total_deck_games = sum(cs.games_in_deck for cs in stats.values())
+    total_deck_picks = sum(cs.games_chosen for cs in stats.values())
+    global_deck_choice_rate = (
+        (total_deck_picks / total_deck_games) if total_deck_games > 0 else 0.45
     )
 
     return AnalysisReport(
@@ -635,7 +689,8 @@ def analyze_games(
         baseline_vp_margin=baseline_vp_margin,
         total_turns=total_turns,
         card_stats=stats,
-        global_choice_rate=global_choice_rate,
+        global_hand_choice_rate=global_hand_choice_rate,
+        global_deck_choice_rate=global_deck_choice_rate,
         side_filter=side,
     )
 
@@ -649,7 +704,8 @@ def sort_card_stats(
     items: list[CardStats],
     sort_key: str,
     baseline_win_rate: float,
-    global_choice_rate: float,
+    global_hand_rate: float,
+    global_deck_rate: float = 0.45,
 ) -> list[CardStats]:
     """Sort card stats by the specified metric."""
     key = sort_key.lower().replace("_", "-")
@@ -665,11 +721,22 @@ def sort_card_stats(
         return sorted(items, key=lambda cs: (cs.chosen, cs.impact_score), reverse=True)
     if key in ("lethal", "kills", "most-lethal"):
         return sorted(items, key=lambda cs: (cs.kills, cs.lethality_rate), reverse=True)
-    if key in ("pick-rate", "choice-prob", "likelihood"):
+    if key in ("pick-rate", "choice-prob", "likelihood", "hand-pick"):
         return sorted(
             items,
             key=lambda cs: (
-                cs.pick_rate_est(global_choice_rate) or 0.0,
+                cs.pick_rate_est(global_hand_rate) or 0.0,
+                cs.chosen_when_offered,
+                cs.chosen,
+            ),
+            reverse=True,
+        )
+    if key in ("deck-pick", "deck-rate"):
+        return sorted(
+            items,
+            key=lambda cs: (
+                cs.deck_pick_rate_est(global_deck_rate),
+                cs.games_chosen,
                 cs.chosen,
             ),
             reverse=True,
@@ -702,9 +769,9 @@ def filter_cards(
     """Filter cards according to options."""
     out: list[CardStats] = []
     for cs in stats.values():
-        if cs.chosen <= 0 and cs.blocks <= 0 and cs.resolved <= 0:
+        if cs.chosen <= 0 and cs.blocks <= 0 and cs.resolved <= 0 and cs.games_in_deck <= 0:
             continue
-        if cs.games_chosen < min_games:
+        if cs.games_chosen < min_games and min_games > 1:
             continue
         if group_filter and cs.group.lower() != group_filter.lower():
             continue
@@ -750,14 +817,16 @@ def render_unified_table(
         "Card Name",
         "Group",
         "Type",
+        "Deck (Ch/In)",
+        "Deck%",
+        "Hand (Ch/Off)",
+        "Hand%",
         "Games",
         "Win%",
         "Lift (Δ)",
         "Lift (x)",
         "VP Δ",
-        "Offered",
         "Chosen",
-        "Est Pick%",
         "Res",
         "Dmg (Avg)",
         "Blk",
@@ -772,9 +841,12 @@ def render_unified_table(
         lift_ratio = cs.lift_ratio(report.baseline_win_rate)
         vp_delta = cs.vp_margin_delta(report.baseline_vp_margin)
 
-        offered_str = str(cs.offered) if cs.offered > 0 else "-"
-        pick_est = cs.pick_rate_est(report.global_choice_rate)
-        pick_str = f"{pick_est * 100.0:.1f}%" if pick_est is not None else "-"
+        deck_ratio = f"{cs.games_chosen}/{cs.games_in_deck}" if cs.games_in_deck > 0 else "-"
+        deck_pct = f"{cs.deck_pick_rate_raw*100.0:.1f}%" if cs.games_in_deck > 0 else "-"
+
+        hand_ratio = f"{cs.chosen_when_offered}/{cs.offered}" if cs.offered > 0 else "-"
+        hand_est = cs.pick_rate_est(report.global_hand_choice_rate)
+        hand_pct = f"{hand_est * 100.0:.1f}%" if hand_est is not None else "-"
 
         dmg_avg = f"{cs.damage_per_play:.1f}"
         dmg_str = f"{cs.damage} ({dmg_avg})" if cs.damage > 0 else "-"
@@ -785,14 +857,16 @@ def render_unified_table(
                 cs.name or cs.key,
                 cs.group,
                 cs.card_type,
+                deck_ratio,
+                deck_pct,
+                hand_ratio,
+                hand_pct,
                 str(cs.games_chosen),
                 f"{win_pct:.1f}%",
                 f"{lift_abs:+.1f}%",
                 f"{lift_ratio:.2f}x",
                 f"{vp_delta:+.2f}",
-                offered_str,
                 str(cs.chosen),
-                pick_str,
                 str(cs.resolved),
                 dmg_str,
                 str(cs.blocks),
@@ -802,14 +876,13 @@ def render_unified_table(
         )
 
     if markdown:
-        col_align = [":--", ":--", ":--", ":--", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:"]
+        col_align = [":--", ":--", ":--", ":--", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:"]
         print("| " + " | ".join(headers) + " |", file=file)
         print("| " + " | ".join(col_align) + " |", file=file)
         for row in rows:
             print("| " + " | ".join(row) + " |", file=file)
         return
 
-    # Text / ANSI Table formatting
     widths = [len(h) for h in headers]
     for row in rows:
         for idx, val in enumerate(row):
@@ -819,7 +892,6 @@ def render_unified_table(
         out = []
         for idx, val in enumerate(vals):
             w = widths[idx]
-            # Left-align strings (first 4 columns), right-align numeric
             if idx < 4:
                 out.append(f"{val:<{w}}")
             else:
@@ -868,27 +940,27 @@ def render_breakdown_tables(
             ],
         ),
         (
-            "Most Chosen Cards (Player Favorite Picks)",
+            "Most Chosen Cards (Player Favorite Picks Across All Games)",
             "chosen",
-            ["Rank", "Card", "Group", "Chosen", "Offered", "Pick%", "Games", "Win%", "Impact"],
+            ["Rank", "Card", "Group", "Chosen", "Deck (Ch/In)", "Deck%", "Games", "Win%", "Impact"],
             lambda cs: [
                 cs.name, cs.group, str(cs.chosen),
-                str(cs.offered) if cs.offered > 0 else "-",
-                f"{cs.pick_rate_est(report.global_choice_rate)*100.0:.1f}%" if cs.pick_rate_est(report.global_choice_rate) is not None else "-",
+                f"{cs.games_chosen}/{cs.games_in_deck}" if cs.games_in_deck > 0 else "-",
+                f"{cs.deck_pick_rate_raw*100.0:.1f}%" if cs.games_in_deck > 0 else "-",
                 str(cs.games_chosen),
                 f"{cs.win_rate_est(report.baseline_win_rate)*100.0:.1f}%",
                 f"{cs.impact_score:.1f}",
             ],
         ),
         (
-            "Estimated Human Choice Likelihood Ranking (Pick Probability When Drawn)",
-            "pick-rate",
-            ["Rank", "Card", "Group", "Est Pick%", "Chosen", "Offered", "Games", "Lift (Δ)"],
+            "Human Deck Preference Ranking (How Reliably Chosen When in Deck)",
+            "deck-pick",
+            ["Rank", "Card", "Group", "Deck Pick%", "Chosen/InDeck", "Total Chosen", "Games", "Lift (Δ)"],
             lambda cs: [
                 cs.name, cs.group,
-                f"{cs.pick_rate_est(report.global_choice_rate)*100.0:.1f}%" if cs.pick_rate_est(report.global_choice_rate) is not None else "-",
+                f"{cs.deck_pick_rate_est(report.global_deck_choice_rate)*100.0:.1f}%" if cs.games_in_deck > 0 else "-",
+                f"{cs.games_chosen}/{cs.games_in_deck}" if cs.games_in_deck > 0 else "-",
                 str(cs.chosen),
-                str(cs.offered) if cs.offered > 0 else "-",
                 str(cs.games_chosen),
                 f"{cs.lift_abs(report.baseline_win_rate)*100.0:+.1f}%",
             ],
@@ -909,7 +981,7 @@ def render_breakdown_tables(
 
     for title, sort_k, headers, row_fn in sections:
         sorted_list = sort_card_stats(
-            list(cards), sort_k, report.baseline_win_rate, report.global_choice_rate
+            list(cards), sort_k, report.baseline_win_rate, report.global_hand_choice_rate, report.global_deck_choice_rate
         )[:top_n]
 
         print(f"\n### {title}" if markdown else f"\n=== {title} ===", file=file)
@@ -956,7 +1028,13 @@ def export_csv(
             "Name",
             "Group",
             "Type",
+            "Games_In_Deck",
             "Games_Chosen",
+            "Deck_Pick_Rate",
+            "Hand_Offered",
+            "Hand_Chosen",
+            "Hand_Pick_Rate_Est",
+            "Total_Chosen",
             "Games_Won",
             "Win_Rate_Raw",
             "Win_Rate_Est",
@@ -964,9 +1042,6 @@ def export_csv(
             "Lift_Ratio",
             "VP_Margin_Avg",
             "VP_Margin_Delta",
-            "Offered",
-            "Chosen",
-            "Pick_Rate_Est",
             "Resolved",
             "Damage",
             "Damage_Per_Play",
@@ -983,7 +1058,7 @@ def export_csv(
         win_est = cs.win_rate_est(report.baseline_win_rate)
         lift_abs = cs.lift_abs(report.baseline_win_rate)
         lift_ratio = cs.lift_ratio(report.baseline_win_rate)
-        pick_est = cs.pick_rate_est(report.global_choice_rate)
+        hand_pick_est = cs.pick_rate_est(report.global_hand_choice_rate)
 
         writer.writerow(
             [
@@ -992,7 +1067,13 @@ def export_csv(
                 cs.name,
                 cs.group,
                 cs.card_type,
+                cs.games_in_deck,
                 cs.games_chosen,
+                f"{cs.deck_pick_rate_raw:.4f}",
+                cs.offered,
+                cs.chosen_when_offered,
+                f"{hand_pick_est:.4f}" if hand_pick_est is not None else "",
+                cs.chosen,
                 cs.games_won,
                 f"{cs.win_rate_raw:.4f}",
                 f"{win_est:.4f}",
@@ -1000,9 +1081,6 @@ def export_csv(
                 f"{lift_ratio:.4f}",
                 f"{cs.vp_margin_avg:.2f}",
                 f"{cs.vp_margin_delta(report.baseline_vp_margin):.2f}",
-                cs.offered,
-                cs.chosen,
-                f"{pick_est:.4f}" if pick_est is not None else "",
                 cs.resolved,
                 cs.damage,
                 f"{cs.damage_per_play:.2f}",
@@ -1045,7 +1123,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument(
         "--sort",
         default="lift",
-        help="Metric to sort by: lift, impact, chosen, lethal, pick-rate, win-rate, damage (default: lift)",
+        help="Metric to sort by: lift, impact, chosen, lethal, pick-rate, deck-pick, win-rate, damage (default: lift)",
     )
     parser.add_argument(
         "--top",
@@ -1094,7 +1172,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     # 1. Gather files
     files = discover_log_files(args.paths, args.directory)
     if not files:
-        # Check if stdin has data
         if not sys.stdin.isatty():
             try:
                 stdin_data = sys.stdin.read()
@@ -1139,33 +1216,48 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         filtered,
         args.sort,
         report.baseline_win_rate,
-        report.global_choice_rate,
+        report.global_hand_choice_rate,
+        report.global_deck_choice_rate,
     )
 
     # 4. Render
-    if args.csv:
-        export_csv(report, sorted_cards)
+    try:
+        if args.csv:
+            export_csv(report, sorted_cards)
+            return 0
+
+        render_summary_header(report)
+
+        if args.breakdown:
+            render_breakdown_tables(
+                report,
+                filtered,
+                top_n=args.top or 10,
+                markdown=args.markdown,
+            )
+        else:
+            render_unified_table(
+                report,
+                sorted_cards,
+                markdown=args.markdown,
+                top_n=args.top,
+            )
+    except BrokenPipeError:
+        try:
+            sys.stderr.close()
+        except Exception:
+            pass
         return 0
-
-    render_summary_header(report)
-
-    if args.breakdown:
-        render_breakdown_tables(
-            report,
-            filtered,
-            top_n=args.top or 10,
-            markdown=args.markdown,
-        )
-    else:
-        render_unified_table(
-            report,
-            sorted_cards,
-            markdown=args.markdown,
-            top_n=args.top,
-        )
 
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except BrokenPipeError:
+        try:
+            sys.stderr.close()
+        except Exception:
+            pass
+        sys.exit(0)

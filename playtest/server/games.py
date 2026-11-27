@@ -270,6 +270,10 @@ class Session:
             if pending.frame_id:
                 entry["frame"] = str(pending.frame_id)
             entry["options"] = len(pending.options or ())
+            if pending.kind == "commit_actions":
+                entry["offered"] = [
+                    opt["key"] for opt in (pending.options or ()) if "key" in opt
+                ]
         self.transcript.append(entry)
 
     def provenance(self) -> dict[str, Any]:
@@ -330,6 +334,7 @@ class Session:
             if not over and entry["who"] == "ai":
                 entry.pop("cards", None)
                 entry.pop("prompt", None)
+                entry.pop("offered", None)
                 payload = dict(entry.get("payload") or {})
                 for key in ("uid", "uids"):
                     payload.pop(key, None)

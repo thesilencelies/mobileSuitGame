@@ -37,7 +37,9 @@ def test_card_stats_math() -> None:
         name="Chop",
         group="Axe",
         card_type="weapon",
+        games_in_deck=5,
         offered=10,
+        chosen_when_offered=8,
         chosen=8,
         games_chosen=4,
         games_won=3,
@@ -49,6 +51,10 @@ def test_card_stats_math() -> None:
         blocks=3,
         no_target=1,
     )
+
+    # Deck pick rate: 4 / 5 = 0.80
+    assert cs.deck_pick_rate_raw == pytest.approx(0.80)
+    assert cs.deck_pick_rate_est(0.50, m=2.0) == pytest.approx((4 + 2 * 0.50) / (5 + 2))
 
     # Pick rate
     assert cs.pick_rate_raw == pytest.approx(0.80)
@@ -137,17 +143,17 @@ def test_aggregate_multiple_games(client: Client) -> None:
     assert len(cards) > 0
 
     sorted_by_lift = sort_card_stats(
-        cards, "lift", report.baseline_win_rate, report.global_choice_rate
+        cards, "lift", report.baseline_win_rate, report.global_hand_choice_rate, report.global_deck_choice_rate
     )
     assert len(sorted_by_lift) == len(cards)
 
     sorted_by_impact = sort_card_stats(
-        cards, "impact", report.baseline_win_rate, report.global_choice_rate
+        cards, "impact", report.baseline_win_rate, report.global_hand_choice_rate, report.global_deck_choice_rate
     )
     assert sorted_by_impact[0].impact_score >= sorted_by_impact[-1].impact_score
 
     sorted_by_chosen = sort_card_stats(
-        cards, "chosen", report.baseline_win_rate, report.global_choice_rate
+        cards, "chosen", report.baseline_win_rate, report.global_hand_choice_rate, report.global_deck_choice_rate
     )
     assert sorted_by_chosen[0].chosen >= sorted_by_chosen[-1].chosen
 
