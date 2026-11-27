@@ -1,0 +1,4420 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "0973d48e2f60",
+ "exported": 1794238781.6429389,
+ "created": 1794232939.1317694,
+ "updated": 1794236452.6543107,
+ "over": true,
+ "build": {
+  "build": "074e6ff9",
+  "cardData": "885a2b60",
+  "commit": "50b231c",
+  "files": 43,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Axe_Chop": "b2e708a3",
+   "Axe_Hook": "3e9e8c9b",
+   "Axe_Split": "d4403c05",
+   "Axe_Throw": "cfdc3446",
+   "Basic_Dodge": "3220504d",
+   "Basic_Kick": "d8349530",
+   "Basic_Sprint": "71153c8a",
+   "Booster_Boomerang": "50210565",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Explosive Exit": "cd32bb79",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Jump": "d13ef691",
+   "Booster_Quick Step": "91334c91",
+   "Booster_Shoulder barge": "4b3b1ec6",
+   "Cannon_Airburst": "a4cdbfd4",
+   "Cannon_Cannon": "5bd3874e",
+   "Cannon_Fullbore": "8076a047",
+   "Cannon_Pummel": "1c4210fc",
+   "Chain_Catch": "a223bd90",
+   "Chain_Tangle": "09978b04",
+   "Chain_Throttle": "b6862029",
+   "Chain_Whip": "5af1cf1c",
+   "Chainsaw_Disembowel": "2e762ae6",
+   "Chainsaw_Grind": "844624ed",
+   "Chainsaw_Rip": "88d89452",
+   "Chainsaw_Tear": "e389e1f7",
+   "Engineer_Battlefield Repairs": "baa546af",
+   "Engineer_Gravity Well": "d3e19af9",
+   "Engineer_Precision Tuning": "5c5dfd86",
+   "Engineer_Sensory Overload": "9de7bd1f",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Frame_Shield": "7f1a6b84",
+   "Gun Tower_Gun Tower 1": "d5d067df",
+   "Gun Tower_Gun Tower 2": "270a4ec2",
+   "Halberd_Crush": "95a0b788",
+   "Halberd_Eviscerate": "ace5e200",
+   "Halberd_Sweep": "06af0645",
+   "Halberd_Thrust": "6e13477f",
+   "Kinetic Hammer_Batter": "71952d57",
+   "Kinetic Hammer_Heavy Swing": "7d086327",
+   "Kinetic Hammer_Slam": "5efd6057",
+   "Kinetic Hammer_Strike": "ce5e6c03",
+   "Knife_Cut": "3ac64c3c",
+   "Knife_Lunge": "86794c87",
+   "Knife_Slit": "7cb2f2ba",
+   "Knife_Stab": "aa6c848d",
+   "Mace_Batter": "7d0822f1",
+   "Mace_Beat": "09837fd7",
+   "Mace_Break": "7150b490",
+   "Mace_Crush": "f80e918d",
+   "Missile Rack_Missile Rack 1": "1ad6e557",
+   "Missile Rack_Missile Rack 2": "a735951e",
+   "Missile Rack_Missile Rack 3": "d04a8d8f",
+   "Mystic_Doom": "e120ba1a",
+   "Mystic_Encode the future": "3722ba7b",
+   "Mystic_Ephemeral Images": "de77f26a",
+   "Mystic_Psychic Storm": "3954afe7",
+   "Mystic_Teleport": "a8dbbff1",
+   "Mystic_Utter darkness": "b8188d61",
+   "Plasma Rifle_Charged Shot": "50360d05",
+   "Plasma Rifle_Plasma Stream": "b3201142",
+   "Plasma Rifle_Single Shot": "4f35eb95",
+   "Plasma Rifle_Vent": "80da36d4",
+   "Sniper Rifle_Calibrated Hit": "53e6248d",
+   "Sniper Rifle_Headshot": "afc858bd",
+   "Sniper Rifle_Heartpiercer": "e4af814e",
+   "Sniper Rifle_Patience's Reward": "a9fd0fc2",
+   "Stun Baton_Overcharge": "c50ea422",
+   "Stun Baton_Shock": "4f6ee799",
+   "Stun Baton_Strike": "83bca629",
+   "Stun Baton_Zap": "7457cc40",
+   "Sword_Feint": "cc66b296",
+   "Sword_Lunge": "bbe9daaa",
+   "Sword_Parry": "3e8685e9",
+   "Sword_Slice": "0b365124",
+   "Tactician_Displace": "b7915d35",
+   "Tactician_Ennervate": "c309f1ba",
+   "Tactician_Fog of war": "845d1a2f",
+   "Tactician_Outfox": "fc80f2c4",
+   "Tactician_Set the trap": "22204629",
+   "Tactician_Tactical broadcast": "1d535e97",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Parallel Action": "c0c22009",
+   "Wunderkid_Portal": "7d0ea137",
+   "Wunderkid_Showboating": "3937c3c1"
+  },
+  "frames": {
+   "Flamekin": "7f9e9288",
+   "Hector MkI": "f4adb959",
+   "J7R-Salaryman": "dfcaf97b",
+   "Hannael": "7a2c237e",
+   "Fenrir": "a072f831",
+   "Elemiah": "29e21174"
+  }
+ },
+ "turn": 6,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1.2,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.7,
+  "lethality": 1,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.3,
+  "move_temperature": 0.08,
+  "search_width": 96,
+  "think_ms": 1500,
+  "preset": "veteran"
+ },
+ "config": {
+  "playerDecks": [
+   "deck_revolution_flamekin",
+   "deck_aegis_hector",
+   "deck_guild_salaryman"
+  ],
+  "aiDecks": [
+   "deck_church_hannael",
+   "deck_collective_fenrir",
+   "deck_church_elemiah"
+  ],
+  "seed": 479552128,
+  "framesPerSide": 3,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Flamekin",
+   "seat": 0,
+   "name": "Flamekin",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 2
+   }
+  },
+  {
+   "id": "Blue Hector MkI",
+   "seat": 0,
+   "name": "Hector MkI",
+   "faction": "Aegis",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 1
+   },
+   "armour": {
+    "High": 5,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Blue J7R-Salaryman",
+   "seat": 0,
+   "name": "J7R-Salaryman",
+   "faction": "Guild",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 1
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Hannael",
+   "seat": 1,
+   "name": "Hannael",
+   "faction": "Church of the Net",
+   "alive": true,
+   "damage": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 1
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red Fenrir",
+   "seat": 1,
+   "name": "Fenrir",
+   "faction": "Collective",
+   "alive": false,
+   "damage": {
+    "High": 2,
+    "Mid": 6,
+    "Low": 3
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red Elemiah",
+   "seat": 1,
+   "name": "Elemiah",
+   "faction": "Church of the Net",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  }
+ ],
+ "scores": {
+  "0": 4,
+  "1": 1
+ },
+ "kills": {
+  "0": 1,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck strike"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "game 127f5e896e22 begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin deploys at (6,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah deploys at (1,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI deploys at (5,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir deploys at (4,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman deploys at (9,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael deploys at (7,0)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "--- Long distance sensing ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin reveals weapons: Chain (Chain_Whip), Kinetic Hammer (Kinetic Hammer_Slam), Sword (Sword_Lunge)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI reveals weapons: Axe (Axe_Chop), Plasma Rifle (Plasma Rifle_Charged Shot), Sniper Rifle (Sniper Rifle_Headshot)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman reveals weapons: Cannon (Cannon_Fullbore), Gun Tower (Gun Tower_Gun Tower 1), Knife (Knife_Stab), Missile Rack (Missile Rack_Missile Rack 1), Plasma Rifle (Plasma Rifle_Charged Shot)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael reveals weapons: Axe (Axe_Chop), Sniper Rifle (Sniper Rifle_Headshot), Stun Baton (Stun Baton_Overcharge)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir reveals weapons: Chainsaw (Chainsaw_Disembowel), Halberd (Halberd_Crush)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah reveals weapons: Chain (Chain_Whip), Kinetic Hammer (Kinetic Hammer_Slam), Mace (Mace_Crush)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman moves to (9,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (1,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Booster_Boomerang (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael anchors at (1,2) and snaps back to it at the start of next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (1,1)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir moves to (1,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah resolves Booster_Shoulder barge (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah moves to (2,1)"
+  },
+  {
+   "turn": 1,
+   "text": "Booster_Shoulder barge has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah resolves Chain_Whip (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah moves to (0,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Chain_Whip has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI resolves Tactician_Tactical broadcast (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI moves to (4,13)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI picks up the Shiny Thing"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Tactical broadcast reaches 3 allied frame(s)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI resolves Tactician_Fog of war (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI moves to (7,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI jams the net: next turn allies within 5 cannot be targeted by ranged attacks"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir resolves Wunderkid_Parallel Action (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir runs its actions in parallel: next turn's may change"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir moves to (2,1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman resolves Gun Tower_Gun Tower 1 (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman moves to (9,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman deploys its Gun Tower 1 drone at (8,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Ephemeral Images (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin moves to (5,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin splits into 3 images -- only one of them is real"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Teleport (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin blinks to (7,5)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin blinks to (8,4)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin blinks to (6,6)"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Ephemeral Images persists"
+  },
+  {
+   "turn": 1,
+   "text": "Tactician_Fog of war persists"
+  },
+  {
+   "turn": 1,
+   "text": "Gun Tower_Gun Tower 1 persists"
+  },
+  {
+   "turn": 1,
+   "text": "Booster_Boomerang persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Parallel Action persists"
+  },
+  {
+   "turn": 1,
+   "text": "Red banks 3 charge at the Solar Farm (3 in all)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael snaps back to (1,2)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah resolves Booster_Explosive Exit (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Booster_Explosive Exit has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah moves to (1,1)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Vent (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI moves to (5,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Plasma Rifle_Vent has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Sword_Feint (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (2,3)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (5,2)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (7,0)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael blocks with Stun Baton_Shock (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Sword_Feint is blocked by Red Hannael"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah resolves Chain_Catch (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah moves to (0,2)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman resolves Knife_Lunge (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman moves to (5,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Knife_Lunge has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Knife_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Parallel Action: Red Fenrir draws 7 more cards"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir swaps Halberd_Crush for Wunderkid_Hyper"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir keeps Halberd_Eviscerate"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir settles on its actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir resolves Halberd_Eviscerate (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir moves to (5,3)"
+  },
+  {
+   "turn": 2,
+   "text": "one of Blue Flamekin's images was a fake -- it flickers out"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Plasma Stream (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI moves to (4,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir blocks with Halberd_Eviscerate (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI hits Red Fenrir with Plasma Rifle_Plasma Stream for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman resolves Plasma Rifle_Plasma Stream (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman moves to (6,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 1 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman hits Red Fenrir with Plasma Rifle_Plasma Stream for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Chain_Throttle (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (6,3)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (2,3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 2 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin hits Red Fenrir with Chain_Throttle for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir gets dazed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin's images fade at (6,3) -- it dealt damage, so it was never one of the images"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir resolves Wunderkid_Hyper (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir may commit an extra action next turn"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir moves to (4,3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael resolves Sniper Rifle_Heartpiercer (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Sniper Rifle_Heartpiercer has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Tactician_Fog of war expires"
+  },
+  {
+   "turn": 2,
+   "text": "Booster_Boomerang expires"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 2,
+   "text": "Red banks 2 charge at the Solar Farm (5 in all)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin draws 9"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI draws 9"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman draws 9"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir draws 5"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir commits 3 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Sword_Lunge (initiative 7)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin moves to (4,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir blocks with Halberd_Crush (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Sword_Lunge is blocked by Red Fenrir"
+  },
+  {
+   "turn": 3,
+   "text": "Sword_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Sword_Slice (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir blocks with Chainsaw_Rip (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Sword_Slice is blocked by Red Fenrir"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin moves to (3,3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI resolves Axe_Chop (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI moves to (5,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir blocks with Chainsaw_Tear (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Axe_Chop is blocked by Red Fenrir"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael resolves Axe_Hook (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael moves to (3,2)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin takes 1 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael hits Blue Flamekin with Axe_Hook for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin gets dazed"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah resolves Chain_Throttle (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah moves to (2,1)"
+  },
+  {
+   "turn": 3,
+   "text": "Chain_Throttle has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah resolves Kinetic Hammer_Strike (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Kinetic Hammer_Strike has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman resolves Plasma Rifle_Single Shot (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir takes 2 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman hits Red Fenrir with Plasma Rifle_Single Shot for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman moves to (7,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael resolves Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin blocks with Sword_Slice (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Axe_Split is blocked by Blue Flamekin"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman resolves Missile Rack_Missile Rack 1 (initiative 2)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir takes 2 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir takes 2 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir is destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman hits Red Fenrir with Missile Rack_Missile Rack 1 for 4"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman moves to (6,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI resolves Tactician_Displace (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI moves to (6,3)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah is moved to (10,0)"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin repairs 1"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin draws 5"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Fenrir: Wunderkid_Parallel Action joins Red Hannael"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI resolves Booster_Jump (initiative 9)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI boosts: its movement this turn ignores elevation"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI moves to (3,1)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah resolves Booster_Explosive Exit (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Booster_Explosive Exit has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah moves to (5,3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael resolves Stun Baton_Shock (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael moves to (0,2)"
+  },
+  {
+   "turn": 4,
+   "text": "Stun Baton_Shock has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah resolves Chain_Tangle (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin blocks with Kinetic Hammer_Heavy Swing (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Chain_Tangle is blocked by Blue Flamekin"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI takes 1 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI drops the Shiny Thing"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah hits Blue Hector MkI with Chain_Tangle for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman takes 1 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah hits Blue J7R-Salaryman with Chain_Tangle for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman is knocked back to (7,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah hits Blue J7R-Salaryman's Gun Tower 1 for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah moves to (1,1)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael resolves Axe_Throw (initiative 5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin blocks with Sword_Parry (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael loses a shield counter instead of damage"
+  },
+  {
+   "turn": 4,
+   "text": "Sword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 4,
+   "text": "Axe_Throw is blocked by Blue Flamekin"
+  },
+  {
+   "turn": 4,
+   "text": "Axe_Throw is Committed and is discarded"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Plasma Stream (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael takes 1 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael takes 1 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI hits Red Hannael with Plasma Rifle_Plasma Stream for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI moves to (4,2)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI picks up the Shiny Thing"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Sword_Parry (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin moves to (7,5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman resolves Cannon_Airburst (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman moves to (8,7)"
+  },
+  {
+   "turn": 4,
+   "text": "Cannon_Airburst has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman's Cannon must reload"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman's Cannon is spent reloading: Cannon_Cannon has no effect or attack"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Cannon_Cannon finished reloading and is discarded"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Red banks 2 charge at the Solar Farm (7 in all)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin draws 5"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Fenrir: Chainsaw_Grind joins Red Hannael"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI resolves Booster_Jump (initiative 9)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI boosts: its movement this turn ignores elevation"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI moves to (9,4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael resolves Stun Baton_Zap (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael moves to (2,1)"
+  },
+  {
+   "turn": 5,
+   "text": "Stun Baton_Zap has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Chain_Catch (initiative 6)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin moves to (9,3)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah resolves Chain_Catch (initiative 6)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah moves to (1,2)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael resolves Axe_Hook (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael moves to (6,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Axe_Hook has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah resolves Mace_Batter (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah moves to (2,1)"
+  },
+  {
+   "turn": 5,
+   "text": "Mace_Batter has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman's Gun Tower 1 attacks Red Hannael"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael blocks with Axe_Hook (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Gun Tower_Gun Tower 1 is blocked by Red Hannael"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman resolves Missile Rack_Missile Rack 3 (initiative 2)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael blocks with Stun Baton_Zap (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael takes 2 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman hits Red Hannael with Missile Rack_Missile Rack 3 for 2"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman resolves Gun Tower_Gun Tower 2 (initiative 2)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman deploys its Gun Tower 2 drone at (6,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman moves to (9,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman's Gun Tower 2 attacks Red Hannael"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael takes 1 Mid damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue J7R-Salaryman's Gun Tower 2 hits Red Hannael with Gun Tower_Gun Tower 2 for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Mystic_Teleport (initiative 1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin is moved to (14,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI resolves Tactician_Displace (initiative 1)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael is moved to (3,0)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI moves to (10,4)"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Gun Tower_Gun Tower 2 persists"
+  },
+  {
+   "turn": 5,
+   "text": "Red banks 1 charge at the Solar Farm (8 in all)"
+  },
+  {
+   "turn": 6,
+   "text": "game over"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Flamekin",
+    "name": "Flamekin",
+    "x": 6,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 42
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Elemiah",
+    "x": 1,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 42
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Hector MkI",
+    "name": "Hector MkI",
+    "x": 5,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 26
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Fenrir",
+    "x": 4,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 26
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue J7R-Salaryman",
+    "name": "J7R-Salaryman",
+    "x": 9,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 12
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Hannael",
+    "x": 7,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 12
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c1",
+     "c2"
+    ]
+   },
+   "cards": [
+    "Mystic_Ephemeral Images",
+    "Mystic_Teleport"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c22",
+     "c23"
+    ]
+   },
+   "cards": [
+    "Tactician_Tactical broadcast",
+    "Tactician_Fog of war"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c58",
+     "c63"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Gun Tower_Gun Tower 1"
+   ],
+   "prompt": "Commit 2 actions for Blue J7R-Salaryman",
+   "frame": "Blue J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c77",
+     "c78"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Booster_Boomerang"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c92",
+     "c97"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Parallel Action",
+    "Halberd_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c112",
+     "c119"
+    ]
+   },
+   "cards": [
+    "Booster_Shoulder barge",
+    "Chain_Whip"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 10,
+    "cost": 6
+   },
+   "prompt": "Evasive Maneuvers: move Blue J7R-Salaryman (up to 6)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 63
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 2
+   },
+   "prompt": "Evasive Maneuvers: move Red Hannael (up to 6)",
+   "frame": "Red Hannael",
+   "options": 87
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c78",
+    "key": "Booster_Boomerang",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Booster_Boomerang"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 1
+   },
+   "prompt": "Boomerang: move Red Hannael (up to 5)",
+   "frame": "Red Hannael",
+   "options": 54
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 2
+   },
+   "prompt": "Thrust: move Red Fenrir (up to 7)",
+   "frame": "Red Fenrir",
+   "options": 60
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c112",
+    "key": "Booster_Shoulder barge",
+    "frame": "Red Elemiah"
+   },
+   "cards": [
+    "Booster_Shoulder barge"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Shoulder barge",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 1
+   },
+   "prompt": "Shoulder barge: move Red Elemiah (up to 6)",
+   "frame": "Red Elemiah",
+   "options": 39
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Whip",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 2
+   },
+   "prompt": "Whip: move Red Elemiah (up to 3)",
+   "frame": "Red Elemiah",
+   "options": 20
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Tactician_Tactical broadcast",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 13,
+    "cost": 2
+   },
+   "prompt": "Tactical broadcast: move Blue Hector MkI (up to 2)",
+   "frame": "Blue Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Tactician_Fog of war",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 10,
+    "cost": 3
+   },
+   "prompt": "Fog of war: move Blue Hector MkI (up to 3)",
+   "frame": "Blue Hector MkI",
+   "options": 26
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Parallel Action",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 1
+   },
+   "prompt": "Parallel Action: move Red Fenrir (up to 5)",
+   "frame": "Red Fenrir",
+   "options": 39
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Gun Tower_Gun Tower 1",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Gun Tower 1: move Blue J7R-Salaryman (up to 2)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 23
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 6,
+    "reach": 4
+   },
+   "prompt": "Deploy Gun Tower 1 within 2",
+   "frame": "Blue J7R-Salaryman",
+   "options": 23
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c1"
+   },
+   "cards": [
+    "Mystic_Ephemeral Images"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Ephemeral Images",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Ephemeral Images: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 17
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 5
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 222
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 4
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 222
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 6
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 222
+  },
+  {
+   "n": 38,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c6",
+     "c18"
+    ]
+   },
+   "cards": [
+    "Sword_Feint",
+    "Chain_Throttle"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 9
+  },
+  {
+   "n": 39,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c29",
+     "c28"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Vent",
+    "Plasma Rifle_Plasma Stream"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 9
+  },
+  {
+   "n": 40,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c49",
+     "c62"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Plasma Stream",
+    "Knife_Lunge"
+   ],
+   "prompt": "Commit 2 actions for Blue J7R-Salaryman",
+   "frame": "Blue J7R-Salaryman",
+   "options": 9
+  },
+  {
+   "n": 41,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c81",
+     "c70"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Shock",
+    "Sniper Rifle_Heartpiercer"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 42,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c96",
+     "c95"
+    ]
+   },
+   "cards": [
+    "Halberd_Eviscerate",
+    "Halberd_Crush"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 43,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c122",
+     "c113"
+    ]
+   },
+   "cards": [
+    "Chain_Catch",
+    "Booster_Explosive Exit"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 44,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 1
+   },
+   "prompt": "Explosive Exit: move Red Elemiah (up to 6)",
+   "frame": "Red Elemiah",
+   "options": 39
+  },
+  {
+   "n": 45,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c29"
+   },
+   "cards": [
+    "Plasma Rifle_Vent"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 46,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Vent",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 47,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 7,
+    "cost": 4
+   },
+   "prompt": "Vent: move Blue Hector MkI (up to 4)",
+   "frame": "Blue Hector MkI",
+   "options": 40
+  },
+  {
+   "n": 48,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Feint",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 2,
+    "y": 3,
+    "cost": 5
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 59
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 2,
+    "cost": 5
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 68
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 0,
+    "cost": 5
+   },
+   "prompt": "Feint: move Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 71
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c81"
+   },
+   "cards": [
+    "Stun Baton_Shock"
+   ],
+   "prompt": "Red Hannael must block High/Mid (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 2
+   },
+   "prompt": "Catch: move Red Elemiah (up to 4)",
+   "frame": "Red Elemiah",
+   "options": 22
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Knife_Lunge",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 5,
+    "cost": 5
+   },
+   "prompt": "Lunge: move Blue J7R-Salaryman (up to 5)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 97
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c95",
+    "key": "Halberd_Crush",
+    "swap": "out"
+   },
+   "cards": [
+    "Halberd_Crush"
+   ],
+   "prompt": "Parallel Action: swap out one of Red Fenrir's actions?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c91",
+    "key": "Wunderkid_Hyper",
+    "swap": "in"
+   },
+   "cards": [
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "Parallel Action: play what instead of Crush?",
+   "frame": "Red Fenrir",
+   "options": 8
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c96",
+    "key": "Halberd_Eviscerate",
+    "swap": "out"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Parallel Action: swap out one of Red Fenrir's actions?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c96",
+    "key": "Halberd_Eviscerate",
+    "swap": "keep"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Parallel Action: play what instead of Eviscerate?",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "done": true
+   },
+   "prompt": "Parallel Action: swap out one of Red Fenrir's actions?",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Eviscerate",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 3
+   },
+   "prompt": "Eviscerate: move Red Fenrir (up to 4)",
+   "frame": "Red Fenrir",
+   "options": 26
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c28"
+   },
+   "cards": [
+    "Plasma Rifle_Plasma Stream"
+   ],
+   "prompt": "3 of your actions are tied at initiative 4",
+   "options": 3
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Plasma Stream",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Plasma Stream: move Blue Hector MkI (up to 1)",
+   "frame": "Blue Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c96"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Red Fenrir must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Fenrir",
+   "options": 1
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c49"
+   },
+   "cards": [
+    "Plasma Rifle_Plasma Stream"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Plasma Stream",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Plasma Stream: move Blue J7R-Salaryman (up to 2)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 17
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Throttle: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 23
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 2,
+    "y": 3,
+    "cost": 0
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 13
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Fenrir"
+   },
+   "prompt": "Choose a target for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c91",
+    "key": "Wunderkid_Hyper",
+    "frame": "Red Fenrir"
+   },
+   "cards": [
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 3
+   },
+   "prompt": "Hyper: move Red Fenrir (up to 1)",
+   "frame": "Red Fenrir",
+   "options": 8
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sniper Rifle_Heartpiercer",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 2
+   },
+   "prompt": "Heartpiercer: move Red Hannael (up to 1)",
+   "frame": "Red Hannael",
+   "options": 8
+  },
+  {
+   "n": 79,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c5",
+     "c7"
+    ]
+   },
+   "cards": [
+    "Sword_Lunge",
+    "Sword_Slice"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 9
+  },
+  {
+   "n": 80,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c30",
+     "c24"
+    ]
+   },
+   "cards": [
+    "Axe_Chop",
+    "Tactician_Displace"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 9
+  },
+  {
+   "n": 81,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c51",
+     "c48"
+    ]
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 1",
+    "Plasma Rifle_Single Shot"
+   ],
+   "prompt": "Commit 2 actions for Blue J7R-Salaryman",
+   "frame": "Blue J7R-Salaryman",
+   "options": 9
+  },
+  {
+   "n": 82,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c86",
+     "c85"
+    ]
+   },
+   "cards": [
+    "Axe_Split",
+    "Axe_Hook"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 83,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c102",
+     "c95",
+     "c100"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Tear",
+    "Halberd_Crush",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2-3 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 5
+  },
+  {
+   "n": 84,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c121",
+     "c105"
+    ]
+   },
+   "cards": [
+    "Chain_Throttle",
+    "Kinetic Hammer_Strike"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 85,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Lunge",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 86,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Lunge: move Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 59
+  },
+  {
+   "n": 87,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c95"
+   },
+   "cards": [
+    "Halberd_Crush"
+   ],
+   "prompt": "Red Fenrir must block Low (blocking is compulsory)",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Slice",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c100"
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Red Fenrir must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 3,
+    "cost": 2
+   },
+   "prompt": "Slice: move Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 13
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Chop",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Chop: move Blue Hector MkI (up to 3)",
+   "frame": "Blue Hector MkI",
+   "options": 35
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c102"
+   },
+   "cards": [
+    "Chainsaw_Tear"
+   ],
+   "prompt": "Red Fenrir must block Low (blocking is compulsory)",
+   "frame": "Red Fenrir",
+   "options": 1
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c85",
+    "key": "Axe_Hook",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Axe_Hook"
+   ],
+   "prompt": "3 of your actions are tied at initiative 4",
+   "options": 3
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Hook",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 2
+   },
+   "prompt": "Hook: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 38
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c121",
+    "key": "Chain_Throttle",
+    "frame": "Red Elemiah"
+   },
+   "cards": [
+    "Chain_Throttle"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 1
+   },
+   "prompt": "Throttle: move Red Elemiah (up to 3)",
+   "frame": "Red Elemiah",
+   "options": 15
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Strike",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 1
+   },
+   "prompt": "Strike: move Red Elemiah (up to 2)",
+   "frame": "Red Elemiah",
+   "options": 11
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Single Shot",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 4,
+    "cost": 1
+   },
+   "prompt": "Single Shot: move Blue J7R-Salaryman (up to 2)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 21
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Split",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c7"
+   },
+   "cards": [
+    "Sword_Slice"
+   ],
+   "prompt": "Blue Flamekin must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 1
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 2
+   },
+   "prompt": "Split: move Red Hannael (up to 3)",
+   "frame": "Red Hannael",
+   "options": 37
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Missile Rack_Missile Rack 1",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 108,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 5,
+    "cost": 1
+   },
+   "prompt": "Missile Rack 1: move Blue J7R-Salaryman (up to 1)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 9
+  },
+  {
+   "n": 109,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Tactician_Displace",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 110,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 3,
+    "cost": 1
+   },
+   "prompt": "Displace: move Blue Hector MkI (up to 1)",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 111,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "frame": "Red Elemiah",
+    "name": "Elemiah"
+   },
+   "prompt": "Displace: which frame within 5?",
+   "frame": "Blue Hector MkI",
+   "options": 4
+  },
+  {
+   "n": 112,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 0
+   },
+   "prompt": "Displace: put Red Elemiah within 8",
+   "frame": "Blue Hector MkI",
+   "options": 171
+  },
+  {
+   "n": 113,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c11",
+     "c8"
+    ]
+   },
+   "cards": [
+    "Kinetic Hammer_Heavy Swing",
+    "Sword_Parry"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 5
+  },
+  {
+   "n": 114,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c39",
+     "c28"
+    ]
+   },
+   "cards": [
+    "Booster_Jump",
+    "Plasma Rifle_Plasma Stream"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 115,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c44",
+     "c45"
+    ]
+   },
+   "cards": [
+    "Cannon_Airburst",
+    "Cannon_Cannon"
+   ],
+   "prompt": "Commit 2 actions for Blue J7R-Salaryman",
+   "frame": "Blue J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 116,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c87",
+     "c81"
+    ]
+   },
+   "cards": [
+    "Axe_Throw",
+    "Stun Baton_Shock"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c113",
+     "c120"
+    ]
+   },
+   "cards": [
+    "Booster_Explosive Exit",
+    "Chain_Tangle"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Fenrir",
+    "host": "Red Hannael"
+   },
+   "prompt": "Echo of Red Fenrir: set its top card beside an ally?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 1,
+    "cost": 3
+   },
+   "prompt": "Jump: move Blue Hector MkI (up to 5)",
+   "frame": "Blue Hector MkI",
+   "options": 93
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 3
+   },
+   "prompt": "Explosive Exit: move Red Elemiah (up to 6)",
+   "frame": "Red Elemiah",
+   "options": 60
+  },
+  {
+   "n": 121,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c81",
+    "key": "Stun Baton_Shock",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Stun Baton_Shock"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 122,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Shock",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 2
+   },
+   "prompt": "Shock: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 51
+  },
+  {
+   "n": 124,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Tangle",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 125,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Flamekin"
+   },
+   "prompt": "Choose a target for Chain_Tangle",
+   "frame": "Red Elemiah",
+   "options": 4
+  },
+  {
+   "n": 126,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c11"
+   },
+   "cards": [
+    "Kinetic Hammer_Heavy Swing"
+   ],
+   "prompt": "Blue Flamekin must block Low (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 1
+  },
+  {
+   "n": 127,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 1
+   },
+   "prompt": "Tangle: move Red Elemiah (up to 4)",
+   "frame": "Red Elemiah",
+   "options": 59
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Throw",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Flamekin"
+   },
+   "prompt": "Choose a target for Axe_Throw",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c8"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Blue Flamekin must block Mid (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 1
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 2
+   },
+   "prompt": "Throw: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 32
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Plasma Stream",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 133,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Hannael"
+   },
+   "prompt": "Choose a target for Plasma Rifle_Plasma Stream",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 134,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 2,
+    "cost": 1
+   },
+   "prompt": "Plasma Stream: move Blue Hector MkI (up to 1)",
+   "frame": "Blue Hector MkI",
+   "options": 8
+  },
+  {
+   "n": 135,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Parry: move Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 54
+  },
+  {
+   "n": 136,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c44"
+   },
+   "cards": [
+    "Cannon_Airburst"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 137,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Airburst",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 138,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Airburst: move Blue J7R-Salaryman (up to 2)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 11
+  },
+  {
+   "n": 139,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 7,
+    "cost": 0
+   },
+   "prompt": "Cannon: move Blue J7R-Salaryman (up to 1)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 6
+  },
+  {
+   "n": 140,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c2",
+     "c19"
+    ]
+   },
+   "cards": [
+    "Mystic_Teleport",
+    "Chain_Catch"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 5
+  },
+  {
+   "n": 141,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c39",
+     "c24"
+    ]
+   },
+   "cards": [
+    "Booster_Jump",
+    "Tactician_Displace"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 142,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c53",
+     "c64"
+    ]
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 3",
+    "Gun Tower_Gun Tower 2"
+   ],
+   "prompt": "Commit 2 actions for Blue J7R-Salaryman",
+   "frame": "Blue J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 143,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c85",
+     "c83"
+    ]
+   },
+   "cards": [
+    "Axe_Hook",
+    "Stun Baton_Zap"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 144,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c122",
+     "c110"
+    ]
+   },
+   "cards": [
+    "Chain_Catch",
+    "Mace_Batter"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 145,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Fenrir",
+    "host": "Red Hannael"
+   },
+   "prompt": "Echo of Red Fenrir: set its top card beside an ally?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 146,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 4,
+    "cost": 5
+   },
+   "prompt": "Jump: move Blue Hector MkI (up to 5)",
+   "frame": "Blue Hector MkI",
+   "options": 74
+  },
+  {
+   "n": 147,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Zap",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 148,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 1
+   },
+   "prompt": "Zap: move Red Hannael (up to 3)",
+   "frame": "Red Hannael",
+   "options": 23
+  },
+  {
+   "n": 149,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Catch: move Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 42
+  },
+  {
+   "n": 150,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 2
+   },
+   "prompt": "Catch: move Red Elemiah (up to 4)",
+   "frame": "Red Elemiah",
+   "options": 25
+  },
+  {
+   "n": 151,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Hook",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 152,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 5
+   },
+   "prompt": "Hook: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 41
+  },
+  {
+   "n": 153,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Mace_Batter",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 154,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 1
+   },
+   "prompt": "Batter: move Red Elemiah (up to 2)",
+   "frame": "Red Elemiah",
+   "options": 12
+  },
+  {
+   "n": 155,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c85",
+    "key": "Axe_Hook",
+    "zones": [
+     "High"
+    ]
+   },
+   "cards": [
+    "Axe_Hook"
+   ],
+   "prompt": "Red Hannael must block High (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 1
+  },
+  {
+   "n": 156,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c53"
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 3"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 157,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Missile Rack_Missile Rack 3",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 158,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c83"
+   },
+   "cards": [
+    "Stun Baton_Zap"
+   ],
+   "prompt": "Red Hannael must block High/Low (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 159,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 7,
+    "cost": 0
+   },
+   "prompt": "Missile Rack 3: move Blue J7R-Salaryman (up to 1)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 6
+  },
+  {
+   "n": 160,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Gun Tower_Gun Tower 2",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 161,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 8,
+    "reach": 4
+   },
+   "prompt": "Deploy Gun Tower 2 within 2",
+   "frame": "Blue J7R-Salaryman",
+   "options": 22
+  },
+  {
+   "n": 162,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Gun Tower 2: move Blue J7R-Salaryman (up to 2)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 17
+  },
+  {
+   "n": 163,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c2"
+   },
+   "cards": [
+    "Mystic_Teleport"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 164,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 14,
+    "y": 6
+   },
+   "prompt": "Teleport: reposition Blue Flamekin anywhere on the map",
+   "frame": "Blue Flamekin",
+   "options": 224
+  },
+  {
+   "n": 165,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Tactician_Displace",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 166,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "frame": "Red Hannael",
+    "name": "Hannael"
+   },
+   "prompt": "Displace: which frame within 5?",
+   "frame": "Blue Hector MkI",
+   "options": 3
+  },
+  {
+   "n": 167,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 0
+   },
+   "prompt": "Displace: put Red Hannael within 8",
+   "frame": "Blue Hector MkI",
+   "options": 172
+  },
+  {
+   "n": 168,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 4,
+    "cost": 1
+   },
+   "prompt": "Displace: move Blue Hector MkI (up to 1)",
+   "frame": "Blue Hector MkI",
+   "options": 9
+  }
+ ]
+}

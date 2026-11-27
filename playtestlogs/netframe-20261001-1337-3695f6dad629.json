@@ -1,0 +1,3721 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "3695f6dad629",
+ "exported": 1790861924.4337575,
+ "created": 1790860773.5259302,
+ "updated": 1790861858.565202,
+ "over": true,
+ "build": {
+  "build": "1f48c23a",
+  "cardData": "72ad1507",
+  "commit": "cf7c81f",
+  "files": 43,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "b99548a6",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Axe_Chop": "b2e708a3",
+   "Axe_Hook": "3e9e8c9b",
+   "Axe_Split": "d4403c05",
+   "Axe_Throw": "cfdc3446",
+   "Basic_Dodge": "3220504d",
+   "Basic_Sprint": "71153c8a",
+   "Booster_Boomerang": "50210565",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Quick Step": "91334c91",
+   "Chain_Catch": "09dc405b",
+   "Chain_Tangle": "09978b04",
+   "Chain_Throttle": "b6862029",
+   "Chain_Whip": "5af1cf1c",
+   "Chainsaw_Disembowel": "080dd8f9",
+   "Chainsaw_Grind": "93916c59",
+   "Chainsaw_Rip": "42e14005",
+   "Chainsaw_Tear": "e6517be5",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Frame_Shield": "7f1a6b84",
+   "Halberd_Crush": "3babdf19",
+   "Halberd_Eviscerate": "0b416f50",
+   "Halberd_Sweep": "26191029",
+   "Halberd_Thrust": "6e13477f",
+   "Kinetic Hammer_Batter": "71952d57",
+   "Kinetic Hammer_Heavy Swing": "7d086327",
+   "Kinetic Hammer_Slam": "5efd6057",
+   "Kinetic Hammer_Strike": "ce5e6c03",
+   "Mystic_Doom": "e120ba1a",
+   "Mystic_Encode the future": "3722ba7b",
+   "Mystic_Ephemeral Images": "de77f26a",
+   "Mystic_Psychic Storm": "59714920",
+   "Mystic_Teleport": "a8dbbff1",
+   "Mystic_Utter darkness": "b8188d61",
+   "Railgun_Hypervelocity Shot": "19f3e305",
+   "Railgun_Kinetic Barrage": "fc380378",
+   "Railgun_Piercing Round": "60c0a02a",
+   "Railgun_Snipe": "9c2a21f2",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Sniper Rifle_Calibrated Hit": "53e6248d",
+   "Sniper Rifle_Headshot": "afc858bd",
+   "Sniper Rifle_Heartpiercer": "e4af814e",
+   "Sniper Rifle_Patience's Reward": "a9fd0fc2",
+   "Spear_Impale": "0d828819",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Cage Fight": "17ec5681",
+   "Specialist_Combo strike": "e16fefa6",
+   "Specialist_Master duelist": "c2a46b65",
+   "Specialist_Practiced Technique": "e5a419b3",
+   "Specialist_Rebound": "e09bdb88",
+   "Specialist_Snipers aim": "d6006c11",
+   "Stun Baton_Overcharge": "94627058",
+   "Stun Baton_Shock": "01c19a58",
+   "Stun Baton_Strike": "83bca629",
+   "Stun Baton_Zap": "7457cc40",
+   "Stun Bow_Arc shot": "65515c07",
+   "Stun Bow_Low blow": "a5b04538",
+   "Stun Bow_Rapid fire": "787d745b",
+   "Stun Bow_Straight shot": "e95538f0",
+   "Sword_Feint": "cc66b296",
+   "Sword_Lunge": "bbe9daaa",
+   "Sword_Parry": "3e8685e9",
+   "Sword_Slice": "0b365124",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Parallel Action": "c0c22009",
+   "Wunderkid_Portal": "96377678",
+   "Wunderkid_Showboating": "3937c3c1"
+  },
+  "frames": {
+   "Adam": "02c06466",
+   "VX4-Nautilus": "5275b456",
+   "Fenrir": "a072f831",
+   "Flamekin": "8286e9ef",
+   "Hannael": "7a2c237e"
+  }
+ },
+ "turn": 6,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1.2,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.7,
+  "lethality": 1,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.3,
+  "move_temperature": 0.08,
+  "search_width": 96,
+  "think_ms": 1500,
+  "preset": "veteran"
+ },
+ "config": {
+  "playerDecks": [
+   "deck_collective_adam",
+   "deck_guild_nautilus",
+   "deck_collective_adam"
+  ],
+  "aiDecks": [
+   "deck_collective_fenrir",
+   "deck_revolution_flamekin",
+   "deck_church_hannael"
+  ],
+  "seed": 1070886096,
+  "framesPerSide": 3,
+  "terrainDecks": {
+   "1": "control"
+  },
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Adam 1",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 3
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue VX4-Nautilus",
+   "seat": 0,
+   "name": "VX4-Nautilus",
+   "faction": "Guild",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 1,
+    "Low": 1
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Blue Adam 2",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 3,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red Fenrir",
+   "seat": 1,
+   "name": "Fenrir",
+   "faction": "Collective",
+   "alive": false,
+   "damage": {
+    "High": 2,
+    "Mid": 0,
+    "Low": 3
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red Flamekin",
+   "seat": 1,
+   "name": "Flamekin",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 2
+   }
+  },
+  {
+   "id": "Red Hannael",
+   "seat": 1,
+   "name": "Hannael",
+   "faction": "Church of the Net",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  }
+ ],
+ "scores": {
+  "0": 5,
+  "1": 3
+ },
+ "kills": {
+  "0": 1,
+  "1": 2
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck assault"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "game 3acdc5618ffb begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 deploys at (4,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael deploys at (9,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus deploys at (2,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin deploys at (12,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 deploys at (9,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir deploys at (5,0)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus resolves Booster_Full speed ahead (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus moves to (3,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 resolves Specialist_Combo strike (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 moves to (6,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 lines up combos on its weapon actions this turn and next"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin moves to (7,4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 resolves Specialist_Combo strike (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 moves to (9,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 lines up combos on its weapon actions this turn and next"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (5,3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir moves to (2,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin resolves Chain_Tangle (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin moves to (5,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus takes 1 Low damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin hits Blue VX4-Nautilus with Chain_Tangle for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 resolves Specialist_Practiced Technique (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 moves to (4,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 gets revealed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1's attacks next turn hit harder and gain Guard Break if every action chosen is from the same weapon"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 resolves Specialist_Practiced Technique (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 moves to (10,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 gets revealed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2's attacks next turn hit harder and gain Guard Break if every action chosen is from the same weapon"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus resolves Specialist_Rebound (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus sets a rebound at (3,6), seeing within 4"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus moves to (2,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir resolves Wunderkid_Parallel Action (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir runs its actions in parallel: next turn's may change"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir moves to (1,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Sniper Rifle_Calibrated Hit (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 takes 2 Low damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael hits Blue Adam 1 with Sniper Rifle_Calibrated Hit for 2"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Practiced Technique persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Rebound persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Practiced Technique persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Parallel Action persists"
+  },
+  {
+   "turn": 1,
+   "text": "Red banks 1 charge at the Solar Farm (1 in all)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 resolves Spear_Jab (initiative 12)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 moves to (6,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike readies Spear_Thrust's attack to follow"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Jab Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin blocks with Sword_Parry (kept)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Sword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Jab is blocked by Red Flamekin"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Thrust Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin blocks with Sword_Parry (kept)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Sword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Thrust is blocked by Red Flamekin"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 resolves Spear_Thrust (initiative 11)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 moves to (2,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike readies Spear_Jab's attack to follow"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Thrust Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir blocks with Chainsaw_Rip (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Thrust is blocked by Red Fenrir"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Jab Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir blocks with Halberd_Eviscerate (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Jab is blocked by Red Fenrir"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 resolves Spear_Impale (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike: no Spear attack in the top 4 cards"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Impale Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 3 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 hits Red Fenrir with Spear_Impale for 5"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 moves to (1,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 resolves Spear_Impale (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike: no Spear attack in the top 4 cards"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 moves to (5,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Impale Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael blocks with Sniper Rifle_Heartpiercer (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Impale is blocked by Red Hannael"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus resolves Assault Rifle_Covering Fire (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus moves to (1,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael blocks with Axe_Throw (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Assault Rifle_Covering Fire is blocked by Red Hannael"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin resolves Sword_Slice (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin moves to (4,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin hits Blue Adam 2 with Sword_Slice for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin resolves Sword_Parry (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin moves to (2,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus resolves Railgun_Kinetic Barrage (initiative 1)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin blocks with Sword_Parry (kept)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Sword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin blocks with Sword_Slice (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Railgun_Kinetic Barrage is blocked by Red Flamekin"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus moves to (2,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus's Railgun must reload"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Combo strike expires"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Practiced Technique expires"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Rebound expires"
+  },
+  {
+   "turn": 2,
+   "text": "Blue banks 1 charge at the Solar Farm (1 in all)"
+  },
+  {
+   "turn": 2,
+   "text": "Red banks 1 charge at the Solar Farm (2 in all)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Blue Adam 2: Stun Bow_Arc shot joins Blue Adam 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Red Fenrir: Halberd_Thrust joins Red Flamekin"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 resolves Spear_Jab (initiative 10)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin blocks with Chain_Catch (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 gets dazed"
+  },
+  {
+   "turn": 3,
+   "text": "Spear_Jab is blocked by Red Flamekin"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 moves to (1,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin resolves Chain_Catch (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael resolves Stun Baton_Strike (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael moves to (1,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 takes 1 Low damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 is destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael hits Blue Adam 1 with Stun Baton_Strike for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael resolves Stun Baton_Shock (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus blocks with Shield_Full Guard (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Stun Baton_Shock is blocked by Blue VX4-Nautilus"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus resolves Shield_Full Guard (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus moves to (3,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin resolves Kinetic Hammer_Slam (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Kinetic Hammer_Slam has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus's Railgun is spent reloading: Railgun_Hypervelocity Shot has no effect or attack"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus resolves Railgun_Hypervelocity Shot (initiative 2)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus moves to (4,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Railgun_Hypervelocity Shot finished reloading and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "Red banks 2 charge at the Solar Farm (4 in all)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Fenrir: Halberd_Sweep joins Red Flamekin"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Blue Adam 1: Spear_Impale joins Blue VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Blue Adam 2: Specialist_Cage Fight joins Blue VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin moves to (3,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin resolves Kinetic Hammer_Strike (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin moves to (5,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus blocks with Spear_Impale (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Kinetic Hammer_Strike is blocked by Blue VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael resolves Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael moves to (4,9)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael hits the tower for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael resolves Stun Baton_Overcharge (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael's Stun Baton must reload"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus resolves Railgun_Piercing Round (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus moves to (2,7)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael blocks with Axe_Split (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Railgun_Piercing Round is blocked by Red Hannael"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus resolves Railgun_Piercing Round (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus hits Red Hannael with Railgun_Piercing Round for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael is knocked back to (7,12)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus moves to (1,6)"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue banks 1 charge at the Solar Farm (2 in all)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Blue Adam 1: Specialist_Master duelist joins Blue VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 2 reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Blue Adam 2: Stun Bow_Straight shot joins Blue VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Fenrir: Halberd_Eviscerate joins Red Flamekin"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael moves to (2,7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus resolves Specialist_Snipers aim (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus takes aim: ranged attacks this turn and next ignore obstacles, reach 4 further and deal 1 extra damage"
+  },
+  {
+   "turn": 5,
+   "text": "Specialist_Snipers aim is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Specialist_Snipers aim persists"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin resolves Sword_Slice (initiative 5)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin moves to (4,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael resolves Axe_Hook (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael moves to (2,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus blocks with Stun Bow_Straight shot (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Axe_Hook is blocked by Blue VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin resolves Chain_Throttle (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin hits the tower for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin moves to (2,7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus resolves Railgun_Kinetic Barrage (initiative 1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus moves to (0,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Snipers aim adds 1 damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael blocks with Booster_Evasive Maneuvers (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael blocks with Axe_Hook (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Railgun_Kinetic Barrage is blocked by Red Hannael"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus's Railgun must reload"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue banks 1 charge at the Solar Farm (3 in all)"
+  },
+  {
+   "turn": 5,
+   "text": "Red banks 1 charge at the Solar Farm (5 in all)"
+  },
+  {
+   "turn": 6,
+   "text": "game over"
+  },
+  {
+   "turn": 6,
+   "text": "The Tower is scored by Blue"
+  },
+  {
+   "turn": 6,
+   "text": "Power Reactors is scored by Blue"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam 1",
+    "name": "Adam",
+    "x": 4,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 33
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Hannael",
+    "x": 9,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 39
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue VX4-Nautilus",
+    "name": "VX4-Nautilus",
+    "x": 2,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 20
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Flamekin",
+    "x": 12,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 24
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam 2",
+    "name": "Adam",
+    "x": 9,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 9
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Fenrir",
+    "x": 5,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 11
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c11",
+     "c14"
+    ]
+   },
+   "cards": [
+    "Specialist_Combo strike",
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 1",
+   "frame": "Blue Adam 1",
+   "options": 7
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c31",
+     "c29"
+    ]
+   },
+   "cards": [
+    "Booster_Full speed ahead",
+    "Specialist_Rebound"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c49",
+     "c46"
+    ]
+   },
+   "cards": [
+    "Specialist_Practiced Technique",
+    "Specialist_Combo strike"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 2",
+   "frame": "Blue Adam 2",
+   "options": 7
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c58",
+     "c53"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Wunderkid_Parallel Action"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c78",
+     "c80"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Chain_Tangle"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin",
+   "frame": "Red Flamekin",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c94",
+     "c86"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Sniper Rifle_Calibrated Hit"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 8,
+    "cost": 7
+   },
+   "prompt": "Full speed ahead: move Blue VX4-Nautilus (up to 7)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 63
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c11"
+   },
+   "cards": [
+    "Specialist_Combo strike"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Combo strike: move Blue Adam 1 (up to 3)",
+   "frame": "Blue Adam 1",
+   "options": 16
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c78",
+    "key": "Booster_Evasive Maneuvers",
+    "frame": "Red Flamekin"
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 4
+   },
+   "prompt": "Evasive Maneuvers: move Red Flamekin (up to 6)",
+   "frame": "Red Flamekin",
+   "options": 43
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Combo strike: move Blue Adam 2 (up to 3)",
+   "frame": "Blue Adam 2",
+   "options": 21
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 3
+   },
+   "prompt": "Evasive Maneuvers: move Red Hannael (up to 6)",
+   "frame": "Red Hannael",
+   "options": 65
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 5
+   },
+   "prompt": "Thrust: move Red Fenrir (up to 7)",
+   "frame": "Red Fenrir",
+   "options": 34
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Tangle",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 7
+   },
+   "prompt": "Tangle: move Red Flamekin (up to 4)",
+   "frame": "Red Flamekin",
+   "options": 50
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t107"
+   },
+   "prompt": "Choose a target for Chain_Tangle",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Practiced Technique: move Blue Adam 1 (up to 4)",
+   "frame": "Blue Adam 1",
+   "options": 51
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Practiced Technique: move Blue Adam 2 (up to 4)",
+   "frame": "Blue Adam 2",
+   "options": 56
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Rebound",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 6
+   },
+   "prompt": "Rebound: where does the mirror go (within 6)?",
+   "frame": "Blue VX4-Nautilus",
+   "options": 114
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 9,
+    "cost": 1
+   },
+   "prompt": "Rebound: move Blue VX4-Nautilus (up to 1)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 6
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Parallel Action",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6
+   },
+   "prompt": "Parallel Action: move Red Fenrir (up to 5)",
+   "frame": "Red Fenrir",
+   "options": 65
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sniper Rifle_Calibrated Hit",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Adam 1"
+   },
+   "prompt": "Choose a target for Sniper Rifle_Calibrated Hit",
+   "frame": "Red Hannael",
+   "options": 6
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 3
+   },
+   "prompt": "Calibrated Hit: move Red Hannael (up to 1)",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 39,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c1",
+     "c3"
+    ]
+   },
+   "cards": [
+    "Spear_Thrust",
+    "Spear_Impale"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 1",
+   "frame": "Blue Adam 1",
+   "options": 9
+  },
+  {
+   "n": 40,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c22",
+     "c18"
+    ]
+   },
+   "cards": [
+    "Railgun_Kinetic Barrage",
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 41,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c37",
+     "c38"
+    ]
+   },
+   "cards": [
+    "Spear_Jab",
+    "Spear_Impale"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 2",
+   "frame": "Blue Adam 2",
+   "options": 9
+  },
+  {
+   "n": 42,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c57",
+     "c61"
+    ]
+   },
+   "cards": [
+    "Halberd_Eviscerate",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 43,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c70",
+     "c71"
+    ]
+   },
+   "cards": [
+    "Sword_Slice",
+    "Sword_Parry"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin",
+   "frame": "Red Flamekin",
+   "options": 7
+  },
+  {
+   "n": 44,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c104",
+     "c87"
+    ]
+   },
+   "cards": [
+    "Axe_Throw",
+    "Sniper Rifle_Heartpiercer"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 45,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Adam 2",
+   "options": 3
+  },
+  {
+   "n": 46,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 7,
+    "cost": 5
+   },
+   "prompt": "Jab: move Blue Adam 2 (up to 5)",
+   "frame": "Blue Adam 2",
+   "options": 82
+  },
+  {
+   "n": 47,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c36",
+    "key": "Spear_Thrust"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "Combo strike: choose a Spear attack to follow Jab?",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 48,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c71"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Red Flamekin must block High/Mid (blocking is compulsory)",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c71"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Red Flamekin must block Mid (blocking is compulsory)",
+   "frame": "Red Flamekin",
+   "options": 1
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Adam 1",
+   "options": 3
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Thrust: move Blue Adam 1 (up to 4)",
+   "frame": "Blue Adam 1",
+   "options": 51
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c2",
+    "key": "Spear_Jab"
+   },
+   "cards": [
+    "Spear_Jab"
+   ],
+   "prompt": "Combo strike: choose a Spear attack to follow Thrust?",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c61"
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Red Fenrir must block Mid (blocking is compulsory)",
+   "frame": "Red Fenrir",
+   "options": 1
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c57"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Red Fenrir must block High/Mid (blocking is compulsory)",
+   "frame": "Red Fenrir",
+   "options": 1
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c3"
+   },
+   "cards": [
+    "Spear_Impale"
+   ],
+   "prompt": "2 of your actions are tied at initiative 9",
+   "options": 2
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Impale",
+   "frame": "Blue Adam 1",
+   "options": 3
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Impale: move Blue Adam 1 (up to 2)",
+   "frame": "Blue Adam 1",
+   "options": 17
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Impale",
+   "frame": "Blue Adam 2",
+   "options": 3
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Impale: move Blue Adam 2 (up to 3)",
+   "frame": "Blue Adam 2",
+   "options": 38
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c87"
+   },
+   "cards": [
+    "Sniper Rifle_Heartpiercer"
+   ],
+   "prompt": "Red Hannael must block Mid (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Covering Fire: move Blue VX4-Nautilus (up to 3)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 25
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Hannael"
+   },
+   "prompt": "Choose a target for Assault Rifle_Covering Fire",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c104"
+   },
+   "cards": [
+    "Axe_Throw"
+   ],
+   "prompt": "Red Hannael must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 1
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Slice",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 5
+   },
+   "prompt": "Slice: move Red Flamekin (up to 2)",
+   "frame": "Red Flamekin",
+   "options": 20
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 5
+   },
+   "prompt": "Parry: move Red Flamekin (up to 4)",
+   "frame": "Red Flamekin",
+   "options": 37
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Kinetic Barrage",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Flamekin"
+   },
+   "prompt": "Choose a target for Railgun_Kinetic Barrage",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c71"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Red Flamekin must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c70"
+   },
+   "cards": [
+    "Sword_Slice"
+   ],
+   "prompt": "Red Flamekin must block Low (blocking is compulsory)",
+   "frame": "Red Flamekin",
+   "options": 1
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 7,
+    "cost": 1
+   },
+   "prompt": "Kinetic Barrage: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 9
+  },
+  {
+   "n": 73,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c5",
+     "c2"
+    ]
+   },
+   "cards": [
+    "Frame_Bio-regen",
+    "Spear_Jab"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 1",
+   "frame": "Blue Adam 1",
+   "options": 7
+  },
+  {
+   "n": 74,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c33",
+     "c23"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Railgun_Hypervelocity Shot"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 75,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c82",
+     "c72"
+    ]
+   },
+   "cards": [
+    "Chain_Catch",
+    "Kinetic Hammer_Slam"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin",
+   "frame": "Red Flamekin",
+   "options": 7
+  },
+  {
+   "n": 76,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c99",
+     "c98"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Strike",
+    "Stun Baton_Shock"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 77,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Adam 2",
+    "host": "Blue Adam 1"
+   },
+   "prompt": "Echo of Blue Adam 2: set its top card beside an ally?",
+   "frame": "Blue Adam 2",
+   "options": 3
+  },
+  {
+   "n": 78,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Fenrir",
+    "host": "Red Flamekin"
+   },
+   "prompt": "Echo of Red Fenrir: set its top card beside an ally?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 79,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 80,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c82"
+   },
+   "cards": [
+    "Chain_Catch"
+   ],
+   "prompt": "Red Flamekin must block High/Mid (blocking is compulsory)",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 81,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 5,
+    "cost": 1
+   },
+   "prompt": "Jab: move Blue Adam 1 (up to 4)",
+   "frame": "Blue Adam 1",
+   "options": 33
+  },
+  {
+   "n": 82,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c82",
+    "key": "Chain_Catch",
+    "frame": "Red Flamekin"
+   },
+   "cards": [
+    "Chain_Catch"
+   ],
+   "prompt": "3 of your actions are tied at initiative 6",
+   "options": 3
+  },
+  {
+   "n": 83,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 5
+   },
+   "prompt": "Catch: move Red Flamekin (up to 4)",
+   "frame": "Red Flamekin",
+   "options": 45
+  },
+  {
+   "n": 84,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c99",
+    "key": "Stun Baton_Strike",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Stun Baton_Strike"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 85,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Strike",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 86,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6
+   },
+   "prompt": "Strike: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 61
+  },
+  {
+   "n": 87,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Adam 1"
+   },
+   "prompt": "Choose a target for Stun Baton_Strike",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Shock",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6
+   },
+   "prompt": "Shock: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 51
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c33"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Blue VX4-Nautilus must block High (blocking is compulsory)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Full Guard: move Blue VX4-Nautilus (up to 1)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 4
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Slam",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 5
+   },
+   "prompt": "Slam: move Red Flamekin (up to 1)",
+   "frame": "Red Flamekin",
+   "options": 5
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Hypervelocity Shot: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 14
+  },
+  {
+   "n": 95,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c20",
+     "c24"
+    ]
+   },
+   "cards": [
+    "Railgun_Piercing Round",
+    "Railgun_Piercing Round"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 96,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c78",
+     "c73"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Kinetic Hammer_Strike"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin",
+   "frame": "Red Flamekin",
+   "options": 7
+  },
+  {
+   "n": 97,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c97",
+     "c103"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Overcharge",
+    "Axe_Split"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 98,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Fenrir",
+    "host": "Red Flamekin"
+   },
+   "prompt": "Echo of Red Fenrir: set its top card beside an ally?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 99,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Adam 1",
+    "host": "Blue VX4-Nautilus"
+   },
+   "prompt": "Echo of Blue Adam 1: set its top card beside an ally?",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 100,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Adam 2",
+    "host": "Blue VX4-Nautilus"
+   },
+   "prompt": "Echo of Blue Adam 2: set its top card beside an ally?",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 101,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 8
+   },
+   "prompt": "Evasive Maneuvers: move Red Flamekin (up to 6)",
+   "frame": "Red Flamekin",
+   "options": 92
+  },
+  {
+   "n": 102,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Strike",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 103,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 8
+   },
+   "prompt": "Strike: move Red Flamekin (up to 2)",
+   "frame": "Red Flamekin",
+   "options": 13
+  },
+  {
+   "n": 104,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue VX4-Nautilus"
+   },
+   "prompt": "Choose a target for Kinetic Hammer_Strike",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 105,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c3"
+   },
+   "cards": [
+    "Spear_Impale"
+   ],
+   "prompt": "Blue VX4-Nautilus must block High (blocking is compulsory)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c103",
+    "key": "Axe_Split",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 107,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Split",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 108,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 9
+   },
+   "prompt": "Split: move Red Hannael (up to 3)",
+   "frame": "Red Hannael",
+   "options": 34
+  },
+  {
+   "n": 109,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t107"
+   },
+   "prompt": "Choose a target for Axe_Split",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 110,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Overcharge",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 111,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t107"
+   },
+   "prompt": "Choose a target for Stun Baton_Overcharge",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 112,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 9
+   },
+   "prompt": "Overcharge: move Red Hannael (up to 2)",
+   "frame": "Red Hannael",
+   "options": 23
+  },
+  {
+   "n": 113,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c20"
+   },
+   "cards": [
+    "Railgun_Piercing Round"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 114,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Piercing Round",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 115,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Piercing Round: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 10
+  },
+  {
+   "n": 116,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Hannael"
+   },
+   "prompt": "Choose a target for Railgun_Piercing Round",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c103"
+   },
+   "cards": [
+    "Axe_Split"
+   ],
+   "prompt": "Red Hannael must block Mid (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 1
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Piercing Round",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Hannael"
+   },
+   "prompt": "Choose a target for Railgun_Piercing Round",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Piercing Round: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 14
+  },
+  {
+   "n": 121,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c26",
+     "c28"
+    ]
+   },
+   "cards": [
+    "Railgun_Kinetic Barrage",
+    "Specialist_Snipers aim"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 122,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c70",
+     "c81"
+    ]
+   },
+   "cards": [
+    "Sword_Slice",
+    "Chain_Throttle"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin",
+   "frame": "Red Flamekin",
+   "options": 7
+  },
+  {
+   "n": 123,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c94",
+     "c102"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Axe_Hook"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 124,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Adam 1",
+    "host": "Blue VX4-Nautilus"
+   },
+   "prompt": "Echo of Blue Adam 1: set its top card beside an ally?",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 125,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Adam 2",
+    "host": "Blue VX4-Nautilus"
+   },
+   "prompt": "Echo of Blue Adam 2: set its top card beside an ally?",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 126,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Fenrir",
+    "host": "Red Flamekin"
+   },
+   "prompt": "Echo of Red Fenrir: set its top card beside an ally?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 127,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 7
+   },
+   "prompt": "Evasive Maneuvers: move Red Hannael (up to 6)",
+   "frame": "Red Hannael",
+   "options": 127
+  },
+  {
+   "n": 128,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Slice",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 129,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8
+   },
+   "prompt": "Slice: move Red Flamekin (up to 2)",
+   "frame": "Red Flamekin",
+   "options": 15
+  },
+  {
+   "n": 130,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c102",
+    "key": "Axe_Hook",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Axe_Hook"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 131,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Hook",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 132,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 5
+   },
+   "prompt": "Hook: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 60
+  },
+  {
+   "n": 133,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c44"
+   },
+   "cards": [
+    "Stun Bow_Straight shot"
+   ],
+   "prompt": "Blue VX4-Nautilus must block Mid (blocking is compulsory)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 134,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Red Flamekin",
+   "options": 2
+  },
+  {
+   "n": 135,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 7
+   },
+   "prompt": "Throttle: move Red Flamekin (up to 3)",
+   "frame": "Red Flamekin",
+   "options": 32
+  },
+  {
+   "n": 136,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Kinetic Barrage",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 137,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 5,
+    "cost": 1
+   },
+   "prompt": "Kinetic Barrage: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 138,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c94"
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Red Hannael must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 139,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c102"
+   },
+   "cards": [
+    "Axe_Hook"
+   ],
+   "prompt": "Red Hannael must block High (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 1
+  }
+ ]
+}

@@ -1,0 +1,4315 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "15e114d6312a",
+ "exported": 1790858950.8406165,
+ "created": 1790857309.1630383,
+ "updated": 1790858915.0137558,
+ "over": true,
+ "build": {
+  "build": "1f48c23a",
+  "cardData": "72ad1507",
+  "commit": "cf7c81f",
+  "files": 43,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "b99548a6",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Basic_Dodge": "3220504d",
+   "Basic_Sprint": "71153c8a",
+   "Booster_Accelerate": "b9a94c28",
+   "Booster_Boomerang": "50210565",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Quick Step": "91334c91",
+   "Bruiser_Bind": "8d54b710",
+   "Bruiser_Intimidate": "93523e13",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Suplex": "952a4096",
+   "Cannon_Airburst": "a4cdbfd4",
+   "Cannon_Cannon": "5bd3874e",
+   "Cannon_Fullbore": "8076a047",
+   "Cannon_Pummel": "1c4210fc",
+   "Chainsaw_Disembowel": "080dd8f9",
+   "Chainsaw_Grind": "93916c59",
+   "Chainsaw_Rip": "42e14005",
+   "Chainsaw_Tear": "e6517be5",
+   "Engineer_Battlefield Repairs": "baa546af",
+   "Engineer_Gravity Well": "a09b07d5",
+   "Engineer_Precision Tuning": "5c5dfd86",
+   "Engineer_Sensory Overload": "9de7bd1f",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Gun Tower_Gun Tower 1": "d5d067df",
+   "Gun Tower_Gun Tower 2": "270a4ec2",
+   "Halberd_Crush": "3babdf19",
+   "Halberd_Eviscerate": "0b416f50",
+   "Halberd_Sweep": "26191029",
+   "Halberd_Thrust": "6e13477f",
+   "Knife_Cut": "3ac64c3c",
+   "Knife_Lunge": "125f0495",
+   "Knife_Slit": "7cb2f2ba",
+   "Knife_Stab": "aa6c848d",
+   "Missile Rack_Missile Rack 1": "1ad6e557",
+   "Missile Rack_Missile Rack 2": "a735951e",
+   "Missile Rack_Missile Rack 3": "d04a8d8f",
+   "Plasma Rifle_Charged Shot": "50360d05",
+   "Plasma Rifle_Plasma Stream": "b3201142",
+   "Plasma Rifle_Single Shot": "4f35eb95",
+   "Plasma Rifle_Vent": "80da36d4",
+   "Railgun_Hypervelocity Shot": "19f3e305",
+   "Railgun_Kinetic Barrage": "fc380378",
+   "Railgun_Piercing Round": "60c0a02a",
+   "Railgun_Snipe": "9c2a21f2",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Spear_Impale": "0d828819",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Cage Fight": "17ec5681",
+   "Specialist_Combo strike": "e16fefa6",
+   "Specialist_Master duelist": "c2a46b65",
+   "Specialist_Practiced Technique": "e5a419b3",
+   "Specialist_Rebound": "e09bdb88",
+   "Specialist_Snipers aim": "d6006c11",
+   "Stun Baton_Overcharge": "94627058",
+   "Stun Baton_Shock": "01c19a58",
+   "Stun Baton_Zap": "7457cc40",
+   "Stun Bow_Arc shot": "65515c07",
+   "Stun Bow_Low blow": "a5b04538",
+   "Stun Bow_Rapid fire": "787d745b",
+   "Stun Bow_Straight shot": "e95538f0",
+   "Swarm_Swarm": "d89c882e",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Parallel Action": "c0c22009",
+   "Wunderkid_Portal": "96377678",
+   "Wunderkid_Showboating": "3937c3c1"
+  },
+  "frames": {
+   "Adam": "02c06466",
+   "VX4-Nautilus": "5275b456",
+   "J7R-Salaryman": "dfcaf97b",
+   "Kamikiri": "2f039b08",
+   "Fenrir": "a072f831"
+  }
+ },
+ "turn": 6,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1.2,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.7,
+  "lethality": 1,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.3,
+  "move_temperature": 0.08,
+  "search_width": 96,
+  "think_ms": 1500,
+  "preset": "veteran"
+ },
+ "config": {
+  "playerDecks": [
+   "deck_collective_adam",
+   "deck_guild_nautilus",
+   "deck_collective_adam"
+  ],
+  "aiDecks": [
+   "deck_guild_salaryman",
+   "deck_ouwa_kamikiri",
+   "deck_collective_fenrir"
+  ],
+  "seed": 1499549283,
+  "framesPerSide": 3,
+  "terrainDecks": {
+   "1": "control"
+  },
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Adam 1",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 2,
+    "Low": 1
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue VX4-Nautilus",
+   "seat": 0,
+   "name": "VX4-Nautilus",
+   "faction": "Guild",
+   "alive": true,
+   "damage": {
+    "High": 1,
+    "Mid": 0,
+    "Low": 2
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Blue Adam 2",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red J7R-Salaryman",
+   "seat": 1,
+   "name": "J7R-Salaryman",
+   "faction": "Guild",
+   "alive": true,
+   "damage": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Kamikiri",
+   "seat": 1,
+   "name": "Kamikiri",
+   "faction": "Ouwa",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 4,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red Fenrir",
+   "seat": 1,
+   "name": "Fenrir",
+   "faction": "Collective",
+   "alive": false,
+   "damage": {
+    "High": 2,
+    "Mid": 0,
+    "Low": 5
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 3
+   }
+  }
+ ],
+ "scores": {
+  "0": 7,
+  "1": 0
+ },
+ "kills": {
+  "0": 2,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck assault"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "game bcb187b4a3c4 begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 deploys at (3,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir deploys at (9,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus deploys at (9,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri deploys at (6,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 deploys at (11,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman deploys at (4,0)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus resolves Booster_Full speed ahead (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus moves to (10,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 resolves Specialist_Combo strike (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 moves to (4,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 lines up combos on its weapon actions this turn and next"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman moves to (7,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 resolves Specialist_Combo strike (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 moves to (13,13)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 picks up the Shiny Thing"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 lines up combos on its weapon actions this turn and next"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri moves to (6,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 resolves Specialist_Practiced Technique (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 moves to (2,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 gets revealed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1's attacks next turn hit harder and gain Guard Break if every action chosen is from the same weapon"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 resolves Specialist_Practiced Technique (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 moves to (10,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 gets revealed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2 gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 2's attacks next turn hit harder and gain Guard Break if every action chosen is from the same weapon"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir resolves Wunderkid_Parallel Action (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir runs its actions in parallel: next turn's may change"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir moves to (7,4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri resolves Swarm_Swarm (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri deploys its Swarm drone at (5,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri's Swarm moves to (3,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri's Swarm attacks Blue Adam 1"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam 1 takes 1 Mid damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri's Swarm hits Blue Adam 1 with Swarm_Swarm for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir resolves Wunderkid_Hyper (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir may commit an extra action next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir moves to (5,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus blocks with Railgun_Snipe (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus takes 1 High damage"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus takes 2 Low damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman hits Blue VX4-Nautilus with Cannon_Cannon for 3"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman's Cannon must reload"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Practiced Technique persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Practiced Technique persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Parallel Action persists"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir commits 3 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 resolves Spear_Sweep (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 moves to (4,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike readies Spear_Thrust's attack to follow"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Sweep Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 2 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 hits Red Fenrir with Spear_Sweep for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir gets slowed"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Thrust Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir blocks with Halberd_Crush (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Thrust is blocked by Red Fenrir"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Parallel Action: Red Fenrir draws 7 more cards"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir swaps Chainsaw_Rip for Chainsaw_Tear"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir swaps Halberd_Eviscerate for Chainsaw_Disembowel"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir keeps Chainsaw_Disembowel"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir settles on its actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 resolves Spear_Impale (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike readies Spear_Jab's attack to follow"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Impale Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 3 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 hits Red Fenrir with Spear_Impale for 5"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Jab Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 resolves Stun Bow_Straight shot (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 moves to (9,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike readies Stun Bow_Arc shot's attack to follow"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Stun Bow_Straight shot Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman blocks with Knife_Cut (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Stun Bow_Straight shot is blocked by Red J7R-Salaryman"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Stun Bow_Arc shot Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman blocks with Knife_Lunge (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Stun Bow_Arc shot is blocked by Red J7R-Salaryman"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri resolves Halberd_Sweep (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri moves to (8,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 takes 1 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 drops the Shiny Thing"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri picks up the Shiny Thing"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri hits Blue Adam 2 with Halberd_Sweep for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 gets slowed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 resolves Stun Bow_Rapid fire (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike: no Stun Bow attack in the top 4 cards"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman takes 2 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 2 hits Red J7R-Salaryman with Stun Bow_Rapid fire for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman gets stunned"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri resolves Spear_Thrust (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri moves to (11,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus blocks with Shield_Full Guard (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Thrust is blocked by Blue VX4-Nautilus"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri's Swarm moves to (4,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri's Swarm attacks Blue Adam 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam 1 blocks with Spear_Sweep (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Swarm_Swarm is blocked by Blue Adam 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus resolves Railgun_Kinetic Barrage (initiative 1)"
+  },
+  {
+   "turn": 2,
+   "text": "Railgun_Kinetic Barrage has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus's Railgun must reload"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Practiced Technique expires"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Combo strike expires"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Practiced Technique expires"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Combo strike expires"
+  },
+  {
+   "turn": 2,
+   "text": "The Egg is scored by Blue"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 2 reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 2 draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman draws 6"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 2 commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Red Fenrir: Chainsaw_Grind joins Red J7R-Salaryman"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 2 resolves Spear_Jab (initiative 10)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 2 moves to (11,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri blocks with Stun Baton_Overcharge (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Spear_Jab is blocked by Red Kamikiri"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 2 resolves Spear_Thrust (initiative 9)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri takes 1 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri drops the Shiny Thing"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 2 picks up the Shiny Thing"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 2 hits Red Kamikiri with Spear_Thrust for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 2 moves to (9,12)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 resolves Spear_Thrust (initiative 9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 hits Red Kamikiri's Swarm for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus resolves Shield_Lock down (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus moves to (10,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri resolves Stun Baton_Shock (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri moves to (10,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus blocks with Shield_Lock down (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Stun Baton_Shock is blocked by Blue VX4-Nautilus"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman resolves Plasma Rifle_Vent (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman moves to (5,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 blocks with Spear_Thrust (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Plasma Rifle_Vent is blocked by Blue Adam 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri's Swarm moves to (4,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri's Swarm attacks Blue Adam 1"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 takes 1 Low damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kamikiri's Swarm hits Blue Adam 1 with Swarm_Swarm for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 resolves Specialist_Cage Fight (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam 1 cages Red J7R-Salaryman: a 5x5 box around (4,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus's Railgun is spent reloading: Railgun_Piercing Round has no effect or attack"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus resolves Railgun_Piercing Round (initiative 2)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus moves to (8,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Railgun_Piercing Round finished reloading and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman resolves Engineer_Gravity Well (initiative 0)"
+  },
+  {
+   "turn": 3,
+   "text": "a gravity well opens at (7,8), dragging within 4"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "Specialist_Cage Fight persists"
+  },
+  {
+   "turn": 3,
+   "text": "The Egg is scored by Blue"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 1 draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 2 draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman draws 6"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 1 commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 2 commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Fenrir: Halberd_Thrust joins Red J7R-Salaryman"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 1 resolves Specialist_Combo strike (initiative 8)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 1 lines up combos on its weapon actions this turn and next"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 1 moves to (5,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 1 resolves Spear_Sweep (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Combo strike: no Spear attack in the top 4 cards"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman blocks with Halberd_Thrust (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Spear_Sweep is blocked by Red J7R-Salaryman"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 2 resolves Stun Bow_Straight shot (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 2 moves to (10,12)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri takes 1 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 2 hits Red Kamikiri with Stun Bow_Straight shot for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri gets stunned"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus resolves Assault Rifle_Covering Fire (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus moves to (9,7)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri blocks with Spear_Impale (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Assault Rifle_Covering Fire is blocked by Red Kamikiri"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 2 resolves Stun Bow_Arc shot (initiative 5)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri blocks with Halberd_Eviscerate (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Stun Bow_Arc shot is blocked by Red Kamikiri"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 2 moves to (9,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman resolves Knife_Stab (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam 1 takes 1 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman hits Blue Adam 1 with Knife_Stab for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri's Swarm moves to (4,5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus resolves Railgun_Piercing Round (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri takes 2 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri is destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus hits Red Kamikiri with Railgun_Piercing Round for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus moves to (8,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kamikiri's Swarm shuts down with its frame"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman resolves Missile Rack_Missile Rack 1 (initiative 1)"
+  },
+  {
+   "turn": 4,
+   "text": "Missile Rack_Missile Rack 1 has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 1 reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 1 draws 6"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 2 reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 2 draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman draws 6"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 1 commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 2 commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Kamikiri: Bruiser_Net Strength joins Red J7R-Salaryman"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Fenrir: Frame_Bio-regen joins Red J7R-Salaryman"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 1 resolves Spear_Thrust (initiative 9)"
+  },
+  {
+   "turn": 5,
+   "text": "Combo strike: no Spear attack in the top 4 cards"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman blocks with Bruiser_Net Strength (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Spear_Thrust is blocked by Red J7R-Salaryman"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus resolves Shield_Push on (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus moves to (7,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus resolves Specialist_Combo strike (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus lines up combos on its weapon actions this turn and next"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 1 resolves Spear_Sweep (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Combo strike: no Spear attack in the top 4 cards"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman blocks with Frame_Bio-regen (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Spear_Sweep is blocked by Red J7R-Salaryman"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 2 resolves Spear_Sweep (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 2 moves to (7,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Spear_Sweep has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman resolves Knife_Lunge (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman moves to (3,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Knife_Lunge has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Knife_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 2 resolves Frame_Bio-regen (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 2 moves to (8,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 2 repairs 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman resolves Missile Rack_Missile Rack 2 (initiative 1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 1 blocks with Spear_Sweep (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam 1 blocks with Spear_Thrust (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Missile Rack_Missile Rack 2 is blocked by Blue Adam 1"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Specialist_Combo strike expires"
+  },
+  {
+   "turn": 5,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 6,
+   "text": "game over"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam 1",
+    "name": "Adam",
+    "x": 3,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 36
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Fenrir",
+    "x": 9,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 42
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue VX4-Nautilus",
+    "name": "VX4-Nautilus",
+    "x": 9,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 22
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Kamikiri",
+    "x": 6,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 26
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam 2",
+    "name": "Adam",
+    "x": 11,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 10
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red J7R-Salaryman",
+    "x": 4,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 12
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c11"
+    ]
+   },
+   "cards": [
+    "Specialist_Practiced Technique",
+    "Specialist_Combo strike"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 1",
+   "frame": "Blue Adam 1",
+   "options": 7
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c31",
+     "c25"
+    ]
+   },
+   "cards": [
+    "Booster_Full speed ahead",
+    "Railgun_Snipe"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c49",
+     "c46"
+    ]
+   },
+   "cards": [
+    "Specialist_Practiced Technique",
+    "Specialist_Combo strike"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 2",
+   "frame": "Blue Adam 2",
+   "options": 7
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c52",
+     "c65"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon",
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c82",
+     "c85"
+    ]
+   },
+   "cards": [
+    "Swarm_Swarm",
+    "Halberd_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Red Kamikiri",
+   "frame": "Red Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c95",
+     "c96"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Hyper",
+    "Wunderkid_Parallel Action"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 9,
+    "cost": 7
+   },
+   "prompt": "Full speed ahead: move Blue VX4-Nautilus (up to 7)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 79
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c11"
+   },
+   "cards": [
+    "Specialist_Combo strike"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Combo strike: move Blue Adam 1 (up to 3)",
+   "frame": "Blue Adam 1",
+   "options": 23
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 5
+   },
+   "prompt": "Evasive Maneuvers: move Red J7R-Salaryman (up to 6)",
+   "frame": "Red J7R-Salaryman",
+   "options": 53
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 13,
+    "cost": 2
+   },
+   "prompt": "Combo strike: move Blue Adam 2 (up to 3)",
+   "frame": "Blue Adam 2",
+   "options": 20
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 5
+   },
+   "prompt": "Thrust: move Red Kamikiri (up to 5)",
+   "frame": "Red Kamikiri",
+   "options": 43
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Practiced Technique: move Blue Adam 1 (up to 4)",
+   "frame": "Blue Adam 1",
+   "options": 56
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 10,
+    "cost": 3
+   },
+   "prompt": "Practiced Technique: move Blue Adam 2 (up to 4)",
+   "frame": "Blue Adam 2",
+   "options": 29
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c96",
+    "key": "Wunderkid_Parallel Action",
+    "frame": "Red Fenrir"
+   },
+   "cards": [
+    "Wunderkid_Parallel Action"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Parallel Action",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 4
+   },
+   "prompt": "Parallel Action: move Red Fenrir (up to 5)",
+   "frame": "Red Fenrir",
+   "options": 49
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Swarm",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 5,
+    "reach": 0
+   },
+   "prompt": "Deploy Swarm beside it",
+   "frame": "Red Kamikiri",
+   "options": 6
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 5
+   },
+   "prompt": "Swarm: move Red Kamikiri (up to 2)",
+   "frame": "Red Kamikiri",
+   "options": 12
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Move Red Kamikiri's Swarm (up to 3)",
+   "frame": "Red Kamikiri",
+   "options": 31
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c95",
+    "key": "Wunderkid_Hyper",
+    "frame": "Red Fenrir"
+   },
+   "cards": [
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 5
+   },
+   "prompt": "Hyper: move Red Fenrir (up to 2)",
+   "frame": "Red Fenrir",
+   "options": 19
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Cannon",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c25"
+   },
+   "cards": [
+    "Railgun_Snipe"
+   ],
+   "prompt": "Blue VX4-Nautilus must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 5
+   },
+   "prompt": "Cannon: move Red J7R-Salaryman (up to 1)",
+   "frame": "Red J7R-Salaryman",
+   "options": 5
+  },
+  {
+   "n": 39,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c4",
+     "c3"
+    ]
+   },
+   "cards": [
+    "Spear_Sweep",
+    "Spear_Impale"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 1",
+   "frame": "Blue Adam 1",
+   "options": 9
+  },
+  {
+   "n": 40,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c33",
+     "c22"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Railgun_Kinetic Barrage"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 41,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c44",
+     "c42"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Straight shot",
+    "Stun Bow_Rapid fire"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 2",
+   "frame": "Blue Adam 2",
+   "options": 9
+  },
+  {
+   "n": 42,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c67",
+     "c69"
+    ]
+   },
+   "cards": [
+    "Knife_Cut",
+    "Knife_Lunge"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 43,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c86",
+     "c89"
+    ]
+   },
+   "cards": [
+    "Halberd_Sweep",
+    "Spear_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Red Kamikiri",
+   "frame": "Red Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 44,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c100",
+     "c99",
+     "c104"
+    ]
+   },
+   "cards": [
+    "Halberd_Eviscerate",
+    "Halberd_Crush",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2-3 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 45,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c4"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "3 of your actions are tied at initiative 9",
+   "options": 3
+  },
+  {
+   "n": 46,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam 1",
+   "options": 3
+  },
+  {
+   "n": 47,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Sweep: move Blue Adam 1 (up to 5)",
+   "frame": "Blue Adam 1",
+   "options": 64
+  },
+  {
+   "n": 48,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c1",
+    "key": "Spear_Thrust"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "Combo strike: choose a Spear attack to follow Sweep?",
+   "frame": "Blue Adam 1",
+   "options": 3
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Fenrir"
+   },
+   "prompt": "Choose a target for Spear_Sweep",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Fenrir"
+   },
+   "prompt": "Choose a target for Spear_Thrust",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c99"
+   },
+   "cards": [
+    "Halberd_Crush"
+   ],
+   "prompt": "Red Fenrir must block Mid (blocking is compulsory)",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c104",
+    "key": "Chainsaw_Rip",
+    "swap": "out"
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Parallel Action: swap out one of Red Fenrir's actions?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c106",
+    "key": "Chainsaw_Tear",
+    "swap": "in"
+   },
+   "cards": [
+    "Chainsaw_Tear"
+   ],
+   "prompt": "Parallel Action: play what instead of Rip?",
+   "frame": "Red Fenrir",
+   "options": 8
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c100",
+    "key": "Halberd_Eviscerate",
+    "swap": "out"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Parallel Action: swap out one of Red Fenrir's actions?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c103",
+    "key": "Chainsaw_Disembowel",
+    "swap": "in"
+   },
+   "cards": [
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "Parallel Action: play what instead of Eviscerate?",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c103",
+    "key": "Chainsaw_Disembowel",
+    "swap": "out"
+   },
+   "cards": [
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "Parallel Action: swap out one of Red Fenrir's actions?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c103",
+    "key": "Chainsaw_Disembowel",
+    "swap": "keep"
+   },
+   "cards": [
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "Parallel Action: play what instead of Disembowel?",
+   "frame": "Red Fenrir",
+   "options": 6
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "done": true
+   },
+   "prompt": "Parallel Action: swap out one of Red Fenrir's actions?",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c3"
+   },
+   "cards": [
+    "Spear_Impale"
+   ],
+   "prompt": "2 of your actions are tied at initiative 9",
+   "options": 2
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Impale",
+   "frame": "Blue Adam 1",
+   "options": 3
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c2",
+    "key": "Spear_Jab"
+   },
+   "cards": [
+    "Spear_Jab"
+   ],
+   "prompt": "Combo strike: choose a Spear attack to follow Impale?",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Fenrir"
+   },
+   "prompt": "Choose a target for Spear_Impale",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Impale: move Blue Adam 1 (up to 3)",
+   "frame": "Blue Adam 1",
+   "options": 33
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Straight shot",
+   "frame": "Blue Adam 2",
+   "options": 3
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Straight shot: move Blue Adam 2 (up to 4)",
+   "frame": "Blue Adam 2",
+   "options": 58
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c43",
+    "key": "Stun Bow_Arc shot"
+   },
+   "cards": [
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Combo strike: choose a Stun Bow attack to follow Straight shot?",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c67"
+   },
+   "cards": [
+    "Knife_Cut"
+   ],
+   "prompt": "Red J7R-Salaryman must block Mid (blocking is compulsory)",
+   "frame": "Red J7R-Salaryman",
+   "options": 1
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c69"
+   },
+   "cards": [
+    "Knife_Lunge"
+   ],
+   "prompt": "Red J7R-Salaryman must block High (blocking is compulsory)",
+   "frame": "Red J7R-Salaryman",
+   "options": 1
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c86",
+    "key": "Halberd_Sweep",
+    "frame": "Red Kamikiri"
+   },
+   "cards": [
+    "Halberd_Sweep"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Sweep",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 7
+   },
+   "prompt": "Sweep: move Red Kamikiri (up to 4)",
+   "frame": "Red Kamikiri",
+   "options": 52
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 8
+   },
+   "prompt": "Thrust: move Red Kamikiri (up to 4)",
+   "frame": "Red Kamikiri",
+   "options": 60
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c33"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Blue VX4-Nautilus must block Low (blocking is compulsory)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Move Red Kamikiri's Swarm (up to 3)",
+   "frame": "Red Kamikiri",
+   "options": 27
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c4"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "Blue Adam 1 must block Low (blocking is compulsory)",
+   "frame": "Blue Adam 1",
+   "options": 1
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Kinetic Barrage",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 9,
+    "cost": 0
+   },
+   "prompt": "Kinetic Barrage: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 17
+  },
+  {
+   "n": 79,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c1",
+     "c12"
+    ]
+   },
+   "cards": [
+    "Spear_Thrust",
+    "Specialist_Cage Fight"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 1",
+   "frame": "Blue Adam 1",
+   "options": 7
+  },
+  {
+   "n": 80,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c35",
+     "c20"
+    ]
+   },
+   "cards": [
+    "Shield_Lock down",
+    "Railgun_Piercing Round"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 81,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c37",
+     "c36"
+    ]
+   },
+   "cards": [
+    "Spear_Jab",
+    "Spear_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 2",
+   "frame": "Blue Adam 2",
+   "options": 7
+  },
+  {
+   "n": 82,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c57",
+     "c64"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Vent",
+    "Engineer_Gravity Well"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 6
+  },
+  {
+   "n": 83,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c80",
+     "c79"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Shock",
+    "Stun Baton_Overcharge"
+   ],
+   "prompt": "Commit 2 actions for Red Kamikiri",
+   "frame": "Red Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 84,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Fenrir",
+    "host": "Red J7R-Salaryman"
+   },
+   "prompt": "Echo of Red Fenrir: set its top card beside an ally?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 85,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 86,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Jab: move Blue Adam 2 (up to 3)",
+   "frame": "Blue Adam 2",
+   "options": 28
+  },
+  {
+   "n": 87,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c79"
+   },
+   "cards": [
+    "Stun Baton_Overcharge"
+   ],
+   "prompt": "Red Kamikiri must block High/Mid (blocking is compulsory)",
+   "frame": "Red Kamikiri",
+   "options": 1
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c36"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "2 of your actions are tied at initiative 9",
+   "options": 2
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Thrust: move Blue Adam 2 (up to 3)",
+   "frame": "Blue Adam 2",
+   "options": 28
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Thrust: move Blue Adam 1 (up to 5)",
+   "frame": "Blue Adam 1",
+   "options": 89
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Lock down",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Lock down: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 17
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Shock",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 9
+   },
+   "prompt": "Shock: move Red Kamikiri (up to 4)",
+   "frame": "Red Kamikiri",
+   "options": 42
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c35"
+   },
+   "cards": [
+    "Shield_Lock down"
+   ],
+   "prompt": "Blue VX4-Nautilus must block High (blocking is compulsory)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Vent",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 5
+   },
+   "prompt": "Vent: move Red J7R-Salaryman (up to 5)",
+   "frame": "Red J7R-Salaryman",
+   "options": 75
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c1"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "Blue Adam 1 must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 5,
+    "cost": 0
+   },
+   "prompt": "Move Red Kamikiri's Swarm (up to 3)",
+   "frame": "Red Kamikiri",
+   "options": 27
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Cage Fight",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Cage Fight: move Blue Adam 1 (up to 3)",
+   "frame": "Blue Adam 1",
+   "options": 7
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Piercing Round: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 15
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Gravity Well",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 8
+   },
+   "prompt": "Gravity Well: choose a tile within 5",
+   "frame": "Red J7R-Salaryman",
+   "options": 98
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 5
+   },
+   "prompt": "Gravity Well: move Red J7R-Salaryman (up to 2)",
+   "frame": "Red J7R-Salaryman",
+   "options": 4
+  },
+  {
+   "n": 108,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c11",
+     "c4"
+    ]
+   },
+   "cards": [
+    "Specialist_Combo strike",
+    "Spear_Sweep"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 1",
+   "frame": "Blue Adam 1",
+   "options": 7
+  },
+  {
+   "n": 109,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c24",
+     "c18"
+    ]
+   },
+   "cards": [
+    "Railgun_Piercing Round",
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 110,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c44",
+     "c43"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Straight shot",
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 2",
+   "frame": "Blue Adam 2",
+   "options": 7
+  },
+  {
+   "n": 111,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c66",
+     "c58"
+    ]
+   },
+   "cards": [
+    "Knife_Stab",
+    "Missile Rack_Missile Rack 1"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 6
+  },
+  {
+   "n": 112,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c84",
+     "c91"
+    ]
+   },
+   "cards": [
+    "Halberd_Eviscerate",
+    "Spear_Impale"
+   ],
+   "prompt": "Commit 2 actions for Red Kamikiri",
+   "frame": "Red Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 113,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Fenrir",
+    "host": "Red J7R-Salaryman"
+   },
+   "prompt": "Echo of Red Fenrir: set its top card beside an ally?",
+   "frame": "Red Fenrir",
+   "options": 3
+  },
+  {
+   "n": 114,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 115,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Combo strike: move Blue Adam 1 (up to 3)",
+   "frame": "Blue Adam 1",
+   "options": 6
+  },
+  {
+   "n": 116,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c4"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam 1",
+   "options": 3
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red J7R-Salaryman"
+   },
+   "prompt": "Choose a target for Spear_Sweep",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c101"
+   },
+   "cards": [
+    "Halberd_Thrust"
+   ],
+   "prompt": "Red J7R-Salaryman must block Mid (blocking is compulsory)",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Sweep: move Blue Adam 1 (up to 5)",
+   "frame": "Blue Adam 1",
+   "options": 6
+  },
+  {
+   "n": 121,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Straight shot",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 122,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 12,
+    "cost": 2
+   },
+   "prompt": "Straight shot: move Blue Adam 2 (up to 4)",
+   "frame": "Blue Adam 2",
+   "options": 48
+  },
+  {
+   "n": 123,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 124,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 7,
+    "cost": 3
+   },
+   "prompt": "Covering Fire: move Blue VX4-Nautilus (up to 3)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 12
+  },
+  {
+   "n": 125,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c91"
+   },
+   "cards": [
+    "Spear_Impale"
+   ],
+   "prompt": "Red Kamikiri must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 126,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Arc shot",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 127,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c84"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Red Kamikiri must block High (blocking is compulsory)",
+   "frame": "Red Kamikiri",
+   "options": 1
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 10,
+    "cost": 3
+   },
+   "prompt": "Arc shot: move Blue Adam 2 (up to 3)",
+   "frame": "Blue Adam 2",
+   "options": 33
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Knife_Stab",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 5
+   },
+   "prompt": "Stab: move Red J7R-Salaryman (up to 4)",
+   "frame": "Red J7R-Salaryman",
+   "options": 6
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 5,
+    "cost": 0
+   },
+   "prompt": "Move Red Kamikiri's Swarm (up to 3)",
+   "frame": "Red Kamikiri",
+   "options": 6
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Piercing Round",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 133,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Piercing Round: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 10
+  },
+  {
+   "n": 134,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Missile Rack_Missile Rack 1",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 135,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 5
+   },
+   "prompt": "Missile Rack 1: move Red J7R-Salaryman (up to 1)",
+   "frame": "Red J7R-Salaryman",
+   "options": 3
+  },
+  {
+   "n": 136,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c4",
+     "c1"
+    ]
+   },
+   "cards": [
+    "Spear_Sweep",
+    "Spear_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 1",
+   "frame": "Blue Adam 1",
+   "options": 6
+  },
+  {
+   "n": 137,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c27",
+     "c34"
+    ]
+   },
+   "cards": [
+    "Specialist_Combo strike",
+    "Shield_Push on"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 138,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c40",
+     "c39"
+    ]
+   },
+   "cards": [
+    "Frame_Bio-regen",
+    "Spear_Sweep"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam 2",
+   "frame": "Blue Adam 2",
+   "options": 7
+  },
+  {
+   "n": 139,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c59",
+     "c69"
+    ]
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 2",
+    "Knife_Lunge"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 6
+  },
+  {
+   "n": 140,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Kamikiri",
+    "host": "Red J7R-Salaryman"
+   },
+   "prompt": "Echo of Red Kamikiri: set its top card beside an ally?",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 141,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Fenrir",
+    "host": "Red J7R-Salaryman"
+   },
+   "prompt": "Echo of Red Fenrir: set its top card beside an ally?",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 142,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Adam 1",
+   "options": 3
+  },
+  {
+   "n": 143,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c77"
+   },
+   "cards": [
+    "Bruiser_Net Strength"
+   ],
+   "prompt": "Red J7R-Salaryman must block High (blocking is compulsory)",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 144,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Thrust: move Blue Adam 1 (up to 5)",
+   "frame": "Blue Adam 1",
+   "options": 7
+  },
+  {
+   "n": 145,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c34"
+   },
+   "cards": [
+    "Shield_Push on"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 146,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Push on: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 9
+  },
+  {
+   "n": 147,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 148,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 5,
+    "cost": 0
+   },
+   "prompt": "Combo strike: move Blue VX4-Nautilus (up to 1)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 4
+  },
+  {
+   "n": 149,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c4"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 150,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam 1",
+   "options": 3
+  },
+  {
+   "n": 151,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Sweep: move Blue Adam 1 (up to 5)",
+   "frame": "Blue Adam 1",
+   "options": 7
+  },
+  {
+   "n": 152,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c93"
+   },
+   "cards": [
+    "Frame_Bio-regen"
+   ],
+   "prompt": "Red J7R-Salaryman must block Mid (blocking is compulsory)",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 153,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 154,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 6,
+    "cost": 5
+   },
+   "prompt": "Sweep: move Blue Adam 2 (up to 5)",
+   "frame": "Blue Adam 2",
+   "options": 47
+  },
+  {
+   "n": 155,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Knife_Lunge",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 156,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 5
+   },
+   "prompt": "Lunge: move Red J7R-Salaryman (up to 5)",
+   "frame": "Red J7R-Salaryman",
+   "options": 8
+  },
+  {
+   "n": 157,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Frame_Bio-regen",
+   "frame": "Blue Adam 2",
+   "options": 2
+  },
+  {
+   "n": 158,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Bio-regen: move Blue Adam 2 (up to 3)",
+   "frame": "Blue Adam 2",
+   "options": 10
+  },
+  {
+   "n": 159,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Missile Rack_Missile Rack 2",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 160,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c4"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "Blue Adam 1 must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Adam 1",
+   "options": 2
+  },
+  {
+   "n": 161,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c1"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "Blue Adam 1 must block Mid (blocking is compulsory)",
+   "frame": "Blue Adam 1",
+   "options": 1
+  },
+  {
+   "n": 162,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 5
+   },
+   "prompt": "Missile Rack 2: move Red J7R-Salaryman (up to 1)",
+   "frame": "Red J7R-Salaryman",
+   "options": 6
+  }
+ ]
+}

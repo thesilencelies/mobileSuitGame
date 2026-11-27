@@ -1,0 +1,4420 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "a1192bcc4e19",
+ "exported": 1789039913.2867913,
+ "created": 1789038147.583901,
+ "updated": 1789039897.804104,
+ "over": true,
+ "build": {
+  "build": "5bf753c6",
+  "cardData": "c79c9731",
+  "commit": "0b72ddc",
+  "files": 43,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "b99548a6",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Attack Dog_Max and Ceaser": "f0da2643",
+   "Attack Dog_Rex and Rover": "4904282b",
+   "Basic_Block": "44205ab0",
+   "Basic_Dodge": "7cfe4976",
+   "Basic_Sprint": "71153c8a",
+   "Booster_Accelerate": "b9a94c28",
+   "Booster_Boomerang": "50210565",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Quick Step": "91334c91",
+   "Bruiser_Bind": "8d54b710",
+   "Bruiser_Intimidate": "93523e13",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Suplex": "952a4096",
+   "Cannon_Airburst": "a4cdbfd4",
+   "Cannon_Cannon": "5bd3874e",
+   "Cannon_Fullbore": "8076a047",
+   "Cannon_Pummel": "1c4210fc",
+   "Engineer_Barricade": "e393a8f9",
+   "Engineer_Battlefield Repairs": "baa546af",
+   "Engineer_Gravity Well": "a09b07d5",
+   "Engineer_Precision Tuning": "5c5dfd86",
+   "Engineer_Sensory Overload": "9de7bd1f",
+   "Engineer_System Override": "042605f0",
+   "Great Axe_Cleave": "1992f100",
+   "Great Axe_Eviscerate": "609a94cb",
+   "Great Axe_Split": "012a6763",
+   "Great Axe_Whirl": "d3c658b5",
+   "Greatsword_Cleave": "4bf9a3da",
+   "Greatsword_Grand Sweep": "58202575",
+   "Greatsword_Parry": "01ca1c86",
+   "Greatsword_Rising Cut": "793dcdec",
+   "Gun Tower_Gun Tower 1": "d5d067df",
+   "Gun Tower_Gun Tower 2": "270a4ec2",
+   "Halberd_Crush": "3babdf19",
+   "Halberd_Eviscerate": "0b416f50",
+   "Halberd_Sweep": "26191029",
+   "Halberd_Thrust": "6e13477f",
+   "Knife_Cut": "3ac64c3c",
+   "Knife_Lunge": "125f0495",
+   "Knife_Slit": "7cb2f2ba",
+   "Knife_Stab": "aa6c848d",
+   "Missile Rack_Missile Rack 1": "1ad6e557",
+   "Missile Rack_Missile Rack 2": "a735951e",
+   "Missile Rack_Missile Rack 3": "d04a8d8f",
+   "Plasma Rifle_Charged Shot": "50360d05",
+   "Plasma Rifle_Plasma Stream": "b3201142",
+   "Plasma Rifle_Single Shot": "4f35eb95",
+   "Plasma Rifle_Vent": "80da36d4",
+   "Railgun_Hypervelocity Shot": "19f3e305",
+   "Railgun_Kinetic Barrage": "fc380378",
+   "Railgun_Piercing Round": "60c0a02a",
+   "Railgun_Snipe": "9c2a21f2",
+   "Shield_Bash": "119cd0bb",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Spear_Impale": "0d828819",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Combo strike": "42f5826f",
+   "Specialist_Practiced Technique": "efad6a74",
+   "Specialist_Rebound": "e09bdb88",
+   "Specialist_Snipers aim": "d6006c11",
+   "Stun Baton_Overcharge": "94627058",
+   "Stun Baton_Shock": "01c19a58",
+   "Stun Baton_Zap": "7457cc40",
+   "Swarm_Crawl": "43d281b2",
+   "Swarm_Swarm": "d89c882e",
+   "Sword_Feint": "cc66b296",
+   "Sword_Lunge": "bbe9daaa",
+   "Sword_Parry": "3e8685e9",
+   "Sword_Slice": "0b365124",
+   "Wunderkid_Ace Reflexes": "7546fc70",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Net Speed": "a25c0456",
+   "Wunderkid_Parallel Action": "c0c22009"
+  },
+  "frames": {
+   "Kamikiri": "2f039b08",
+   "Kuwagata": "3f1ab82c",
+   "Percival MkIV": "a16fef58",
+   "VX4-Nautilus": "5275b456",
+   "J7R-Salaryman": "dfcaf97b"
+  }
+ },
+ "turn": 5,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1.2,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.7,
+  "lethality": 1,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.3,
+  "move_temperature": 0.08,
+  "search_width": 96,
+  "think_ms": 1500,
+  "preset": "veteran"
+ },
+ "config": {
+  "playerDecks": [
+   "deck_ouwa_kamikiri",
+   "deck_ouwa_kuwagata",
+   "deck_aegis_percival"
+  ],
+  "aiDecks": [
+   "deck_aegis_percival",
+   "deck_guild_nautilus",
+   "deck_guild_salaryman"
+  ],
+  "seed": 1625701266,
+  "framesPerSide": 3,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Kamikiri",
+   "seat": 0,
+   "name": "Kamikiri",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 2,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Kuwagata",
+   "seat": 0,
+   "name": "Kuwagata",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 1,
+    "Low": 1
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Blue Percival MkIV",
+   "seat": 0,
+   "name": "Percival MkIV",
+   "faction": "Aegis",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Percival MkIV",
+   "seat": 1,
+   "name": "Percival MkIV",
+   "faction": "Aegis",
+   "alive": false,
+   "damage": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red VX4-Nautilus",
+   "seat": 1,
+   "name": "VX4-Nautilus",
+   "faction": "Guild",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 4
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red J7R-Salaryman",
+   "seat": 1,
+   "name": "J7R-Salaryman",
+   "faction": "Guild",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 4
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 4
+   }
+  }
+ ],
+ "scores": {
+  "0": 9,
+  "1": 0
+ },
+ "kills": {
+  "0": 3,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck strike"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck assault"
+  },
+  {
+   "turn": 1,
+   "text": "game 6a4717ee3cf9 begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys at (7,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman deploys at (10,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata deploys at (8,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus deploys at (13,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV deploys at (2,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV deploys at (8,0)"
+  },
+  {
+   "turn": 1,
+   "text": "the fugitive is placed at (5,0)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata resolves Booster_Full speed ahead (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata moves to (3,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (6,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman moves to (11,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV resolves Engineer_Precision Tuning (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV moves to (3,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Assault Rifle_Burst Fire (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (7,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV picks up the Shiny Thing"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata takes 1 Mid damage"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata takes 1 Low damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV hits Blue Kuwagata with Assault Rifle_Burst Fire for 2"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Swarm_Swarm (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (8,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys its Swarm drone at (9,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm moves to (10,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm attacks Red J7R-Salaryman"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman blocks with Cannon_Cannon (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm is blocked by Red J7R-Salaryman"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Assault Rifle_Aimed Fire (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (9,4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri takes 2 High damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV hits Blue Kamikiri with Assault Rifle_Aimed Fire for 2"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV resolves Attack Dog_Rex and Rover (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV moves to (2,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV deploys its Rex and Rover drone at (2,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV deploys its Rex and Rover drone at (3,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (6,4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (7,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata resolves Wunderkid_Hyper (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata may commit an extra action next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Booster_Quick Step (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (5,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus resolves Railgun_Snipe (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "drone token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus hits Blue Percival MkIV's Rex and Rover for 4"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus moves to (13,1)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus resolves Railgun_Snipe (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Railgun_Snipe has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus moves to (14,0)"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 1,
+   "text": "Attack Dog_Rex and Rover persists"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata commits 3 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri resolves Bruiser_Intimidate (initiative 8)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri moves to (9,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri intimidates 2 enemy frame(s)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman is intimidated and loses Plasma Rifle_Charged Shot"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV is intimidated and loses Greatsword_Rising Cut"
+  },
+  {
+   "turn": 2,
+   "text": "Bruiser_Intimidate is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata resolves Wunderkid_Net Speed (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata gets stimmed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata gets boosted"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata moves to (9,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Net Speed is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata resolves Great Axe_Whirl (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata moves to (10,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman takes 2 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata hits Red J7R-Salaryman with Great Axe_Whirl for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV blocks with Basic_Block (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Great Axe_Whirl is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata resolves Great Axe_Cleave (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman blocks with Missile Rack_Missile Rack 1 (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman takes 2 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata hits Red J7R-Salaryman with Great Axe_Cleave for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata moves to (12,2)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV resolves Assault Rifle_From the hip (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV moves to (2,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Assault Rifle_From the hip has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri resolves Halberd_Eviscerate (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV drops the Shiny Thing"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri picks up the Shiny Thing"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 2 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri hits Red Percival MkIV with Halberd_Eviscerate for 5"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri moves to (7,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri's Swarm moves to (10,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri's Swarm attacks Red Percival MkIV"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri's Swarm hits Red Percival MkIV with Swarm_Swarm for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (8,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red Percival MkIV"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 1 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Rex and Rover hits Red Percival MkIV with Attack Dog_Rex and Rover for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV resolves Attack Dog_Max and Ceaser (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV deploys its Max and Ceaser drone at (3,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV deploys its Max and Ceaser drone at (3,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV moves to (1,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Max and Ceaser moves to (7,2)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Max and Ceaser moves to (7,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus resolves Railgun_Hypervelocity Shot (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "drone token destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus hits Blue Kamikiri's Swarm for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus moves to (12,0)"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus resolves Railgun_Hypervelocity Shot (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Railgun_Hypervelocity Shot has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus moves to (14,0)"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Hyper expires"
+  },
+  {
+   "turn": 2,
+   "text": "Attack Dog_Max and Ceaser persists"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV draws 9"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Red J7R-Salaryman: Plasma Rifle_Vent joins Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri resolves Stun Baton_Zap (initiative 7)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri moves to (10,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Shield_Full Guard (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Stun Baton_Zap is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri resolves Halberd_Sweep (initiative 7)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Shield_Full Guard (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Halberd_Sweep is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri moves to (7,3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata resolves Great Axe_Split (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata moves to (13,0)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus blocks with Shield_Full Guard (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Great Axe_Split is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata resolves Great Axe_Eviscerate (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus blocks with Railgun_Kinetic Barrage (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Great Axe_Eviscerate is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata moves to (13,1)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV resolves Engineer_Precision Tuning (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV gets boosted"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV gets lucid"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV resolves Engineer_Battlefield Repairs (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (8,3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Attack Dog_Max and Ceaser (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Attack Dog_Rex and Rover is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Max and Ceaser moves to (8,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Max and Ceaser attacks Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Plasma Rifle_Vent (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Attack Dog_Max and Ceaser is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Max and Ceaser moves to (10,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Max and Ceaser attacks Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV takes 1 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Max and Ceaser hits Red Percival MkIV with Attack Dog_Max and Ceaser for 1"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "The Egg is scored by Blue"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV draws 9"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV draws 6"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata mulligans its hand"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red J7R-Salaryman: Basic_Sprint joins Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri resolves Booster_Accelerate (initiative 9)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri's other actions this turn get +2 movement"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri moves to (5,0)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri picks up the fugitive"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV resolves Booster_Accelerate (initiative 9)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's other actions this turn get +2 movement"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV moves to (7,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV resolves Shield_Push on (initiative 8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV moves to (8,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri moves to (9,7)"
+  },
+  {
+   "turn": 4,
+   "text": "Halberd_Thrust has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus resolves Shield_Lock down (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus moves to (14,2)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata blocks with Great Axe_Split (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Shield_Lock down is blocked by Blue Kuwagata"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_Covering Fire (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri blocks with Booster_Accelerate (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Assault Rifle_Covering Fire is blocked by Blue Kamikiri"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus moves to (11,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata resolves Great Axe_Cleave (initiative 5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata moves to (11,3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus blocks with Assault Rifle_Covering Fire (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus takes 2 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata hits Red VX4-Nautilus with Great Axe_Cleave for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV resolves Shield_Full Guard (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV moves to (7,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (12,3)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus takes 1 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Rex and Rover hits Red VX4-Nautilus with Attack Dog_Rex and Rover for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Max and Ceaser moves to (8,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Max and Ceaser attacks Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Shield_Full Guard (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Attack Dog_Max and Ceaser is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Max and Ceaser moves to (6,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Max and Ceaser attacks Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Shield_Push on (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Attack Dog_Max and Ceaser is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV resolves Assault Rifle_Aimed Fire (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV moves to (6,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV takes 2 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV is destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV hits Red Percival MkIV with Assault Rifle_Aimed Fire for 2"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV draws 9"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Percival MkIV: Greatsword_Rising Cut joins Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red J7R-Salaryman: Plasma Rifle_Plasma Stream joins Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri resolves Booster_Accelerate (initiative 9)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri's other actions this turn get +2 movement"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri moves to (9,9)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri resolves Spear_Jab (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri moves to (9,10)"
+  },
+  {
+   "turn": 5,
+   "text": "Fugitive is scored by Blue"
+  },
+  {
+   "turn": 5,
+   "text": "the fugitive is extracted by Blue Kamikiri"
+  },
+  {
+   "turn": 5,
+   "text": "Spear_Jab has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata resolves Sword_Slice (initiative 5)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus blocks with Shield_Full Guard (kept)"
+  },
+  {
+   "turn": 5,
+   "text": "Sword_Slice is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata moves to (12,2)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata resolves Greatsword_Rising Cut (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata moves to (11,3)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus blocks with Shield_Full Guard (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Greatsword_Rising Cut is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_Burst Fire (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus moves to (9,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV blocks with Greatsword_Rising Cut (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Assault Rifle_Burst Fire is blocked by Blue Percival MkIV"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV resolves Greatsword_Cleave (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV moves to (8,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus blocks with Assault Rifle_Burst Fire (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Greatsword_Cleave is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (10,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus takes 1 Low damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus is destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV's Rex and Rover hits Red VX4-Nautilus with Attack Dog_Rex and Rover for 1"
+  },
+  {
+   "turn": 5,
+   "text": "one side has no frames left"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Kamikiri",
+    "name": "Kamikiri",
+    "x": 7,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 45
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red J7R-Salaryman",
+    "x": 10,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 42
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Kuwagata",
+    "name": "Kuwagata",
+    "x": 8,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 28
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red VX4-Nautilus",
+    "x": 13,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 26
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Percival MkIV",
+    "name": "Percival MkIV",
+    "x": 2,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 13
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Percival MkIV",
+    "x": 8,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 12
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t129",
+    "x": 5,
+    "y": 0
+   },
+   "prompt": "Fugitive: hide it anywhere in the enemy back row",
+   "options": 11
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c8",
+     "c13"
+    ]
+   },
+   "cards": [
+    "Swarm_Swarm",
+    "Booster_Quick Step"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": false
+   },
+   "prompt": "Blue Kuwagata: discard your hand and draw a new one?",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c19",
+     "c31"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Hyper",
+    "Booster_Full speed ahead"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c59",
+     "c53"
+    ]
+   },
+   "cards": [
+    "Attack Dog_Rex and Rover",
+    "Engineer_Precision Tuning"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c68",
+     "c69"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Burst Fire",
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c88",
+     "c92"
+    ]
+   },
+   "cards": [
+    "Railgun_Snipe",
+    "Railgun_Snipe"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c105",
+     "c118"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon",
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 8,
+    "cost": 7
+   },
+   "prompt": "Full speed ahead: move Blue Kuwagata (up to 8)",
+   "frame": "Blue Kuwagata",
+   "options": 114
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 31
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 6
+   },
+   "prompt": "Evasive Maneuvers: move Red J7R-Salaryman (up to 6)",
+   "frame": "Red J7R-Salaryman",
+   "options": 58
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Precision Tuning",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Precision Tuning: move Blue Percival MkIV (up to 3)",
+   "frame": "Blue Percival MkIV",
+   "options": 23
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Burst Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 2
+   },
+   "prompt": "Burst Fire: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 6
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c8"
+   },
+   "cards": [
+    "Swarm_Swarm"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Swarm",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Swarm: move Blue Kamikiri (up to 2)",
+   "frame": "Blue Kamikiri",
+   "options": 17
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 9,
+    "y": 8,
+    "reach": 0
+   },
+   "prompt": "Deploy Swarm beside it",
+   "frame": "Blue Kamikiri",
+   "options": 8
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 7,
+    "cost": 1
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 28
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c105",
+    "key": "Cannon_Cannon",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon"
+   ],
+   "prompt": "Red J7R-Salaryman must block Mid (blocking is compulsory)",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Aimed Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 4
+   },
+   "prompt": "Aimed Fire: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 18
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Kamikiri"
+   },
+   "prompt": "Choose a target for Assault Rifle_Aimed Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Attack Dog_Rex and Rover",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Rex and Rover: move Blue Percival MkIV (up to 3)",
+   "frame": "Blue Percival MkIV",
+   "options": 44
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 2,
+    "y": 8,
+    "reach": 0
+   },
+   "prompt": "Deploy Rex and Rover beside it (2 left)",
+   "frame": "Blue Percival MkIV",
+   "options": 5
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 9,
+    "reach": 0
+   },
+   "prompt": "Deploy Rex and Rover beside it",
+   "frame": "Blue Percival MkIV",
+   "options": 4
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 4,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 44
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 47
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 54
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c88",
+    "key": "Railgun_Snipe",
+    "frame": "Red VX4-Nautilus"
+   },
+   "cards": [
+    "Railgun_Snipe"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Snipe",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 1
+   },
+   "prompt": "Snipe: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 12
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Snipe",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 41,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 0
+   },
+   "prompt": "Snipe: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 16
+  },
+  {
+   "n": 42,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c2",
+     "c10"
+    ]
+   },
+   "cards": [
+    "Bruiser_Intimidate",
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 43,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": false
+   },
+   "prompt": "Blue Kuwagata: discard your hand and draw a new one?",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 44,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c20",
+     "c36",
+     "c38"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Net Speed",
+    "Great Axe_Cleave",
+    "Great Axe_Whirl"
+   ],
+   "prompt": "Commit 2-3 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 45,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c60",
+     "c49"
+    ]
+   },
+   "cards": [
+    "Attack Dog_Max and Ceaser",
+    "Assault Rifle_From the hip"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 9
+  },
+  {
+   "n": 46,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c78",
+     "c79"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Basic_Block"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 47,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c90",
+     "c86"
+    ]
+   },
+   "cards": [
+    "Railgun_Hypervelocity Shot",
+    "Railgun_Hypervelocity Shot"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 48,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c107",
+     "c111"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Charged Shot",
+    "Missile Rack_Missile Rack 1"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Intimidate",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Intimidate: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 57
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c107",
+    "key": "Plasma Rifle_Charged Shot"
+   },
+   "cards": [
+    "Plasma Rifle_Charged Shot"
+   ],
+   "prompt": "Red J7R-Salaryman is intimidated: consume one block",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c78",
+    "key": "Greatsword_Rising Cut"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Red Percival MkIV is intimidated: consume one block",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Net Speed",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 7,
+    "cost": 6
+   },
+   "prompt": "Net Speed: move Blue Kuwagata (up to 6)",
+   "frame": "Blue Kuwagata",
+   "options": 103
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Whirl",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Whirl: move Blue Kuwagata (up to 4)",
+   "frame": "Blue Kuwagata",
+   "options": 44
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red J7R-Salaryman"
+   },
+   "prompt": "Choose a target for Great Axe_Whirl",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c79"
+   },
+   "cards": [
+    "Basic_Block"
+   ],
+   "prompt": "Red Percival MkIV must block Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c36"
+   },
+   "cards": [
+    "Great Axe_Cleave"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Cleave",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red J7R-Salaryman"
+   },
+   "prompt": "Choose a target for Great Axe_Cleave",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c111"
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 1"
+   ],
+   "prompt": "Red J7R-Salaryman must block Mid/Low (blocking is compulsory)",
+   "frame": "Red J7R-Salaryman",
+   "options": 1
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 2,
+    "cost": 3
+   },
+   "prompt": "Cleave: move Blue Kuwagata (up to 3)",
+   "frame": "Blue Kuwagata",
+   "options": 27
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_From the hip",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 6,
+    "cost": 5
+   },
+   "prompt": "From the hip: move Blue Percival MkIV (up to 5)",
+   "frame": "Blue Percival MkIV",
+   "options": 64
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Eviscerate",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Eviscerate: move Blue Kamikiri (up to 2)",
+   "frame": "Blue Kamikiri",
+   "options": 13
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 31
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 5,
+    "cost": 3
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 56
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Attack Dog_Max and Ceaser",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 5,
+    "reach": 0
+   },
+   "prompt": "Deploy Max and Ceaser beside it (2 left)",
+   "frame": "Blue Percival MkIV",
+   "options": 8
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 6,
+    "reach": 0
+   },
+   "prompt": "Deploy Max and Ceaser beside it",
+   "frame": "Blue Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Max and Ceaser: move Blue Percival MkIV (up to 3)",
+   "frame": "Blue Percival MkIV",
+   "options": 36
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 2,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Max and Ceaser (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 58
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 7,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Max and Ceaser (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 50
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c90",
+    "key": "Railgun_Hypervelocity Shot",
+    "frame": "Red VX4-Nautilus"
+   },
+   "cards": [
+    "Railgun_Hypervelocity Shot"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Hypervelocity Shot",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 0
+   },
+   "prompt": "Hypervelocity Shot: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 8
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Hypervelocity Shot",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 0
+   },
+   "prompt": "Hypervelocity Shot: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 13
+  },
+  {
+   "n": 81,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c12",
+     "c7"
+    ]
+   },
+   "cards": [
+    "Halberd_Sweep",
+    "Stun Baton_Zap"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 82,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": false
+   },
+   "prompt": "Blue Kuwagata: discard your hand and draw a new one?",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 83,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c37",
+     "c35"
+    ]
+   },
+   "cards": [
+    "Great Axe_Split",
+    "Great Axe_Eviscerate"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 84,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c53",
+     "c51"
+    ]
+   },
+   "cards": [
+    "Engineer_Precision Tuning",
+    "Engineer_Battlefield Repairs"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 9
+  },
+  {
+   "n": 85,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c62",
+     "c81"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Attack Dog_Max and Ceaser"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 86,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c100",
+     "c93"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Railgun_Kinetic Barrage"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 87,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red J7R-Salaryman",
+    "host": "Red Percival MkIV"
+   },
+   "prompt": "Echo of Red J7R-Salaryman: set its top card beside an ally?",
+   "frame": "Red J7R-Salaryman",
+   "options": 3
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c7"
+   },
+   "cards": [
+    "Stun Baton_Zap"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Zap",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Zap: move Blue Kamikiri (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 32
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c62"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red Percival MkIV must block High/Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Sweep",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c62"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red Percival MkIV must block Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 3,
+    "cost": 4
+   },
+   "prompt": "Sweep: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 41
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c37"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 0,
+    "cost": 4
+   },
+   "prompt": "Split: move Blue Kuwagata (up to 4)",
+   "frame": "Blue Kuwagata",
+   "options": 28
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c100"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid/Low (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Eviscerate",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c93"
+   },
+   "cards": [
+    "Railgun_Kinetic Barrage"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid/Low (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 1,
+    "cost": 1
+   },
+   "prompt": "Eviscerate: move Blue Kuwagata (up to 3)",
+   "frame": "Blue Kuwagata",
+   "options": 18
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c53"
+   },
+   "cards": [
+    "Engineer_Precision Tuning"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Precision Tuning",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Precision Tuning: move Blue Percival MkIV (up to 3)",
+   "frame": "Blue Percival MkIV",
+   "options": 32
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Battlefield Repairs",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Battlefield Repairs: move Blue Percival MkIV (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 52
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 50
+  },
+  {
+   "n": 108,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c81",
+    "key": "Attack Dog_Max and Ceaser",
+    "zones": [
+     "Low"
+    ]
+   },
+   "cards": [
+    "Attack Dog_Max and Ceaser"
+   ],
+   "prompt": "Red Percival MkIV must block Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 109,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Max and Ceaser (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 36
+  },
+  {
+   "n": 110,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c110",
+    "key": "Plasma Rifle_Vent",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Vent"
+   ],
+   "prompt": "Red Percival MkIV must block Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 111,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 4,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Max and Ceaser (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 53
+  },
+  {
+   "n": 112,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c11"
+    ]
+   },
+   "cards": [
+    "Booster_Accelerate",
+    "Halberd_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 113,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": true
+   },
+   "prompt": "Blue Kuwagata: discard your hand and draw a new one?",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 114,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c36",
+     "c37"
+    ]
+   },
+   "cards": [
+    "Great Axe_Cleave",
+    "Great Axe_Split"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 115,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c48",
+     "c55"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire",
+    "Booster_Accelerate"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 9
+  },
+  {
+   "n": 116,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c62",
+     "c63"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Shield_Push on"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 6
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c102",
+     "c85"
+    ]
+   },
+   "cards": [
+    "Shield_Lock down",
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red J7R-Salaryman",
+    "host": "Red Percival MkIV"
+   },
+   "prompt": "Echo of Red J7R-Salaryman: set its top card beside an ally?",
+   "frame": "Red J7R-Salaryman",
+   "options": 3
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Booster_Accelerate"
+   ],
+   "prompt": "2 of your actions are tied at initiative 9",
+   "options": 2
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Accelerate",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 121,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 0,
+    "cost": 3
+   },
+   "prompt": "Accelerate: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 46
+  },
+  {
+   "n": 122,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Accelerate",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 6,
+    "cost": 6
+   },
+   "prompt": "Accelerate: move Blue Percival MkIV (up to 6)",
+   "frame": "Blue Percival MkIV",
+   "options": 86
+  },
+  {
+   "n": 124,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 4
+   },
+   "prompt": "Push on: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 11
+  },
+  {
+   "n": 125,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 126,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 7,
+    "cost": 7
+   },
+   "prompt": "Thrust: move Blue Kamikiri (up to 7)",
+   "frame": "Blue Kamikiri",
+   "options": 83
+  },
+  {
+   "n": 127,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c102",
+    "key": "Shield_Lock down",
+    "frame": "Red VX4-Nautilus"
+   },
+   "cards": [
+    "Shield_Lock down"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Lock down",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 2
+   },
+   "prompt": "Lock down: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c37"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "Blue Kuwagata must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Kamikiri"
+   },
+   "prompt": "Choose a target for Assault Rifle_Covering Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 133,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Booster_Accelerate"
+   ],
+   "prompt": "Blue Kamikiri must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Blue Kamikiri",
+   "options": 1
+  },
+  {
+   "n": 134,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 4
+   },
+   "prompt": "Covering Fire: move Red VX4-Nautilus (up to 3)",
+   "frame": "Red VX4-Nautilus",
+   "options": 12
+  },
+  {
+   "n": 135,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Cleave",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 136,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 3,
+    "cost": 2
+   },
+   "prompt": "Cleave: move Blue Kuwagata (up to 3)",
+   "frame": "Blue Kuwagata",
+   "options": 19
+  },
+  {
+   "n": 137,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c85"
+   },
+   "cards": [
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid/Low (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 138,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 4
+   },
+   "prompt": "Full Guard: move Red Percival MkIV (up to 1)",
+   "frame": "Red Percival MkIV",
+   "options": 6
+  },
+  {
+   "n": 139,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 3,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 47
+  },
+  {
+   "n": 140,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Move Blue Percival MkIV's Max and Ceaser (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 50
+  },
+  {
+   "n": 141,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c62",
+    "key": "Shield_Full Guard",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red Percival MkIV must block Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 142,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 4,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Max and Ceaser (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 41
+  },
+  {
+   "n": 143,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c63",
+    "key": "Shield_Push on",
+    "zones": [
+     "Low"
+    ]
+   },
+   "cards": [
+    "Shield_Push on"
+   ],
+   "prompt": "Red Percival MkIV must block Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 144,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Aimed Fire",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 145,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Aimed Fire: move Blue Percival MkIV (up to 6)",
+   "frame": "Blue Percival MkIV",
+   "options": 112
+  },
+  {
+   "n": 146,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Percival MkIV"
+   },
+   "prompt": "Choose a target for Assault Rifle_Aimed Fire",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 147,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c16"
+    ]
+   },
+   "cards": [
+    "Booster_Accelerate",
+    "Spear_Jab"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 148,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c30",
+     "c25"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Sword_Slice"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 149,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c57",
+     "c44"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 9
+  },
+  {
+   "n": 150,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c100",
+     "c82"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Assault Rifle_Burst Fire"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 151,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Percival MkIV",
+    "host": "Red VX4-Nautilus"
+   },
+   "prompt": "Echo of Red Percival MkIV: set its top card beside an ally?",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 152,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red J7R-Salaryman",
+    "host": "Red VX4-Nautilus"
+   },
+   "prompt": "Echo of Red J7R-Salaryman: set its top card beside an ally?",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 153,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Accelerate",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 154,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Accelerate: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 44
+  },
+  {
+   "n": 155,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 156,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 10,
+    "cost": 3
+   },
+   "prompt": "Jab: move Blue Kamikiri (up to 6)",
+   "frame": "Blue Kamikiri",
+   "options": 103
+  },
+  {
+   "n": 157,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Slice",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 158,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c100"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red VX4-Nautilus must block High/Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 4
+  },
+  {
+   "n": 159,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 2,
+    "cost": 1
+   },
+   "prompt": "Slice: move Blue Kuwagata (up to 2)",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 160,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c30"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "3 of your actions are tied at initiative 4",
+   "options": 3
+  },
+  {
+   "n": 161,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Rising Cut",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 162,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 3,
+    "cost": 1
+   },
+   "prompt": "Rising Cut: move Blue Kuwagata (up to 3)",
+   "frame": "Blue Kuwagata",
+   "options": 15
+  },
+  {
+   "n": 163,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c100"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red VX4-Nautilus must block Low (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 164,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Burst Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 165,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 5
+   },
+   "prompt": "Burst Fire: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 13
+  },
+  {
+   "n": 166,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Percival MkIV"
+   },
+   "prompt": "Choose a target for Assault Rifle_Burst Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 167,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c57"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Blue Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 168,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Cleave",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 169,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Cleave: move Blue Percival MkIV (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 62
+  },
+  {
+   "n": 170,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c82"
+   },
+   "cards": [
+    "Assault Rifle_Burst Fire"
+   ],
+   "prompt": "Red VX4-Nautilus must block High/Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 171,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 32
+  }
+ ]
+}

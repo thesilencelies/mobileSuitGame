@@ -1,0 +1,3559 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "8e041f81e069",
+ "exported": 1789035690.1380908,
+ "created": 1789019223.7519035,
+ "updated": 1789035669.1641917,
+ "over": true,
+ "build": {
+  "build": "5bf753c6",
+  "cardData": "c79c9731",
+  "commit": "0b72ddc",
+  "files": 43,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Axe_Chop": "b2e708a3",
+   "Axe_Hook": "3e9e8c9b",
+   "Axe_Split": "d4403c05",
+   "Axe_Throw": "cfdc3446",
+   "Basic_Dodge": "7cfe4976",
+   "Basic_Sprint": "71153c8a",
+   "Basic_Throw": "e9d11157",
+   "Booster_Accelerate": "b9a94c28",
+   "Booster_Boomerang": "50210565",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Explosive Exit": "cd32bb79",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Jump": "d13ef691",
+   "Booster_Quick Step": "91334c91",
+   "Booster_Shoulder barge": "4b3b1ec6",
+   "Bruiser_Intimidate": "93523e13",
+   "Bruiser_Lockdown": "b34b1973",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Relentless Assault": "de47855e",
+   "Cannon_Airburst": "a4cdbfd4",
+   "Cannon_Cannon": "5bd3874e",
+   "Cannon_Fullbore": "8076a047",
+   "Cannon_Pummel": "1c4210fc",
+   "Chain_Catch": "09dc405b",
+   "Chain_Tangle": "09978b04",
+   "Chain_Throttle": "b6862029",
+   "Chain_Whip": "5af1cf1c",
+   "Chainsaw_Disembowel": "080dd8f9",
+   "Chainsaw_Grind": "93916c59",
+   "Chainsaw_Rip": "42e14005",
+   "Chainsaw_Tear": "e6517be5",
+   "Engineer_Battlefield Repairs": "baa546af",
+   "Engineer_Gravity Well": "a09b07d5",
+   "Engineer_Precision Tuning": "5c5dfd86",
+   "Engineer_Sensory Overload": "9de7bd1f",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Frame_Shield": "7f1a6b84",
+   "Great Axe_Cleave": "1992f100",
+   "Great Axe_Eviscerate": "609a94cb",
+   "Great Axe_Split": "012a6763",
+   "Great Axe_Whirl": "d3c658b5",
+   "Gun Tower_Gun Tower 1": "d5d067df",
+   "Gun Tower_Gun Tower 2": "270a4ec2",
+   "Halberd_Crush": "3babdf19",
+   "Halberd_Eviscerate": "0b416f50",
+   "Halberd_Sweep": "26191029",
+   "Halberd_Thrust": "6e13477f",
+   "Kinetic Hammer_Batter": "71952d57",
+   "Kinetic Hammer_Heavy Swing": "7d086327",
+   "Kinetic Hammer_Slam": "5efd6057",
+   "Kinetic Hammer_Strike": "ce5e6c03",
+   "Knife_Cut": "3ac64c3c",
+   "Knife_Lunge": "125f0495",
+   "Knife_Slit": "7cb2f2ba",
+   "Knife_Stab": "aa6c848d",
+   "Mace_Batter": "7d0822f1",
+   "Mace_Beat": "9ed75743",
+   "Mace_Break": "d1240b58",
+   "Mace_Crush": "f80e918d",
+   "Missile Rack_Missile Rack 1": "1ad6e557",
+   "Missile Rack_Missile Rack 2": "a735951e",
+   "Missile Rack_Missile Rack 3": "d04a8d8f",
+   "Mystic_Doom": "e120ba1a",
+   "Mystic_Ephemeral Images": "de77f26a",
+   "Mystic_Psychic Storm": "59714920",
+   "Mystic_Utter darkness": "b8188d61",
+   "Plasma Rifle_Charged Shot": "50360d05",
+   "Plasma Rifle_Plasma Stream": "b3201142",
+   "Plasma Rifle_Single Shot": "4f35eb95",
+   "Plasma Rifle_Vent": "80da36d4",
+   "Sniper Rifle_Calibrated Hit": "53e6248d",
+   "Sniper Rifle_Headshot": "afc858bd",
+   "Sniper Rifle_Heartpiercer": "e4af814e",
+   "Sniper Rifle_Patience's Reward": "a9fd0fc2",
+   "Spear_Impale": "0d828819",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Cage Fight": "17ec5681",
+   "Specialist_Combo strike": "42f5826f",
+   "Specialist_Master duelist": "c2a46b65",
+   "Specialist_Practiced Technique": "efad6a74",
+   "Stun Baton_Overcharge": "94627058",
+   "Stun Baton_Shock": "01c19a58",
+   "Stun Baton_Strike": "83bca629",
+   "Stun Baton_Zap": "7457cc40",
+   "Stun Bow_Arc shot": "65515c07",
+   "Stun Bow_Low blow": "a5b04538",
+   "Stun Bow_Rapid fire": "787d745b",
+   "Stun Bow_Straight shot": "e95538f0",
+   "Tactician_Displace": "b7915d35",
+   "Tactician_Ennervate": "c309f1ba",
+   "Tactician_Outfox": "fc80f2c4",
+   "Tactician_Set the trap": "22204629",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Parallel Action": "c0c22009",
+   "Wunderkid_Portal": "96377678",
+   "Wunderkid_Showboating": "3937c3c1"
+  },
+  "frames": {
+   "Hannael": "7a2c237e",
+   "Adam": "02c06466",
+   "Fenrir": "a072f831",
+   "J7R-Salaryman": "dfcaf97b",
+   "Elemiah": "29e21174",
+   "RipperSmasher": "89c3e9fd"
+  }
+ },
+ "turn": 5,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.6,
+  "lethality": 0,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.4,
+  "move_temperature": 0.1,
+  "search_width": 48,
+  "think_ms": 400
+ },
+ "config": {
+  "playerDecks": [
+   "deck_church_hannael",
+   "deck_collective_adam",
+   "deck_collective_fenrir"
+  ],
+  "aiDecks": [
+   "deck_guild_salaryman",
+   "deck_church_elemiah",
+   "deck_revolution_ripper"
+  ],
+  "seed": 1032232500,
+  "framesPerSide": 3,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Hannael",
+   "seat": 0,
+   "name": "Hannael",
+   "faction": "Church of the Net",
+   "alive": false,
+   "damage": {
+    "High": 6,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Adam",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Fenrir",
+   "seat": 0,
+   "name": "Fenrir",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red J7R-Salaryman",
+   "seat": 1,
+   "name": "J7R-Salaryman",
+   "faction": "Guild",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 4
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Elemiah",
+   "seat": 1,
+   "name": "Elemiah",
+   "faction": "Church of the Net",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 4,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red RipperSmasher",
+   "seat": 1,
+   "name": "RipperSmasher",
+   "faction": "Revolution",
+   "alive": false,
+   "damage": {
+    "High": 4,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 4
+   }
+  }
+ ],
+ "scores": {
+  "0": 10,
+  "1": 1
+ },
+ "kills": {
+  "0": 3,
+  "1": 1
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck strike"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "game e4b1cf303319 begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael deploys at (2,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher deploys at (3,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam deploys at (4,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah deploys at (6,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir deploys at (1,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman deploys at (9,0)"
+  },
+  {
+   "turn": 1,
+   "text": "the fugitive is placed at (5,0)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (4,7)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (0,7)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (9,7)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman moves to (3,3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Bruiser_Relentless Assault (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher presses the attack: its other actions this turn resolve twice, at -2 movement"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher moves to (4,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Bruiser_Relentless Assault is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah resolves Booster_Shoulder barge (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah moves to (1,6)"
+  },
+  {
+   "turn": 1,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah hits the refugee for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah resolves Chain_Whip (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah hits the refugee for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah moves to (4,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Stun Bow_Arc shot (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (4,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam hits Red Elemiah with Stun Bow_Arc shot for 2"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah gets stunned"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Specialist_Practiced Technique (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (5,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam's attacks next turn hit harder for each other attack from the same weapon"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir resolves Wunderkid_Portal (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir moves to (3,10)"
+  },
+  {
+   "turn": 1,
+   "text": "a portal links (4,4) and (3,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir resolves Wunderkid_Hyper (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir moves to (3,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir may commit an extra action next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael blocks with Frame_Shield (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman hits Blue Hannael with Cannon_Cannon for 2"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman's Cannon must reload"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Cannon_Cannon has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher's Cannon must reload"
+  },
+  {
+   "turn": 1,
+   "text": "Cannon_Cannon resolves again (Relentless Assault)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher's Cannon is spent reloading: Cannon_Cannon has no effect or attack"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee moves to (10,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael resolves Mystic_Ephemeral Images (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael moves to (3,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael splits into 3 images -- only one of them is real"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Ephemeral Images persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Practiced Technique persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Spear_Thrust (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam hits Red Elemiah with Spear_Thrust for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (4,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Spear_Impale (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah blocks with Chain_Throttle (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Impale is blocked by Red Elemiah"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (1,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman resolves Knife_Lunge (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman moves to (3,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Knife_Lunge has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Knife_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman resolves Knife_Stab (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Knife_Stab has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher resolves Chainsaw_Grind (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher moves to (7,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Chainsaw_Grind has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher resolves Basic_Throw (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Basic_Throw has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher moves to (6,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir resolves Halberd_Crush (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir moves to (5,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher takes 3 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir hits Red RipperSmasher with Halberd_Crush for 3"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir resolves Chainsaw_Tear (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir moves to (2,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman takes 3 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir hits Red J7R-Salaryman with Chainsaw_Tear for 3"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael resolves Sniper Rifle_Heartpiercer (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Sniper Rifle_Heartpiercer: target has not moved, +2 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah takes 4 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael hits Red Elemiah with Sniper Rifle_Heartpiercer for 4"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (3,11)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (4,11)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (4,12)"
+  },
+  {
+   "turn": 2,
+   "text": "the refugee moves to (11,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael resolves Mystic_Doom (initiative 1)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (3,3)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (4,4)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (3,11)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman gets dazed"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman is doomed: it must move more than 3 spaces next turn or take 3"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Mystic_Doom persists"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Practiced Technique expires"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Hyper expires"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman draws 5"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Red Elemiah: Chain_Catch joins Red J7R-Salaryman"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Spear_Jab (initiative 10)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (4,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman blocks with Chain_Catch (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam gets dazed"
+  },
+  {
+   "turn": 3,
+   "text": "Spear_Jab is blocked by Red J7R-Salaryman"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Hannael moves to (5,0)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Hannael picks up the fugitive"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Hannael moves to (7,4)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Hannael moves to (5,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Spear_Sweep (initiative 7)"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman takes 1 Low damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman is destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam hits Red J7R-Salaryman with Spear_Sweep for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (1,1)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael resolves Stun Baton_Overcharge (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Hannael moves to (5,2)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Hannael moves to (5,4)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Hannael moves to (6,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher blocks with Cannon_Pummel (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher would be destroyed -- Deathstrike holds it"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael hits Red RipperSmasher with Stun Baton_Overcharge for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher gets stunned"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael's images fade at (5,2) -- it dealt damage, so it was never one of the images"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael's Stun Baton must reload"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir resolves Chainsaw_Tear (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir moves to (1,3)"
+  },
+  {
+   "turn": 3,
+   "text": "Chainsaw_Tear has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir resolves Wunderkid_Hyper (initiative 2)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir may commit an extra action next turn"
+  },
+  {
+   "turn": 3,
+   "text": "the refugee moves to (10,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael resolves Booster_Quick Step (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael moves to (4,11)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher resolves Great Axe_Split (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher moves to (4,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Great Axe_Split has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "Mystic_Doom expires"
+  },
+  {
+   "turn": 3,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 3,
+   "text": "Blue completes the ritual"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir takes the relic"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam draws 5"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red J7R-Salaryman: Basic_Sprint joins Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Elemiah: Mace_Break joins Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael moves to (6,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Fugitive is scored by Blue"
+  },
+  {
+   "turn": 4,
+   "text": "the fugitive is extracted by Blue Hannael"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael moves to (3,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Stun Bow_Straight shot (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam moves to (0,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Stun Bow_Straight shot has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir resolves Halberd_Sweep (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir moves to (3,9)"
+  },
+  {
+   "turn": 4,
+   "text": "Halberd_Sweep has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Stun Bow_Low blow (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Stun Bow_Low blow has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir resolves Frame_Call of Nature (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir moves to (5,7)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher is moved to (5,3)"
+  },
+  {
+   "turn": 4,
+   "text": "the refugee moves to (10,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher resolves Great Axe_Split (initiative 1)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher moves to (4,3)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael blocks with Booster_Evasive Maneuvers (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael takes 2 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher hits Blue Hannael with Great Axe_Split for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher resolves Chainsaw_Disembowel (initiative 1)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael takes 4 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael is destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher hits Blue Hannael with Chainsaw_Disembowel for 4"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher moves to (2,5)"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Wunderkid_Hyper expires"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher's Deathstrike runs out"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher is destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "one side has no frames left"
+  },
+  {
+   "turn": 5,
+   "text": "Car Park is scored by Blue"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Hannael",
+    "name": "Hannael",
+    "x": 2,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 45
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red RipperSmasher",
+    "x": 3,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 39
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam",
+    "name": "Adam",
+    "x": 4,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 28
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Elemiah",
+    "x": 6,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 24
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Fenrir",
+    "name": "Fenrir",
+    "x": 1,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 13
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red J7R-Salaryman",
+    "x": 9,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 11
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t118",
+    "x": 5,
+    "y": 0
+   },
+   "prompt": "Fugitive: hide it anywhere in the enemy back row",
+   "options": 10
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t119",
+    "x": 4,
+    "y": 7
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half (3 left)",
+   "options": 108
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t120",
+    "x": 0,
+    "y": 7
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half (2 left)",
+   "options": 107
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t121",
+    "x": 9,
+    "y": 7
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half",
+   "options": 106
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c5",
+     "c9"
+    ]
+   },
+   "cards": [
+    "Mystic_Ephemeral Images",
+    "Frame_Shield"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c35",
+     "c29"
+    ]
+   },
+   "cards": [
+    "Specialist_Practiced Technique",
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c38",
+     "c40"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Hyper",
+    "Wunderkid_Portal"
+   ],
+   "prompt": "Commit 2 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c52",
+     "c65"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon",
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c84",
+     "c91"
+    ]
+   },
+   "cards": [
+    "Booster_Shoulder barge",
+    "Chain_Whip"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c102",
+     "c104"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon",
+    "Bruiser_Relentless Assault"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 3
+   },
+   "prompt": "Evasive Maneuvers: move Red J7R-Salaryman (up to 6)",
+   "frame": "Red J7R-Salaryman",
+   "options": 59
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Relentless Assault",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 2
+   },
+   "prompt": "Relentless Assault: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 12
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c84",
+    "key": "Booster_Shoulder barge",
+    "frame": "Red Elemiah"
+   },
+   "cards": [
+    "Booster_Shoulder barge"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Shoulder barge",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6
+   },
+   "prompt": "Shoulder barge: move Red Elemiah (up to 6)",
+   "frame": "Red Elemiah",
+   "options": 59
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Whip",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8
+   },
+   "prompt": "Whip: move Red Elemiah (up to 3)",
+   "frame": "Red Elemiah",
+   "options": 23
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c29"
+   },
+   "cards": [
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Arc shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Arc shot: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 23
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Practiced Technique: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 59
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Portal",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 10,
+    "cost": 5
+   },
+   "prompt": "Portal: move Blue Fenrir (up to 5)",
+   "frame": "Blue Fenrir",
+   "options": 27
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 4
+   },
+   "prompt": "Portal: choose both ends (within 6)",
+   "frame": "Blue Fenrir",
+   "options": 113
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 11
+   },
+   "prompt": "Portal: choose the tile to link (4,4) to",
+   "frame": "Blue Fenrir",
+   "options": 112
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 11,
+    "cost": 1
+   },
+   "prompt": "Hyper: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 15
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c52",
+    "key": "Cannon_Cannon",
+    "frame": "Red J7R-Salaryman"
+   },
+   "cards": [
+    "Cannon_Cannon"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Cannon",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c9"
+   },
+   "cards": [
+    "Frame_Shield"
+   ],
+   "prompt": "Blue Hannael must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Hannael",
+   "options": 1
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 3
+   },
+   "prompt": "Cannon: move Red J7R-Salaryman (up to 1)",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 10,
+    "y": 7,
+    "cost": 1,
+    "token": "t121"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 5
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Ephemeral Images",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 41,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Ephemeral Images: move Blue Hannael (up to 3)",
+   "frame": "Blue Hannael",
+   "options": 24
+  },
+  {
+   "n": 42,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c3",
+     "c8"
+    ]
+   },
+   "cards": [
+    "Sniper Rifle_Heartpiercer",
+    "Mystic_Doom"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 43,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c22",
+     "c24"
+    ]
+   },
+   "cards": [
+    "Spear_Thrust",
+    "Spear_Impale"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 9
+  },
+  {
+   "n": 44,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c49",
+     "c42"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Tear",
+    "Halberd_Crush"
+   ],
+   "prompt": "Commit 2-3 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7
+  },
+  {
+   "n": 45,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c69",
+     "c66"
+    ]
+   },
+   "cards": [
+    "Knife_Lunge",
+    "Knife_Stab"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 46,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c93",
+     "c82"
+    ]
+   },
+   "cards": [
+    "Chain_Throttle",
+    "Mace_Batter"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 47,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c98",
+     "c114"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Grind",
+    "Basic_Throw"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 48,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 7,
+    "cost": 1
+   },
+   "prompt": "Thrust: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 72
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Impale",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c93"
+   },
+   "cards": [
+    "Chain_Throttle"
+   ],
+   "prompt": "Red Elemiah must block High/Low (blocking is compulsory)",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 8,
+    "cost": 3
+   },
+   "prompt": "Impale: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 26
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c69",
+    "key": "Knife_Lunge",
+    "frame": "Red J7R-Salaryman"
+   },
+   "cards": [
+    "Knife_Lunge"
+   ],
+   "prompt": "3 of your actions are tied at initiative 5",
+   "options": 3
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Knife_Lunge",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 6
+   },
+   "prompt": "Lunge: move Red J7R-Salaryman (up to 5)",
+   "frame": "Red J7R-Salaryman",
+   "options": 79
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c66",
+    "key": "Knife_Stab",
+    "frame": "Red J7R-Salaryman"
+   },
+   "cards": [
+    "Knife_Stab"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Knife_Stab",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 6
+   },
+   "prompt": "Stab: move Red J7R-Salaryman (up to 4)",
+   "frame": "Red J7R-Salaryman",
+   "options": 54
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Grind",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 4
+   },
+   "prompt": "Grind: move Red RipperSmasher (up to 3)",
+   "frame": "Red RipperSmasher",
+   "options": 35
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Basic_Throw",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 4
+   },
+   "prompt": "Throw: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 9
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Crush",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Crush: move Blue Fenrir (up to 4)",
+   "frame": "Blue Fenrir",
+   "options": 64
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Tear",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Tear: move Blue Fenrir (up to 3)",
+   "frame": "Blue Fenrir",
+   "options": 25
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sniper Rifle_Heartpiercer",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Elemiah"
+   },
+   "prompt": "Choose a target for Sniper Rifle_Heartpiercer",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 11,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Hannael (up to 1)",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 11,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Hannael (up to 1)",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 12,
+    "cost": 1
+   },
+   "prompt": "Heartpiercer: move Blue Hannael (up to 1)",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 11,
+    "y": 8,
+    "cost": 1,
+    "token": "t121"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 5
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Doom",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 3,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 32
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Doom: move Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 25
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 11,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 26
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "frame": "Red J7R-Salaryman",
+    "name": "J7R-Salaryman"
+   },
+   "prompt": "Doom: which frame within 6?",
+   "frame": "Blue Hannael",
+   "options": 4
+  },
+  {
+   "n": 78,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c13",
+     "c12"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Overcharge",
+    "Booster_Quick Step"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 79,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c23",
+     "c25"
+    ]
+   },
+   "cards": [
+    "Spear_Jab",
+    "Spear_Sweep"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 80,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c38",
+     "c49"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Hyper",
+    "Chainsaw_Tear"
+   ],
+   "prompt": "Commit 2 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7
+  },
+  {
+   "n": 81,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c67",
+     "c59"
+    ]
+   },
+   "cards": [
+    "Knife_Cut",
+    "Missile Rack_Missile Rack 2"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 5
+  },
+  {
+   "n": 82,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c109",
+     "c103"
+    ]
+   },
+   "cards": [
+    "Great Axe_Split",
+    "Cannon_Pummel"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 83,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Elemiah",
+    "host": "Red J7R-Salaryman"
+   },
+   "prompt": "Echo of Red Elemiah: set its top card beside an ally?",
+   "frame": "Red Elemiah",
+   "options": 3
+  },
+  {
+   "n": 84,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 85,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 6,
+    "cost": 5
+   },
+   "prompt": "Jab: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 46
+  },
+  {
+   "n": 86,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c94"
+   },
+   "cards": [
+    "Chain_Catch"
+   ],
+   "prompt": "Red J7R-Salaryman must block High/Mid (blocking is compulsory)",
+   "frame": "Red J7R-Salaryman",
+   "options": 3
+  },
+  {
+   "n": 87,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 0,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 110
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 4,
+    "cost": 4
+   },
+   "prompt": "Move an image of Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 76
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 106
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 1,
+    "cost": 5
+   },
+   "prompt": "Sweep: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 85
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c13"
+   },
+   "cards": [
+    "Stun Baton_Overcharge"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Overcharge",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 2,
+    "cost": 2
+   },
+   "prompt": "Overcharge: move Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 15
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 23
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 5,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 22
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c103"
+   },
+   "cards": [
+    "Cannon_Pummel"
+   ],
+   "prompt": "Red RipperSmasher must block High/Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Tear",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Tear: move Blue Fenrir (up to 3)",
+   "frame": "Blue Fenrir",
+   "options": 29
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 3,
+    "cost": 0
+   },
+   "prompt": "Hyper: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 11
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 10,
+    "y": 9,
+    "cost": 1,
+    "token": "t121"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 5
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 66
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 4
+   },
+   "prompt": "Split: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 9
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "cleanup",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_frame",
+   "payload": {
+    "frame": "Blue Fenrir",
+    "name": "Fenrir"
+   },
+   "prompt": "The Lake Ritual: which frame carries the relic?",
+   "options": 2
+  },
+  {
+   "n": 107,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c12",
+     "c10"
+    ]
+   },
+   "cards": [
+    "Booster_Quick Step",
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 108,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c30",
+     "c31"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Straight shot",
+    "Stun Bow_Low blow"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 5
+  },
+  {
+   "n": 109,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c37",
+     "c45"
+    ]
+   },
+   "cards": [
+    "Frame_Call of Nature",
+    "Halberd_Sweep"
+   ],
+   "prompt": "Commit 2-3 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7
+  },
+  {
+   "n": 110,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c109",
+     "c96"
+    ]
+   },
+   "cards": [
+    "Great Axe_Split",
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 111,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red J7R-Salaryman",
+    "host": "Red RipperSmasher"
+   },
+   "prompt": "Echo of Red J7R-Salaryman: set its top card beside an ally?",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 112,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Elemiah",
+    "host": "Red RipperSmasher"
+   },
+   "prompt": "Echo of Red Elemiah: set its top card beside an ally?",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 113,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c12"
+   },
+   "cards": [
+    "Booster_Quick Step"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 114,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 10,
+    "cost": 2
+   },
+   "prompt": "Quick Step: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 104
+  },
+  {
+   "n": 115,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 4,
+    "cost": 5
+   },
+   "prompt": "Evasive Maneuvers: move Blue Hannael (up to 6)",
+   "frame": "Blue Hannael",
+   "options": 161
+  },
+  {
+   "n": 116,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c30"
+   },
+   "cards": [
+    "Stun Bow_Straight shot"
+   ],
+   "prompt": "3 of your actions are tied at initiative 7",
+   "options": 3
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Straight shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Straight shot: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 19
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c45"
+   },
+   "cards": [
+    "Halberd_Sweep"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Sweep",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 121,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 9,
+    "cost": 6
+   },
+   "prompt": "Sweep: move Blue Fenrir (up to 6)",
+   "frame": "Blue Fenrir",
+   "options": 52
+  },
+  {
+   "n": 122,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Low blow",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 4,
+    "cost": 0
+   },
+   "prompt": "Low blow: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 20
+  },
+  {
+   "n": 124,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Frame_Call of Nature",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 125,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 7,
+    "cost": 4
+   },
+   "prompt": "Call of Nature: move Blue Fenrir (up to 4)",
+   "frame": "Blue Fenrir",
+   "options": 46
+  },
+  {
+   "n": 126,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 3,
+    "cost": 2
+   },
+   "prompt": "Call of Nature: move Red RipperSmasher up to 2",
+   "frame": "Blue Fenrir",
+   "options": 9
+  },
+  {
+   "n": 127,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 10,
+    "y": 10,
+    "cost": 1,
+    "token": "t121"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 4
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c109",
+    "key": "Great Axe_Split",
+    "frame": "Red RipperSmasher"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 3
+   },
+   "prompt": "Split: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 19
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c10"
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Blue Hannael must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Hannael",
+   "options": 1
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Disembowel",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 133,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 5
+   },
+   "prompt": "Disembowel: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 21
+  }
+ ]
+}

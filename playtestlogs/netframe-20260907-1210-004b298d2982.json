@@ -1,0 +1,4702 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "004b298d2982",
+ "exported": 1788783049.5522377,
+ "created": 1788767509.5810604,
+ "updated": 1788783012.750417,
+ "over": true,
+ "turn": 6,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 2.45,
+  "lethality": 0,
+  "reach": 0.15,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.4,
+  "move_temperature": 0.1,
+  "search_width": 48,
+  "think_ms": 400,
+  "blunder_rate": 0
+ },
+ "config": {
+  "playerDecks": [
+   "deck_ouwa_kuwagata",
+   "deck_ouwa_kamikiri",
+   "deck_revolution_flamekin"
+  ],
+  "aiDecks": [
+   "deck_revolution_ripper",
+   "deck_church_hannael",
+   "deck_aegis_hector"
+  ],
+  "seed": null,
+  "framesPerSide": 3,
+  "terrainDecks": {}
+ },
+ "frames": [
+  {
+   "id": "Blue Kuwagata",
+   "seat": 0,
+   "name": "Kuwagata",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 3,
+    "Mid": 2,
+    "Low": 1
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Blue Kamikiri",
+   "seat": 0,
+   "name": "Kamikiri",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 3,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Flamekin",
+   "seat": 0,
+   "name": "Flamekin",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 1,
+    "Mid": 1,
+    "Low": 0
+   },
+   "armour": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 2
+   }
+  },
+  {
+   "id": "Red RipperSmasher",
+   "seat": 1,
+   "name": "RipperSmasher",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 4,
+    "Mid": 0,
+    "Low": 2
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Hannael",
+   "seat": 1,
+   "name": "Hannael",
+   "faction": "Church of the Net",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 3,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red Hector MkI",
+   "seat": 1,
+   "name": "Hector MkI",
+   "faction": "Aegis",
+   "alive": true,
+   "damage": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 0
+   },
+   "armour": {
+    "High": 5,
+    "Mid": 4,
+    "Low": 4
+   }
+  }
+ ],
+ "scores": {
+  "0": 4,
+  "1": 2
+ },
+ "kills": {
+  "0": 1,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck assault"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck siege"
+  },
+  {
+   "turn": 1,
+   "text": "game 942443001b44 begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata deploys at (6,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hector MkI deploys at (8,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys at (1,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael deploys at (6,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin deploys at (3,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher deploys at (2,0)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (11,11)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (12,11)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (11,9)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hector MkI draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata moves to (6,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (2,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata resolves Booster_Quick Step (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata moves to (7,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hector MkI resolves Plasma Rifle_Charged Shot (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Plasma Rifle_Charged Shot has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hector MkI's Plasma Rifle must reload"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Booster_Quick Step (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (0,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Chainsaw_Disembowel (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher moves to (4,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Chainsaw_Disembowel has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Swarm_Swarm (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (0,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys its Swarm drone at (1,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm moves to (3,3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm attacks Red RipperSmasher"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher blocks with Cannon_Cannon (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata resolves Swarm_Swarm (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata deploys its Swarm drone at (6,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata moves to (7,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata's Swarm moves to (5,4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hector MkI resolves Sniper Rifle_Headshot (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata takes 2 High damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hector MkI hits Blue Kuwagata with Sniper Rifle_Headshot for 2"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (10,12)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (13,12)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (11,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Ephemeral Images (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin splits into 3 images -- only one of them is real"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin moves to (2,12)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Mystic_Ephemeral Images (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael splits into 3 images -- only one of them is real"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (6,2)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Red Hannael moves"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Red Hannael moves"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Encode the future (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin moves to (2,11)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin will choose next turn's actions from its deck"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri will choose next turn's actions from its deck"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata will choose next turn's actions from its deck"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Mystic_Psychic Storm (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "a psychic storm breaks over (6,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (7,4)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Red Hannael moves"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Red Hannael moves"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm persists"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm persists"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Ephemeral Images persists"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Encode the future persists"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Ephemeral Images persists"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata is caught in the storm"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata takes 1 High damage"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin is caught in the storm"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin takes 1 High damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael is caught in the storm"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael loses a shield counter instead of damage"
+  },
+  {
+   "turn": 1,
+   "text": "gang token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "gang token destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hector MkI draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Booster_Evasive Maneuvers (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin moves to (2,6)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata resolves Wunderkid_Ace Reflexes (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata is on its toes: it moves 2 after every attack on it"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata moves to (3,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael resolves Stun Baton_Strike (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael moves to (4,8)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Red Hannael moves"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Red Hannael moves"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata takes 1 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael hits Blue Kuwagata with Stun Baton_Strike for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata gets stunned"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Red Hannael struck and dealt nothing -- it flickers out"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Red Hannael struck and dealt nothing -- it flickers out"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael's images fade at (4,8) -- nothing left to hide behind"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata is moved to (1,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri resolves Stun Baton_Shock (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri hits the tower for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri moves to (4,10)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael resolves Axe_Chop (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "one of Blue Flamekin's images was a fake -- it flickers out"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael moves to (7,9)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri resolves Halberd_Crush (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri moves to (6,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael takes 3 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri hits Red Hannael with Halberd_Crush for 3"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hector MkI resolves Axe_Chop (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hector MkI moves to (6,3)"
+  },
+  {
+   "turn": 2,
+   "text": "drone token destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hector MkI hits Blue Kuwagata's Swarm for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri's Swarm moves to (4,3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri's Swarm attacks Red RipperSmasher"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher blocks with Chainsaw_Tear (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Swarm_Swarm is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hector MkI resolves Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hector MkI moves to (4,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Axe_Split has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Chain_Throttle (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin moves to (0,7)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin hits the tower for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher resolves Chainsaw_Rip (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher moves to (3,4)"
+  },
+  {
+   "turn": 2,
+   "text": "one of Blue Flamekin's images was a fake -- it flickers out"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin's images fade at (0,7) -- nothing left to hide behind"
+  },
+  {
+   "turn": 2,
+   "text": "the gang moves to (13,13)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata resolves Great Axe_Whirl (initiative 1)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata hits the tower for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata moves to (0,8)"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Mystic_Encode the future expires"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin repairs 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri is caught in the storm"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri takes 1 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher is caught in the storm"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher takes 1 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hector MkI is caught in the storm"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hector MkI takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hector MkI draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Red Hannael: Basic_Sprint joins Red RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri moves to (5,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher resolves Bruiser_Intimidate (initiative 8)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher intimidates 3 enemy frame(s)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin is intimidated and loses Mystic_Utter darkness"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri is intimidated and loses Bruiser_Suplex"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata is intimidated and loses Booster_Accelerate"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher moves to (5,7)"
+  },
+  {
+   "turn": 3,
+   "text": "Bruiser_Intimidate is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hector MkI resolves Basic_Kick (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hector MkI moves to (2,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Basic_Kick has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hector MkI resolves Axe_Throw (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata takes 2 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hector MkI hits Blue Kuwagata with Axe_Throw for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hector MkI moves to (2,10)"
+  },
+  {
+   "turn": 3,
+   "text": "Axe_Throw is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Kinetic Hammer_Slam (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "tower token destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin hits the tower for 1"
+  },
+  {
+   "turn": 3,
+   "text": "The Tower is scored by Blue"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata resolves Wunderkid_Net Speed (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata gets stimmed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata gets boosted"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata moves to (0,13)"
+  },
+  {
+   "turn": 3,
+   "text": "Wunderkid_Net Speed is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri's Swarm moves to (4,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri's Swarm attacks Red RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher blocks with Cannon_Pummel (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Swarm_Swarm is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri resolves Booster_Quick Step (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri moves to (4,2)"
+  },
+  {
+   "turn": 3,
+   "text": "the gang moves to (12,14)"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher is caught in the storm"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hector MkI is caught in the storm"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hector MkI takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "drone token destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Hannael: Mystic_Utter darkness joins Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata resolves Booster_Quick Step (initiative 9)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata moves to (4,13)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata picks up the Shiny Thing"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher resolves Bruiser_Intimidate (initiative 8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher intimidates 2 enemy frame(s)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin is intimidated and loses Kinetic Hammer_Heavy Swing"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri is intimidated and loses Halberd_Thrust"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher moves to (7,9)"
+  },
+  {
+   "turn": 4,
+   "text": "Bruiser_Intimidate is Committed and is discarded"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri resolves Spear_Thrust (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri moves to (4,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Spear_Thrust has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher resolves Bruiser_Lockdown (initiative 5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri gets slowed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri gets stunned"
+  },
+  {
+   "turn": 4,
+   "text": "Bruiser_Lockdown is Committed and is discarded"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI resolves Tactician_Tactical broadcast (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI gets lucid"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher gets lucid"
+  },
+  {
+   "turn": 4,
+   "text": "Tactical broadcast reaches 2 allied frame(s)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI moves to (3,12)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata resolves Booster_Quick Step (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata moves to (0,11)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI resolves Axe_Hook (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI moves to (1,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata blocks with Sword_Parry (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI takes 1 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Sword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 4,
+   "text": "Axe_Hook is blocked by Blue Kuwagata"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Chain_Throttle (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin moves to (0,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI takes 2 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin hits Red Hector MkI with Chain_Throttle for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI gets dazed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata resolves Sword_Parry (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata moves to (2,14)"
+  },
+  {
+   "turn": 4,
+   "text": "the gang moves to (12,14)"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri is caught in the storm"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri takes 1 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher is caught in the storm"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher takes 1 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI is caught in the storm"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hector MkI takes 1 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher draws 9"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hector MkI draws 6"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Hannael: Booster_Boomerang joins Red Hector MkI"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata resolves Booster_Full speed ahead (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata moves to (12,15)"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher resolves Bruiser_Relentless Assault (initiative 6)"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher presses the attack: its other actions this turn resolve twice, at -2 movement"
+  },
+  {
+   "turn": 5,
+   "text": "Bruiser_Relentless Assault is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri resolves Spear_Thrust (initiative 5)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri moves to (6,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher takes 2 Low damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri hits Red RipperSmasher with Spear_Thrust for 2"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Chain_Throttle (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Hector's first block of the turn is not discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hector MkI blocks with Sniper Rifle_Headshot (kept)"
+  },
+  {
+   "turn": 5,
+   "text": "Chain_Throttle is blocked by Red Hector MkI"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin moves to (3,9)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hector MkI resolves Axe_Chop (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hector MkI moves to (4,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin blocks with Chain_Throttle (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Axe_Chop is blocked by Blue Flamekin"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri resolves Stun Baton_Shock (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri moves to (4,9)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hector MkI blocks with Sniper Rifle_Headshot (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Stun Baton_Shock is blocked by Red Hector MkI"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Kinetic Hammer_Strike (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin moves to (5,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hector MkI blocks with Axe_Chop (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Kinetic Hammer_Strike is blocked by Red Hector MkI"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata resolves Greatsword_Parry (initiative 2)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata moves to (12,13)"
+  },
+  {
+   "turn": 5,
+   "text": "the gang moves to (12,14)"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher resolves Cannon_Cannon (initiative 1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin blocks with Kinetic Hammer_Strike (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin takes 1 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin takes 2 Mid damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin would be destroyed -- Deathstrike holds it"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher hits Blue Flamekin with Cannon_Cannon for 3"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher's Cannon must reload"
+  },
+  {
+   "turn": 5,
+   "text": "Cannon_Cannon resolves again (Relentless Assault)"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher's Cannon is spent reloading: Cannon_Cannon has no effect or attack"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher resolves Cannon_Cannon (initiative 1)"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin repairs 2"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin is repaired back out of Deathstrike"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri is caught in the storm"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri takes 1 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin is caught in the storm"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin takes 1 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher is caught in the storm"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher takes 1 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher would be destroyed -- Deathstrike holds it"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hector MkI is caught in the storm"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hector MkI takes 1 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "The Egg is scored by Red"
+  },
+  {
+   "turn": 6,
+   "text": "game over"
+  },
+  {
+   "turn": 6,
+   "text": "Riverside is scored by Blue"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Kuwagata",
+    "name": "Kuwagata",
+    "x": 6,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 36
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Hector MkI",
+    "x": 8,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 27
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Kamikiri",
+    "name": "Kamikiri",
+    "x": 1,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 22
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Hannael",
+    "x": 6,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 16
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Flamekin",
+    "name": "Flamekin",
+    "x": 3,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 10
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red RipperSmasher",
+    "x": 2,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 7
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t124",
+    "x": 11,
+    "y": 11
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row (3 left)",
+   "options": 159
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t125",
+    "x": 12,
+    "y": 11
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row (2 left)",
+   "options": 158
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t126",
+    "x": 11,
+    "y": 9
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row",
+   "options": 157
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": false
+   },
+   "prompt": "Blue Kuwagata: discard your hand and draw a new one?",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c16"
+    ]
+   },
+   "cards": [
+    "Booster_Quick Step",
+    "Swarm_Swarm"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c29",
+     "c34"
+    ]
+   },
+   "cards": [
+    "Swarm_Swarm",
+    "Booster_Quick Step"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c40",
+     "c43"
+    ]
+   },
+   "cards": [
+    "Mystic_Ephemeral Images",
+    "Mystic_Encode the future"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c67",
+     "c61"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon",
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c86",
+     "c87"
+    ]
+   },
+   "cards": [
+    "Mystic_Ephemeral Images",
+    "Mystic_Psychic Storm"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c115",
+     "c107"
+    ]
+   },
+   "cards": [
+    "Sniper Rifle_Headshot",
+    "Plasma Rifle_Charged Shot"
+   ],
+   "prompt": "Commit 2 actions for Red Hector MkI",
+   "frame": "Red Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Booster_Quick Step"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Kuwagata (up to 4)",
+   "frame": "Blue Kuwagata",
+   "options": 30
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 17
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Booster_Quick Step"
+   ],
+   "prompt": "4 of your actions are tied at initiative 3",
+   "options": 4
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 8,
+    "cost": 3
+   },
+   "prompt": "Quick Step: move Blue Kuwagata (up to 4)",
+   "frame": "Blue Kuwagata",
+   "options": 47
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c107",
+    "key": "Plasma Rifle_Charged Shot",
+    "frame": "Red Hector MkI"
+   },
+   "cards": [
+    "Plasma Rifle_Charged Shot"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c34"
+   },
+   "cards": [
+    "Booster_Quick Step"
+   ],
+   "prompt": "3 of your actions are tied at initiative 3",
+   "options": 3
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 46
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Disembowel",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 2
+   },
+   "prompt": "Disembowel: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 13
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c29"
+   },
+   "cards": [
+    "Swarm_Swarm"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Swarm",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 7,
+    "cost": 1
+   },
+   "prompt": "Swarm: move Blue Kamikiri (up to 2)",
+   "frame": "Blue Kamikiri",
+   "options": 10
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "reach": 0
+   },
+   "prompt": "Deploy Swarm beside it",
+   "frame": "Blue Kamikiri",
+   "options": 4
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 26
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c67",
+    "key": "Cannon_Cannon",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Swarm",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 7,
+    "reach": 0
+   },
+   "prompt": "Deploy Swarm beside it",
+   "frame": "Blue Kuwagata",
+   "options": 8
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Swarm: move Blue Kuwagata (up to 2)",
+   "frame": "Blue Kuwagata",
+   "options": 12
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Move Blue Kuwagata's Swarm (up to 3)",
+   "frame": "Blue Kuwagata",
+   "options": 41
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Kuwagata"
+   },
+   "prompt": "Choose a target for Sniper Rifle_Headshot",
+   "frame": "Red Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 10,
+    "y": 12,
+    "cost": 1,
+    "token": "t124"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 6
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 13,
+    "y": 12,
+    "cost": 1,
+    "token": "t125"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 8
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 11,
+    "y": 10,
+    "cost": 1,
+    "token": "t126"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 5
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c40"
+   },
+   "cards": [
+    "Mystic_Ephemeral Images"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 41,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Ephemeral Images",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 42,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Ephemeral Images: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 10
+  },
+  {
+   "n": 43,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 13,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 18
+  },
+  {
+   "n": 44,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 1,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 10
+  },
+  {
+   "n": 45,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c86",
+    "key": "Mystic_Ephemeral Images",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Mystic_Ephemeral Images"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 46,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Ephemeral Images",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 47,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 2
+   },
+   "prompt": "Ephemeral Images: move Red Hannael (up to 3)",
+   "frame": "Red Hannael",
+   "options": 21
+  },
+  {
+   "n": 48,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Move an image of Red Hannael (up to 3)",
+   "frame": "Red Hannael",
+   "options": 28
+  },
+  {
+   "n": 49,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Move an image of Red Hannael (up to 3)",
+   "frame": "Red Hannael",
+   "options": 30
+  },
+  {
+   "n": 50,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Encode the future",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 51,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 11,
+    "cost": 1
+   },
+   "prompt": "Encode the future: move Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 4
+  },
+  {
+   "n": 52,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 12,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 6
+  },
+  {
+   "n": 53,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 1,
+    "y": 12,
+    "cost": 0
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 4
+  },
+  {
+   "n": 54,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Psychic Storm",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 55,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 8
+   },
+   "prompt": "Psychic Storm: where does it break (within 5)?",
+   "frame": "Red Hannael",
+   "options": 96
+  },
+  {
+   "n": 56,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 4
+   },
+   "prompt": "Psychic Storm: move Red Hannael (up to 2)",
+   "frame": "Red Hannael",
+   "options": 21
+  },
+  {
+   "n": 57,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Move an image of Red Hannael (up to 2)",
+   "frame": "Red Hannael",
+   "options": 20
+  },
+  {
+   "n": 58,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 2,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Move an image of Red Hannael (up to 2)",
+   "frame": "Red Hannael",
+   "options": 21
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c20",
+     "c4"
+    ]
+   },
+   "cards": [
+    "Great Axe_Whirl",
+    "Wunderkid_Ace Reflexes"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 14
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c30",
+     "c27"
+    ]
+   },
+   "cards": [
+    "Halberd_Crush",
+    "Stun Baton_Shock"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 11
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c54",
+     "c57"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Chain_Throttle"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 14
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c64",
+     "c62"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Tear",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c98",
+     "c96"
+    ]
+   },
+   "cards": [
+    "Axe_Chop",
+    "Stun Baton_Strike"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c113",
+     "c111"
+    ]
+   },
+   "cards": [
+    "Axe_Split",
+    "Axe_Chop"
+   ],
+   "prompt": "Commit 2 actions for Red Hector MkI",
+   "frame": "Red Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c54"
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 6,
+    "cost": 6
+   },
+   "prompt": "Evasive Maneuvers: move Blue Flamekin (up to 6)",
+   "frame": "Blue Flamekin",
+   "options": 63
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 8,
+    "cost": 6
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 6)",
+   "frame": "Blue Flamekin",
+   "options": 58
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 7,
+    "cost": 6
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 6)",
+   "frame": "Blue Flamekin",
+   "options": 49
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Ace Reflexes",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 7,
+    "cost": 4
+   },
+   "prompt": "Ace Reflexes: move Blue Kuwagata (up to 5)",
+   "frame": "Blue Kuwagata",
+   "options": 65
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Strike",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8
+   },
+   "prompt": "Strike: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 74
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Move an image of Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 40
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Move an image of Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 49
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Kuwagata"
+   },
+   "prompt": "Choose a target for Stun Baton_Strike",
+   "frame": "Red Hannael",
+   "options": 4
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Ace Reflexes: move Blue Kuwagata up to 2",
+   "frame": "Blue Kuwagata",
+   "options": 13
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Shock",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 10,
+    "cost": 4
+   },
+   "prompt": "Shock: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 29
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c98",
+    "key": "Axe_Chop",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Axe_Chop"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Chop",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 81,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t131"
+   },
+   "prompt": "Choose a target for Axe_Chop",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 82,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9
+   },
+   "prompt": "Chop: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 73
+  },
+  {
+   "n": 83,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Crush",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 84,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Crush: move Blue Kamikiri (up to 2)",
+   "frame": "Blue Kamikiri",
+   "options": 13
+  },
+  {
+   "n": 85,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Chop",
+   "frame": "Red Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 86,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 3
+   },
+   "prompt": "Chop: move Red Hector MkI (up to 3)",
+   "frame": "Red Hector MkI",
+   "options": 22
+  },
+  {
+   "n": 87,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 3,
+    "cost": 1
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 29
+  },
+  {
+   "n": 88,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c64",
+    "key": "Chainsaw_Tear",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Tear"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 89,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c113",
+    "key": "Axe_Split",
+    "frame": "Red Hector MkI"
+   },
+   "cards": [
+    "Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 90,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Split",
+   "frame": "Red Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 91,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 5
+   },
+   "prompt": "Split: move Red Hector MkI (up to 2)",
+   "frame": "Red Hector MkI",
+   "options": 12
+  },
+  {
+   "n": 92,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 93,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Throttle: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 30
+  },
+  {
+   "n": 94,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 29
+  },
+  {
+   "n": 95,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t127"
+   },
+   "prompt": "Choose a target for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 96,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Rip",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 97,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 4
+   },
+   "prompt": "Rip: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 13
+  },
+  {
+   "n": 98,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t132"
+   },
+   "prompt": "Choose a target for Chainsaw_Rip",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 99,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 13,
+    "y": 13,
+    "cost": 1,
+    "token": "t125"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 7
+  },
+  {
+   "n": 100,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Whirl",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 101,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Whirl: move Blue Kuwagata (up to 2)",
+   "frame": "Blue Kuwagata",
+   "options": 15
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c2",
+     "c15"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Net Speed",
+    "Booster_Accelerate"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c34",
+     "c22"
+    ]
+   },
+   "cards": [
+    "Booster_Quick Step",
+    "Bruiser_Suplex"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c48",
+     "c42"
+    ]
+   },
+   "cards": [
+    "Kinetic Hammer_Slam",
+    "Mystic_Utter darkness"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c70",
+     "c68"
+    ]
+   },
+   "cards": [
+    "Bruiser_Intimidate",
+    "Cannon_Pummel"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c114",
+     "c121"
+    ]
+   },
+   "cards": [
+    "Axe_Throw",
+    "Basic_Kick"
+   ],
+   "prompt": "Commit 2 actions for Red Hector MkI",
+   "frame": "Red Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Hannael",
+    "host": "Red RipperSmasher"
+   },
+   "prompt": "Echo of Red Hannael: set its top card beside an ally?",
+   "frame": "Red Hannael",
+   "options": 3
+  },
+  {
+   "n": 108,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 46
+  },
+  {
+   "n": 109,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Intimidate",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 110,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c42"
+   },
+   "cards": [
+    "Mystic_Utter darkness"
+   ],
+   "prompt": "Blue Flamekin is intimidated: consume one block",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 111,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c22"
+   },
+   "cards": [
+    "Bruiser_Suplex"
+   ],
+   "prompt": "Blue Kamikiri is intimidated: consume one block",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 112,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c15"
+   },
+   "cards": [
+    "Booster_Accelerate"
+   ],
+   "prompt": "Blue Kuwagata is intimidated: consume one block",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 113,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 7
+   },
+   "prompt": "Intimidate: move Red RipperSmasher (up to 3)",
+   "frame": "Red RipperSmasher",
+   "options": 30
+  },
+  {
+   "n": 114,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Basic_Kick",
+   "frame": "Red Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 115,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 8
+   },
+   "prompt": "Kick: move Red Hector MkI (up to 3)",
+   "frame": "Red Hector MkI",
+   "options": 30
+  },
+  {
+   "n": 116,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Throw",
+   "frame": "Red Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 117,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Kuwagata"
+   },
+   "prompt": "Choose a target for Axe_Throw",
+   "frame": "Red Hector MkI",
+   "options": 4
+  },
+  {
+   "n": 118,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 10
+   },
+   "prompt": "Throw: move Red Hector MkI (up to 3)",
+   "frame": "Red Hector MkI",
+   "options": 28
+  },
+  {
+   "n": 119,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c48"
+   },
+   "cards": [
+    "Kinetic Hammer_Slam"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 120,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Slam",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 121,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 7,
+    "cost": 0
+   },
+   "prompt": "Slam: move Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 4
+  },
+  {
+   "n": 122,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Net Speed",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 13,
+    "cost": 6
+   },
+   "prompt": "Net Speed: move Blue Kuwagata (up to 6)",
+   "frame": "Blue Kuwagata",
+   "options": 57
+  },
+  {
+   "n": 124,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 29
+  },
+  {
+   "n": 125,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c68",
+    "key": "Cannon_Pummel",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Cannon_Pummel"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 1
+  },
+  {
+   "n": 126,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 2,
+    "cost": 3
+   },
+   "prompt": "Quick Step: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 66
+  },
+  {
+   "n": 127,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 12,
+    "y": 14,
+    "cost": 1,
+    "token": "t125"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 9
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c8"
+    ]
+   },
+   "cards": [
+    "Booster_Quick Step",
+    "Sword_Parry"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c36",
+     "c32"
+    ]
+   },
+   "cards": [
+    "Spear_Thrust",
+    "Halberd_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c57",
+     "c50"
+    ]
+   },
+   "cards": [
+    "Chain_Throttle",
+    "Kinetic Hammer_Heavy Swing"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c70",
+     "c72"
+    ]
+   },
+   "cards": [
+    "Bruiser_Intimidate",
+    "Bruiser_Lockdown"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c112",
+     "c103"
+    ]
+   },
+   "cards": [
+    "Axe_Hook",
+    "Tactician_Tactical broadcast"
+   ],
+   "prompt": "Commit 2 actions for Red Hector MkI",
+   "frame": "Red Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 133,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Hannael",
+    "host": "Red RipperSmasher"
+   },
+   "prompt": "Echo of Red Hannael: set its top card beside an ally?",
+   "frame": "Red Hannael",
+   "options": 3
+  },
+  {
+   "n": 134,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 13,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Kuwagata (up to 6)",
+   "frame": "Blue Kuwagata",
+   "options": 45
+  },
+  {
+   "n": 135,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Intimidate",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 136,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c50"
+   },
+   "cards": [
+    "Kinetic Hammer_Heavy Swing"
+   ],
+   "prompt": "Blue Flamekin is intimidated: consume one block",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 137,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c32"
+   },
+   "cards": [
+    "Halberd_Thrust"
+   ],
+   "prompt": "Blue Kamikiri is intimidated: consume one block",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 138,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9
+   },
+   "prompt": "Intimidate: move Red RipperSmasher (up to 3)",
+   "frame": "Red RipperSmasher",
+   "options": 32
+  },
+  {
+   "n": 139,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 140,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Thrust: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 41
+  },
+  {
+   "n": 141,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Lockdown",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 142,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9
+   },
+   "prompt": "Lockdown: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 16
+  },
+  {
+   "n": 143,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c103",
+    "key": "Tactician_Tactical broadcast",
+    "frame": "Red Hector MkI"
+   },
+   "cards": [
+    "Tactician_Tactical broadcast"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 144,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Tactician_Tactical broadcast",
+   "frame": "Red Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 145,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 12
+   },
+   "prompt": "Tactical broadcast: move Red Hector MkI (up to 2)",
+   "frame": "Red Hector MkI",
+   "options": 22
+  },
+  {
+   "n": 146,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Booster_Quick Step"
+   ],
+   "prompt": "3 of your actions are tied at initiative 4",
+   "options": 3
+  },
+  {
+   "n": 147,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 11,
+    "cost": 6
+   },
+   "prompt": "Quick Step: move Blue Kuwagata (up to 6)",
+   "frame": "Blue Kuwagata",
+   "options": 61
+  },
+  {
+   "n": 148,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Hook",
+   "frame": "Red Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 149,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 10
+   },
+   "prompt": "Hook: move Red Hector MkI (up to 3)",
+   "frame": "Red Hector MkI",
+   "options": 26
+  },
+  {
+   "n": 150,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c8"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Blue Kuwagata must block Mid (blocking is compulsory)",
+   "frame": "Blue Kuwagata",
+   "options": 1
+  },
+  {
+   "n": 151,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c57"
+   },
+   "cards": [
+    "Chain_Throttle"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 152,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 153,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 10,
+    "cost": 3
+   },
+   "prompt": "Throttle: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 21
+  },
+  {
+   "n": 154,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 14,
+    "cost": 3
+   },
+   "prompt": "Parry: move Blue Kuwagata (up to 6)",
+   "frame": "Blue Kuwagata",
+   "options": 51
+  },
+  {
+   "n": 155,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 12,
+    "y": 14,
+    "cost": 0,
+    "token": "t125"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 7
+  },
+  {
+   "n": 156,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c10",
+     "c13"
+    ]
+   },
+   "cards": [
+    "Greatsword_Parry",
+    "Booster_Full speed ahead"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 157,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c36",
+     "c27"
+    ]
+   },
+   "cards": [
+    "Spear_Thrust",
+    "Stun Baton_Shock"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 158,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c49",
+     "c57"
+    ]
+   },
+   "cards": [
+    "Kinetic Hammer_Strike",
+    "Chain_Throttle"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 159,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c69",
+     "c67"
+    ]
+   },
+   "cards": [
+    "Bruiser_Relentless Assault",
+    "Cannon_Cannon"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 9
+  },
+  {
+   "n": 160,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c111",
+     "c115"
+    ]
+   },
+   "cards": [
+    "Axe_Chop",
+    "Sniper Rifle_Headshot"
+   ],
+   "prompt": "Commit 2 actions for Red Hector MkI",
+   "frame": "Red Hector MkI",
+   "options": 6
+  },
+  {
+   "n": 161,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Hannael",
+    "host": "Red Hector MkI"
+   },
+   "prompt": "Echo of Red Hannael: set its top card beside an ally?",
+   "frame": "Red Hannael",
+   "options": 3
+  },
+  {
+   "n": 162,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 15,
+    "cost": 10
+   },
+   "prompt": "Full speed ahead: move Blue Kuwagata (up to 10)",
+   "frame": "Blue Kuwagata",
+   "options": 111
+  },
+  {
+   "n": 163,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Relentless Assault",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 164,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9
+   },
+   "prompt": "Relentless Assault: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 16
+  },
+  {
+   "n": 165,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 166,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Thrust: move Blue Kamikiri (up to 2)",
+   "frame": "Blue Kamikiri",
+   "options": 18
+  },
+  {
+   "n": 167,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c57"
+   },
+   "cards": [
+    "Chain_Throttle"
+   ],
+   "prompt": "3 of your actions are tied at initiative 4",
+   "options": 3
+  },
+  {
+   "n": 168,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 169,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c115"
+   },
+   "cards": [
+    "Sniper Rifle_Headshot"
+   ],
+   "prompt": "Red Hector MkI must block Mid (blocking is compulsory)",
+   "frame": "Red Hector MkI",
+   "options": 1
+  },
+  {
+   "n": 170,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Throttle: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 20
+  },
+  {
+   "n": 171,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Chop",
+   "frame": "Red Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 172,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8
+   },
+   "prompt": "Chop: move Red Hector MkI (up to 3)",
+   "frame": "Red Hector MkI",
+   "options": 30
+  },
+  {
+   "n": 173,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c57"
+   },
+   "cards": [
+    "Chain_Throttle"
+   ],
+   "prompt": "Blue Flamekin must block High (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 1
+  },
+  {
+   "n": 174,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c27"
+   },
+   "cards": [
+    "Stun Baton_Shock"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 175,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Shock",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 176,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Shock: move Blue Kamikiri (up to 2)",
+   "frame": "Blue Kamikiri",
+   "options": 14
+  },
+  {
+   "n": 177,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c115"
+   },
+   "cards": [
+    "Sniper Rifle_Headshot"
+   ],
+   "prompt": "Red Hector MkI must block Mid (blocking is compulsory)",
+   "frame": "Red Hector MkI",
+   "options": 1
+  },
+  {
+   "n": 178,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Strike",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 179,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Strike: move Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 17
+  },
+  {
+   "n": 180,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c111"
+   },
+   "cards": [
+    "Axe_Chop"
+   ],
+   "prompt": "Red Hector MkI must block High (blocking is compulsory)",
+   "frame": "Red Hector MkI",
+   "options": 1
+  },
+  {
+   "n": 181,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 13,
+    "cost": 2
+   },
+   "prompt": "Parry: move Blue Kuwagata (up to 6)",
+   "frame": "Blue Kuwagata",
+   "options": 42
+  },
+  {
+   "n": 182,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 12,
+    "y": 14,
+    "cost": 0,
+    "token": "t125"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 6
+  },
+  {
+   "n": 183,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c49"
+   },
+   "cards": [
+    "Kinetic Hammer_Strike"
+   ],
+   "prompt": "Blue Flamekin must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 1
+  }
+ ]
+}

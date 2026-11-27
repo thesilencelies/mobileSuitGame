@@ -1,0 +1,4414 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "58c4c5e14b5c",
+ "exported": 1790935087.507575,
+ "created": 1790933569.4455888,
+ "updated": 1790935074.122359,
+ "over": true,
+ "build": {
+  "build": "1f48c23a",
+  "cardData": "72ad1507",
+  "commit": "cf7c81f",
+  "files": 43,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "b99548a6",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Attack Dog_Max and Ceaser": "f0da2643",
+   "Attack Dog_Rex and Rover": "4904282b",
+   "Basic_Block": "44205ab0",
+   "Basic_Dodge": "3220504d",
+   "Basic_Sprint": "71153c8a",
+   "Basic_Throw": "e9d11157",
+   "Booster_Accelerate": "b9a94c28",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Jump": "d13ef691",
+   "Booster_Quick Step": "91334c91",
+   "Bruiser_Bind": "8d54b710",
+   "Bruiser_Intimidate": "93523e13",
+   "Bruiser_Lockdown": "b34b1973",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Relentless Assault": "de47855e",
+   "Bruiser_Suplex": "952a4096",
+   "Cannon_Airburst": "a4cdbfd4",
+   "Cannon_Cannon": "5bd3874e",
+   "Cannon_Fullbore": "8076a047",
+   "Cannon_Pummel": "1c4210fc",
+   "Chain_Catch": "09dc405b",
+   "Chain_Tangle": "09978b04",
+   "Chain_Throttle": "b6862029",
+   "Chain_Whip": "5af1cf1c",
+   "Chainsaw_Disembowel": "080dd8f9",
+   "Chainsaw_Grind": "93916c59",
+   "Chainsaw_Rip": "42e14005",
+   "Chainsaw_Tear": "e6517be5",
+   "Engineer_Barricade": "e393a8f9",
+   "Engineer_Battlefield Repairs": "baa546af",
+   "Engineer_Precision Tuning": "5c5dfd86",
+   "Engineer_System Override": "042605f0",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Great Axe_Cleave": "1992f100",
+   "Great Axe_Eviscerate": "609a94cb",
+   "Great Axe_Split": "012a6763",
+   "Great Axe_Whirl": "d3c658b5",
+   "Greatsword_Cleave": "4bf9a3da",
+   "Greatsword_Grand Sweep": "58202575",
+   "Greatsword_Parry": "01ca1c86",
+   "Greatsword_Rising Cut": "793dcdec",
+   "Halberd_Crush": "3babdf19",
+   "Halberd_Eviscerate": "0b416f50",
+   "Halberd_Sweep": "26191029",
+   "Halberd_Thrust": "6e13477f",
+   "Kinetic Hammer_Batter": "71952d57",
+   "Kinetic Hammer_Heavy Swing": "7d086327",
+   "Kinetic Hammer_Slam": "5efd6057",
+   "Kinetic Hammer_Strike": "ce5e6c03",
+   "Mystic_Encode the future": "3722ba7b",
+   "Mystic_Ephemeral Images": "de77f26a",
+   "Mystic_Teleport": "a8dbbff1",
+   "Mystic_Utter darkness": "b8188d61",
+   "Shield_Bash": "119cd0bb",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Spear_Impale": "0d828819",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Cage Fight": "17ec5681",
+   "Specialist_Combo strike": "e16fefa6",
+   "Specialist_Master duelist": "c2a46b65",
+   "Specialist_Practiced Technique": "e5a419b3",
+   "Stun Baton_Overcharge": "94627058",
+   "Stun Baton_Shock": "01c19a58",
+   "Stun Baton_Zap": "7457cc40",
+   "Stun Bow_Arc shot": "65515c07",
+   "Stun Bow_Low blow": "a5b04538",
+   "Stun Bow_Rapid fire": "787d745b",
+   "Stun Bow_Straight shot": "e95538f0",
+   "Swarm_Swarm": "d89c882e",
+   "Sword_Feint": "cc66b296",
+   "Sword_Lunge": "bbe9daaa",
+   "Sword_Parry": "3e8685e9",
+   "Sword_Slice": "0b365124"
+  },
+  "frames": {
+   "Adam": "02c06466",
+   "Kamikiri": "2f039b08",
+   "Percival MkIV": "a16fef58",
+   "Flamekin": "8286e9ef",
+   "RipperSmasher": "89c3e9fd"
+  }
+ },
+ "turn": 6,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1.2,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.7,
+  "lethality": 1,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.3,
+  "move_temperature": 0.08,
+  "search_width": 96,
+  "think_ms": 1500,
+  "preset": "veteran"
+ },
+ "config": {
+  "playerDecks": [
+   "deck_collective_adam",
+   "deck_ouwa_kamikiri",
+   "deck_aegis_percival"
+  ],
+  "aiDecks": [
+   "deck_revolution_flamekin",
+   "deck_revolution_ripper",
+   "deck_revolution_flamekin"
+  ],
+  "seed": 216467539,
+  "framesPerSide": 3,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Adam",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Kamikiri",
+   "seat": 0,
+   "name": "Kamikiri",
+   "faction": "Ouwa",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 4,
+    "Low": 1
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Percival MkIV",
+   "seat": 0,
+   "name": "Percival MkIV",
+   "faction": "Aegis",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 3,
+    "Low": 2
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Flamekin 1",
+   "seat": 1,
+   "name": "Flamekin",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 1
+   },
+   "armour": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 2
+   }
+  },
+  {
+   "id": "Red RipperSmasher",
+   "seat": 1,
+   "name": "RipperSmasher",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 3,
+    "Mid": 1,
+    "Low": 1
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Flamekin 2",
+   "seat": 1,
+   "name": "Flamekin",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 2
+   }
+  }
+ ],
+ "scores": {
+  "0": 8,
+  "1": 1
+ },
+ "kills": {
+  "0": 0,
+  "1": 1
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck siege"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "game 8e81d5b3122b begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam deploys at (8,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 deploys at (9,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys at (7,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher deploys at (12,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV deploys at (11,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 1 deploys at (5,0)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 1 draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 1 commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Specialist_Combo strike (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (6,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam lines up combos on its weapon actions this turn and next"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 1 resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 1 moves to (6,4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (9,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 moves to (12,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Bruiser_Relentless Assault (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher presses the attack: its other actions this turn resolve twice, at -2 movement"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher moves to (11,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Bruiser_Relentless Assault is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 1 resolves Chain_Tangle (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 1 moves to (10,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Chain_Tangle has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 resolves Chain_Tangle (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 moves to (13,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 hits the reactor for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 hits the reactor for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Specialist_Practiced Technique (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (5,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets revealed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam's attacks next turn hit harder and gain Guard Break if every action chosen is from the same weapon"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV resolves Engineer_Precision Tuning (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV moves to (12,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Swarm_Swarm (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (11,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys its Swarm drone at (12,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm moves to (12,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm attacks Red Flamekin 2"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 blocks with Booster_Evasive Maneuvers (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm is blocked by Red Flamekin 2"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV resolves Attack Dog_Rex and Rover (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV moves to (12,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV deploys its Rex and Rover drone at (12,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV deploys its Rex and Rover drone at (13,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (13,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (14,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red Flamekin 2"
+  },
+  {
+   "turn": 1,
+   "text": "Red Flamekin 2 blocks with Chain_Tangle (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Attack Dog_Rex and Rover is blocked by Red Flamekin 2"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam blocks with Specialist_Practiced Technique (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Practiced Technique persists"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam takes 2 Mid damage"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam takes 2 Low damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher hits Blue Adam with Cannon_Cannon for 4"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher's Cannon must reload"
+  },
+  {
+   "turn": 1,
+   "text": "Cannon_Cannon resolves again (Relentless Assault)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher's Cannon is spent reloading: Cannon_Cannon has no effect or attack"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Booster_Quick Step (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (11,7)"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm persists"
+  },
+  {
+   "turn": 1,
+   "text": "Attack Dog_Rex and Rover persists"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam draws 8"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Spear_Sweep (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (9,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike readies Spear_Thrust's attack to follow"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Sweep Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 blocks with Sword_Slice (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Sweep is blocked by Red Flamekin 1"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Thrust Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 takes 2 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 would be destroyed -- Deathstrike holds it"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam hits Red Flamekin 1 with Spear_Thrust for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Spear_Impale (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike readies Spear_Jab's attack to follow"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Impale Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 blocks with Kinetic Hammer_Heavy Swing (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam hits Red Flamekin 1 with Spear_Impale for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Spear_Jab Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (7,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri resolves Bruiser_Intimidate (initiative 8)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri moves to (11,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri intimidates 3 enemy frame(s)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 is intimidated and loses Chain_Catch"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher is intimidated and loses Chainsaw_Rip"
+  },
+  {
+   "turn": 2,
+   "text": "Bruiser_Intimidate is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher resolves Chainsaw_Grind (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher moves to (11,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri takes 1 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher hits Blue Kamikiri with Chainsaw_Grind for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 resolves Kinetic Hammer_Strike (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 moves to (12,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri takes 3 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 hits Blue Kamikiri with Kinetic Hammer_Strike for 3"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri's Swarm shuts down with its frame"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV resolves Engineer_System Override (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV moves to (13,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV takes control of Red RipperSmasher's next move"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV resolves Greatsword_Cleave (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 would be destroyed -- Deathstrike holds it"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 takes 2 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV hits Red Flamekin 2 with Greatsword_Cleave for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV moves to (13,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (9,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red Flamekin 1"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 takes 1 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Rex and Rover hits Red Flamekin 1 with Attack Dog_Rex and Rover for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (12,3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red Flamekin 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 blocks with Kinetic Hammer_Strike (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Attack Dog_Rex and Rover is blocked by Red Flamekin 2"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Practiced Technique expires"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Combo strike expires"
+  },
+  {
+   "turn": 2,
+   "text": "Engineer_System Override persists"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 repairs 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 1 is repaired back out of Deathstrike"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 repairs 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Flamekin 2 is repaired back out of Deathstrike"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam draws 6"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV draws 9"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 1 draws 6"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 2 draws 6"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 1 commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 2 commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Blue Kamikiri: Stun Baton_Overcharge joins Blue Adam"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV resolves Assault Rifle_Covering Fire (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 1 blocks with Chain_Catch (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV gets dazed"
+  },
+  {
+   "turn": 3,
+   "text": "Assault Rifle_Covering Fire is blocked by Red Flamekin 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 1 resolves Sword_Feint (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 1 moves to (13,7)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV blocks with Assault Rifle_Covering Fire (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Sword_Feint is blocked by Blue Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Stun Bow_Rapid fire (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (8,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher blocks with Great Axe_Split (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam hits Red RipperSmasher with Stun Bow_Rapid fire for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher gets stunned"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 1 resolves Chain_Catch (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 1 moves to (14,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Stun Bow_Arc shot (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher takes 2 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam hits Red RipperSmasher with Stun Bow_Arc shot for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher gets stunned"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (6,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 2 resolves Sword_Slice (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 2 moves to (12,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV blocks with Attack Dog_Max and Ceaser (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Sword_Slice is blocked by Blue Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (10,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher blocks with Cannon_Pummel (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Attack Dog_Rex and Rover is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (11,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher takes 1 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Percival MkIV's Rex and Rover hits Red RipperSmasher with Attack Dog_Rex and Rover for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 2 resolves Sword_Parry (initiative 2)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 2 moves to (12,5)"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "Engineer_System Override expires"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 1 repairs 2"
+  },
+  {
+   "turn": 3,
+   "text": "Red Flamekin 2 repairs 2"
+  },
+  {
+   "turn": 3,
+   "text": "The Egg is scored by Blue"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam draws 6"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV draws 5"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 1 reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 1 draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 2 reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 2 draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 1 commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 2 commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Blue Kamikiri: Stun Baton_Shock joins Blue Adam"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Specialist_Combo strike (initiative 8)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam moves to (8,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam lines up combos on its weapon actions this turn and next"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Spear_Sweep (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam moves to (10,5)"
+  },
+  {
+   "turn": 4,
+   "text": "Combo strike: no Spear attack in the top 4 cards"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher takes 1 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam hits Red RipperSmasher with Spear_Sweep for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher gets slowed"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 1 resolves Chain_Catch (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 1 moves to (13,7)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 1 resolves Kinetic Hammer_Batter (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV blocks with Assault Rifle_Aimed Fire (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Kinetic Hammer_Batter is blocked by Blue Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 2 resolves Kinetic Hammer_Heavy Swing (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 2 moves to (12,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV takes 2 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV takes 2 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 2 hits Blue Percival MkIV with Kinetic Hammer_Heavy Swing for 4"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV gets dazed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV resolves Engineer_Battlefield Repairs (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV moves to (9,5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam repairs 3"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (10,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher blocks with Chainsaw_Rip (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Attack Dog_Rex and Rover is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (11,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher blocks with Basic_Throw (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Attack Dog_Rex and Rover is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 2 resolves Sword_Parry (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 2 moves to (12,5)"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 4,
+   "text": "Red Flamekin 1 repairs 1"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV draws 5"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 2 draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 2 commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Blue Kamikiri: Spear_Sweep joins Blue Adam"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV moves to (7,1)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 moves to (8,2)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam resolves Spear_Sweep (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam moves to (7,3)"
+  },
+  {
+   "turn": 5,
+   "text": "Combo strike readies Spear_Thrust's attack to follow"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 blocks with Booster_Evasive Maneuvers (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Spear_Sweep is blocked by Red Flamekin 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 takes 1 Mid damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam hits Red Flamekin 1 with Spear_Thrust for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 resolves Sword_Lunge (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV blocks with Greatsword_Rising Cut (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Sword_Lunge is blocked by Blue Percival MkIV"
+  },
+  {
+   "turn": 5,
+   "text": "Sword_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 2 resolves Sword_Lunge (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 2 moves to (8,1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV takes 1 Mid damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 2 hits Blue Percival MkIV with Sword_Lunge for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Sword_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 2 resolves Chain_Catch (initiative 6)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 2 moves to (9,3)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (9,1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red Flamekin 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 takes 1 Mid damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 would be destroyed -- Deathstrike holds it"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV's Rex and Rover hits Red Flamekin 1 with Attack Dog_Rex and Rover for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV's Rex and Rover moves to (8,3)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV's Rex and Rover attacks Red Flamekin 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 takes 1 Low damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV's Rex and Rover hits Red Flamekin 1 with Attack Dog_Rex and Rover for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam resolves Frame_Bio-regen (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam repairs 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher resolves Chainsaw_Grind (initiative 2)"
+  },
+  {
+   "turn": 5,
+   "text": "Chainsaw_Grind has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher is under System Override: the other side moves it"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher moves to (12,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Percival MkIV resolves Booster_Quick Step (initiative 1)"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher resolves Chainsaw_Tear (initiative 0)"
+  },
+  {
+   "turn": 5,
+   "text": "Chainsaw_Tear has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Specialist_Combo strike expires"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 repairs 2"
+  },
+  {
+   "turn": 5,
+   "text": "Red Flamekin 1 is repaired back out of Deathstrike"
+  },
+  {
+   "turn": 5,
+   "text": "Blue completes the ritual"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam takes the relic"
+  },
+  {
+   "turn": 6,
+   "text": "game over"
+  },
+  {
+   "turn": 6,
+   "text": "Power Reactors is scored by Blue"
+  },
+  {
+   "turn": 6,
+   "text": "The Tower is scored by Blue"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam",
+    "name": "Adam",
+    "x": 8,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 30
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Flamekin 2",
+    "x": 9,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 39
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Kamikiri",
+    "name": "Kamikiri",
+    "x": 7,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 18
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red RipperSmasher",
+    "x": 12,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 24
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Percival MkIV",
+    "name": "Percival MkIV",
+    "x": 11,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 8
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Flamekin 1",
+    "x": 5,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 11
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c11"
+    ]
+   },
+   "cards": [
+    "Specialist_Practiced Technique",
+    "Specialist_Combo strike"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c22",
+     "c27"
+    ]
+   },
+   "cards": [
+    "Swarm_Swarm",
+    "Booster_Quick Step"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c46",
+     "c52"
+    ]
+   },
+   "cards": [
+    "Engineer_Precision Tuning",
+    "Attack Dog_Rex and Rover"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c68",
+     "c70"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Chain_Tangle"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 1",
+   "frame": "Red Flamekin 1",
+   "options": 7
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c81",
+     "c83"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon",
+    "Bruiser_Relentless Assault"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c110",
+     "c112"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Chain_Tangle"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 2",
+   "frame": "Red Flamekin 2",
+   "options": 7
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c11"
+   },
+   "cards": [
+    "Specialist_Combo strike"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Combo strike: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 24
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c68",
+    "key": "Booster_Evasive Maneuvers",
+    "frame": "Red Flamekin 1"
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 4
+   },
+   "prompt": "Evasive Maneuvers: move Red Flamekin 1 (up to 6)",
+   "frame": "Red Flamekin 1",
+   "options": 23
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 36
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 6
+   },
+   "prompt": "Evasive Maneuvers: move Red Flamekin 2 (up to 6)",
+   "frame": "Red Flamekin 2",
+   "options": 52
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Relentless Assault",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 2
+   },
+   "prompt": "Relentless Assault: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 14
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c70",
+    "key": "Chain_Tangle",
+    "frame": "Red Flamekin 1"
+   },
+   "cards": [
+    "Chain_Tangle"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Tangle",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 6
+   },
+   "prompt": "Tangle: move Red Flamekin 1 (up to 4)",
+   "frame": "Red Flamekin 1",
+   "options": 38
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Tangle",
+   "frame": "Red Flamekin 2",
+   "options": 2
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 6
+   },
+   "prompt": "Tangle: move Red Flamekin 2 (up to 4)",
+   "frame": "Red Flamekin 2",
+   "options": 46
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t119"
+   },
+   "prompt": "Choose a target for Chain_Tangle",
+   "frame": "Red Flamekin 2",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Practiced Technique: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 53
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Precision Tuning",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Precision Tuning: move Blue Percival MkIV (up to 3)",
+   "frame": "Blue Percival MkIV",
+   "options": 20
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c22"
+   },
+   "cards": [
+    "Swarm_Swarm"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Swarm",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Swarm: move Blue Kamikiri (up to 2)",
+   "frame": "Blue Kamikiri",
+   "options": 19
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 8,
+    "reach": 0
+   },
+   "prompt": "Deploy Swarm beside it",
+   "frame": "Blue Kamikiri",
+   "options": 8
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 23
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c110",
+    "key": "Booster_Evasive Maneuvers",
+    "zones": [
+     "Low"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Red Flamekin 2 must block Low (blocking is compulsory)",
+   "frame": "Red Flamekin 2",
+   "options": 1
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Attack Dog_Rex and Rover",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Rex and Rover: move Blue Percival MkIV (up to 3)",
+   "frame": "Blue Percival MkIV",
+   "options": 26
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 8,
+    "reach": 0
+   },
+   "prompt": "Deploy Rex and Rover beside it (2 left)",
+   "frame": "Blue Percival MkIV",
+   "options": 6
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 8,
+    "reach": 0
+   },
+   "prompt": "Deploy Rex and Rover beside it",
+   "frame": "Blue Percival MkIV",
+   "options": 5
+  },
+  {
+   "n": 41,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 5,
+    "cost": 3
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 34
+  },
+  {
+   "n": 42,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 14,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 31
+  },
+  {
+   "n": 43,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c112",
+    "key": "Chain_Tangle",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Chain_Tangle"
+   ],
+   "prompt": "Red Flamekin 2 must block Mid (blocking is compulsory)",
+   "frame": "Red Flamekin 2",
+   "options": 1
+  },
+  {
+   "n": 44,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Adam"
+   },
+   "prompt": "Choose a target for Cannon_Cannon",
+   "frame": "Red RipperSmasher",
+   "options": 5
+  },
+  {
+   "n": 45,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "Blue Adam must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 46,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 7,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 38
+  },
+  {
+   "n": 47,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c4",
+     "c3"
+    ]
+   },
+   "cards": [
+    "Spear_Sweep",
+    "Spear_Impale"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 8
+  },
+  {
+   "n": 48,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c16",
+     "c18"
+    ]
+   },
+   "cards": [
+    "Bruiser_Intimidate",
+    "Bruiser_Bind"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c43",
+     "c37"
+    ]
+   },
+   "cards": [
+    "Engineer_System Override",
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 9
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c60",
+     "c64"
+    ]
+   },
+   "cards": [
+    "Sword_Slice",
+    "Kinetic Hammer_Heavy Swing"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 1",
+   "frame": "Red Flamekin 1",
+   "options": 7
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c76",
+     "c77"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Rip",
+    "Chainsaw_Grind"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c114",
+     "c105"
+    ]
+   },
+   "cards": [
+    "Chain_Catch",
+    "Kinetic Hammer_Strike"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 2",
+   "frame": "Red Flamekin 2",
+   "options": 7
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c4"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "2 of your actions are tied at initiative 9",
+   "options": 2
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Sweep: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 57
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c1",
+    "key": "Spear_Thrust"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "Combo strike: choose a Spear attack to follow Sweep?",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c60"
+   },
+   "cards": [
+    "Sword_Slice"
+   ],
+   "prompt": "Red Flamekin 1 must block Low (blocking is compulsory)",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Impale",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c2",
+    "key": "Spear_Jab"
+   },
+   "cards": [
+    "Spear_Jab"
+   ],
+   "prompt": "Combo strike: choose a Spear attack to follow Impale?",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c64"
+   },
+   "cards": [
+    "Kinetic Hammer_Heavy Swing"
+   ],
+   "prompt": "Red Flamekin 1 must block High/Low (blocking is compulsory)",
+   "frame": "Red Flamekin 1",
+   "options": 1
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Impale: move Blue Adam (up to 2)",
+   "frame": "Blue Adam",
+   "options": 11
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Intimidate",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 4,
+    "cost": 4
+   },
+   "prompt": "Intimidate: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 47
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c114",
+    "key": "Chain_Catch"
+   },
+   "cards": [
+    "Chain_Catch"
+   ],
+   "prompt": "Red Flamekin 2 is intimidated: consume one block",
+   "frame": "Red Flamekin 2",
+   "options": 2
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c76",
+    "key": "Chainsaw_Rip"
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Red RipperSmasher is intimidated: consume one block",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Grind",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 5
+   },
+   "prompt": "Grind: move Red RipperSmasher (up to 3)",
+   "frame": "Red RipperSmasher",
+   "options": 30
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Kamikiri"
+   },
+   "prompt": "Choose a target for Chainsaw_Grind",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Strike",
+   "frame": "Red Flamekin 2",
+   "options": 2
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 4
+   },
+   "prompt": "Strike: move Red Flamekin 2 (up to 2)",
+   "frame": "Red Flamekin 2",
+   "options": 11
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Kamikiri"
+   },
+   "prompt": "Choose a target for Kinetic Hammer_Strike",
+   "frame": "Red Flamekin 2",
+   "options": 2
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c43"
+   },
+   "cards": [
+    "Engineer_System Override"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_System Override",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 4,
+    "cost": 5
+   },
+   "prompt": "System Override: move Blue Percival MkIV (up to 5)",
+   "frame": "Blue Percival MkIV",
+   "options": 49
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "frame": "Red RipperSmasher",
+    "name": "RipperSmasher"
+   },
+   "prompt": "System Override: whose next move do you take?",
+   "frame": "Blue Percival MkIV",
+   "options": 3
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Cleave",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Cleave: move Blue Percival MkIV (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 30
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 30
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 27
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c105",
+    "key": "Kinetic Hammer_Strike",
+    "zones": [
+     "Low"
+    ]
+   },
+   "cards": [
+    "Kinetic Hammer_Strike"
+   ],
+   "prompt": "Red Flamekin 2 must block Low (blocking is compulsory)",
+   "frame": "Red Flamekin 2",
+   "options": 1
+  },
+  {
+   "n": 81,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c7",
+     "c8"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Rapid fire",
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 6
+  },
+  {
+   "n": 82,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c49",
+     "c53"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Covering Fire",
+    "Attack Dog_Max and Ceaser"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 9
+  },
+  {
+   "n": 83,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c72",
+     "c59"
+    ]
+   },
+   "cards": [
+    "Chain_Catch",
+    "Sword_Feint"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 1",
+   "frame": "Red Flamekin 1",
+   "options": 6
+  },
+  {
+   "n": 84,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c82",
+     "c88"
+    ]
+   },
+   "cards": [
+    "Cannon_Pummel",
+    "Great Axe_Split"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 85,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c102",
+     "c103"
+    ]
+   },
+   "cards": [
+    "Sword_Slice",
+    "Sword_Parry"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 2",
+   "frame": "Red Flamekin 2",
+   "options": 6
+  },
+  {
+   "n": 86,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Kamikiri",
+    "host": "Blue Adam"
+   },
+   "prompt": "Echo of Blue Kamikiri: set its top card beside an ally?",
+   "frame": "Blue Kamikiri",
+   "options": 3
+  },
+  {
+   "n": 87,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Covering Fire: move Blue Percival MkIV (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 31
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c72"
+   },
+   "cards": [
+    "Chain_Catch"
+   ],
+   "prompt": "Red Flamekin 1 must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Feint",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 7
+   },
+   "prompt": "Feint: move Red Flamekin 1 (up to 4)",
+   "frame": "Red Flamekin 1",
+   "options": 42
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Percival MkIV"
+   },
+   "prompt": "Choose a target for Sword_Feint",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c49"
+   },
+   "cards": [
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Blue Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c7"
+   },
+   "cards": [
+    "Stun Bow_Rapid fire"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Rapid fire",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 5,
+    "cost": 1
+   },
+   "prompt": "Rapid fire: move Blue Adam (up to 1)",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red RipperSmasher"
+   },
+   "prompt": "Choose a target for Stun Bow_Rapid fire",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c88"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "Red RipperSmasher must block High/Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 6
+   },
+   "prompt": "Catch: move Red Flamekin 1 (up to 3)",
+   "frame": "Red Flamekin 1",
+   "options": 21
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Arc shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Arc shot: move Blue Adam (up to 2)",
+   "frame": "Blue Adam",
+   "options": 16
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Slice",
+   "frame": "Red Flamekin 2",
+   "options": 2
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 6
+   },
+   "prompt": "Slice: move Red Flamekin 2 (up to 2)",
+   "frame": "Red Flamekin 2",
+   "options": 13
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c53"
+   },
+   "cards": [
+    "Attack Dog_Max and Ceaser"
+   ],
+   "prompt": "Blue Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 37
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c82",
+    "key": "Cannon_Pummel",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Cannon_Pummel"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 1
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 31
+  },
+  {
+   "n": 108,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 5
+   },
+   "prompt": "Parry: move Red Flamekin 2 (up to 4)",
+   "frame": "Red Flamekin 2",
+   "options": 42
+  },
+  {
+   "n": 109,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c11",
+     "c4"
+    ]
+   },
+   "cards": [
+    "Specialist_Combo strike",
+    "Spear_Sweep"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 6
+  },
+  {
+   "n": 110,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c41",
+     "c44"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire",
+    "Engineer_Battlefield Repairs"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 5
+  },
+  {
+   "n": 111,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c72",
+     "c65"
+    ]
+   },
+   "cards": [
+    "Chain_Catch",
+    "Kinetic Hammer_Batter"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 1",
+   "frame": "Red Flamekin 1",
+   "options": 7
+  },
+  {
+   "n": 112,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c76",
+     "c93"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Rip",
+    "Basic_Throw"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 113,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c103",
+     "c106"
+    ]
+   },
+   "cards": [
+    "Sword_Parry",
+    "Kinetic Hammer_Heavy Swing"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 2",
+   "frame": "Red Flamekin 2",
+   "options": 7
+  },
+  {
+   "n": 114,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Kamikiri",
+    "host": "Blue Adam"
+   },
+   "prompt": "Echo of Blue Kamikiri: set its top card beside an ally?",
+   "frame": "Blue Kamikiri",
+   "options": 3
+  },
+  {
+   "n": 115,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 116,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Combo strike: move Blue Adam (up to 2)",
+   "frame": "Blue Adam",
+   "options": 15
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Sweep: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 34
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c72",
+    "key": "Chain_Catch",
+    "frame": "Red Flamekin 1"
+   },
+   "cards": [
+    "Chain_Catch"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 7
+   },
+   "prompt": "Catch: move Red Flamekin 1 (up to 3)",
+   "frame": "Red Flamekin 1",
+   "options": 18
+  },
+  {
+   "n": 121,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Batter",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 122,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Percival MkIV"
+   },
+   "prompt": "Choose a target for Kinetic Hammer_Batter",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c41"
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Blue Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 124,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 7
+   },
+   "prompt": "Batter: move Red Flamekin 1 (up to 1)",
+   "frame": "Red Flamekin 1",
+   "options": 6
+  },
+  {
+   "n": 125,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Heavy Swing",
+   "frame": "Red Flamekin 2",
+   "options": 2
+  },
+  {
+   "n": 126,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 6
+   },
+   "prompt": "Heavy Swing: move Red Flamekin 2 (up to 1)",
+   "frame": "Red Flamekin 2",
+   "options": 6
+  },
+  {
+   "n": 127,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Battlefield Repairs",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Battlefield Repairs: move Blue Percival MkIV (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 32
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "frame": "Blue Adam",
+    "name": "Adam"
+   },
+   "prompt": "Battlefield Repairs: repair 3 from an ally within 3",
+   "frame": "Blue Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 4,
+    "cost": 0
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 49
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c76",
+    "key": "Chainsaw_Rip",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 4,
+    "cost": 0
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 47
+  },
+  {
+   "n": 133,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c93",
+    "key": "Basic_Throw",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Basic_Throw"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 1
+  },
+  {
+   "n": 134,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 5
+   },
+   "prompt": "Parry: move Red Flamekin 2 (up to 4)",
+   "frame": "Red Flamekin 2",
+   "options": 40
+  },
+  {
+   "n": 135,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c4",
+     "c5"
+    ]
+   },
+   "cards": [
+    "Spear_Sweep",
+    "Frame_Bio-regen"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 136,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c47",
+     "c50"
+    ]
+   },
+   "cards": [
+    "Booster_Quick Step",
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Commit 2 actions for Blue Percival MkIV",
+   "frame": "Blue Percival MkIV",
+   "options": 5
+  },
+  {
+   "n": 137,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c68",
+     "c58"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Sword_Lunge"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 1",
+   "frame": "Red Flamekin 1",
+   "options": 7
+  },
+  {
+   "n": 138,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c77",
+     "c78"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Grind",
+    "Chainsaw_Tear"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 139,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c114",
+     "c100"
+    ]
+   },
+   "cards": [
+    "Chain_Catch",
+    "Sword_Lunge"
+   ],
+   "prompt": "Commit 2 actions for Red Flamekin 2",
+   "frame": "Red Flamekin 2",
+   "options": 7
+  },
+  {
+   "n": 140,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Kamikiri",
+    "host": "Blue Adam"
+   },
+   "prompt": "Echo of Blue Kamikiri: set its top card beside an ally?",
+   "frame": "Blue Kamikiri",
+   "options": 3
+  },
+  {
+   "n": 141,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 1,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Percival MkIV (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 38
+  },
+  {
+   "n": 142,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 2
+   },
+   "prompt": "Evasive Maneuvers: move Red Flamekin 1 (up to 6)",
+   "frame": "Red Flamekin 1",
+   "options": 72
+  },
+  {
+   "n": 143,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 144,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Sweep: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 63
+  },
+  {
+   "n": 145,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c1",
+    "key": "Spear_Thrust"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "Combo strike: choose a Spear attack to follow Sweep?",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 146,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c68"
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Red Flamekin 1 must block Low (blocking is compulsory)",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 147,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c58",
+    "key": "Sword_Lunge",
+    "frame": "Red Flamekin 1"
+   },
+   "cards": [
+    "Sword_Lunge"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 148,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Lunge",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 149,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Percival MkIV"
+   },
+   "prompt": "Choose a target for Sword_Lunge",
+   "frame": "Red Flamekin 1",
+   "options": 2
+  },
+  {
+   "n": 150,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c50"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Blue Percival MkIV must block Mid (blocking is compulsory)",
+   "frame": "Blue Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 151,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 2
+   },
+   "prompt": "Lunge: move Red Flamekin 1 (up to 5)",
+   "frame": "Red Flamekin 1",
+   "options": 39
+  },
+  {
+   "n": 152,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Lunge",
+   "frame": "Red Flamekin 2",
+   "options": 2
+  },
+  {
+   "n": 153,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 1
+   },
+   "prompt": "Lunge: move Red Flamekin 2 (up to 5)",
+   "frame": "Red Flamekin 2",
+   "options": 63
+  },
+  {
+   "n": 154,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 3
+   },
+   "prompt": "Catch: move Red Flamekin 2 (up to 4)",
+   "frame": "Red Flamekin 2",
+   "options": 20
+  },
+  {
+   "n": 155,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 9,
+    "y": 1,
+    "cost": 4
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 47
+  },
+  {
+   "n": 156,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Move Blue Percival MkIV's Rex and Rover (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 47
+  },
+  {
+   "n": 157,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Frame_Bio-regen",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 158,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 3,
+    "cost": 0
+   },
+   "prompt": "Bio-regen: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 17
+  },
+  {
+   "n": 159,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Grind",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 160,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Grind: move Red RipperSmasher (up to 1)",
+   "frame": "Red RipperSmasher",
+   "options": 6
+  },
+  {
+   "n": 161,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 1,
+    "cost": 0
+   },
+   "prompt": "Quick Step: move Blue Percival MkIV (up to 4)",
+   "frame": "Blue Percival MkIV",
+   "options": 9
+  },
+  {
+   "n": 162,
+   "turn": 5,
+   "phase": "cleanup",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_frame",
+   "payload": {
+    "frame": "Blue Adam",
+    "name": "Adam"
+   },
+   "prompt": "The Lake Ritual: which frame carries the relic?",
+   "options": 2
+  }
+ ]
+}

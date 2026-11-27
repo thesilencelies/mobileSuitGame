@@ -1,0 +1,5928 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "ba0eea135698",
+ "exported": 1795751953.946533,
+ "created": 1795736295.0569758,
+ "updated": 1795751904.2122395,
+ "over": true,
+ "build": {
+  "build": "d0ba9afd",
+  "cardData": "baafa8e0",
+  "commit": "4ff301f",
+  "files": 44,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "0df7f846",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Attack Dog_Max and Ceaser": "f0da2643",
+   "Attack Dog_Rex and Rover": "4904282b",
+   "Basic_Block": "44205ab0",
+   "Basic_Dodge": "3220504d",
+   "Basic_Sprint": "71153c8a",
+   "Basic_Throw": "e9d11157",
+   "Booster_Accelerate": "ab5c2a13",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Explosive Exit": "cd32bb79",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Jump": "d13ef691",
+   "Booster_Quick Step": "91334c91",
+   "Booster_Shoulder barge": "4b3b1ec6",
+   "Bruiser_Bind": "8d54b710",
+   "Bruiser_Intimidate": "5671031e",
+   "Bruiser_Lockdown": "b34b1973",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Relentless Assault": "de47855e",
+   "Bruiser_Suplex": "96e55c4b",
+   "Cannon_Airburst": "37369461",
+   "Cannon_Cannon": "9101e1bd",
+   "Cannon_Fullbore": "a988ffdd",
+   "Cannon_Pummel": "276bcee8",
+   "Chain_Catch": "85beec65",
+   "Chain_Tangle": "4f5906c7",
+   "Chain_Throttle": "fc9d58c0",
+   "Chain_Whip": "72029755",
+   "Chainsaw_Disembowel": "2e762ae6",
+   "Chainsaw_Grind": "844624ed",
+   "Chainsaw_Rip": "88d89452",
+   "Chainsaw_Tear": "e389e1f7",
+   "Engineer_Barricade": "ea491b89",
+   "Engineer_Battlefield Repairs": "7f9a6f8b",
+   "Engineer_Gravity Well": "d3e19af9",
+   "Engineer_Precision Tuning": "a8cdec59",
+   "Engineer_Sensory Overload": "9de7bd1f",
+   "Engineer_System Override": "042605f0",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Frame_Shield": "7f1a6b84",
+   "Great Axe_Cleave": "4ac3bc73",
+   "Great Axe_Eviscerate": "609a94cb",
+   "Great Axe_Split": "7da4d62a",
+   "Great Axe_Whirl": "6ab98faf",
+   "Greatsword_Cleave": "ca109cf7",
+   "Greatsword_Grand Sweep": "58202575",
+   "Greatsword_Parry": "39a876a1",
+   "Greatsword_Rising Cut": "793dcdec",
+   "Gun Tower_Gun Tower 1": "d5d067df",
+   "Gun Tower_Gun Tower 2": "270a4ec2",
+   "Halberd_Crush": "95a0b788",
+   "Halberd_Eviscerate": "ace5e200",
+   "Halberd_Sweep": "06af0645",
+   "Halberd_Thrust": "6e13477f",
+   "Kinetic Hammer_Batter": "71952d57",
+   "Kinetic Hammer_Heavy Swing": "7d086327",
+   "Kinetic Hammer_Slam": "5efd6057",
+   "Kinetic Hammer_Strike": "ce5e6c03",
+   "Knife_Cut": "3ac64c3c",
+   "Knife_Lunge": "86794c87",
+   "Knife_Slit": "7cb2f2ba",
+   "Knife_Stab": "aa6c848d",
+   "Mace_Batter": "7d0822f1",
+   "Mace_Beat": "09837fd7",
+   "Mace_Break": "a261e371",
+   "Mace_Crush": "f80e918d",
+   "Missile Rack_Missile Rack 1": "b321a671",
+   "Missile Rack_Missile Rack 2": "66e42194",
+   "Missile Rack_Missile Rack 3": "38c49e95",
+   "Plasma Rifle_Charged Shot": "fcb27171",
+   "Plasma Rifle_Plasma Stream": "60991235",
+   "Plasma Rifle_Single Shot": "13d98075",
+   "Plasma Rifle_Vent": "80da36d4",
+   "Shield_Bash": "119cd0bb",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Spear_Impale": "0ebb1bd7",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Cage Fight": "7dc16ae7",
+   "Specialist_Combo strike": "360a1a34",
+   "Specialist_Master duelist": "cd3bf933",
+   "Specialist_Practiced Technique": "9073e1f6",
+   "Stun Baton_Overcharge": "c50ea422",
+   "Stun Baton_Shock": "4f6ee799",
+   "Stun Baton_Zap": "7457cc40",
+   "Stun Bow_Arc shot": "61d48994",
+   "Stun Bow_Low blow": "239929f2",
+   "Stun Bow_Rapid fire": "b1b3e777",
+   "Stun Bow_Straight shot": "b8678f70",
+   "Swarm_Crawl": "43d281b2",
+   "Swarm_Swarm": "d89c882e",
+   "Sword_Feint": "cc66b296",
+   "Sword_Lunge": "bbe9daaa",
+   "Sword_Parry": "47f1c24d",
+   "Sword_Slice": "0b365124",
+   "Tactician_Displace": "ff2d60fd",
+   "Tactician_Ennervate": "c309f1ba",
+   "Tactician_Outfox": "7857fd4f",
+   "Tactician_Set the trap": "22204629",
+   "Wunderkid_Ace Reflexes": "7546fc70",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Net Speed": "a25c0456",
+   "Wunderkid_Parallel Action": "c0c22009",
+   "Wunderkid_Portal": "7d0ea137",
+   "Wunderkid_Showboating": "059f5115"
+  },
+  "frames": {
+   "Adam": "75265ffa",
+   "Fenrir": "a072f831",
+   "Kamikiri": "2f039b08",
+   "Kuwagata": "3f1ab82c",
+   "J7R-Salaryman": "c544879d",
+   "Percival MkIV": "a16fef58",
+   "RipperSmasher": "8b2c17b4",
+   "Elemiah": "29e21174"
+  }
+ },
+ "turn": 5,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.6,
+  "lethality": 0,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.4,
+  "move_temperature": 0.1,
+  "search_width": 48,
+  "think_ms": 400
+ },
+ "config": {
+  "playerDecks": [
+   "deck_collective_adam",
+   "deck_collective_fenrir",
+   "deck_ouwa_kamikiri",
+   "deck_ouwa_kuwagata"
+  ],
+  "aiDecks": [
+   "deck_guild_salaryman",
+   "deck_aegis_percival",
+   "deck_revolution_ripper",
+   "deck_church_elemiah"
+  ],
+  "seed": 1032318748,
+  "framesPerSide": 4,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Adam",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Fenrir",
+   "seat": 0,
+   "name": "Fenrir",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Kamikiri",
+   "seat": 0,
+   "name": "Kamikiri",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 3,
+    "Low": 2
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Kuwagata",
+   "seat": 0,
+   "name": "Kuwagata",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 3,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red J7R-Salaryman",
+   "seat": 1,
+   "name": "J7R-Salaryman",
+   "faction": "Guild",
+   "alive": false,
+   "damage": {
+    "High": 6,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Percival MkIV",
+   "seat": 1,
+   "name": "Percival MkIV",
+   "faction": "Aegis",
+   "alive": false,
+   "damage": {
+    "High": 3,
+    "Mid": 5,
+    "Low": 2
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red RipperSmasher",
+   "seat": 1,
+   "name": "RipperSmasher",
+   "faction": "Revolution",
+   "alive": false,
+   "damage": {
+    "High": 3,
+    "Mid": 7,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Elemiah",
+   "seat": 1,
+   "name": "Elemiah",
+   "faction": "Church of the Net",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 5,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  }
+ ],
+ "scores": {
+  "0": 13,
+  "1": 0
+ },
+ "kills": {
+  "0": 4,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck strike"
+  },
+  {
+   "turn": 1,
+   "text": "game c8207457f62e begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam deploys at (8,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah deploys at (6,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir deploys at (9,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher deploys at (3,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys at (5,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman deploys at (0,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata deploys at (6,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV deploys at (9,0)"
+  },
+  {
+   "turn": 1,
+   "text": "the fugitive is placed at (0,15)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (0,8)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (4,8)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (8,8)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "--- Long distance sensing ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam reveals weapons: Spear (Spear_Thrust), Stun Bow (Stun Bow_Rapid fire)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir reveals weapons: Chainsaw (Chainsaw_Disembowel), Halberd (Halberd_Crush)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri reveals weapons: Halberd (Halberd_Crush), Spear (Spear_Thrust), Stun Baton (Stun Baton_Overcharge), Swarm (Swarm_Swarm)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata reveals weapons: Great Axe (Great Axe_Eviscerate), Greatsword (Greatsword_Cleave), Swarm (Swarm_Swarm), Sword (Sword_Lunge)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman reveals weapons: Cannon (Cannon_Fullbore), Gun Tower (Gun Tower_Gun Tower 1), Knife (Knife_Stab), Missile Rack (Missile Rack_Missile Rack 1), Plasma Rifle (Plasma Rifle_Charged Shot)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV reveals weapons: Assault Rifle (Assault Rifle_Burst Fire), Attack Dog (Attack Dog_Rex and Rover), Greatsword (Greatsword_Cleave), Shield (Shield_Bash)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher reveals weapons: Cannon (Cannon_Fullbore), Chainsaw (Chainsaw_Disembowel), Great Axe (Great Axe_Cleave)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah reveals weapons: Chain (Chain_Whip), Kinetic Hammer (Kinetic Hammer_Slam), Mace (Mace_Crush)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Booster_Accelerate (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (4,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Bruiser_Relentless Assault (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher presses the attack: its other actions this turn resolve twice, at -2 movement"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher moves to (4,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher picks up the Shiny Thing"
+  },
+  {
+   "turn": 1,
+   "text": "Bruiser_Relentless Assault is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Specialist_Practiced Technique (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets revealed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam's attacks next turn hit harder and gain Guard Break if every action chosen is from the same weapon"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (10,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah resolves Booster_Shoulder barge (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah moves to (1,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Booster_Shoulder barge has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah resolves Chain_Whip (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Elemiah moves to (2,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Chain_Whip has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Specialist_Combo strike (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam lines up combos on its weapon actions next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Bruiser_Net Strength (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher's attacks this turn and next gain Guard Break and daze what they hit"
+  },
+  {
+   "turn": 1,
+   "text": "Bruiser_Net Strength resolves again (Relentless Assault)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Bruiser_Net Strength (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher's attacks this turn and next gain Guard Break and daze what they hit"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Engineer_Precision Tuning (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (9,3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Assault Rifle_Aimed Fire (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (5,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Assault Rifle_Aimed Fire has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Swarm_Swarm (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (1,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys its Swarm drone at (0,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm moves to (0,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm attacks the refugee"
+  },
+  {
+   "turn": 1,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm hits the refugee for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata resolves Swarm_Swarm (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata moves to (6,13)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata deploys its Swarm drone at (6,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata's Swarm moves to (8,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata's Swarm attacks the refugee"
+  },
+  {
+   "turn": 1,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata's Swarm hits the refugee for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir resolves Wunderkid_Portal (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir moves to (10,14)"
+  },
+  {
+   "turn": 1,
+   "text": "a portal links (13,8) and (4,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata resolves Wunderkid_Hyper (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kuwagata may commit an extra action next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman resolves Cannon_Airburst (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "drone token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman hits Blue Kamikiri's Swarm for 4"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman moves to (2,1)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman's Cannon must reload"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir resolves Wunderkid_Hyper (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir may commit an extra action next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman's Cannon is spent reloading: Cannon_Cannon has no effect or attack"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman moves to (1,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Cannon_Cannon finished reloading and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee moves to (5,8)"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Practiced Technique persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Portal persists"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm persists"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 1,
+   "text": "Bruiser_Net Strength persists"
+  },
+  {
+   "turn": 1,
+   "text": "Blue banks 1 charge at the Solar Farm (1 in all)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue completes the ritual"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam takes the relic"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir commits 3 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata mulligans its hand"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata commits 3 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri resolves Bruiser_Intimidate (initiative 8)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri moves to (4,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri intimidates 2 enemy frame(s)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah's Explosive Exit is exhausted: turned face up and will not resolve"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV's Block is exhausted: turned face up and will not resolve"
+  },
+  {
+   "turn": 2,
+   "text": "Bruiser_Intimidate is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Stun Bow_Low blow (initiative 8)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (9,9)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike readies Stun Bow_Rapid fire's attack to follow; rest put on bottom of deck"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Stun Bow_Low blow Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV blocks with Basic_Block (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Stun Bow_Low blow is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV blocks with Greatsword_Rising Cut (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Stun Bow_Rapid fire is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Stun Bow_Straight shot (initiative 8)"
+  },
+  {
+   "turn": 2,
+   "text": "Combo strike: no Stun Bow attack in the top 4 cards; put on bottom of deck"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Stun Bow_Straight shot Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 2 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam hits Red Percival MkIV with Stun Bow_Straight shot for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV gets stunned"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (11,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman resolves Plasma Rifle_Vent (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman moves to (3,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Plasma Rifle_Vent has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir resolves Wunderkid_Showboating (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir moves to (7,9)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir showboats: everything that can reach it must swing at it, and it takes 1 less damage from attacks"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata resolves Wunderkid_Net Speed (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata gets stimmed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata gets boosted"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata moves to (6,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Net Speed is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir resolves Halberd_Sweep (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir moves to (3,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah blocks with Chain_Catch (kept)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir gets dazed"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Sweep is blocked by Red Elemiah"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah resolves Chain_Catch (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Elemiah moves to (2,10)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata resolves Great Axe_Whirl (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 2 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata hits Red Percival MkIV with Great Axe_Whirl for 2"
+  },
+  {
+   "turn": 2,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata hits the refugee for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata moves to (3,10)"
+  },
+  {
+   "turn": 2,
+   "text": "Car Park is scored by Blue"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata resolves Greatsword_Cleave (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata moves to (6,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 2 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata hits Red Percival MkIV with Greatsword_Cleave for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman resolves Plasma Rifle_Plasma Stream (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Plasma Rifle_Plasma Stream has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman moves to (1,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher resolves Chainsaw_Disembowel (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher moves to (6,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Chainsaw_Disembowel has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir resolves Chainsaw_Rip (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir moves to (1,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman takes 4 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir hits Red J7R-Salaryman with Chainsaw_Rip for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri resolves Stun Baton_Overcharge (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri moves to (2,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman blocks with Plasma Rifle_Plasma Stream (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri hits Red J7R-Salaryman with Stun Baton_Overcharge for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri's Stun Baton must reload"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher resolves Cannon_Fullbore (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Net Strength gives Cannon_Fullbore Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata takes 3 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher hits Blue Kuwagata with Cannon_Fullbore for 3"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kuwagata gets dazed"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher moves to (8,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher's Cannon must reload"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Combo strike expires"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Practiced Technique expires"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Hyper expires"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Hyper expires"
+  },
+  {
+   "turn": 2,
+   "text": "Bruiser_Net Strength expires"
+  },
+  {
+   "turn": 2,
+   "text": "Red banks 1 charge at the Solar Farm (1 in all)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir draws 5"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata draws 5"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV draws 8"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Red J7R-Salaryman: Engineer_Battlefield Repairs joins Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Spear_Jab (initiative 9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (9,3)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher blocks with Bruiser_Lockdown (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Spear_Jab is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Spear_Thrust (initiative 8)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher blocks with Basic_Throw (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Spear_Thrust is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (11,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri resolves Spear_Jab (initiative 8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri moves to (5,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Shield_Full Guard (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Spear_Jab is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri resolves Spear_Thrust (initiative 7)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Greatsword_Parry (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri takes 1 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Greatsword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 3,
+   "text": "Spear_Thrust is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri moves to (4,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata resolves Greatsword_Grand Sweep (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Shield_Full Guard (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Greatsword_Grand Sweep is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata moves to (4,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata resolves Greatsword_Cleave (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata moves to (6,7)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Engineer_Battlefield Repairs (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Greatsword_Cleave is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir resolves Chainsaw_Grind (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir moves to (5,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV takes 1 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV is destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir hits Red Percival MkIV with Chainsaw_Grind for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kuwagata's Swarm moves to (8,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir resolves Chainsaw_Tear (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir moves to (8,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher takes 3 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher drops the Shiny Thing"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir picks up the Shiny Thing"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher takes 3 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir hits Red RipperSmasher with Chainsaw_Tear for 6"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah resolves Mace_Crush (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah moves to (3,10)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri blocks with Spear_Thrust (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Mace_Crush is blocked by Blue Kamikiri"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah resolves Mace_Batter (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri takes 2 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri takes 2 Low damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah hits Blue Kamikiri with Mace_Batter for 4"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri is knocked back to (5,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Elemiah moves to (5,9)"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher draws 6"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red J7R-Salaryman: Basic_Sprint joins Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Percival MkIV: Engineer_Barricade joins Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata resolves Sword_Feint (initiative 9)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata moves to (4,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah blocks with Booster_Shoulder barge (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Sword_Feint is blocked by Red Elemiah"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri resolves Halberd_Sweep (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah blocks with Kinetic Hammer_Batter (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Halberd_Sweep is blocked by Red Elemiah"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri moves to (7,9)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Stun Bow_Straight shot (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam moves to (11,3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher blocks with Cannon_Pummel (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Stun Bow_Straight shot is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Specialist_Combo strike (initiative 5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam moves to (13,5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam lines up combos on its weapon actions next turn"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri resolves Bruiser_Suplex (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah is moved to (10,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah gets stunned"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah gets dazed"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah has no unresolved actions to exhaust"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri moves to (4,11)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata resolves Wunderkid_Hyper (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata moves to (4,9)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata may commit an extra action next turn"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata's Swarm moves to (7,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kuwagata's Swarm attacks Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher blocks with Cannon_Cannon (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Swarm_Swarm is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir resolves Chainsaw_Disembowel (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher takes 4 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher would be destroyed -- Deathstrike holds it"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir hits Red RipperSmasher with Chainsaw_Disembowel for 4"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir moves to (9,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir resolves Chainsaw_Rip (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Elemiah loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir hits Red Elemiah with Chainsaw_Rip for 4"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir moves to (7,7)"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Specialist_Combo strike persists"
+  },
+  {
+   "turn": 4,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher's Deathstrike runs out"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher is destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah draws 5"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata commits 3 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red J7R-Salaryman: Missile Rack_Missile Rack 2 joins Red Elemiah"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Percival MkIV: Greatsword_Grand Sweep joins Red Elemiah"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red RipperSmasher: Basic_Throw joins Red Elemiah"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri resolves Spear_Jab (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri moves to (2,13)"
+  },
+  {
+   "turn": 5,
+   "text": "Spear_Jab has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri moves to (0,13)"
+  },
+  {
+   "turn": 5,
+   "text": "Halberd_Thrust has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir resolves Wunderkid_Showboating (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir moves to (2,9)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir showboats: everything that can reach it must swing at it, and it takes 1 less damage from attacks"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir resolves Halberd_Sweep (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir moves to (1,10)"
+  },
+  {
+   "turn": 5,
+   "text": "Halberd_Sweep has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata resolves Sword_Lunge (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata moves to (9,7)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah blocks with Basic_Throw (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Sword_Lunge is blocked by Red Elemiah"
+  },
+  {
+   "turn": 5,
+   "text": "Sword_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam resolves Stun Bow_Low blow (initiative 6)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam moves to (12,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Combo strike readies Stun Bow_Straight shot's attack to follow; rest put on bottom of deck"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah blocks with Greatsword_Grand Sweep (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Stun Bow_Low blow is blocked by Red Elemiah"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah blocks with Missile Rack_Missile Rack 2 (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Stun Bow_Straight shot is blocked by Red Elemiah"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam resolves Stun Bow_Rapid fire (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Combo strike: no Stun Bow attack in the top 4 cards; put on bottom of deck"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah blocks with Chain_Throttle (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam hits Red Elemiah with Stun Bow_Rapid fire for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah gets stunned"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam moves to (14,7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata's Swarm moves to (9,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata's Swarm attacks Red Elemiah"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah takes 1 Mid damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata's Swarm hits Red Elemiah with Swarm_Swarm for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata resolves Great Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah blocks with Mace_Crush (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah takes 2 Mid damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata hits Red Elemiah with Great Axe_Split for 2"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata moves to (9,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata resolves Great Axe_Eviscerate (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah takes 2 Mid damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Elemiah is destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata hits Red Elemiah with Great Axe_Eviscerate for 4"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kuwagata moves to (10,6)"
+  },
+  {
+   "turn": 5,
+   "text": "one side has no frames left"
+  },
+  {
+   "turn": 5,
+   "text": "Fugitive is scored by Blue"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam",
+    "name": "Adam",
+    "x": 8,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (4 left)",
+   "options": 52
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Elemiah",
+    "x": 6,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (4 left)",
+   "options": 56
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Fenrir",
+    "name": "Fenrir",
+    "x": 9,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 36
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red RipperSmasher",
+    "x": 3,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 39
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Kamikiri",
+    "name": "Kamikiri",
+    "x": 5,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 22
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red J7R-Salaryman",
+    "x": 0,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 24
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Kuwagata",
+    "name": "Kuwagata",
+    "x": 6,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 10
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Percival MkIV",
+    "x": 9,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 11
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t157",
+    "x": 0,
+    "y": 15
+   },
+   "prompt": "Fugitive: hide it anywhere in the enemy back row",
+   "options": 9
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t158",
+    "x": 0,
+    "y": 8
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half (3 left)",
+   "options": 105
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t159",
+    "x": 4,
+    "y": 8
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half (2 left)",
+   "options": 104
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t160",
+    "x": 8,
+    "y": 8
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half",
+   "options": 103
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c11",
+     "c14"
+    ]
+   },
+   "cards": [
+    "Specialist_Combo strike",
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c17",
+     "c19"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Hyper",
+    "Wunderkid_Portal"
+   ],
+   "prompt": "Commit 2 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c42",
+     "c36"
+    ]
+   },
+   "cards": [
+    "Booster_Accelerate",
+    "Swarm_Swarm"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": false
+   },
+   "prompt": "Blue Kuwagata: discard your hand and draw a new one?",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c62",
+     "c47"
+    ]
+   },
+   "cards": [
+    "Swarm_Swarm",
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c69",
+     "c70"
+    ]
+   },
+   "cards": [
+    "Cannon_Airburst",
+    "Cannon_Cannon"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c101",
+     "c106"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire",
+    "Engineer_Precision Tuning"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c122",
+     "c124"
+    ]
+   },
+   "cards": [
+    "Bruiser_Relentless Assault",
+    "Bruiser_Net Strength"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c144",
+     "c151"
+    ]
+   },
+   "cards": [
+    "Booster_Shoulder barge",
+    "Chain_Whip"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Accelerate",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 10,
+    "cost": 6
+   },
+   "prompt": "Accelerate: move Blue Kamikiri (up to 6)",
+   "frame": "Blue Kamikiri",
+   "options": 51
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Relentless Assault",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 2
+   },
+   "prompt": "Relentless Assault: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 6
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Practiced Technique: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 20
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c144",
+    "key": "Booster_Shoulder barge",
+    "frame": "Red Elemiah"
+   },
+   "cards": [
+    "Booster_Shoulder barge"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Shoulder barge",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6
+   },
+   "prompt": "Shoulder barge: move Red Elemiah (up to 6)",
+   "frame": "Red Elemiah",
+   "options": 75
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Whip",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 7
+   },
+   "prompt": "Whip: move Red Elemiah (up to 3)",
+   "frame": "Red Elemiah",
+   "options": 19
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 12,
+    "cost": 0
+   },
+   "prompt": "Combo strike: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 21
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Precision Tuning",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 3
+   },
+   "prompt": "Precision Tuning: move Red Percival MkIV (up to 3)",
+   "frame": "Red Percival MkIV",
+   "options": 23
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Aimed Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 7
+   },
+   "prompt": "Aimed Fire: move Red Percival MkIV (up to 4)",
+   "frame": "Red Percival MkIV",
+   "options": 55
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c36"
+   },
+   "cards": [
+    "Swarm_Swarm"
+   ],
+   "prompt": "3 of your actions are tied at initiative 3",
+   "options": 3
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Swarm",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 9,
+    "cost": 4
+   },
+   "prompt": "Swarm: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 37
+  },
+  {
+   "n": 41,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 0,
+    "y": 9,
+    "reach": 0
+   },
+   "prompt": "Deploy Swarm beside it",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 42,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 0,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 18
+  },
+  {
+   "n": 43,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c62"
+   },
+   "cards": [
+    "Swarm_Swarm"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 44,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Swarm",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 45,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 13,
+    "cost": 2
+   },
+   "prompt": "Swarm: move Blue Kuwagata (up to 2)",
+   "frame": "Blue Kuwagata",
+   "options": 12
+  },
+  {
+   "n": 46,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 12,
+    "reach": 0
+   },
+   "prompt": "Deploy Swarm beside it",
+   "frame": "Blue Kuwagata",
+   "options": 6
+  },
+  {
+   "n": 47,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Move Blue Kuwagata's Swarm (up to 3)",
+   "frame": "Blue Kuwagata",
+   "options": 30
+  },
+  {
+   "n": 48,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Portal",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 49,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 14,
+    "cost": 1
+   },
+   "prompt": "Portal: move Blue Fenrir (up to 5)",
+   "frame": "Blue Fenrir",
+   "options": 27
+  },
+  {
+   "n": 50,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 8
+   },
+   "prompt": "Portal: choose both ends (within 6)",
+   "frame": "Blue Fenrir",
+   "options": 75
+  },
+  {
+   "n": 51,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 10
+   },
+   "prompt": "Portal: choose the tile to link (13,8) to",
+   "frame": "Blue Fenrir",
+   "options": 74
+  },
+  {
+   "n": 52,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c47"
+   },
+   "cards": [
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 53,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c69",
+    "key": "Cannon_Airburst",
+    "frame": "Red J7R-Salaryman"
+   },
+   "cards": [
+    "Cannon_Airburst"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 54,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Airburst",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 55,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 1
+   },
+   "prompt": "Airburst: move Red J7R-Salaryman (up to 2)",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 56,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 57,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 14,
+    "cost": 0
+   },
+   "prompt": "Hyper: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 9
+  },
+  {
+   "n": 58,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 2
+   },
+   "prompt": "Cannon: move Red J7R-Salaryman (up to 1)",
+   "frame": "Red J7R-Salaryman",
+   "options": 8
+  },
+  {
+   "n": 59,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 5,
+    "y": 8,
+    "cost": 1,
+    "token": "t159"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 8
+  },
+  {
+   "n": 60,
+   "turn": 1,
+   "phase": "cleanup",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_frame",
+   "payload": {
+    "frame": "Blue Adam",
+    "name": "Adam"
+   },
+   "prompt": "The Lake Ritual: which frame carries the relic?",
+   "options": 2
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c10",
+     "c9"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Low blow",
+    "Stun Bow_Straight shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 9
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c20",
+     "c24",
+     "c26"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Showboating",
+    "Halberd_Sweep",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2-3 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c30",
+     "c33"
+    ]
+   },
+   "cards": [
+    "Bruiser_Intimidate",
+    "Stun Baton_Overcharge"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": true
+   },
+   "prompt": "Blue Kuwagata: discard your hand and draw a new one?",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c48",
+     "c66",
+     "c55"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Net Speed",
+    "Great Axe_Whirl",
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Commit 2-3 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c74",
+     "c75"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Plasma Stream",
+    "Plasma Rifle_Vent"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c110",
+     "c111"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Basic_Block"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 9
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c118",
+     "c114"
+    ]
+   },
+   "cards": [
+    "Cannon_Fullbore",
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c154",
+     "c145"
+    ]
+   },
+   "cards": [
+    "Chain_Catch",
+    "Booster_Explosive Exit"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c30"
+   },
+   "cards": [
+    "Bruiser_Intimidate"
+   ],
+   "prompt": "3 of your actions are tied at initiative 8",
+   "options": 3
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Intimidate",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Intimidate: move Blue Kamikiri (up to 6)",
+   "frame": "Blue Kamikiri",
+   "options": 89
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c145",
+    "key": "Booster_Explosive Exit",
+    "exhaust": true
+   },
+   "cards": [
+    "Booster_Explosive Exit"
+   ],
+   "prompt": "Red Elemiah is exhausted: choose an unresolved action to turn sideways",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c111",
+    "key": "Basic_Block",
+    "exhaust": true
+   },
+   "cards": [
+    "Basic_Block"
+   ],
+   "prompt": "Red Percival MkIV is exhausted: choose an unresolved action to turn sideways",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c10"
+   },
+   "cards": [
+    "Stun Bow_Low blow"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Low blow",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 9,
+    "cost": 4
+   },
+   "prompt": "Low blow: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 34
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c7",
+    "key": "Stun Bow_Rapid fire"
+   },
+   "cards": [
+    "Stun Bow_Rapid fire"
+   ],
+   "prompt": "Combo strike: choose a Stun Bow attack to follow Low blow?",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Percival MkIV"
+   },
+   "prompt": "Choose a target for Stun Bow_Low blow",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c111"
+   },
+   "cards": [
+    "Basic_Block"
+   ],
+   "prompt": "Red Percival MkIV must block Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 81,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Percival MkIV"
+   },
+   "prompt": "Choose a target for Stun Bow_Rapid fire",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 82,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c110"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Red Percival MkIV must block High/Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 83,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Straight shot",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 84,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Percival MkIV"
+   },
+   "prompt": "Choose a target for Stun Bow_Straight shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 85,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Straight shot: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 57
+  },
+  {
+   "n": 86,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Vent",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 87,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 6
+   },
+   "prompt": "Vent: move Red J7R-Salaryman (up to 5)",
+   "frame": "Red J7R-Salaryman",
+   "options": 39
+  },
+  {
+   "n": 88,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c20"
+   },
+   "cards": [
+    "Wunderkid_Showboating"
+   ],
+   "prompt": "3 of your actions are tied at initiative 7",
+   "options": 3
+  },
+  {
+   "n": 89,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Showboating",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 90,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9,
+    "cost": 6
+   },
+   "prompt": "Showboating: move Blue Fenrir (up to 6)",
+   "frame": "Blue Fenrir",
+   "options": 47
+  },
+  {
+   "n": 91,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c48"
+   },
+   "cards": [
+    "Wunderkid_Net Speed"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 92,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Net Speed",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 93,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 8,
+    "cost": 6
+   },
+   "prompt": "Net Speed: move Blue Kuwagata (up to 6)",
+   "frame": "Blue Kuwagata",
+   "options": 74
+  },
+  {
+   "n": 94,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Sweep",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 95,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 7,
+    "cost": 6
+   },
+   "prompt": "Sweep: move Blue Fenrir (up to 6)",
+   "frame": "Blue Fenrir",
+   "options": 113
+  },
+  {
+   "n": 96,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Elemiah"
+   },
+   "prompt": "Choose a target for Halberd_Sweep",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 97,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c154"
+   },
+   "cards": [
+    "Chain_Catch"
+   ],
+   "prompt": "Red Elemiah must block Mid (blocking is compulsory)",
+   "frame": "Red Elemiah",
+   "options": 1
+  },
+  {
+   "n": 98,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 10
+   },
+   "prompt": "Catch: move Red Elemiah (up to 4)",
+   "frame": "Red Elemiah",
+   "options": 37
+  },
+  {
+   "n": 99,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c66"
+   },
+   "cards": [
+    "Great Axe_Whirl"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 100,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Whirl",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 101,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Percival MkIV"
+   },
+   "prompt": "Choose a target for Great Axe_Whirl",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 102,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 10,
+    "cost": 3
+   },
+   "prompt": "Whirl: move Blue Kuwagata (up to 4)",
+   "frame": "Blue Kuwagata",
+   "options": 48
+  },
+  {
+   "n": 103,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Cleave",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 104,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 7,
+    "cost": 4
+   },
+   "prompt": "Cleave: move Blue Kuwagata (up to 4)",
+   "frame": "Blue Kuwagata",
+   "options": 48
+  },
+  {
+   "n": 105,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Plasma Stream",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 7
+   },
+   "prompt": "Plasma Stream: move Red J7R-Salaryman (up to 2)",
+   "frame": "Red J7R-Salaryman",
+   "options": 11
+  },
+  {
+   "n": 107,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Disembowel",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 108,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 4
+   },
+   "prompt": "Disembowel: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 16
+  },
+  {
+   "n": 109,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c26"
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 110,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Rip",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 111,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Rip: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 20
+  },
+  {
+   "n": 112,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Overcharge",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 113,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Overcharge: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 66
+  },
+  {
+   "n": 114,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c74"
+   },
+   "cards": [
+    "Plasma Rifle_Plasma Stream"
+   ],
+   "prompt": "Red J7R-Salaryman must block High/Mid (blocking is compulsory)",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 115,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Fullbore",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 116,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Kuwagata"
+   },
+   "prompt": "Choose a target for Cannon_Fullbore",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 117,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 4
+   },
+   "prompt": "Fullbore: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 17
+  },
+  {
+   "n": 118,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c2",
+     "c1"
+    ]
+   },
+   "cards": [
+    "Spear_Jab",
+    "Spear_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 119,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c27",
+     "c28"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Grind",
+    "Chainsaw_Tear"
+   ],
+   "prompt": "Commit 2 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 5
+  },
+  {
+   "n": 120,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c44",
+     "c43"
+    ]
+   },
+   "cards": [
+    "Spear_Jab",
+    "Spear_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 121,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c57",
+     "c55"
+    ]
+   },
+   "cards": [
+    "Greatsword_Grand Sweep",
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 5
+  },
+  {
+   "n": 122,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c94",
+     "c98"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Greatsword_Parry"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 8
+  },
+  {
+   "n": 123,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c132",
+     "c125"
+    ]
+   },
+   "cards": [
+    "Basic_Throw",
+    "Bruiser_Lockdown"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 124,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c140",
+     "c142"
+    ]
+   },
+   "cards": [
+    "Mace_Crush",
+    "Mace_Batter"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 125,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red J7R-Salaryman",
+    "host": "Red Percival MkIV"
+   },
+   "prompt": "Echo of Red J7R-Salaryman: set its top card beside an ally?",
+   "frame": "Red J7R-Salaryman",
+   "options": 4
+  },
+  {
+   "n": 126,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 127,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 3,
+    "cost": 2
+   },
+   "prompt": "Jab: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 72
+  },
+  {
+   "n": 128,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c125"
+   },
+   "cards": [
+    "Bruiser_Lockdown"
+   ],
+   "prompt": "Red RipperSmasher must block High/Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 129,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c1"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 130,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 131,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c132"
+   },
+   "cards": [
+    "Basic_Throw"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 1
+  },
+  {
+   "n": 132,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Thrust: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 63
+  },
+  {
+   "n": 133,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 134,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Jab: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 40
+  },
+  {
+   "n": 135,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c94"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red Percival MkIV must block High/Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 3
+  },
+  {
+   "n": 136,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 137,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c98"
+   },
+   "cards": [
+    "Greatsword_Parry"
+   ],
+   "prompt": "Red Percival MkIV must block Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 138,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Thrust: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 46
+  },
+  {
+   "n": 139,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c57"
+   },
+   "cards": [
+    "Greatsword_Grand Sweep"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 140,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Grand Sweep",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 141,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c94"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red Percival MkIV must block Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 142,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Grand Sweep: move Blue Kuwagata (up to 4)",
+   "frame": "Blue Kuwagata",
+   "options": 45
+  },
+  {
+   "n": 143,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Cleave",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 144,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Cleave: move Blue Kuwagata (up to 4)",
+   "frame": "Blue Kuwagata",
+   "options": 68
+  },
+  {
+   "n": 145,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c79"
+   },
+   "cards": [
+    "Engineer_Battlefield Repairs"
+   ],
+   "prompt": "Red Percival MkIV must block High/Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 146,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Grind",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 147,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 8,
+    "cost": 6
+   },
+   "prompt": "Grind: move Blue Fenrir (up to 6)",
+   "frame": "Blue Fenrir",
+   "options": 66
+  },
+  {
+   "n": 148,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Move Blue Kuwagata's Swarm (up to 3)",
+   "frame": "Blue Kuwagata",
+   "options": 29
+  },
+  {
+   "n": 149,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Tear",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 150,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 5,
+    "cost": 3
+   },
+   "prompt": "Tear: move Blue Fenrir (up to 3)",
+   "frame": "Blue Fenrir",
+   "options": 25
+  },
+  {
+   "n": 151,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c140",
+    "key": "Mace_Crush",
+    "frame": "Red Elemiah"
+   },
+   "cards": [
+    "Mace_Crush"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 152,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Mace_Crush",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 153,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 10
+   },
+   "prompt": "Crush: move Red Elemiah (up to 2)",
+   "frame": "Red Elemiah",
+   "options": 12
+  },
+  {
+   "n": 154,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c43"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "Blue Kamikiri must block Mid (blocking is compulsory)",
+   "frame": "Blue Kamikiri",
+   "options": 1
+  },
+  {
+   "n": 155,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mace_Batter",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 156,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 9
+   },
+   "prompt": "Batter: move Red Elemiah (up to 2)",
+   "frame": "Red Elemiah",
+   "options": 9
+  },
+  {
+   "n": 157,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c9",
+     "c11"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Straight shot",
+    "Specialist_Combo strike"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 158,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c25",
+     "c26"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Disembowel",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7
+  },
+  {
+   "n": 159,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c29",
+     "c40"
+    ]
+   },
+   "cards": [
+    "Bruiser_Suplex",
+    "Halberd_Sweep"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 160,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c52",
+     "c47"
+    ]
+   },
+   "cards": [
+    "Sword_Feint",
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "Commit 2 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 161,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c121",
+     "c120"
+    ]
+   },
+   "cards": [
+    "Cannon_Pummel",
+    "Cannon_Cannon"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 6
+  },
+  {
+   "n": 162,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c144",
+     "c139"
+    ]
+   },
+   "cards": [
+    "Booster_Shoulder barge",
+    "Kinetic Hammer_Batter"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 7
+  },
+  {
+   "n": 163,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red J7R-Salaryman",
+    "host": "Red RipperSmasher"
+   },
+   "prompt": "Echo of Red J7R-Salaryman: set its top card beside an ally?",
+   "frame": "Red J7R-Salaryman",
+   "options": 3
+  },
+  {
+   "n": 164,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Percival MkIV",
+    "host": "Red RipperSmasher"
+   },
+   "prompt": "Echo of Red Percival MkIV: set its top card beside an ally?",
+   "frame": "Red Percival MkIV",
+   "options": 3
+  },
+  {
+   "n": 165,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Feint",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 166,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 10,
+    "cost": 4
+   },
+   "prompt": "Feint: move Blue Kuwagata (up to 7)",
+   "frame": "Blue Kuwagata",
+   "options": 141
+  },
+  {
+   "n": 167,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c144"
+   },
+   "cards": [
+    "Booster_Shoulder barge"
+   ],
+   "prompt": "Red Elemiah must block High/Mid (blocking is compulsory)",
+   "frame": "Red Elemiah",
+   "options": 1
+  },
+  {
+   "n": 168,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Sweep",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 169,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c139"
+   },
+   "cards": [
+    "Kinetic Hammer_Batter"
+   ],
+   "prompt": "Red Elemiah must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Elemiah",
+   "options": 1
+  },
+  {
+   "n": 170,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Sweep: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 38
+  },
+  {
+   "n": 171,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Straight shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 172,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 3,
+    "cost": 2
+   },
+   "prompt": "Straight shot: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 46
+  },
+  {
+   "n": 173,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red RipperSmasher"
+   },
+   "prompt": "Choose a target for Stun Bow_Straight shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 174,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c121"
+   },
+   "cards": [
+    "Cannon_Pummel"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 175,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Combo strike",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 176,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Combo strike: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 34
+  },
+  {
+   "n": 177,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c29"
+   },
+   "cards": [
+    "Bruiser_Suplex"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 178,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Suplex",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 179,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "frame": "Red Elemiah",
+    "name": "Elemiah"
+   },
+   "prompt": "Suplex: which frame within 3?",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 180,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 6
+   },
+   "prompt": "Suplex: put Red Elemiah within 3",
+   "frame": "Blue Kamikiri",
+   "options": 24
+  },
+  {
+   "n": 181,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 11,
+    "cost": 3
+   },
+   "prompt": "Suplex: move Blue Kamikiri (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 32
+  },
+  {
+   "n": 182,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 183,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Hyper: move Blue Kuwagata (up to 2)",
+   "frame": "Blue Kuwagata",
+   "options": 16
+  },
+  {
+   "n": 184,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Move Blue Kuwagata's Swarm (up to 3)",
+   "frame": "Blue Kuwagata",
+   "options": 32
+  },
+  {
+   "n": 185,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c120",
+    "key": "Cannon_Cannon",
+    "zones": [
+     "Mid"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 1
+  },
+  {
+   "n": 186,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c25"
+   },
+   "cards": [
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 187,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Disembowel",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 188,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Disembowel: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 19
+  },
+  {
+   "n": 189,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Rip",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 190,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Rip: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 12
+  },
+  {
+   "n": 191,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c10",
+     "c7"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Low blow",
+    "Stun Bow_Rapid fire"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 192,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c20",
+     "c24"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Showboating",
+    "Halberd_Sweep"
+   ],
+   "prompt": "Commit 2 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7
+  },
+  {
+   "n": 193,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c39",
+     "c44"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Spear_Jab"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 194,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c51",
+     "c65",
+     "c63"
+    ]
+   },
+   "cards": [
+    "Sword_Lunge",
+    "Great Axe_Split",
+    "Great Axe_Eviscerate"
+   ],
+   "prompt": "Commit 2-3 actions for Blue Kuwagata",
+   "frame": "Blue Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 195,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c140",
+     "c153"
+    ]
+   },
+   "cards": [
+    "Mace_Crush",
+    "Chain_Throttle"
+   ],
+   "prompt": "Commit 2 actions for Red Elemiah",
+   "frame": "Red Elemiah",
+   "options": 5
+  },
+  {
+   "n": 196,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red J7R-Salaryman",
+    "host": "Red Elemiah"
+   },
+   "prompt": "Echo of Red J7R-Salaryman: set its top card beside an ally?",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 197,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Percival MkIV",
+    "host": "Red Elemiah"
+   },
+   "prompt": "Echo of Red Percival MkIV: set its top card beside an ally?",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 198,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red RipperSmasher",
+    "host": "Red Elemiah"
+   },
+   "prompt": "Echo of Red RipperSmasher: set its top card beside an ally?",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 199,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 200,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 13,
+    "cost": 4
+   },
+   "prompt": "Jab: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 51
+  },
+  {
+   "n": 201,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c39"
+   },
+   "cards": [
+    "Halberd_Thrust"
+   ],
+   "prompt": "4 of your actions are tied at initiative 7",
+   "options": 4
+  },
+  {
+   "n": 202,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 203,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 13,
+    "cost": 2
+   },
+   "prompt": "Thrust: move Blue Kamikiri (up to 5)",
+   "frame": "Blue Kamikiri",
+   "options": 61
+  },
+  {
+   "n": 204,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c20"
+   },
+   "cards": [
+    "Wunderkid_Showboating"
+   ],
+   "prompt": "3 of your actions are tied at initiative 7",
+   "options": 3
+  },
+  {
+   "n": 205,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Showboating",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 206,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 9,
+    "cost": 6
+   },
+   "prompt": "Showboating: move Blue Fenrir (up to 6)",
+   "frame": "Blue Fenrir",
+   "options": 117
+  },
+  {
+   "n": 207,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c24"
+   },
+   "cards": [
+    "Halberd_Sweep"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 208,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Sweep",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 209,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 10,
+    "cost": 1
+   },
+   "prompt": "Sweep: move Blue Fenrir (up to 6)",
+   "frame": "Blue Fenrir",
+   "options": 112
+  },
+  {
+   "n": 210,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Lunge",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 211,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 7,
+    "cost": 5
+   },
+   "prompt": "Lunge: move Blue Kuwagata (up to 5)",
+   "frame": "Blue Kuwagata",
+   "options": 116
+  },
+  {
+   "n": 212,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c132"
+   },
+   "cards": [
+    "Basic_Throw"
+   ],
+   "prompt": "Red Elemiah must block Mid (blocking is compulsory)",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 213,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Low blow",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 214,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Low blow: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 31
+  },
+  {
+   "n": 215,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c9",
+    "key": "Stun Bow_Straight shot"
+   },
+   "cards": [
+    "Stun Bow_Straight shot"
+   ],
+   "prompt": "Combo strike: choose a Stun Bow attack to follow Low blow?",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 216,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c99"
+   },
+   "cards": [
+    "Greatsword_Grand Sweep"
+   ],
+   "prompt": "Red Elemiah must block Low (blocking is compulsory)",
+   "frame": "Red Elemiah",
+   "options": 2
+  },
+  {
+   "n": 217,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c77"
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 2"
+   ],
+   "prompt": "Red Elemiah must block Mid (blocking is compulsory)",
+   "frame": "Red Elemiah",
+   "options": 1
+  },
+  {
+   "n": 218,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Rapid fire",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 219,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c153"
+   },
+   "cards": [
+    "Chain_Throttle"
+   ],
+   "prompt": "Red Elemiah must block High/Mid (blocking is compulsory)",
+   "frame": "Red Elemiah",
+   "options": 1
+  },
+  {
+   "n": 220,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Rapid fire: move Blue Adam (up to 2)",
+   "frame": "Blue Adam",
+   "options": 20
+  },
+  {
+   "n": 221,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 9,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Move Blue Kuwagata's Swarm (up to 3)",
+   "frame": "Blue Kuwagata",
+   "options": 34
+  },
+  {
+   "n": 222,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c65"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 223,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 224,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c140"
+   },
+   "cards": [
+    "Mace_Crush"
+   ],
+   "prompt": "Red Elemiah must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Elemiah",
+   "options": 1
+  },
+  {
+   "n": 225,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Split: move Blue Kuwagata (up to 2)",
+   "frame": "Blue Kuwagata",
+   "options": 12
+  },
+  {
+   "n": 226,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Eviscerate",
+   "frame": "Blue Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 227,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Eviscerate: move Blue Kuwagata (up to 1)",
+   "frame": "Blue Kuwagata",
+   "options": 6
+  }
+ ]
+}

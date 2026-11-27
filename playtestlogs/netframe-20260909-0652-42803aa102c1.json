@@ -1,0 +1,5107 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "42803aa102c1",
+ "exported": 1788936918.781088,
+ "created": 1788929063.3269799,
+ "updated": 1788936766.4086797,
+ "over": true,
+ "build": {
+  "build": "0cea2bab",
+  "cardData": "7eb24a84",
+  "commit": "db18119",
+  "files": 43,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Axe_Chop": "b2e708a3",
+   "Axe_Hook": "3e9e8c9b",
+   "Axe_Split": "d4403c05",
+   "Axe_Throw": "cfdc3446",
+   "Basic_Dodge": "7cfe4976",
+   "Basic_Kick": "d8349530",
+   "Basic_Sprint": "71153c8a",
+   "Basic_Throw": "e9d11157",
+   "Booster_Accelerate": "b9a94c28",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Jump": "d13ef691",
+   "Booster_Quick Step": "35ad578f",
+   "Bruiser_Intimidate": "93523e13",
+   "Bruiser_Lockdown": "b34b1973",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Relentless Assault": "de47855e",
+   "Cannon_Airburst": "a4cdbfd4",
+   "Cannon_Cannon": "5bd3874e",
+   "Cannon_Fullbore": "8076a047",
+   "Cannon_Pummel": "1c4210fc",
+   "Chain_Catch": "09dc405b",
+   "Chain_Tangle": "09978b04",
+   "Chain_Throttle": "b6862029",
+   "Chain_Whip": "5af1cf1c",
+   "Chainsaw_Disembowel": "080dd8f9",
+   "Chainsaw_Grind": "93916c59",
+   "Chainsaw_Rip": "42e14005",
+   "Chainsaw_Tear": "e6517be5",
+   "Engineer_Battlefield Repairs": "baa546af",
+   "Engineer_Gravity Well": "a09b07d5",
+   "Engineer_Precision Tuning": "5c5dfd86",
+   "Engineer_Sensory Overload": "9de7bd1f",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Great Axe_Cleave": "1992f100",
+   "Great Axe_Eviscerate": "609a94cb",
+   "Great Axe_Split": "012a6763",
+   "Great Axe_Whirl": "d3c658b5",
+   "Greatsword_Cleave": "4bf9a3da",
+   "Greatsword_Grand Sweep": "58202575",
+   "Greatsword_Parry": "01ca1c86",
+   "Greatsword_Rising Cut": "793dcdec",
+   "Gun Tower_Gun Tower 1": "d5d067df",
+   "Gun Tower_Gun Tower 2": "270a4ec2",
+   "Kinetic Hammer_Batter": "71952d57",
+   "Kinetic Hammer_Heavy Swing": "7d086327",
+   "Kinetic Hammer_Slam": "5efd6057",
+   "Kinetic Hammer_Strike": "ce5e6c03",
+   "Knife_Cut": "3ac64c3c",
+   "Knife_Lunge": "125f0495",
+   "Knife_Slit": "7cb2f2ba",
+   "Knife_Stab": "aa6c848d",
+   "Missile Rack_Missile Rack 1": "1ad6e557",
+   "Missile Rack_Missile Rack 2": "a735951e",
+   "Missile Rack_Missile Rack 3": "d04a8d8f",
+   "Mystic_Encode the future": "3722ba7b",
+   "Mystic_Ephemeral Images": "de77f26a",
+   "Mystic_Teleport": "a8dbbff1",
+   "Mystic_Utter darkness": "b8188d61",
+   "Plasma Rifle_Charged Shot": "50360d05",
+   "Plasma Rifle_Plasma Stream": "b3201142",
+   "Plasma Rifle_Single Shot": "4f35eb95",
+   "Plasma Rifle_Vent": "80da36d4",
+   "Sniper Rifle_Calibrated Hit": "53e6248d",
+   "Sniper Rifle_Headshot": "afc858bd",
+   "Sniper Rifle_Heartpiercer": "e4af814e",
+   "Sniper Rifle_Patience's Reward": "a9fd0fc2",
+   "Spear_Impale": "0d828819",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Cage Fight": "17ec5681",
+   "Specialist_Combo strike": "42f5826f",
+   "Specialist_Master duelist": "c2a46b65",
+   "Specialist_Practiced Technique": "efad6a74",
+   "Stun Bow_Arc shot": "65515c07",
+   "Stun Bow_Low blow": "a5b04538",
+   "Stun Bow_Rapid fire": "787d745b",
+   "Stun Bow_Straight shot": "e95538f0",
+   "Swarm_Crawl": "43d281b2",
+   "Swarm_Swarm": "d89c882e",
+   "Sword_Feint": "cc66b296",
+   "Sword_Lunge": "bbe9daaa",
+   "Sword_Parry": "3e8685e9",
+   "Sword_Slice": "0b365124",
+   "Tactician_Displace": "b7915d35",
+   "Tactician_Fog of war": "845d1a2f",
+   "Tactician_Outfox": "fc80f2c4",
+   "Tactician_Tactical broadcast": "1d535e97",
+   "Wunderkid_Ace Reflexes": "7546fc70",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Net Speed": "a25c0456",
+   "Wunderkid_Parallel Action": "c0c22009"
+  },
+  "frames": {
+   "Hector MkI": "f4adb959",
+   "Adam": "02c06466",
+   "Flamekin": "8286e9ef",
+   "J7R-Salaryman": "dfcaf97b",
+   "Kuwagata": "3f1ab82c",
+   "RipperSmasher": "89c3e9fd"
+  }
+ },
+ "turn": 6,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1.2,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.7,
+  "lethality": 1,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 6,
+  "temperature": 0.3,
+  "move_temperature": 0.08,
+  "search_width": 96,
+  "think_ms": 1500,
+  "blunder_rate": 0
+ },
+ "config": {
+  "playerDecks": [
+   "deck_aegis_hector",
+   "deck_collective_adam",
+   "deck_revolution_flamekin"
+  ],
+  "aiDecks": [
+   "deck_guild_salaryman",
+   "deck_ouwa_kuwagata",
+   "deck_revolution_ripper"
+  ],
+  "seed": 1285446595,
+  "framesPerSide": 3,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Hector MkI",
+   "seat": 0,
+   "name": "Hector MkI",
+   "faction": "Aegis",
+   "alive": true,
+   "damage": {
+    "High": 4,
+    "Mid": 0,
+    "Low": 2
+   },
+   "armour": {
+    "High": 5,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Blue Adam",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 4
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Flamekin",
+   "seat": 0,
+   "name": "Flamekin",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 2
+   }
+  },
+  {
+   "id": "Red J7R-Salaryman",
+   "seat": 1,
+   "name": "J7R-Salaryman",
+   "faction": "Guild",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Kuwagata",
+   "seat": 1,
+   "name": "Kuwagata",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 1,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red RipperSmasher",
+   "seat": 1,
+   "name": "RipperSmasher",
+   "faction": "Revolution",
+   "alive": false,
+   "damage": {
+    "High": 4,
+    "Mid": 1,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 4
+   }
+  }
+ ],
+ "scores": {
+  "0": 2,
+  "1": 3
+ },
+ "kills": {
+  "0": 1,
+  "1": 1
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck siege"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck assault"
+  },
+  {
+   "turn": 1,
+   "text": "game 4a3eb0bfee7a begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI deploys at (6,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher deploys at (7,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam deploys at (12,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata deploys at (4,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin deploys at (4,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman deploys at (1,0)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (8,4)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (0,4)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (5,4)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata mulligans its hand"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI resolves Booster_Full speed ahead (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI moves to (8,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Spear_Thrust (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (11,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Spear_Thrust has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman moves to (1,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata resolves Wunderkid_Net Speed (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata moves to (1,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Net Speed is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Bruiser_Relentless Assault (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher presses the attack: its other actions this turn resolve twice, at -2 movement"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher moves to (8,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Bruiser_Relentless Assault is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Stun Bow_Arc shot (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (9,7)"
+  },
+  {
+   "turn": 1,
+   "text": "gang token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam hits the gang for 2"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata resolves Wunderkid_Parallel Action (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata runs its actions in parallel: next turn's may change"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata moves to (3,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI resolves Tactician_Tactical broadcast (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Tactical broadcast reaches 3 allied frame(s)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI moves to (6,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin blocks with Mystic_Encode the future (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin takes 2 Mid damage"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin would be destroyed -- Deathstrike holds it"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin takes 2 Low damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman hits Blue Flamekin with Cannon_Cannon for 4"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman moves to (0,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red J7R-Salaryman's Cannon must reload"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Cannon_Cannon has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher's Cannon must reload"
+  },
+  {
+   "turn": 1,
+   "text": "Cannon_Cannon resolves again (Relentless Assault)"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher's Cannon is spent reloading: Cannon_Cannon has no effect or attack"
+  },
+  {
+   "turn": 1,
+   "text": "Red RipperSmasher resolves Cannon_Cannon (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (0,3)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (4,3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Ephemeral Images (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin splits into 3 images -- only one of them is real"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves to (3,12)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves to (6,11)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves to (5,12)"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Ephemeral Images persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Parallel Action persists"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin repairs 2"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin is repaired back out of Deathstrike"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin draws 8"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Spear_Jab (initiative 10)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (8,3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher blocks with Basic_Throw (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Jab is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (3,9)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (4,9)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (0,9)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman resolves Plasma Rifle_Vent (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman moves to (3,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Parallel Action: Red Kuwagata draws 7 more cards"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata swaps Greatsword_Cleave for Wunderkid_Hyper"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata keeps Wunderkid_Hyper"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata settles on its actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata resolves Sword_Parry (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman resolves Knife_Stab (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red J7R-Salaryman hits the reactor for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata resolves Wunderkid_Hyper (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata may commit an extra action next turn"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata moves to (4,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher resolves Chainsaw_Rip (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam blocks with Spear_Jab (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Chainsaw_Rip is blocked by Blue Adam"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher moves to (7,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Single Shot (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI moves to (7,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher blocks with Chainsaw_Rip (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Plasma Rifle_Single Shot is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Charged Shot (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI hits Red RipperSmasher with Plasma Rifle_Charged Shot for 3"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI's Plasma Rifle must reload"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Specialist_Cage Fight (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (6,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red RipperSmasher is moved to (8,3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam cages Red Kuwagata: a 5x5 box around (5,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Booster_Quick Step (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (4,8)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (1,6)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (2,7)"
+  },
+  {
+   "turn": 2,
+   "text": "the gang moves to (1,2)"
+  },
+  {
+   "turn": 2,
+   "text": "the gang moves to (4,1)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Mystic_Utter darkness (initiative 1)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin calls down darkness: next turn nothing within 4 of it can be attacked"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Cage Fight persists"
+  },
+  {
+   "turn": 2,
+   "text": "Mystic_Utter darkness persists"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin repairs 2"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI draws 9"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam draws 9"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin draws 9"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata commits 3 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (0,10)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (8,11)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (2,11)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata resolves Great Axe_Whirl (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata moves to (6,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam takes 2 Low damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata hits Blue Adam with Great Axe_Whirl for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI resolves Axe_Throw (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI moves to (8,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher blocks with Chainsaw_Grind (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Axe_Throw is blocked by Red RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "Axe_Throw is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman resolves Knife_Lunge (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "reactor token destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman hits the reactor for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman moves to (2,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Knife_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Stun Bow_Rapid fire (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (6,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata blocks with Great Axe_Whirl (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam hits Red Kuwagata with Stun Bow_Rapid fire for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata gets stunned"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Specialist_Master duelist (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (6,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam duels: for the next 3 turns its melee targets are revealed and it picks their blocks"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman resolves Plasma Rifle_Single Shot (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "reactor token destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman hits the reactor for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Red J7R-Salaryman moves to (3,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Booster_Quick Step (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (2,9)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (4,9)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (4,10)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher resolves Chainsaw_Disembowel (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Red RipperSmasher moves to (8,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Chainsaw_Disembowel has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI resolves Sniper Rifle_Heartpiercer (initiative 2)"
+  },
+  {
+   "turn": 3,
+   "text": "reactor token destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI hits the reactor for 2"
+  },
+  {
+   "turn": 3,
+   "text": "the gang moves to (0,1)"
+  },
+  {
+   "turn": 3,
+   "text": "the gang moves to (3,0)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Mystic_Encode the future (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam will choose next turn's actions from its deck"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin will choose next turn's actions from its deck"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI will choose next turn's actions from its deck"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (3,10)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (2,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata resolves Great Axe_Split (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam blocks with Stun Bow_Rapid fire (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam takes 2 Low damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam is destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata hits Blue Adam with Great Axe_Split for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata moves to (6,6)"
+  },
+  {
+   "turn": 3,
+   "text": "the cage comes down"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata resolves Swarm_Crawl (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata deploys its Crawl drone at (7,7)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata moves to (7,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata's Crawl moves to (7,7)"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "Mystic_Encode the future persists"
+  },
+  {
+   "turn": 3,
+   "text": "Mystic_Utter darkness expires"
+  },
+  {
+   "turn": 3,
+   "text": "Swarm_Crawl persists"
+  },
+  {
+   "turn": 3,
+   "text": "Wunderkid_Hyper expires"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Blue Adam: Spear_Impale joins Blue Hector MkI"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Sword_Feint (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "an image of Blue Flamekin moves to (6,9)"
+  },
+  {
+   "turn": 4,
+   "text": "an image of Blue Flamekin moves to (6,8)"
+  },
+  {
+   "turn": 4,
+   "text": "an image of Blue Flamekin moves to (7,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata blocks with Sword_Parry (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin takes 1 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Sword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 4,
+   "text": "Sword_Feint is blocked by Red Kuwagata"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI's Plasma Rifle is spent reloading: Plasma Rifle_Vent has no effect or attack"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Vent (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI moves to (12,5)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata resolves Greatsword_Rising Cut (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "one of Blue Flamekin's images was a fake -- it flickers out"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata moves to (6,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Kinetic Hammer_Strike (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "drone token destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin hits Red Kuwagata's Crawl for 3"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin's images fade at (7,10) -- it dealt damage, so it was never one of the images"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin moves to (6,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman resolves Plasma Rifle_Plasma Stream (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "reactor token destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman hits the reactor for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman moves to (1,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Power Reactors is scored by Red"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata resolves Sword_Parry (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata moves to (4,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher resolves Great Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher moves to (10,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Great Axe_Split has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman resolves Missile Rack_Missile Rack 2 (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "reactor token destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman hits the reactor for 4"
+  },
+  {
+   "turn": 4,
+   "text": "Red J7R-Salaryman moves to (0,7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI resolves Sniper Rifle_Headshot (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher takes 2 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher would be destroyed -- Deathstrike holds it"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI hits Red RipperSmasher with Sniper Rifle_Headshot for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher resolves Cannon_Fullbore (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher moves to (10,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin blocks with Sword_Feint (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Cannon_Fullbore is blocked by Blue Flamekin"
+  },
+  {
+   "turn": 4,
+   "text": "Red RipperSmasher's Cannon must reload"
+  },
+  {
+   "turn": 4,
+   "text": "the gang moves to (1,0)"
+  },
+  {
+   "turn": 4,
+   "text": "the gang moves to (3,0)"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Mystic_Encode the future expires"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin repairs 1"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Blue Adam: Stun Bow_Low blow joins Blue Flamekin"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Booster_Full speed ahead (initiative 9)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin moves to (4,1)"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman moves to (3,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata resolves Sword_Feint (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata moves to (4,3)"
+  },
+  {
+   "turn": 5,
+   "text": "Sword_Feint has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Kinetic Hammer_Slam (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "reactor token destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin hits the reactor for 2"
+  },
+  {
+   "turn": 5,
+   "text": "reactor token destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin hits the reactor for 2"
+  },
+  {
+   "turn": 5,
+   "text": "reactor token destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin hits the reactor for 2"
+  },
+  {
+   "turn": 5,
+   "text": "gang token destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin hits the gang for 2"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin moves to (3,0)"
+  },
+  {
+   "turn": 5,
+   "text": "Power Reactors is scored by Blue"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman resolves Engineer_Precision Tuning (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman gets boosted"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman gets lucid"
+  },
+  {
+   "turn": 5,
+   "text": "Red J7R-Salaryman moves to (4,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata resolves Great Axe_Whirl (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata moves to (2,1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin blocks with Kinetic Hammer_Slam (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Great Axe_Whirl is blocked by Blue Flamekin"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher resolves Great Axe_Whirl (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher moves to (11,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI takes 2 Low damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher hits Blue Hector MkI with Great Axe_Whirl for 2"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Single Shot (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI moves to (13,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI picks up the Shiny Thing"
+  },
+  {
+   "turn": 5,
+   "text": "Plasma Rifle_Single Shot has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher resolves Chainsaw_Rip (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher moves to (13,7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI takes 4 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI drops the Shiny Thing"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher picks up the Shiny Thing"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher hits Blue Hector MkI with Chainsaw_Rip for 4"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Charged Shot (initiative 2)"
+  },
+  {
+   "turn": 5,
+   "text": "Plasma Rifle_Charged Shot has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI's Plasma Rifle must reload"
+  },
+  {
+   "turn": 5,
+   "text": "the gang moves to (0,1)"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher's Deathstrike runs out"
+  },
+  {
+   "turn": 5,
+   "text": "Red RipperSmasher is destroyed"
+  },
+  {
+   "turn": 6,
+   "text": "game over"
+  },
+  {
+   "turn": 6,
+   "text": "Riverside is scored by Red"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Hector MkI",
+    "name": "Hector MkI",
+    "x": 6,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 33
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red RipperSmasher",
+    "x": 7,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 27
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam",
+    "name": "Adam",
+    "x": 12,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 20
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Kuwagata",
+    "x": 4,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 16
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Flamekin",
+    "name": "Flamekin",
+    "x": 4,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 9
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red J7R-Salaryman",
+    "x": 1,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 7
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t133",
+    "x": 8,
+    "y": 4
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row (3 left)",
+   "options": 149
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t134",
+    "x": 0,
+    "y": 4
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row (2 left)",
+   "options": 148
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t135",
+    "x": 5,
+    "y": 4
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row",
+   "options": 147
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c1",
+     "c17"
+    ]
+   },
+   "cards": [
+    "Tactician_Tactical broadcast",
+    "Booster_Full speed ahead"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c22",
+     "c29"
+    ]
+   },
+   "cards": [
+    "Spear_Thrust",
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c39",
+     "c36"
+    ]
+   },
+   "cards": [
+    "Mystic_Encode the future",
+    "Mystic_Ephemeral Images"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c59",
+     "c72"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon",
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": true
+   },
+   "prompt": "Red Kuwagata: discard your hand and draw a new one?",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c84",
+     "c83"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Parallel Action",
+    "Wunderkid_Net Speed"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c109",
+     "c111"
+    ]
+   },
+   "cards": [
+    "Cannon_Cannon",
+    "Bruiser_Relentless Assault"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c17"
+   },
+   "cards": [
+    "Booster_Full speed ahead"
+   ],
+   "prompt": "2 of your actions are tied at initiative 9",
+   "options": 2
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 10,
+    "cost": 7
+   },
+   "prompt": "Full speed ahead: move Blue Hector MkI (up to 7)",
+   "frame": "Blue Hector MkI",
+   "options": 77
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 10,
+    "cost": 5
+   },
+   "prompt": "Thrust: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 36
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 5
+   },
+   "prompt": "Evasive Maneuvers: move Red J7R-Salaryman (up to 6)",
+   "frame": "Red J7R-Salaryman",
+   "options": 34
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c83",
+    "key": "Wunderkid_Net Speed",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Wunderkid_Net Speed"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Net Speed",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 6
+   },
+   "prompt": "Net Speed: move Red Kuwagata (up to 6)",
+   "frame": "Red Kuwagata",
+   "options": 53
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Relentless Assault",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 2
+   },
+   "prompt": "Relentless Assault: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 13
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Arc shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 7,
+    "cost": 3
+   },
+   "prompt": "Arc shot: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 34
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t133"
+   },
+   "prompt": "Choose a target for Stun Bow_Arc shot",
+   "frame": "Blue Adam",
+   "options": 4
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Parallel Action",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 7
+   },
+   "prompt": "Parallel Action: move Red Kuwagata (up to 5)",
+   "frame": "Red Kuwagata",
+   "options": 44
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Tactician_Tactical broadcast",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Tactical broadcast: move Blue Hector MkI (up to 2)",
+   "frame": "Blue Hector MkI",
+   "options": 25
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c59",
+    "key": "Cannon_Cannon",
+    "frame": "Red J7R-Salaryman"
+   },
+   "cards": [
+    "Cannon_Cannon"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Cannon",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Flamekin"
+   },
+   "prompt": "Choose a target for Cannon_Cannon",
+   "frame": "Red J7R-Salaryman",
+   "options": 5
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c39"
+   },
+   "cards": [
+    "Mystic_Encode the future"
+   ],
+   "prompt": "Blue Flamekin must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 6
+   },
+   "prompt": "Cannon: move Red J7R-Salaryman (up to 1)",
+   "frame": "Red J7R-Salaryman",
+   "options": 8
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 0,
+    "y": 3,
+    "cost": 1,
+    "token": "t134"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 3
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 4,
+    "y": 3,
+    "cost": 1,
+    "token": "t135"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 9
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Ephemeral Images",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 41,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 13
+  },
+  {
+   "n": 42,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 11,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 21
+  },
+  {
+   "n": 43,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Ephemeral Images: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 19
+  },
+  {
+   "n": 44,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c6",
+     "c5"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Single Shot",
+    "Plasma Rifle_Charged Shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 9
+  },
+  {
+   "n": 45,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c23",
+     "c33"
+    ]
+   },
+   "cards": [
+    "Spear_Jab",
+    "Specialist_Cage Fight"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 9
+  },
+  {
+   "n": 46,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c38",
+     "c49"
+    ]
+   },
+   "cards": [
+    "Mystic_Utter darkness",
+    "Booster_Quick Step"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 8
+  },
+  {
+   "n": 47,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c64",
+     "c73"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Vent",
+    "Knife_Stab"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 48,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c89",
+     "c90"
+    ]
+   },
+   "cards": [
+    "Sword_Parry",
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c121",
+     "c104"
+    ]
+   },
+   "cards": [
+    "Basic_Throw",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 3,
+    "cost": 4
+   },
+   "prompt": "Jab: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 82
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c121"
+   },
+   "cards": [
+    "Basic_Throw"
+   ],
+   "prompt": "Red RipperSmasher must block High/Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 31
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Quick Step: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 33
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 0,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 26
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Vent",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 8
+   },
+   "prompt": "Vent: move Red J7R-Salaryman (up to 5)",
+   "frame": "Red J7R-Salaryman",
+   "options": 35
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t129"
+   },
+   "prompt": "Choose a target for Plasma Rifle_Vent",
+   "frame": "Red J7R-Salaryman",
+   "options": 3
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c90",
+    "key": "Greatsword_Cleave",
+    "swap": "out"
+   },
+   "cards": [
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Parallel Action: swap out one of Red Kuwagata's actions?",
+   "frame": "Red Kuwagata",
+   "options": 3
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c82",
+    "key": "Wunderkid_Hyper",
+    "swap": "in"
+   },
+   "cards": [
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "Parallel Action: play what instead of Cleave?",
+   "frame": "Red Kuwagata",
+   "options": 8
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c82",
+    "key": "Wunderkid_Hyper",
+    "swap": "out"
+   },
+   "cards": [
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "Parallel Action: swap out one of Red Kuwagata's actions?",
+   "frame": "Red Kuwagata",
+   "options": 3
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c82",
+    "key": "Wunderkid_Hyper",
+    "swap": "keep"
+   },
+   "cards": [
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "Parallel Action: play what instead of Hyper?",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "done": true
+   },
+   "prompt": "Parallel Action: swap out one of Red Kuwagata's actions?",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c89",
+    "key": "Sword_Parry",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 7
+   },
+   "prompt": "Parry: move Red Kuwagata (up to 6)",
+   "frame": "Red Kuwagata",
+   "options": 96
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Knife_Stab",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t129"
+   },
+   "prompt": "Choose a target for Knife_Stab",
+   "frame": "Red J7R-Salaryman",
+   "options": 3
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 8
+   },
+   "prompt": "Stab: move Red J7R-Salaryman (up to 4)",
+   "frame": "Red J7R-Salaryman",
+   "options": 54
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 6
+   },
+   "prompt": "Hyper: move Red Kuwagata (up to 2)",
+   "frame": "Red Kuwagata",
+   "options": 18
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Rip",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c23"
+   },
+   "cards": [
+    "Spear_Jab"
+   ],
+   "prompt": "Blue Adam must block High (blocking is compulsory)",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 4
+   },
+   "prompt": "Rip: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 19
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c6"
+   },
+   "cards": [
+    "Plasma Rifle_Single Shot"
+   ],
+   "prompt": "4 of your actions are tied at initiative 3",
+   "options": 4
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Single Shot",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Single Shot: move Blue Hector MkI (up to 1)",
+   "frame": "Blue Hector MkI",
+   "options": 8
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c104"
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 1
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c5"
+   },
+   "cards": [
+    "Plasma Rifle_Charged Shot"
+   ],
+   "prompt": "3 of your actions are tied at initiative 3",
+   "options": 3
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c33"
+   },
+   "cards": [
+    "Specialist_Cage Fight"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Cage Fight",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 81,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 5,
+    "cost": 3
+   },
+   "prompt": "Cage Fight: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 37
+  },
+  {
+   "n": 82,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "frame": "Red Kuwagata",
+    "name": "Kuwagata"
+   },
+   "prompt": "Cage Fight: who is locked in (within 2)?",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 83,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8,
+    "cost": 3
+   },
+   "prompt": "Quick Step: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 23
+  },
+  {
+   "n": 84,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 1,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 15
+  },
+  {
+   "n": 85,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 2,
+    "y": 7,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 23
+  },
+  {
+   "n": 86,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 1,
+    "y": 2,
+    "cost": 1,
+    "token": "t134"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 4
+  },
+  {
+   "n": 87,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 4,
+    "y": 1,
+    "cost": 1,
+    "token": "t135"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 4
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c15",
+     "c12"
+    ]
+   },
+   "cards": [
+    "Sniper Rifle_Heartpiercer",
+    "Axe_Throw"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 9
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c34",
+     "c28"
+    ]
+   },
+   "cards": [
+    "Specialist_Master duelist",
+    "Stun Bow_Rapid fire"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 9
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c49",
+     "c39"
+    ]
+   },
+   "cards": [
+    "Booster_Quick Step",
+    "Mystic_Encode the future"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 9
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c76",
+     "c62"
+    ]
+   },
+   "cards": [
+    "Knife_Lunge",
+    "Plasma Rifle_Single Shot"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c100",
+     "c102",
+     "c101"
+    ]
+   },
+   "cards": [
+    "Great Axe_Split",
+    "Swarm_Crawl",
+    "Great Axe_Whirl"
+   ],
+   "prompt": "Commit 2-3 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c105",
+     "c103"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Grind",
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 0,
+    "y": 10,
+    "cost": 4
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 21
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 34
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 2,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 23
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Whirl",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 4
+   },
+   "prompt": "Whirl: move Red Kuwagata (up to 4)",
+   "frame": "Red Kuwagata",
+   "options": 8
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c12"
+   },
+   "cards": [
+    "Axe_Throw"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Throw",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Throw: move Blue Hector MkI (up to 3)",
+   "frame": "Blue Hector MkI",
+   "options": 30
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red RipperSmasher"
+   },
+   "prompt": "Choose a target for Axe_Throw",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c105"
+   },
+   "cards": [
+    "Chainsaw_Grind"
+   ],
+   "prompt": "Red RipperSmasher must block Mid (blocking is compulsory)",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c76",
+    "key": "Knife_Lunge",
+    "frame": "Red J7R-Salaryman"
+   },
+   "cards": [
+    "Knife_Lunge"
+   ],
+   "prompt": "3 of your actions are tied at initiative 5",
+   "options": 3
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Knife_Lunge",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 9
+   },
+   "prompt": "Lunge: move Red J7R-Salaryman (up to 5)",
+   "frame": "Red J7R-Salaryman",
+   "options": 52
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Rapid fire",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 108,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Rapid fire: move Blue Adam (up to 1)",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 109,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c101"
+   },
+   "cards": [
+    "Great Axe_Whirl"
+   ],
+   "prompt": "Red Kuwagata must block High/Mid (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 3
+  },
+  {
+   "n": 110,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c34"
+   },
+   "cards": [
+    "Specialist_Master duelist"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 111,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Master duelist",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 112,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 5,
+    "cost": 1
+   },
+   "prompt": "Master duelist: move Blue Adam (up to 2)",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 113,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c62",
+    "key": "Plasma Rifle_Single Shot",
+    "frame": "Red J7R-Salaryman"
+   },
+   "cards": [
+    "Plasma Rifle_Single Shot"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 114,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Single Shot",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 115,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t132"
+   },
+   "prompt": "Choose a target for Plasma Rifle_Single Shot",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 116,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 9
+   },
+   "prompt": "Single Shot: move Red J7R-Salaryman (up to 2)",
+   "frame": "Red J7R-Salaryman",
+   "options": 13
+  },
+  {
+   "n": 117,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 2,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 35
+  },
+  {
+   "n": 118,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 9,
+    "cost": 4
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 23
+  },
+  {
+   "n": 119,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 10,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 65
+  },
+  {
+   "n": 120,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Disembowel",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 121,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 5
+   },
+   "prompt": "Disembowel: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 17
+  },
+  {
+   "n": 122,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t124"
+   },
+   "prompt": "Choose a target for Sniper Rifle_Heartpiercer",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 0,
+    "y": 1,
+    "cost": 1,
+    "token": "t134"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 6
+  },
+  {
+   "n": 124,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 3,
+    "y": 0,
+    "cost": 1,
+    "token": "t135"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 6
+  },
+  {
+   "n": 125,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Encode the future",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 126,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 10,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 4
+  },
+  {
+   "n": 127,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 2,
+    "y": 9,
+    "cost": 0
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 3
+  },
+  {
+   "n": 128,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 10,
+    "cost": 0
+   },
+   "prompt": "Encode the future: move Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 4
+  },
+  {
+   "n": 129,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c100",
+    "key": "Great Axe_Split",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 130,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 131,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c28"
+   },
+   "cards": [
+    "Stun Bow_Rapid fire"
+   ],
+   "prompt": "Blue Adam must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Adam",
+   "options": 1
+  },
+  {
+   "n": 132,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 6
+   },
+   "prompt": "Split: move Red Kuwagata (up to 4)",
+   "frame": "Red Kuwagata",
+   "options": 8
+  },
+  {
+   "n": 133,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Crawl",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 134,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 7,
+    "reach": 0
+   },
+   "prompt": "Deploy Crawl beside it",
+   "frame": "Red Kuwagata",
+   "options": 8
+  },
+  {
+   "n": 135,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9
+   },
+   "prompt": "Crawl: move Red Kuwagata (up to 4)",
+   "frame": "Red Kuwagata",
+   "options": 47
+  },
+  {
+   "n": 136,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 7,
+    "cost": 0
+   },
+   "prompt": "Move Red Kuwagata's Crawl (up to 3)",
+   "frame": "Red Kuwagata",
+   "options": 26
+  },
+  {
+   "n": 137,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c13",
+     "c8"
+    ]
+   },
+   "cards": [
+    "Sniper Rifle_Headshot",
+    "Plasma Rifle_Vent"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 11
+  },
+  {
+   "n": 138,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c41",
+     "c45"
+    ]
+   },
+   "cards": [
+    "Sword_Feint",
+    "Kinetic Hammer_Strike"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 10
+  },
+  {
+   "n": 139,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c66",
+     "c63"
+    ]
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 2",
+    "Plasma Rifle_Plasma Stream"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 140,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c93",
+     "c89"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Sword_Parry"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 141,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c116",
+     "c107"
+    ]
+   },
+   "cards": [
+    "Great Axe_Split",
+    "Cannon_Fullbore"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 142,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Adam",
+    "host": "Blue Hector MkI"
+   },
+   "prompt": "Echo of Blue Adam: set its top card beside an ally?",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 143,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c41"
+   },
+   "cards": [
+    "Sword_Feint"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 144,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Feint",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 145,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 9,
+    "cost": 4
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 54
+  },
+  {
+   "n": 146,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 8,
+    "cost": 5
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 51
+  },
+  {
+   "n": 147,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 10,
+    "cost": 4
+   },
+   "prompt": "Feint: move Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 60
+  },
+  {
+   "n": 148,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Kuwagata"
+   },
+   "prompt": "Choose a target for Sword_Feint",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 149,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c89"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Red Kuwagata must block High/Mid (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 150,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Vent: move Blue Hector MkI (up to 4)",
+   "frame": "Blue Hector MkI",
+   "options": 49
+  },
+  {
+   "n": 151,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c93",
+    "key": "Greatsword_Rising Cut",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 152,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Rising Cut",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 153,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t136"
+   },
+   "prompt": "Choose a target for Greatsword_Rising Cut",
+   "frame": "Red Kuwagata",
+   "options": 3
+  },
+  {
+   "n": 154,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 10
+   },
+   "prompt": "Rising Cut: move Red Kuwagata (up to 3)",
+   "frame": "Red Kuwagata",
+   "options": 38
+  },
+  {
+   "n": 155,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Strike",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 156,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t155"
+   },
+   "prompt": "Choose a target for Kinetic Hammer_Strike",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 157,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Strike: move Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 20
+  },
+  {
+   "n": 158,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Plasma Stream",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 159,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 8
+   },
+   "prompt": "Plasma Stream: move Red J7R-Salaryman (up to 2)",
+   "frame": "Red J7R-Salaryman",
+   "options": 10
+  },
+  {
+   "n": 160,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c89",
+    "key": "Sword_Parry",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 161,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8
+   },
+   "prompt": "Parry: move Red Kuwagata (up to 4)",
+   "frame": "Red Kuwagata",
+   "options": 67
+  },
+  {
+   "n": 162,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 163,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 6
+   },
+   "prompt": "Split: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 23
+  },
+  {
+   "n": 164,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c66",
+    "key": "Missile Rack_Missile Rack 2",
+    "frame": "Red J7R-Salaryman"
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 2"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 165,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Missile Rack_Missile Rack 2",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 166,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 7
+   },
+   "prompt": "Missile Rack 2: move Red J7R-Salaryman (up to 1)",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 167,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red RipperSmasher"
+   },
+   "prompt": "Choose a target for Sniper Rifle_Headshot",
+   "frame": "Blue Hector MkI",
+   "options": 4
+  },
+  {
+   "n": 168,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Fullbore",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 169,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 4
+   },
+   "prompt": "Fullbore: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 18
+  },
+  {
+   "n": 170,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c41"
+   },
+   "cards": [
+    "Sword_Feint"
+   ],
+   "prompt": "Blue Flamekin must block Mid (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 1
+  },
+  {
+   "n": 171,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 1,
+    "y": 0,
+    "cost": 1,
+    "token": "t134"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 4
+  },
+  {
+   "n": 172,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 3,
+    "y": 0,
+    "cost": 0,
+    "token": "t135"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 4
+  },
+  {
+   "n": 173,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c6",
+     "c5"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Single Shot",
+    "Plasma Rifle_Charged Shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7
+  },
+  {
+   "n": 174,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c44",
+     "c48"
+    ]
+   },
+   "cards": [
+    "Kinetic Hammer_Slam",
+    "Booster_Full speed ahead"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 175,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c72",
+     "c70"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Engineer_Precision Tuning"
+   ],
+   "prompt": "Commit 2 actions for Red J7R-Salaryman",
+   "frame": "Red J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 176,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c101",
+     "c87"
+    ]
+   },
+   "cards": [
+    "Great Axe_Whirl",
+    "Sword_Feint"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 177,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c104",
+     "c117"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Rip",
+    "Great Axe_Whirl"
+   ],
+   "prompt": "Commit 2 actions for Red RipperSmasher",
+   "frame": "Red RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 178,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Blue Adam",
+    "host": "Blue Flamekin"
+   },
+   "prompt": "Echo of Blue Adam: set its top card beside an ally?",
+   "frame": "Blue Adam",
+   "options": 3
+  },
+  {
+   "n": 179,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 1,
+    "cost": 7
+   },
+   "prompt": "Full speed ahead: move Blue Flamekin (up to 8)",
+   "frame": "Blue Flamekin",
+   "options": 184
+  },
+  {
+   "n": 180,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 8
+   },
+   "prompt": "Evasive Maneuvers: move Red J7R-Salaryman (up to 6)",
+   "frame": "Red J7R-Salaryman",
+   "options": 57
+  },
+  {
+   "n": 181,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Feint",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 182,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 3
+   },
+   "prompt": "Feint: move Red Kuwagata (up to 5)",
+   "frame": "Red Kuwagata",
+   "options": 96
+  },
+  {
+   "n": 183,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Slam",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 184,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t125"
+   },
+   "prompt": "Choose a target for Kinetic Hammer_Slam",
+   "frame": "Blue Flamekin",
+   "options": 4
+  },
+  {
+   "n": 185,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 0,
+    "cost": 1
+   },
+   "prompt": "Slam: move Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 6
+  },
+  {
+   "n": 186,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c70",
+    "key": "Engineer_Precision Tuning",
+    "frame": "Red J7R-Salaryman"
+   },
+   "cards": [
+    "Engineer_Precision Tuning"
+   ],
+   "prompt": "3 of your actions are tied at initiative 4",
+   "options": 3
+  },
+  {
+   "n": 187,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Precision Tuning",
+   "frame": "Red J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 188,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 6
+   },
+   "prompt": "Precision Tuning: move Red J7R-Salaryman (up to 3)",
+   "frame": "Red J7R-Salaryman",
+   "options": 39
+  },
+  {
+   "n": 189,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c101",
+    "key": "Great Axe_Whirl",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Great Axe_Whirl"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 190,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Whirl",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 191,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 1
+   },
+   "prompt": "Whirl: move Red Kuwagata (up to 2)",
+   "frame": "Red Kuwagata",
+   "options": 13
+  },
+  {
+   "n": 192,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c44"
+   },
+   "cards": [
+    "Kinetic Hammer_Slam"
+   ],
+   "prompt": "Blue Flamekin must block Low (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 1
+  },
+  {
+   "n": 193,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Whirl",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 194,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 6
+   },
+   "prompt": "Whirl: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 21
+  },
+  {
+   "n": 195,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c6"
+   },
+   "cards": [
+    "Plasma Rifle_Single Shot"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 196,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Single Shot",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 197,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Single Shot: move Blue Hector MkI (up to 1)",
+   "frame": "Blue Hector MkI",
+   "options": 4
+  },
+  {
+   "n": 198,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Rip",
+   "frame": "Red RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 199,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 7
+   },
+   "prompt": "Rip: move Red RipperSmasher (up to 2)",
+   "frame": "Red RipperSmasher",
+   "options": 18
+  },
+  {
+   "n": 200,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 0,
+    "y": 1,
+    "cost": 1,
+    "token": "t134"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 3
+  }
+ ]
+}

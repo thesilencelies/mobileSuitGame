@@ -1,0 +1,4348 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "f9ba5092f0d6",
+ "exported": 1788844384.404229,
+ "created": 1788839649.4403594,
+ "updated": 1788844356.189912,
+ "over": true,
+ "build": {
+  "build": "2c071060",
+  "cardData": "7eb24a84",
+  "commit": "f43e1b2",
+  "files": 43,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "b99548a6",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Attack Dog_Max and Ceaser": "f0da2643",
+   "Attack Dog_Rex and Rover": "4904282b",
+   "Axe_Chop": "b2e708a3",
+   "Axe_Hook": "3e9e8c9b",
+   "Axe_Split": "d4403c05",
+   "Axe_Throw": "cfdc3446",
+   "Basic_Block": "44205ab0",
+   "Basic_Dodge": "7cfe4976",
+   "Basic_Sprint": "71153c8a",
+   "Basic_Throw": "e9d11157",
+   "Booster_Accelerate": "b9a94c28",
+   "Booster_Boomerang": "50210565",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Jump": "d13ef691",
+   "Booster_Quick Step": "35ad578f",
+   "Bruiser_Bind": "8d54b710",
+   "Bruiser_Intimidate": "93523e13",
+   "Bruiser_Lockdown": "b34b1973",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Relentless Assault": "de47855e",
+   "Bruiser_Suplex": "952a4096",
+   "Cannon_Airburst": "a4cdbfd4",
+   "Cannon_Cannon": "5bd3874e",
+   "Cannon_Fullbore": "8076a047",
+   "Cannon_Pummel": "1c4210fc",
+   "Chainsaw_Disembowel": "080dd8f9",
+   "Chainsaw_Grind": "93916c59",
+   "Chainsaw_Rip": "42e14005",
+   "Chainsaw_Tear": "e6517be5",
+   "Engineer_Barricade": "e393a8f9",
+   "Engineer_Battlefield Repairs": "baa546af",
+   "Engineer_Precision Tuning": "5c5dfd86",
+   "Engineer_System Override": "042605f0",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Frame_Shield": "7f1a6b84",
+   "Great Axe_Cleave": "1992f100",
+   "Great Axe_Eviscerate": "609a94cb",
+   "Great Axe_Split": "012a6763",
+   "Great Axe_Whirl": "d3c658b5",
+   "Greatsword_Cleave": "4bf9a3da",
+   "Greatsword_Grand Sweep": "58202575",
+   "Greatsword_Parry": "01ca1c86",
+   "Greatsword_Rising Cut": "793dcdec",
+   "Halberd_Crush": "3babdf19",
+   "Halberd_Eviscerate": "0b416f50",
+   "Halberd_Sweep": "26191029",
+   "Halberd_Thrust": "6e13477f",
+   "Mystic_Doom": "e120ba1a",
+   "Mystic_Ephemeral Images": "de77f26a",
+   "Mystic_Psychic Storm": "59714920",
+   "Mystic_Utter darkness": "b8188d61",
+   "Railgun_Hypervelocity Shot": "19f3e305",
+   "Railgun_Kinetic Barrage": "fc380378",
+   "Railgun_Piercing Round": "60c0a02a",
+   "Railgun_Snipe": "9c2a21f2",
+   "Shield_Bash": "119cd0bb",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Sniper Rifle_Calibrated Hit": "53e6248d",
+   "Sniper Rifle_Headshot": "afc858bd",
+   "Sniper Rifle_Heartpiercer": "e4af814e",
+   "Sniper Rifle_Patience's Reward": "a9fd0fc2",
+   "Spear_Impale": "0d828819",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Cage Fight": "17ec5681",
+   "Specialist_Combo strike": "42f5826f",
+   "Specialist_Master duelist": "c2a46b65",
+   "Specialist_Practiced Technique": "efad6a74",
+   "Specialist_Rebound": "e09bdb88",
+   "Specialist_Snipers aim": "d6006c11",
+   "Stun Baton_Overcharge": "94627058",
+   "Stun Baton_Shock": "01c19a58",
+   "Stun Baton_Strike": "83bca629",
+   "Stun Baton_Zap": "7457cc40",
+   "Stun Bow_Arc shot": "65515c07",
+   "Stun Bow_Low blow": "a5b04538",
+   "Stun Bow_Rapid fire": "787d745b",
+   "Stun Bow_Straight shot": "e95538f0",
+   "Swarm_Swarm": "d89c882e"
+  },
+  "frames": {
+   "Adam": "02c06466",
+   "Hannael": "7a2c237e",
+   "RipperSmasher": "89c3e9fd",
+   "Kamikiri": "2f039b08",
+   "VX4-Nautilus": "5275b456",
+   "Percival MkIV": "a16fef58"
+  }
+ },
+ "turn": 6,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1.2,
+  "concentration": 3,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.7,
+  "lethality": 4,
+  "reach": 0.15,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.3,
+  "move_temperature": 0.08,
+  "search_width": 96,
+  "think_ms": 1500,
+  "blunder_rate": 0
+ },
+ "config": {
+  "playerDecks": [
+   "deck_collective_adam",
+   "deck_church_hannael",
+   "deck_revolution_ripper"
+  ],
+  "aiDecks": [
+   "deck_ouwa_kamikiri",
+   "deck_guild_nautilus",
+   "deck_aegis_percival"
+  ],
+  "seed": 1422985901,
+  "framesPerSide": 3,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Adam",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 3,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Hannael",
+   "seat": 0,
+   "name": "Hannael",
+   "faction": "Church of the Net",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue RipperSmasher",
+   "seat": 0,
+   "name": "RipperSmasher",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 1,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Kamikiri",
+   "seat": 1,
+   "name": "Kamikiri",
+   "faction": "Ouwa",
+   "alive": false,
+   "damage": {
+    "High": 1,
+    "Mid": 4,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red VX4-Nautilus",
+   "seat": 1,
+   "name": "VX4-Nautilus",
+   "faction": "Guild",
+   "alive": false,
+   "damage": {
+    "High": 3,
+    "Mid": 0,
+    "Low": 1
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Percival MkIV",
+   "seat": 1,
+   "name": "Percival MkIV",
+   "faction": "Aegis",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 3
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  }
+ ],
+ "scores": {
+  "0": 6,
+  "1": 0
+ },
+ "kills": {
+  "0": 2,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck strike"
+  },
+  {
+   "turn": 1,
+   "text": "game e54c0ab5fdb8 begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam deploys at (11,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV deploys at (4,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael deploys at (7,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus deploys at (1,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher deploys at (5,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri deploys at (7,0)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (0,8)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (4,8)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (8,8)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher resolves Booster_Jump (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher boosts: its movement this turn ignores elevation"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher moves to (9,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael moves to (1,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri moves to (5,4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri moves to (2,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael blocks with Booster_Evasive Maneuvers (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust is blocked by Blue Hannael"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Specialist_Practiced Technique (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (10,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam's attacks next turn hit harder for each other attack from the same weapon"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Stun Bow_Arc shot (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (9,10)"
+  },
+  {
+   "turn": 1,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam hits the refugee for 2"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Engineer_Barricade (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "a barricade blocks (2,0)"
+  },
+  {
+   "turn": 1,
+   "text": "a barricade blocks (3,0)"
+  },
+  {
+   "turn": 1,
+   "text": "a barricade blocks (5,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (3,1)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Assault Rifle_Burst Fire (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Assault Rifle_Burst Fire has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (2,3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri resolves Booster_Quick Step (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri moves to (3,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher resolves Cannon_Airburst (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV blocks with Assault Rifle_Burst Fire (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV blocks with Engineer_Barricade (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Cannon_Airburst is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher moves to (10,13)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher's Cannon must reload"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee moves to (0,7)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee moves to (5,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael resolves Mystic_Psychic Storm (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "a psychic storm breaks over (3,7), catching everything within 3"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael moves to (1,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus resolves Railgun_Snipe (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus moves to (0,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam blocks with Specialist_Practiced Technique (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Railgun_Snipe is blocked by Blue Adam"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus resolves Railgun_Snipe (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam blocks with Stun Bow_Arc shot (discarded)"
+  },
+  {
+   "turn": 1,
+   "text": "Railgun_Snipe is blocked by Blue Adam"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri is caught in the storm"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kamikiri takes 1 High damage"
+  },
+  {
+   "turn": 1,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Car Park is scored by Blue"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri resolves Halberd_Sweep (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri moves to (2,11)"
+  },
+  {
+   "turn": 2,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael blocks with Axe_Split (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Sweep is blocked by Blue Hannael"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael resolves Stun Baton_Zap (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri blocks with Halberd_Sweep (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Stun Baton_Zap is blocked by Red Kamikiri"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael moves to (1,14)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Stun Bow_Straight shot (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (6,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus blocks with Shield_Full Guard (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Stun Bow_Straight shot is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV resolves Shield_Lock down (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV moves to (6,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam blocks with Stun Bow_Straight shot (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Shield_Lock down is blocked by Blue Adam"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV resolves Assault Rifle_Covering Fire (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Assault Rifle_Covering Fire has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV moves to (7,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Stun Bow_Rapid fire (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (4,10)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri blocks with Stun Baton_Overcharge (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam hits Red Kamikiri with Stun Bow_Rapid fire for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri gets stunned"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher's Cannon is spent reloading: Cannon_Pummel has no effect or attack"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher resolves Cannon_Pummel (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher moves to (8,13)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher resolves Cannon_Fullbore (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher moves to (6,12)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri takes 3 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kamikiri is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher hits Red Kamikiri with Cannon_Fullbore for 3"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher's Cannon must reload"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus resolves Railgun_Kinetic Barrage (initiative 1)"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus moves to (2,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Railgun_Kinetic Barrage has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus's Railgun must reload"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Cannon_Pummel persists"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam is caught in the storm"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam takes 1 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus is caught in the storm"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Red Kamikiri: Stun Baton_Zap joins Red VX4-Nautilus"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus resolves Shield_Lock down (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus moves to (3,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Shield_Lock down has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael resolves Axe_Throw (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael moves to (1,12)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Basic_Block (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Axe_Throw is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Axe_Throw is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_From the hip (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael blocks with Sniper Rifle_Heartpiercer (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Assault Rifle_From the hip is blocked by Blue Hannael"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus moves to (2,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Specialist_Practiced Technique (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (2,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam gets lucid"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam gets stimmed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam's attacks next turn hit harder for each other attack from the same weapon"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Specialist_Cage Fight (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam cages Red VX4-Nautilus: a 5x5 box around (2,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (3,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher resolves Chainsaw_Grind (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher moves to (6,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Chainsaw_Grind has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV resolves Greatsword_Rising Cut (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV moves to (7,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher blocks with Great Axe_Cleave (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Greatsword_Rising Cut is blocked by Blue RipperSmasher"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "Specialist_Practiced Technique persists"
+  },
+  {
+   "turn": 3,
+   "text": "Specialist_Cage Fight persists"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam is caught in the storm"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher is caught in the storm"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus is caught in the storm"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus takes 1 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam draws 9"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Kamikiri: Halberd_Eviscerate joins Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Spear_Sweep (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam moves to (2,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus takes 1 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam hits Red VX4-Nautilus with Spear_Sweep for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus gets slowed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Spear_Impale (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus blocks with Halberd_Eviscerate (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Spear_Impale is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam moves to (3,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_Covering Fire (initiative 5)"
+  },
+  {
+   "turn": 4,
+   "text": "Assault Rifle_Covering Fire has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus moves to (1,9)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael resolves Axe_Throw (initiative 5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael moves to (5,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus blocks with Assault Rifle_Covering Fire (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Axe_Throw is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Axe_Throw is Committed and is discarded"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV resolves Engineer_Barricade (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "a barricade blocks (5,6)"
+  },
+  {
+   "turn": 4,
+   "text": "a barricade blocks (6,6)"
+  },
+  {
+   "turn": 4,
+   "text": "a barricade blocks (7,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV moves to (8,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV resolves Assault Rifle_Burst Fire (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV moves to (8,11)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael blocks with Sniper Rifle_Heartpiercer (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Assault Rifle_Burst Fire is blocked by Blue Hannael"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_Burst Fire (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam blocks with Spear_Sweep (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Assault Rifle_Burst Fire is blocked by Blue Adam"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher resolves Great Axe_Cleave (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher moves to (7,11)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Assault Rifle_Burst Fire (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV takes 2 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher hits Red Percival MkIV with Great Axe_Cleave for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher resolves Chainsaw_Tear (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Engineer_Barricade (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Chainsaw_Tear is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher moves to (6,12)"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Specialist_Practiced Technique expires"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam is caught in the storm"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam takes 1 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael is caught in the storm"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael loses a shield counter instead of damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus is caught in the storm"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus takes 1 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus is destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "the cage comes down"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Kamikiri: Spear_Impale joins Red Percival MkIV"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red VX4-Nautilus: Railgun_Snipe joins Red Percival MkIV"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam resolves Spear_Jab (initiative 9)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam moves to (7,10)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Percival MkIV blocks with Shield_Push on (kept)"
+  },
+  {
+   "turn": 5,
+   "text": "Spear_Jab is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher resolves Bruiser_Intimidate (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher intimidates 1 enemy frame(s)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Percival MkIV is intimidated and loses Shield_Push on"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher moves to (7,13)"
+  },
+  {
+   "turn": 5,
+   "text": "Bruiser_Intimidate is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam resolves Spear_Thrust (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Percival MkIV takes 1 Low damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam hits Red Percival MkIV with Spear_Thrust for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Adam moves to (10,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael moves to (11,4)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael resolves Booster_Boomerang (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael anchors at (11,4) and snaps back to it at the start of next turn"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael moves to (13,2)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael picks up the Shiny Thing"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher resolves Bruiser_Lockdown (initiative 5)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Percival MkIV gets slowed"
+  },
+  {
+   "turn": 5,
+   "text": "Red Percival MkIV gets stunned"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher moves to (6,13)"
+  },
+  {
+   "turn": 5,
+   "text": "Bruiser_Lockdown is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Red Percival MkIV resolves Greatsword_Cleave (initiative 2)"
+  },
+  {
+   "turn": 5,
+   "text": "Greatsword_Cleave has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Booster_Boomerang persists"
+  },
+  {
+   "turn": 6,
+   "text": "game over"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam",
+    "name": "Adam",
+    "x": 11,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 45
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Percival MkIV",
+    "x": 4,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 42
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Hannael",
+    "name": "Hannael",
+    "x": 7,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 28
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red VX4-Nautilus",
+    "x": 1,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 26
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue RipperSmasher",
+    "name": "RipperSmasher",
+    "x": 5,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 13
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Kamikiri",
+    "x": 7,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 12
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t118",
+    "x": 0,
+    "y": 8
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half (3 left)",
+   "options": 114
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t119",
+    "x": 4,
+    "y": 8
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half (2 left)",
+   "options": 113
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t120",
+    "x": 8,
+    "y": 8
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half",
+   "options": 112
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c8"
+    ]
+   },
+   "cards": [
+    "Specialist_Practiced Technique",
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c24",
+     "c20"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Mystic_Psychic Storm"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c53",
+     "c41"
+    ]
+   },
+   "cards": [
+    "Booster_Jump",
+    "Cannon_Airburst"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c67",
+     "c69"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Booster_Quick Step"
+   ],
+   "prompt": "Commit 2 actions for Red Kamikiri",
+   "frame": "Red Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c81",
+     "c85"
+    ]
+   },
+   "cards": [
+    "Railgun_Snipe",
+    "Railgun_Snipe"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c103",
+     "c108"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Burst Fire",
+    "Engineer_Barricade"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 12,
+    "cost": 4
+   },
+   "prompt": "Jump: move Blue RipperSmasher (up to 5)",
+   "frame": "Blue RipperSmasher",
+   "options": 62
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 9,
+    "cost": 6
+   },
+   "prompt": "Evasive Maneuvers: move Blue Hannael (up to 6)",
+   "frame": "Blue Hannael",
+   "options": 88
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 4
+   },
+   "prompt": "Quick Step: move Red Kamikiri (up to 4)",
+   "frame": "Red Kamikiri",
+   "options": 34
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 8
+   },
+   "prompt": "Thrust: move Red Kamikiri (up to 5)",
+   "frame": "Red Kamikiri",
+   "options": 77
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c24"
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers"
+   ],
+   "prompt": "Blue Hannael must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Practiced Technique: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 20
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Arc shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 10,
+    "cost": 1
+   },
+   "prompt": "Arc shot: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 20
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c108",
+    "key": "Engineer_Barricade",
+    "frame": "Red Percival MkIV"
+   },
+   "cards": [
+    "Engineer_Barricade"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Barricade",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 2,
+    "y": 0
+   },
+   "prompt": "Barricade: place up to 3 more within 3",
+   "frame": "Red Percival MkIV",
+   "options": 26
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 0
+   },
+   "prompt": "Barricade: place up to 2 more within 3",
+   "frame": "Red Percival MkIV",
+   "options": 25
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 0
+   },
+   "prompt": "Barricade: place up to 1 more within 3",
+   "frame": "Red Percival MkIV",
+   "options": 24
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 1
+   },
+   "prompt": "Barricade: move Red Percival MkIV (up to 1)",
+   "frame": "Red Percival MkIV",
+   "options": 4
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Burst Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 3
+   },
+   "prompt": "Burst Fire: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 14
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 10
+   },
+   "prompt": "Quick Step: move Red Kamikiri (up to 4)",
+   "frame": "Red Kamikiri",
+   "options": 41
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Airburst",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Percival MkIV"
+   },
+   "prompt": "Choose a target for Cannon_Airburst",
+   "frame": "Blue RipperSmasher",
+   "options": 4
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c103"
+   },
+   "cards": [
+    "Assault Rifle_Burst Fire"
+   ],
+   "prompt": "Red Percival MkIV must block High/Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c108"
+   },
+   "cards": [
+    "Engineer_Barricade"
+   ],
+   "prompt": "Red Percival MkIV must block High (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 13,
+    "cost": 1
+   },
+   "prompt": "Airburst: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 23
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 0,
+    "y": 7,
+    "cost": 1,
+    "token": "t118"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 3
+  },
+  {
+   "n": 41,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move_token",
+   "payload": {
+    "x": 5,
+    "y": 7,
+    "cost": 1,
+    "token": "t119"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 9
+  },
+  {
+   "n": 42,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Psychic Storm",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 43,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 7
+   },
+   "prompt": "Psychic Storm: where does it break (within 5)?",
+   "frame": "Blue Hannael",
+   "options": 69
+  },
+  {
+   "n": 44,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 11,
+    "cost": 2
+   },
+   "prompt": "Psychic Storm: move Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 15
+  },
+  {
+   "n": 45,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c81",
+    "key": "Railgun_Snipe",
+    "frame": "Red VX4-Nautilus"
+   },
+   "cards": [
+    "Railgun_Snipe"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 46,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Snipe",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 47,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 2
+   },
+   "prompt": "Snipe: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 9
+  },
+  {
+   "n": 48,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "Blue Adam must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 49,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Snipe",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 50,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c8"
+   },
+   "cards": [
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Blue Adam must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Adam",
+   "options": 1
+  },
+  {
+   "n": 51,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 2
+   },
+   "prompt": "Snipe: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 11
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c7",
+     "c9"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Rapid fire",
+    "Stun Bow_Straight shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 9
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c33",
+     "c30"
+    ]
+   },
+   "cards": [
+    "Axe_Split",
+    "Stun Baton_Zap"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c40",
+     "c43"
+    ]
+   },
+   "cards": [
+    "Cannon_Fullbore",
+    "Cannon_Pummel"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c61",
+     "c68"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Overcharge",
+    "Halberd_Sweep"
+   ],
+   "prompt": "Commit 2 actions for Red Kamikiri",
+   "frame": "Red Kamikiri",
+   "options": 7
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c93",
+     "c86"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Railgun_Kinetic Barrage"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c99",
+     "c112"
+    ]
+   },
+   "cards": [
+    "Shield_Lock down",
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Sweep",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 11
+   },
+   "prompt": "Sweep: move Red Kamikiri (up to 4)",
+   "frame": "Red Kamikiri",
+   "options": 47
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c33"
+   },
+   "cards": [
+    "Axe_Split"
+   ],
+   "prompt": "Blue Hannael must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c30"
+   },
+   "cards": [
+    "Stun Baton_Zap"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Zap",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c68"
+   },
+   "cards": [
+    "Halberd_Sweep"
+   ],
+   "prompt": "Red Kamikiri must block High (blocking is compulsory)",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 14,
+    "cost": 3
+   },
+   "prompt": "Zap: move Blue Hannael (up to 3)",
+   "frame": "Blue Hannael",
+   "options": 32
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Straight shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Straight shot: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 34
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red VX4-Nautilus"
+   },
+   "prompt": "Choose a target for Stun Bow_Straight shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c93"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c99",
+    "key": "Shield_Lock down",
+    "frame": "Red Percival MkIV"
+   },
+   "cards": [
+    "Shield_Lock down"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Lock down",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 7
+   },
+   "prompt": "Lock down: move Red Percival MkIV (up to 4)",
+   "frame": "Red Percival MkIV",
+   "options": 47
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c9"
+   },
+   "cards": [
+    "Stun Bow_Straight shot"
+   ],
+   "prompt": "Blue Adam must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 6
+   },
+   "prompt": "Covering Fire: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 14
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Rapid fire",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 10,
+    "cost": 2
+   },
+   "prompt": "Rapid fire: move Blue Adam (up to 2)",
+   "frame": "Blue Adam",
+   "options": 14
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c61"
+   },
+   "cards": [
+    "Stun Baton_Overcharge"
+   ],
+   "prompt": "Red Kamikiri must block High/Mid (blocking is compulsory)",
+   "frame": "Red Kamikiri",
+   "options": 1
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c43"
+   },
+   "cards": [
+    "Cannon_Pummel"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 13,
+    "cost": 2
+   },
+   "prompt": "Pummel: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 16
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Fullbore",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 81,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 12,
+    "cost": 2
+   },
+   "prompt": "Fullbore: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 18
+  },
+  {
+   "n": 82,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Kamikiri"
+   },
+   "prompt": "Choose a target for Cannon_Fullbore",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 83,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Kinetic Barrage",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 84,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 4
+   },
+   "prompt": "Kinetic Barrage: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 11
+  },
+  {
+   "n": 85,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c12"
+    ]
+   },
+   "cards": [
+    "Specialist_Practiced Technique",
+    "Specialist_Cage Fight"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 86,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c17",
+     "c34"
+    ]
+   },
+   "cards": [
+    "Sniper Rifle_Heartpiercer",
+    "Axe_Throw"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 87,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c38",
+     "c48"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Grind",
+    "Great Axe_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c95",
+     "c77"
+    ]
+   },
+   "cards": [
+    "Shield_Lock down",
+    "Assault Rifle_From the hip"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c114",
+     "c113"
+    ]
+   },
+   "cards": [
+    "Basic_Block",
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Kamikiri",
+    "host": "Red VX4-Nautilus"
+   },
+   "prompt": "Echo of Red Kamikiri: set its top card beside an ally?",
+   "frame": "Red Kamikiri",
+   "options": 3
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Lock down",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 6
+   },
+   "prompt": "Lock down: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 20
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c34"
+   },
+   "cards": [
+    "Axe_Throw"
+   ],
+   "prompt": "3 of your actions are tied at initiative 5",
+   "options": 3
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Throw",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 12,
+    "cost": 2
+   },
+   "prompt": "Throw: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 34
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Percival MkIV"
+   },
+   "prompt": "Choose a target for Axe_Throw",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c114"
+   },
+   "cards": [
+    "Basic_Block"
+   ],
+   "prompt": "Red Percival MkIV must block Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_From the hip",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c17"
+   },
+   "cards": [
+    "Sniper Rifle_Heartpiercer"
+   ],
+   "prompt": "Blue Hannael must block Mid (blocking is compulsory)",
+   "frame": "Blue Hannael",
+   "options": 1
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 9
+   },
+   "prompt": "From the hip: move Red VX4-Nautilus (up to 3)",
+   "frame": "Red VX4-Nautilus",
+   "options": 35
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Practiced Technique: move Blue Adam (up to 4)",
+   "frame": "Blue Adam",
+   "options": 45
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c12"
+   },
+   "cards": [
+    "Specialist_Cage Fight"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Cage Fight",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Cage Fight: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 6
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Grind",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 108,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Grind: move Blue RipperSmasher (up to 3)",
+   "frame": "Blue RipperSmasher",
+   "options": 42
+  },
+  {
+   "n": 109,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Rising Cut",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 110,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9
+   },
+   "prompt": "Rising Cut: move Red Percival MkIV (up to 4)",
+   "frame": "Red Percival MkIV",
+   "options": 43
+  },
+  {
+   "n": 111,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c48"
+   },
+   "cards": [
+    "Great Axe_Cleave"
+   ],
+   "prompt": "Blue RipperSmasher must block Low (blocking is compulsory)",
+   "frame": "Blue RipperSmasher",
+   "options": 1
+  },
+  {
+   "n": 112,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c4",
+     "c3"
+    ]
+   },
+   "cards": [
+    "Spear_Sweep",
+    "Spear_Impale"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 9
+  },
+  {
+   "n": 113,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c34",
+     "c17"
+    ]
+   },
+   "cards": [
+    "Axe_Throw",
+    "Sniper Rifle_Heartpiercer"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 114,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c48",
+     "c39"
+    ]
+   },
+   "cards": [
+    "Great Axe_Cleave",
+    "Chainsaw_Tear"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 115,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c75",
+     "c78"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Burst Fire",
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 116,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c103",
+     "c108"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Burst Fire",
+    "Engineer_Barricade"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Kamikiri",
+    "host": "Red VX4-Nautilus"
+   },
+   "prompt": "Echo of Red Kamikiri: set its top card beside an ally?",
+   "frame": "Red Kamikiri",
+   "options": 3
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c4"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Sweep: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 6
+  },
+  {
+   "n": 121,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Impale",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 122,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c66"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Red VX4-Nautilus must block High/Low (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 123,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 8,
+    "cost": 3
+   },
+   "prompt": "Impale: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 6
+  },
+  {
+   "n": 124,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 125,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 9
+   },
+   "prompt": "Covering Fire: move Red VX4-Nautilus (up to 1)",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 126,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Throw",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 127,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 10,
+    "cost": 4
+   },
+   "prompt": "Throw: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 31
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c78"
+   },
+   "cards": [
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c108",
+    "key": "Engineer_Barricade",
+    "frame": "Red Percival MkIV"
+   },
+   "cards": [
+    "Engineer_Barricade"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Barricade",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 6
+   },
+   "prompt": "Barricade: place up to 3 more within 3",
+   "frame": "Red Percival MkIV",
+   "options": 41
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 6
+   },
+   "prompt": "Barricade: place up to 2 more within 3",
+   "frame": "Red Percival MkIV",
+   "options": 40
+  },
+  {
+   "n": 133,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 6
+   },
+   "prompt": "Barricade: place up to 1 more within 3",
+   "frame": "Red Percival MkIV",
+   "options": 39
+  },
+  {
+   "n": 134,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 10
+   },
+   "prompt": "Barricade: move Red Percival MkIV (up to 1)",
+   "frame": "Red Percival MkIV",
+   "options": 8
+  },
+  {
+   "n": 135,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Burst Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 136,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 11
+   },
+   "prompt": "Burst Fire: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 12
+  },
+  {
+   "n": 137,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Hannael"
+   },
+   "prompt": "Choose a target for Assault Rifle_Burst Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 138,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c17"
+   },
+   "cards": [
+    "Sniper Rifle_Heartpiercer"
+   ],
+   "prompt": "Blue Hannael must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Hannael",
+   "options": 1
+  },
+  {
+   "n": 139,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Burst Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 140,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c4"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "Blue Adam must block Mid/Low (blocking is compulsory)",
+   "frame": "Blue Adam",
+   "options": 1
+  },
+  {
+   "n": 141,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 9
+   },
+   "prompt": "Burst Fire: move Red VX4-Nautilus (up to 1)",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 142,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c48"
+   },
+   "cards": [
+    "Great Axe_Cleave"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 143,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Cleave",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 144,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 11,
+    "cost": 2
+   },
+   "prompt": "Cleave: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 15
+  },
+  {
+   "n": 145,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c103"
+   },
+   "cards": [
+    "Assault Rifle_Burst Fire"
+   ],
+   "prompt": "Red Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 146,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Tear",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 147,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c108"
+   },
+   "cards": [
+    "Engineer_Barricade"
+   ],
+   "prompt": "Red Percival MkIV must block High/Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 148,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 12,
+    "cost": 2
+   },
+   "prompt": "Tear: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 14
+  },
+  {
+   "n": 149,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c2",
+     "c1"
+    ]
+   },
+   "cards": [
+    "Spear_Jab",
+    "Spear_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 150,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c24",
+     "c25"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Booster_Boomerang"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 151,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c45",
+     "c47"
+    ]
+   },
+   "cards": [
+    "Bruiser_Intimidate",
+    "Bruiser_Lockdown"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 152,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c98",
+     "c100"
+    ]
+   },
+   "cards": [
+    "Shield_Push on",
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 153,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Kamikiri",
+    "host": "Red Percival MkIV"
+   },
+   "prompt": "Echo of Red Kamikiri: set its top card beside an ally?",
+   "frame": "Red Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 154,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red VX4-Nautilus",
+    "host": "Red Percival MkIV"
+   },
+   "prompt": "Echo of Red VX4-Nautilus: set its top card beside an ally?",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 155,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 156,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 10,
+    "cost": 5
+   },
+   "prompt": "Jab: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 58
+  },
+  {
+   "n": 157,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c98"
+   },
+   "cards": [
+    "Shield_Push on"
+   ],
+   "prompt": "Red Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 158,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c45"
+   },
+   "cards": [
+    "Bruiser_Intimidate"
+   ],
+   "prompt": "3 of your actions are tied at initiative 8",
+   "options": 3
+  },
+  {
+   "n": 159,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Intimidate",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 160,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c98",
+    "key": "Shield_Push on"
+   },
+   "cards": [
+    "Shield_Push on"
+   ],
+   "prompt": "Red Percival MkIV is intimidated: consume one block",
+   "frame": "Red Percival MkIV",
+   "options": 4
+  },
+  {
+   "n": 161,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 13,
+    "cost": 1
+   },
+   "prompt": "Intimidate: move Blue RipperSmasher (up to 3)",
+   "frame": "Blue RipperSmasher",
+   "options": 41
+  },
+  {
+   "n": 162,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c1"
+   },
+   "cards": [
+    "Spear_Thrust"
+   ],
+   "prompt": "2 of your actions are tied at initiative 8",
+   "options": 2
+  },
+  {
+   "n": 163,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 164,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 8,
+    "cost": 5
+   },
+   "prompt": "Thrust: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 56
+  },
+  {
+   "n": 165,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 4,
+    "cost": 6
+   },
+   "prompt": "Evasive Maneuvers: move Blue Hannael (up to 6)",
+   "frame": "Blue Hannael",
+   "options": 134
+  },
+  {
+   "n": 166,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 2,
+    "cost": 2
+   },
+   "prompt": "Boomerang: move Blue Hannael (up to 5)",
+   "frame": "Blue Hannael",
+   "options": 87
+  },
+  {
+   "n": 167,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Lockdown",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 168,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 13,
+    "cost": 1
+   },
+   "prompt": "Lockdown: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 21
+  }
+ ]
+}

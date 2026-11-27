@@ -1,0 +1,3470 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "218c033b18ff",
+ "exported": 1788963992.3090742,
+ "created": 1788961983.7590215,
+ "updated": 1788963967.02594,
+ "over": true,
+ "build": {
+  "build": "35fa0044",
+  "cardData": "7eb24a84",
+  "commit": "ee2dafd",
+  "files": 43,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "b99548a6",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Attack Dog_Max and Ceaser": "f0da2643",
+   "Attack Dog_Rex and Rover": "4904282b",
+   "Axe_Chop": "b2e708a3",
+   "Axe_Hook": "3e9e8c9b",
+   "Axe_Split": "d4403c05",
+   "Axe_Throw": "cfdc3446",
+   "Basic_Block": "44205ab0",
+   "Basic_Dodge": "7cfe4976",
+   "Basic_Sprint": "71153c8a",
+   "Booster_Accelerate": "b9a94c28",
+   "Booster_Boomerang": "50210565",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Quick Step": "35ad578f",
+   "Cannon_Airburst": "a4cdbfd4",
+   "Cannon_Cannon": "5bd3874e",
+   "Cannon_Fullbore": "8076a047",
+   "Cannon_Pummel": "1c4210fc",
+   "Chain_Catch": "09dc405b",
+   "Chain_Tangle": "09978b04",
+   "Chain_Throttle": "b6862029",
+   "Chain_Whip": "5af1cf1c",
+   "Engineer_Barricade": "e393a8f9",
+   "Engineer_Battlefield Repairs": "baa546af",
+   "Engineer_Gravity Well": "a09b07d5",
+   "Engineer_Precision Tuning": "5c5dfd86",
+   "Engineer_Sensory Overload": "9de7bd1f",
+   "Engineer_System Override": "042605f0",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Frame_Shield": "7f1a6b84",
+   "Great Axe_Cleave": "1992f100",
+   "Great Axe_Eviscerate": "609a94cb",
+   "Great Axe_Split": "012a6763",
+   "Great Axe_Whirl": "d3c658b5",
+   "Greatsword_Cleave": "4bf9a3da",
+   "Greatsword_Grand Sweep": "58202575",
+   "Greatsword_Parry": "01ca1c86",
+   "Greatsword_Rising Cut": "793dcdec",
+   "Gun Tower_Gun Tower 1": "d5d067df",
+   "Gun Tower_Gun Tower 2": "270a4ec2",
+   "Kinetic Hammer_Batter": "71952d57",
+   "Kinetic Hammer_Heavy Swing": "7d086327",
+   "Kinetic Hammer_Slam": "5efd6057",
+   "Kinetic Hammer_Strike": "ce5e6c03",
+   "Knife_Cut": "3ac64c3c",
+   "Knife_Lunge": "125f0495",
+   "Knife_Slit": "7cb2f2ba",
+   "Knife_Stab": "aa6c848d",
+   "Missile Rack_Missile Rack 1": "1ad6e557",
+   "Missile Rack_Missile Rack 2": "a735951e",
+   "Missile Rack_Missile Rack 3": "d04a8d8f",
+   "Mystic_Doom": "e120ba1a",
+   "Mystic_Encode the future": "3722ba7b",
+   "Mystic_Ephemeral Images": "de77f26a",
+   "Mystic_Psychic Storm": "59714920",
+   "Mystic_Teleport": "a8dbbff1",
+   "Mystic_Utter darkness": "b8188d61",
+   "Plasma Rifle_Charged Shot": "50360d05",
+   "Plasma Rifle_Plasma Stream": "b3201142",
+   "Plasma Rifle_Single Shot": "4f35eb95",
+   "Plasma Rifle_Vent": "80da36d4",
+   "Shield_Bash": "119cd0bb",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Sniper Rifle_Calibrated Hit": "53e6248d",
+   "Sniper Rifle_Headshot": "afc858bd",
+   "Sniper Rifle_Heartpiercer": "e4af814e",
+   "Sniper Rifle_Patience's Reward": "a9fd0fc2",
+   "Spear_Impale": "0d828819",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Cage Fight": "17ec5681",
+   "Specialist_Combo strike": "42f5826f",
+   "Specialist_Master duelist": "c2a46b65",
+   "Specialist_Practiced Technique": "efad6a74",
+   "Stun Baton_Overcharge": "94627058",
+   "Stun Baton_Shock": "01c19a58",
+   "Stun Baton_Strike": "83bca629",
+   "Stun Baton_Zap": "7457cc40",
+   "Stun Bow_Arc shot": "65515c07",
+   "Stun Bow_Low blow": "a5b04538",
+   "Stun Bow_Rapid fire": "787d745b",
+   "Stun Bow_Straight shot": "e95538f0",
+   "Swarm_Crawl": "43d281b2",
+   "Swarm_Swarm": "d89c882e",
+   "Sword_Feint": "cc66b296",
+   "Sword_Lunge": "bbe9daaa",
+   "Sword_Parry": "3e8685e9",
+   "Sword_Slice": "0b365124",
+   "Wunderkid_Ace Reflexes": "7546fc70",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Net Speed": "a25c0456",
+   "Wunderkid_Parallel Action": "c0c22009"
+  },
+  "frames": {
+   "Flamekin": "8286e9ef",
+   "Adam": "02c06466",
+   "J7R-Salaryman": "dfcaf97b",
+   "Percival MkIV": "a16fef58",
+   "Hannael": "7a2c237e",
+   "Kuwagata": "3f1ab82c"
+  }
+ },
+ "turn": 4,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.6,
+  "lethality": 0,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.4,
+  "move_temperature": 0.1,
+  "search_width": 48,
+  "think_ms": 400,
+  "preset": "standard"
+ },
+ "config": {
+  "playerDecks": [
+   "deck_revolution_flamekin",
+   "deck_collective_adam",
+   "deck_guild_salaryman"
+  ],
+  "aiDecks": [
+   "deck_aegis_percival",
+   "deck_church_hannael",
+   "deck_ouwa_kuwagata"
+  ],
+  "seed": 1485247456,
+  "framesPerSide": 3,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Flamekin",
+   "seat": 0,
+   "name": "Flamekin",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 2
+   }
+  },
+  {
+   "id": "Blue Adam",
+   "seat": 0,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 2,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue J7R-Salaryman",
+   "seat": 0,
+   "name": "J7R-Salaryman",
+   "faction": "Guild",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Percival MkIV",
+   "seat": 1,
+   "name": "Percival MkIV",
+   "faction": "Aegis",
+   "alive": false,
+   "damage": {
+    "High": 5,
+    "Mid": 0,
+    "Low": 1
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Hannael",
+   "seat": 1,
+   "name": "Hannael",
+   "faction": "Church of the Net",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 3,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red Kuwagata",
+   "seat": 1,
+   "name": "Kuwagata",
+   "faction": "Ouwa",
+   "alive": false,
+   "damage": {
+    "High": 5,
+    "Mid": 2,
+    "Low": 2
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  }
+ ],
+ "scores": {
+  "0": 7,
+  "1": 1
+ },
+ "kills": {
+  "0": 3,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck siege"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "game d35e2081ad7f begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin deploys at (7,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata deploys at (6,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam deploys at (9,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael deploys at (9,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman deploys at (10,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV deploys at (12,0)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata mulligans its hand"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Spear_Thrust (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (13,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Spear_Thrust has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (9,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Booster_Boomerang (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael anchors at (9,5) and snaps back to it at the start of next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (10,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam resolves Stun Bow_Rapid fire (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Adam moves to (14,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Stun Bow_Rapid fire has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman resolves Engineer_Precision Tuning (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman moves to (8,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata resolves Greatsword_Rising Cut (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata moves to (9,3)"
+  },
+  {
+   "turn": 1,
+   "text": "Greatsword_Rising Cut has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Assault Rifle_Burst Fire (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (10,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Assault Rifle_Burst Fire has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata resolves Wunderkid_Parallel Action (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata runs its actions in parallel: next turn's may change"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata moves to (9,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Assault Rifle_Aimed Fire (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Assault Rifle_Aimed Fire has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (8,4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman resolves Gun Tower_Gun Tower 1 (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman moves to (8,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman deploys its Gun Tower 1 drone at (10,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman's Gun Tower 1 attacks Red Hannael"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 1,
+   "text": "Blue J7R-Salaryman's Gun Tower 1 hits Red Hannael with Gun Tower_Gun Tower 1 for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Ephemeral Images (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin moves to (7,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin splits into 3 images -- only one of them is real"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Teleport (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin blinks to (11,5)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin blinks to (10,6)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin blinks to (9,6)"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Ephemeral Images persists"
+  },
+  {
+   "turn": 1,
+   "text": "Gun Tower_Gun Tower 1 persists"
+  },
+  {
+   "turn": 1,
+   "text": "Booster_Boomerang persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Parallel Action persists"
+  },
+  {
+   "turn": 1,
+   "text": "Blue banks 1 charge at the Solar Farm (1 in all)"
+  },
+  {
+   "turn": 1,
+   "text": "Red banks 2 charge at the Solar Farm (2 in all)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael snaps back to (9,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Spear_Sweep (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (11,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Sweep has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam resolves Spear_Impale (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam moves to (10,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael blocks with Axe_Chop (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Spear_Impale is blocked by Red Hannael"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Kinetic Hammer_Batter (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (10,5)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (7,5)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (9,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata blocks with Sword_Parry (kept)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin takes 1 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Sword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 2,
+   "text": "Kinetic Hammer_Batter is blocked by Red Kuwagata"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Parallel Action: Red Kuwagata draws 7 more cards"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata swaps Greatsword_Cleave for Greatsword_Rising Cut"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata keeps Sword_Parry"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata settles on its actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV resolves Shield_Bash (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "one of Blue Flamekin's images was a fake -- it flickers out"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV moves to (10,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV resolves Shield_Full Guard (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Kinetic Hammer_Strike (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael takes 3 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin hits Red Hannael with Kinetic Hammer_Strike for 3"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (11,5)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (8,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata resolves Greatsword_Rising Cut (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata moves to (9,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Adam blocks with Spear_Sweep (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Greatsword_Rising Cut is blocked by Blue Adam"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata resolves Sword_Parry (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata moves to (9,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman's Gun Tower 1 attacks Red Kuwagata"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata blocks with Sword_Parry (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Sword_Parry strikes Blue J7R-Salaryman's Gun Tower 1 back for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Gun Tower_Gun Tower 1 is blocked by Red Kuwagata"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman resolves Missile Rack_Missile Rack 3 (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman moves to (8,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata blocks with Greatsword_Rising Cut (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata takes 2 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman hits Red Kuwagata with Missile Rack_Missile Rack 3 for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman resolves Missile Rack_Missile Rack 1 (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata takes 2 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman hits Red Kuwagata with Missile Rack_Missile Rack 1 for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Blue J7R-Salaryman moves to (10,5)"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin repairs 1"
+  },
+  {
+   "turn": 2,
+   "text": "Blue banks 2 charge at the Solar Farm (3 in all)"
+  },
+  {
+   "turn": 2,
+   "text": "Red banks 2 charge at the Solar Farm (4 in all)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman draws 9"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Red Hannael: Stun Baton_Zap joins Red Kuwagata"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Spear_Jab (initiative 10)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (8,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata blocks with Wunderkid_Hyper (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Spear_Jab is blocked by Red Kuwagata"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV resolves Shield_Lock down (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam resolves Stun Bow_Rapid fire (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam moves to (9,7)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata blocks with Greatsword_Parry (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam takes 1 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Greatsword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Adam hits Red Kuwagata with Stun Bow_Rapid fire for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata gets stunned"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman resolves Plasma Rifle_Plasma Stream (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman moves to (10,4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Shield_Lock down (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV takes 1 Low damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman hits Red Percival MkIV with Plasma Rifle_Plasma Stream for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV resolves Greatsword_Rising Cut (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin's images fade at (11,5) -- Red Percival MkIV found it"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin blocks with Kinetic Hammer_Heavy Swing (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Greatsword_Rising Cut is blocked by Blue Flamekin"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV moves to (10,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Chain_Throttle (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin moves to (9,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata takes 2 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata is destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin hits Red Kuwagata with Chain_Throttle for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman resolves Plasma Rifle_Single Shot (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman moves to (12,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Greatsword_Rising Cut (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Plasma Rifle_Single Shot is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman's Gun Tower 1 attacks Red Percival MkIV"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue J7R-Salaryman's Gun Tower 1 hits Red Percival MkIV with Gun Tower_Gun Tower 1 for 1"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue banks 1 charge at the Solar Farm (4 in all)"
+  },
+  {
+   "turn": 3,
+   "text": "Red banks 1 charge at the Solar Farm (5 in all)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue J7R-Salaryman commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Hannael: Sniper Rifle_Patience's Reward joins Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Kuwagata: Great Axe_Whirl joins Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Spear_Impale (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam moves to (9,5)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Greatsword_Parry (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam takes 1 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Greatsword_Parry strikes back for 1 Mid"
+  },
+  {
+   "turn": 4,
+   "text": "Spear_Impale is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Sword_Slice (initiative 5)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Engineer_System Override (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Sword_Slice is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam resolves Stun Bow_Arc shot (initiative 5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam moves to (8,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV takes 2 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Adam hits Red Percival MkIV with Stun Bow_Arc shot for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV gets stunned"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Chain_Throttle (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV takes 2 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV is destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin hits Red Percival MkIV with Chain_Throttle for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin moves to (9,3)"
+  },
+  {
+   "turn": 4,
+   "text": "one side has no frames left"
+  },
+  {
+   "turn": 4,
+   "text": "The Tower is scored by Blue"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Flamekin",
+    "name": "Flamekin",
+    "x": 7,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 45
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Kuwagata",
+    "x": 6,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 42
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Adam",
+    "name": "Adam",
+    "x": 9,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 28
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Hannael",
+    "x": 9,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 26
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue J7R-Salaryman",
+    "name": "J7R-Salaryman",
+    "x": 10,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 13
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Percival MkIV",
+    "x": 12,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 12
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c1",
+     "c2"
+    ]
+   },
+   "cards": [
+    "Mystic_Ephemeral Images",
+    "Mystic_Teleport"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c22",
+     "c28"
+    ]
+   },
+   "cards": [
+    "Spear_Thrust",
+    "Stun Bow_Rapid fire"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c49",
+     "c56"
+    ]
+   },
+   "cards": [
+    "Engineer_Precision Tuning",
+    "Gun Tower_Gun Tower 1"
+   ],
+   "prompt": "Commit 2 actions for Blue J7R-Salaryman",
+   "frame": "Blue J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c68",
+     "c69"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Burst Fire",
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c91",
+     "c92"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Booster_Boomerang"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": true
+   },
+   "prompt": "Red Kuwagata: discard your hand and draw a new one?",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c114",
+     "c105"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Wunderkid_Parallel Action"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 10,
+    "cost": 5
+   },
+   "prompt": "Thrust: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 41
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 5
+   },
+   "prompt": "Evasive Maneuvers: move Red Hannael (up to 6)",
+   "frame": "Red Hannael",
+   "options": 80
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 5
+   },
+   "prompt": "Boomerang: move Red Hannael (up to 5)",
+   "frame": "Red Hannael",
+   "options": 116
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Rapid fire",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Rapid fire: move Blue Adam (up to 2)",
+   "frame": "Blue Adam",
+   "options": 16
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Engineer_Precision Tuning",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Precision Tuning: move Blue J7R-Salaryman (up to 3)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 23
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c114",
+    "key": "Greatsword_Rising Cut",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Rising Cut",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 3
+   },
+   "prompt": "Rising Cut: move Red Kuwagata (up to 3)",
+   "frame": "Red Kuwagata",
+   "options": 23
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Burst Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 2
+   },
+   "prompt": "Burst Fire: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 12
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c105",
+    "key": "Wunderkid_Parallel Action",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Wunderkid_Parallel Action"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Parallel Action",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 5
+   },
+   "prompt": "Parallel Action: move Red Kuwagata (up to 3)",
+   "frame": "Red Kuwagata",
+   "options": 26
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Aimed Fire",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 4
+   },
+   "prompt": "Aimed Fire: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 15
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Gun Tower_Gun Tower 1",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 9,
+    "cost": 4
+   },
+   "prompt": "Gun Tower 1: move Blue J7R-Salaryman (up to 4)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 35
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 7,
+    "reach": 4
+   },
+   "prompt": "Deploy Gun Tower 1 within 2",
+   "frame": "Blue J7R-Salaryman",
+   "options": 19
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "frame": "Red Hannael",
+    "name": "Red Hannael"
+   },
+   "prompt": "Choose a target for Blue J7R-Salaryman's Gun Tower 1",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c1"
+   },
+   "cards": [
+    "Mystic_Ephemeral Images"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Ephemeral Images",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Ephemeral Images: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 28
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 5
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 214
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 6
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 214
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 9,
+    "y": 6
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 214
+  },
+  {
+   "n": 41,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c12",
+     "c10"
+    ]
+   },
+   "cards": [
+    "Kinetic Hammer_Batter",
+    "Kinetic Hammer_Strike"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 42,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c25",
+     "c24"
+    ]
+   },
+   "cards": [
+    "Spear_Sweep",
+    "Spear_Impale"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 43,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c46",
+     "c44"
+    ]
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 3",
+    "Missile Rack_Missile Rack 1"
+   ],
+   "prompt": "Commit 2 actions for Blue J7R-Salaryman",
+   "frame": "Blue J7R-Salaryman",
+   "options": 9
+  },
+  {
+   "n": 44,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c62",
+     "c61"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Shield_Bash"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 45,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c94",
+     "c98"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Overcharge",
+    "Axe_Chop"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 46,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c110",
+     "c111"
+    ]
+   },
+   "cards": [
+    "Sword_Parry",
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 47,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c25"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 48,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Sweep",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 6,
+    "cost": 5
+   },
+   "prompt": "Sweep: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 41
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Impale",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 4,
+    "cost": 3
+   },
+   "prompt": "Impale: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 30
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Hannael"
+   },
+   "prompt": "Choose a target for Spear_Impale",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c98"
+   },
+   "cards": [
+    "Axe_Chop"
+   ],
+   "prompt": "Red Hannael must block High/Low (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Batter",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 5,
+    "cost": 1
+   },
+   "prompt": "Batter: move Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 8
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 7,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 13
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 15
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Kuwagata"
+   },
+   "prompt": "Choose a target for Kinetic Hammer_Batter",
+   "frame": "Blue Flamekin",
+   "options": 3
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c110"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Red Kuwagata must block High/Mid (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c111",
+    "key": "Greatsword_Cleave",
+    "swap": "out"
+   },
+   "cards": [
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Parallel Action: swap out one of Red Kuwagata's actions?",
+   "frame": "Red Kuwagata",
+   "options": 3
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c114",
+    "key": "Greatsword_Rising Cut",
+    "swap": "in"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Parallel Action: play what instead of Cleave?",
+   "frame": "Red Kuwagata",
+   "options": 8
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c110",
+    "key": "Sword_Parry",
+    "swap": "out"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Parallel Action: swap out one of Red Kuwagata's actions?",
+   "frame": "Red Kuwagata",
+   "options": 3
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c110",
+    "key": "Sword_Parry",
+    "swap": "keep"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Parallel Action: play what instead of Parry?",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "done": true
+   },
+   "prompt": "Parallel Action: swap out one of Red Kuwagata's actions?",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Bash",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 6
+   },
+   "prompt": "Bash: move Red Percival MkIV (up to 3)",
+   "frame": "Red Percival MkIV",
+   "options": 22
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c62",
+    "key": "Shield_Full Guard",
+    "frame": "Red Percival MkIV"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 6
+   },
+   "prompt": "Full Guard: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 14
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Strike",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Hannael"
+   },
+   "prompt": "Choose a target for Kinetic Hammer_Strike",
+   "frame": "Blue Flamekin",
+   "options": 3
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 5,
+    "cost": 1
+   },
+   "prompt": "Strike: move Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 5,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 13
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Rising Cut",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 4
+   },
+   "prompt": "Rising Cut: move Red Kuwagata (up to 3)",
+   "frame": "Red Kuwagata",
+   "options": 27
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Adam"
+   },
+   "prompt": "Choose a target for Greatsword_Rising Cut",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c25"
+   },
+   "cards": [
+    "Spear_Sweep"
+   ],
+   "prompt": "Blue Adam must block Low (blocking is compulsory)",
+   "frame": "Blue Adam",
+   "options": 1
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 5
+   },
+   "prompt": "Parry: move Red Kuwagata (up to 4)",
+   "frame": "Red Kuwagata",
+   "options": 57
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c110",
+    "key": "Sword_Parry",
+    "zones": [
+     "High"
+    ]
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Red Kuwagata must block High (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c46"
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 3"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Missile Rack_Missile Rack 3",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 81,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Missile Rack 3: move Blue J7R-Salaryman (up to 3)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 32
+  },
+  {
+   "n": 82,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Kuwagata"
+   },
+   "prompt": "Choose a target for Missile Rack_Missile Rack 3",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 83,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c114"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Red Kuwagata must block High/Low (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 1
+  },
+  {
+   "n": 84,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Missile Rack_Missile Rack 1",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 85,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Kuwagata"
+   },
+   "prompt": "Choose a target for Missile Rack_Missile Rack 1",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 86,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Missile Rack 1: move Blue J7R-Salaryman (up to 3)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 30
+  },
+  {
+   "n": 87,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c11",
+     "c18"
+    ]
+   },
+   "cards": [
+    "Kinetic Hammer_Heavy Swing",
+    "Chain_Throttle"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c23",
+     "c28"
+    ]
+   },
+   "cards": [
+    "Spear_Jab",
+    "Stun Bow_Rapid fire"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c42",
+     "c41"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Plasma Stream",
+    "Plasma Rifle_Single Shot"
+   ],
+   "prompt": "Commit 2 actions for Blue J7R-Salaryman",
+   "frame": "Blue J7R-Salaryman",
+   "options": 9
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c78",
+     "c64"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Shield_Lock down"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c112",
+     "c103"
+    ]
+   },
+   "cards": [
+    "Greatsword_Parry",
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Hannael",
+    "host": "Red Kuwagata"
+   },
+   "prompt": "Echo of Red Hannael: set its top card beside an ally?",
+   "frame": "Red Hannael",
+   "options": 3
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Jab",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Jab: move Blue Adam (up to 5)",
+   "frame": "Blue Adam",
+   "options": 81
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c103"
+   },
+   "cards": [
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "Red Kuwagata must block High/Mid (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Lock down",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 6
+   },
+   "prompt": "Lock down: move Red Percival MkIV (up to 4)",
+   "frame": "Red Percival MkIV",
+   "options": 48
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t125"
+   },
+   "prompt": "Choose a target for Shield_Lock down",
+   "frame": "Red Percival MkIV",
+   "options": 3
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Rapid fire",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Rapid fire: move Blue Adam (up to 2)",
+   "frame": "Blue Adam",
+   "options": 14
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c112"
+   },
+   "cards": [
+    "Greatsword_Parry"
+   ],
+   "prompt": "Red Kuwagata must block High/Mid (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 1
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c42"
+   },
+   "cards": [
+    "Plasma Rifle_Plasma Stream"
+   ],
+   "prompt": "3 of your actions are tied at initiative 4",
+   "options": 3
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Plasma Stream",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Plasma Stream: move Blue J7R-Salaryman (up to 4)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 51
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c64"
+   },
+   "cards": [
+    "Shield_Lock down"
+   ],
+   "prompt": "Red Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Rising Cut",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t126"
+   },
+   "prompt": "Choose a target for Greatsword_Rising Cut",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 108,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c11"
+   },
+   "cards": [
+    "Kinetic Hammer_Heavy Swing"
+   ],
+   "prompt": "Blue Flamekin must block Low (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 1
+  },
+  {
+   "n": 109,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 5
+   },
+   "prompt": "Rising Cut: move Red Percival MkIV (up to 4)",
+   "frame": "Red Percival MkIV",
+   "options": 48
+  },
+  {
+   "n": 110,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 111,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Throttle: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 32
+  },
+  {
+   "n": 112,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Kuwagata"
+   },
+   "prompt": "Choose a target for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 113,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Single Shot",
+   "frame": "Blue J7R-Salaryman",
+   "options": 2
+  },
+  {
+   "n": 114,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Single Shot: move Blue J7R-Salaryman (up to 4)",
+   "frame": "Blue J7R-Salaryman",
+   "options": 65
+  },
+  {
+   "n": 115,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c78"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Red Percival MkIV must block Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 116,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c7",
+     "c18"
+    ]
+   },
+   "cards": [
+    "Sword_Slice",
+    "Chain_Throttle"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c24",
+     "c29"
+    ]
+   },
+   "cards": [
+    "Spear_Impale",
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Commit 2 actions for Blue Adam",
+   "frame": "Blue Adam",
+   "options": 7
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c45",
+     "c39"
+    ]
+   },
+   "cards": [
+    "Missile Rack_Missile Rack 2",
+    "Cannon_Pummel"
+   ],
+   "prompt": "Commit 2 actions for Blue J7R-Salaryman",
+   "frame": "Blue J7R-Salaryman",
+   "options": 7
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c66",
+     "c71"
+    ]
+   },
+   "cards": [
+    "Greatsword_Parry",
+    "Engineer_System Override"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Hannael",
+    "host": "Red Percival MkIV"
+   },
+   "prompt": "Echo of Red Hannael: set its top card beside an ally?",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 121,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Kuwagata",
+    "host": "Red Percival MkIV"
+   },
+   "prompt": "Echo of Red Kuwagata: set its top card beside an ally?",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 122,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Impale",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Impale: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 34
+  },
+  {
+   "n": 124,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c66"
+   },
+   "cards": [
+    "Greatsword_Parry"
+   ],
+   "prompt": "Red Percival MkIV must block High/Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 125,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c7"
+   },
+   "cards": [
+    "Sword_Slice"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 126,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Slice",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 127,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c71"
+   },
+   "cards": [
+    "Engineer_System Override"
+   ],
+   "prompt": "Red Percival MkIV must block High/Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 4
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 0
+   },
+   "prompt": "Slice: move Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 15
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Arc shot",
+   "frame": "Blue Adam",
+   "options": 2
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Arc shot: move Blue Adam (up to 3)",
+   "frame": "Blue Adam",
+   "options": 32
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Throttle: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 32
+  }
+ ]
+}

@@ -1,0 +1,6912 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "b59ca6f87d41",
+ "exported": 1795696152.1801476,
+ "created": 1795692458.0298195,
+ "updated": 1795696110.7217376,
+ "over": true,
+ "build": {
+  "build": "d0ba9afd",
+  "cardData": "baafa8e0",
+  "commit": "4ff301f",
+  "files": 44,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "0df7f846",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Axe_Chop": "b2e708a3",
+   "Axe_Hook": "3e9e8c9b",
+   "Axe_Split": "d4403c05",
+   "Axe_Throw": "5b7b446b",
+   "Basic_Dodge": "3220504d",
+   "Basic_Sprint": "71153c8a",
+   "Basic_Throw": "e9d11157",
+   "Booster_Accelerate": "ab5c2a13",
+   "Booster_Boomerang": "50210565",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Explosive Exit": "cd32bb79",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Jump": "d13ef691",
+   "Booster_Quick Step": "91334c91",
+   "Booster_Shoulder barge": "4b3b1ec6",
+   "Bruiser_Intimidate": "5671031e",
+   "Bruiser_Lockdown": "b34b1973",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Relentless Assault": "de47855e",
+   "Cannon_Airburst": "37369461",
+   "Cannon_Cannon": "9101e1bd",
+   "Cannon_Fullbore": "a988ffdd",
+   "Cannon_Pummel": "276bcee8",
+   "Chain_Catch": "85beec65",
+   "Chain_Tangle": "4f5906c7",
+   "Chain_Throttle": "fc9d58c0",
+   "Chain_Whip": "72029755",
+   "Chainsaw_Disembowel": "2e762ae6",
+   "Chainsaw_Grind": "844624ed",
+   "Chainsaw_Rip": "88d89452",
+   "Chainsaw_Tear": "e389e1f7",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Frame_Shield": "7f1a6b84",
+   "Great Axe_Cleave": "4ac3bc73",
+   "Great Axe_Eviscerate": "609a94cb",
+   "Great Axe_Split": "7da4d62a",
+   "Great Axe_Whirl": "6ab98faf",
+   "Greatsword_Cleave": "ca109cf7",
+   "Greatsword_Grand Sweep": "58202575",
+   "Greatsword_Parry": "39a876a1",
+   "Greatsword_Rising Cut": "793dcdec",
+   "Halberd_Crush": "95a0b788",
+   "Halberd_Eviscerate": "ace5e200",
+   "Halberd_Sweep": "06af0645",
+   "Halberd_Thrust": "6e13477f",
+   "Kinetic Hammer_Batter": "71952d57",
+   "Kinetic Hammer_Heavy Swing": "7d086327",
+   "Kinetic Hammer_Slam": "5efd6057",
+   "Kinetic Hammer_Strike": "ce5e6c03",
+   "Mace_Batter": "7d0822f1",
+   "Mace_Beat": "09837fd7",
+   "Mace_Break": "a261e371",
+   "Mace_Crush": "f80e918d",
+   "Mystic_Doom": "e120ba1a",
+   "Mystic_Encode the future": "6fe58ac2",
+   "Mystic_Ephemeral Images": "de77f26a",
+   "Mystic_Psychic Storm": "893f9403",
+   "Mystic_Teleport": "a8dbbff1",
+   "Mystic_Utter darkness": "b8188d61",
+   "Railgun_Hypervelocity Shot": "9f946867",
+   "Railgun_Kinetic Barrage": "fc380378",
+   "Railgun_Piercing Round": "60c0a02a",
+   "Railgun_Snipe": "5ecfba73",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Sniper Rifle_Calibrated Hit": "53e6248d",
+   "Sniper Rifle_Headshot": "afc858bd",
+   "Sniper Rifle_Heartpiercer": "e4af814e",
+   "Sniper Rifle_Patience's Reward": "a9fd0fc2",
+   "Specialist_Combo strike": "360a1a34",
+   "Specialist_Practiced Technique": "9073e1f6",
+   "Specialist_Rebound": "65b570ae",
+   "Specialist_Snipers aim": "fdcbc0c5",
+   "Stun Baton_Overcharge": "c50ea422",
+   "Stun Baton_Shock": "4f6ee799",
+   "Stun Baton_Strike": "83bca629",
+   "Stun Baton_Zap": "7457cc40",
+   "Swarm_Crawl": "43d281b2",
+   "Swarm_Swarm": "d89c882e",
+   "Sword_Feint": "cc66b296",
+   "Sword_Lunge": "bbe9daaa",
+   "Sword_Parry": "47f1c24d",
+   "Sword_Slice": "0b365124",
+   "Tactician_Displace": "ff2d60fd",
+   "Tactician_Ennervate": "c309f1ba",
+   "Tactician_Outfox": "7857fd4f",
+   "Tactician_Set the trap": "22204629",
+   "Wunderkid_Ace Reflexes": "7546fc70",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Net Speed": "a25c0456",
+   "Wunderkid_Parallel Action": "c0c22009",
+   "Wunderkid_Portal": "7d0ea137",
+   "Wunderkid_Showboating": "059f5115"
+  },
+  "frames": {
+   "Flamekin": "7f9e9288",
+   "RipperSmasher": "8b2c17b4",
+   "Elemiah": "29e21174",
+   "Hannael": "7a2c237e",
+   "Kuwagata": "3f1ab82c",
+   "Fenrir": "a072f831",
+   "VX4-Nautilus": "5275b456"
+  }
+ },
+ "turn": 6,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.6,
+  "lethality": 0,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 0,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.4,
+  "move_temperature": 0.1,
+  "search_width": 48,
+  "think_ms": 400
+ },
+ "config": {
+  "playerDecks": [
+   "deck_revolution_flamekin",
+   "deck_revolution_ripper",
+   "deck_church_elemiah",
+   "deck_church_hannael"
+  ],
+  "aiDecks": [
+   "deck_ouwa_kuwagata",
+   "deck_collective_fenrir",
+   "deck_church_hannael",
+   "deck_guild_nautilus"
+  ],
+  "seed": 434114671,
+  "framesPerSide": 4,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Flamekin",
+   "seat": 0,
+   "name": "Flamekin",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 2
+   }
+  },
+  {
+   "id": "Blue RipperSmasher",
+   "seat": 0,
+   "name": "RipperSmasher",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 3,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Blue Elemiah",
+   "seat": 0,
+   "name": "Elemiah",
+   "faction": "Church of the Net",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Hannael",
+   "seat": 0,
+   "name": "Hannael",
+   "faction": "Church of the Net",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red Kuwagata",
+   "seat": 1,
+   "name": "Kuwagata",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 1,
+    "Low": 2
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Fenrir",
+   "seat": 1,
+   "name": "Fenrir",
+   "faction": "Collective",
+   "alive": false,
+   "damage": {
+    "High": 4,
+    "Mid": 6,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red Hannael",
+   "seat": 1,
+   "name": "Hannael",
+   "faction": "Church of the Net",
+   "alive": false,
+   "damage": {
+    "High": 6,
+    "Mid": 2,
+    "Low": 4
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red VX4-Nautilus",
+   "seat": 1,
+   "name": "VX4-Nautilus",
+   "faction": "Guild",
+   "alive": true,
+   "damage": {
+    "High": 1,
+    "Mid": 0,
+    "Low": 1
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 4
+   }
+  }
+ ],
+ "scores": {
+  "0": 8,
+  "1": 3
+ },
+ "kills": {
+  "0": 2,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck strike"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck siege"
+  },
+  {
+   "turn": 1,
+   "text": "game e77041fdcdf9 begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael deploys at (12,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus deploys at (13,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin deploys at (3,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael deploys at (8,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher deploys at (9,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata deploys at (6,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah deploys at (10,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir deploys at (3,0)"
+  },
+  {
+   "turn": 1,
+   "text": "the fugitive is placed at (0,15)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (3,11)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (9,10)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (12,10)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (3,7)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (11,7)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee is placed at (5,7)"
+  },
+  {
+   "turn": 1,
+   "text": "the fugitive is placed at (0,0)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "--- Long distance sensing ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin reveals weapons: Chain (Chain_Whip), Kinetic Hammer (Kinetic Hammer_Slam), Sword (Sword_Lunge)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher reveals weapons: Cannon (Cannon_Fullbore), Chainsaw (Chainsaw_Disembowel), Great Axe (Great Axe_Cleave)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah reveals weapons: Chain (Chain_Whip), Kinetic Hammer (Kinetic Hammer_Slam), Mace (Mace_Crush)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael reveals weapons: Axe (Axe_Chop), Sniper Rifle (Sniper Rifle_Headshot), Stun Baton (Stun Baton_Overcharge)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata reveals weapons: Great Axe (Great Axe_Eviscerate), Greatsword (Greatsword_Cleave), Swarm (Swarm_Swarm), Sword (Sword_Lunge)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir reveals weapons: Chainsaw (Chainsaw_Disembowel), Halberd (Halberd_Crush)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael reveals weapons: Axe (Axe_Chop), Sniper Rifle (Sniper Rifle_Headshot), Stun Baton (Stun Baton_Overcharge)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus reveals weapons: Assault Rifle (Assault Rifle_Burst Fire), Railgun (Railgun_Hypervelocity Shot), Shield (Shield_Full Guard)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata mulligans its hand"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher resolves Booster_Accelerate (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher moves to (4,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah resolves Tactician_Ennervate (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah moves to (8,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Ennervate reaches 4 allied frame(s)"
+  },
+  {
+   "turn": 1,
+   "text": "Tactician_Ennervate is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (11,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir moves to (4,7)"
+  },
+  {
+   "turn": 1,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir hits the refugee for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher resolves Cannon_Cannon (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher moves to (3,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata blocks with Sword_Parry (kept)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata takes 2 Low damage"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher hits Red Kuwagata with Cannon_Cannon for 2"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher's Cannon must reload"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata resolves Greatsword_Rising Cut (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata moves to (7,3)"
+  },
+  {
+   "turn": 1,
+   "text": "Greatsword_Rising Cut has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Ephemeral Images (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin splits into 3 images -- only one of them is real"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves to (0,11)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves to (5,13)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin moves to (3,12)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata resolves Sword_Parry (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata moves to (10,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael resolves Mystic_Ephemeral Images (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael splits into 3 images -- only one of them is real"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Hannael moves to (12,12)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Hannael moves to (13,12)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Hannael moves to (11,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir resolves Wunderkid_Parallel Action (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir runs its actions in parallel: next turn's may change"
+  },
+  {
+   "turn": 1,
+   "text": "Red Fenrir moves to (3,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah resolves Frame_Shield (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah moves to (8,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Elemiah gains a shield counter"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael resolves Frame_Shield (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hannael gains a shield counter"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Hannael moves to (14,10)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Hannael moves to (10,10)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Hannael moves to (11,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Teleport (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin blinks to (12,1)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin blinks to (12,7)"
+  },
+  {
+   "turn": 1,
+   "text": "an image of Blue Flamekin blinks to (0,1)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Sniper Rifle_Calibrated Hit (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "gang token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael hits the gang for 2"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (3,12)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (9,11)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee moves to (2,8)"
+  },
+  {
+   "turn": 1,
+   "text": "the refugee moves to (12,8)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus resolves Railgun_Snipe (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "gang token destroyed"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus hits the gang for 2"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus moves to (13,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus resolves Railgun_Snipe (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher takes 2 High damage"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus hits Blue RipperSmasher with Railgun_Snipe for 2"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher is knocked back to (1,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus moves to (14,3)"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Ephemeral Images persists"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Ephemeral Images persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Parallel Action persists"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Elemiah draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Elemiah commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael resolves Booster_Quick Step (initiative 10)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (11,7)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (13,9)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael picks up the Shiny Thing"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (14,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Elemiah resolves Mace_Beat (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Elemiah moves to (10,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Elemiah hits Red Hannael with Mace_Beat for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael is knocked back to (13,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Elemiah resolves Booster_Explosive Exit (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata blocks with Sword_Slice (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Booster_Explosive Exit is blocked by Red Kuwagata"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Elemiah moves to (13,3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Sword_Feint (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (10,8)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (0,0)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin picks up the fugitive"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (13,2)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Sword_Lunge (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (13,7)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (12,2)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (1,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael blocks with Axe_Throw (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Sword_Lunge is blocked by Red Hannael"
+  },
+  {
+   "turn": 2,
+   "text": "Sword_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael resolves Axe_Throw (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (12,7)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (11,8)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (10,11)"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus blocks with Shield_Full Guard (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Axe_Throw is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 2,
+   "text": "Axe_Throw is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_Covering Fire (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus moves to (14,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Elemiah blocks with Mace_Beat (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Assault Rifle_Covering Fire is blocked by Blue Elemiah"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher resolves Great Axe_Split (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher moves to (3,9)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir blocks with Halberd_Crush (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir takes 2 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher hits Red Fenrir with Great Axe_Split for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 2,
+   "text": "Parallel Action: Red Fenrir draws 7 more cards"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir settles on its actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher resolves Chainsaw_Disembowel (initiative 5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher moves to (2,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher hits the tower for 3"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael resolves Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael moves to (14,3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Elemiah loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael hits Blue Elemiah with Axe_Split for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hannael resolves Booster_Quick Step (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (9,8)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (12,12)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Hannael moves to (11,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir resolves Chainsaw_Rip (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir moves to (3,8)"
+  },
+  {
+   "turn": 2,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Red Fenrir hits the refugee for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata resolves Great Axe_Cleave (initiative 2)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata moves to (11,8)"
+  },
+  {
+   "turn": 2,
+   "text": "one of Blue Hannael's images was a fake -- it flickers out"
+  },
+  {
+   "turn": 2,
+   "text": "the gang moves to (8,12)"
+  },
+  {
+   "turn": 2,
+   "text": "the refugee moves to (13,9)"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Booster_Quick Step (initiative 10)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (13,8)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (2,9)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (13,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael resolves Stun Baton_Zap (initiative 9)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Hannael moves to (12,7)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Hannael moves to (12,9)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata blocks with Greatsword_Rising Cut (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Stun Baton_Zap is blocked by Red Kuwagata"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah resolves Mace_Break (initiative 8)"
+  },
+  {
+   "turn": 3,
+   "text": "Mace_Break marks Red Hannael to be exhausted"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael's Chop is exhausted: turned face up and will not resolve"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael blocks with Axe_Chop (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Mace_Break is blocked by Red Hannael"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah moves to (13,2)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher resolves Bruiser_Lockdown (initiative 7)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher moves to (3,7)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir gets slowed"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir gets stunned"
+  },
+  {
+   "turn": 3,
+   "text": "Bruiser_Lockdown is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Chain_Throttle (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus blocks with Assault Rifle_Aimed Fire (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Chain_Throttle is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (12,8)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (1,12)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (14,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher resolves Great Axe_Whirl (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "tower token destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher hits the tower for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher moves to (4,5)"
+  },
+  {
+   "turn": 3,
+   "text": "The Tower is scored by Blue"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael resolves Axe_Hook (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata takes 1 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael hits Red Kuwagata with Axe_Hook for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata gets dazed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael's images fade at (12,9) -- it dealt damage, so it was never one of the images"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hannael moves to (13,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah resolves Mace_Batter (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael takes 2 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael takes 2 Mid damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah hits Red Hannael with Mace_Batter for 4"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah moves to (13,3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Booster_Quick Step (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (12,8)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (12,10)"
+  },
+  {
+   "turn": 3,
+   "text": "an image of Blue Flamekin moves to (0,14)"
+  },
+  {
+   "turn": 3,
+   "text": "Fugitive is scored by Blue"
+  },
+  {
+   "turn": 3,
+   "text": "the fugitive is extracted by Blue Flamekin"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata resolves Great Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata moves to (9,10)"
+  },
+  {
+   "turn": 3,
+   "text": "Great Axe_Split has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael resolves Stun Baton_Overcharge (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah blocks with Mace_Batter (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah blocks with Mace_Break (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael hits Blue Elemiah with Stun Baton_Overcharge for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah gets stunned"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael's Stun Baton must reload"
+  },
+  {
+   "turn": 3,
+   "text": "the gang moves to (7,13)"
+  },
+  {
+   "turn": 3,
+   "text": "the refugee moves to (14,10)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir resolves Chainsaw_Tear (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir moves to (3,7)"
+  },
+  {
+   "turn": 3,
+   "text": "Chainsaw_Tear has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus resolves Railgun_Kinetic Barrage (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus hits Blue Elemiah with Railgun_Kinetic Barrage for 6"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Elemiah is knocked back to (11,1)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus moves to (14,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus's Railgun must reload"
+  },
+  {
+   "turn": 3,
+   "text": "Red Fenrir resolves Chainsaw_Disembowel (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Chainsaw_Disembowel has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Elemiah reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Elemiah draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata draws 5"
+  },
+  {
+   "turn": 4,
+   "text": "Red Fenrir draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Elemiah commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata resolves Booster_Accelerate (initiative 9)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata gets boosted"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata moves to (12,12)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Booster_Quick Step (initiative 8)"
+  },
+  {
+   "turn": 4,
+   "text": "an image of Blue Flamekin moves to (13,9)"
+  },
+  {
+   "turn": 4,
+   "text": "an image of Blue Flamekin moves to (4,14)"
+  },
+  {
+   "turn": 4,
+   "text": "an image of Blue Flamekin moves to (14,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus resolves Shield_Lock down (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus moves to (12,8)"
+  },
+  {
+   "turn": 4,
+   "text": "one of Blue Flamekin's images was a fake -- it flickers out"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Elemiah resolves Chain_Catch (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Elemiah moves to (12,2)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Elemiah resolves Mace_Break (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Elemiah moves to (13,2)"
+  },
+  {
+   "turn": 4,
+   "text": "Mace_Break marks Red Hannael to be exhausted"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael's Calibrated Hit is exhausted: turned face up and will not resolve"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael blocks with Sniper Rifle_Headshot (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Mace_Break is blocked by Red Hannael"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael resolves Stun Baton_Shock (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus blocks with Shield_Lock down (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Stun Baton_Shock is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael moves to (10,12)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata resolves Sword_Parry (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata moves to (12,13)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher resolves Great Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher moves to (4,7)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Fenrir blocks with Chainsaw_Rip (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Fenrir takes 2 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher hits Red Fenrir with Great Axe_Split for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_Aimed Fire (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "gang token destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus hits the gang for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus moves to (12,11)"
+  },
+  {
+   "turn": 4,
+   "text": "Riverside is scored by Red"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher resolves Chainsaw_Rip (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Fenrir takes 4 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher hits Red Fenrir with Chainsaw_Rip for 4"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher moves to (6,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael resolves Stun Baton_Overcharge (initiative 3)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael moves to (12,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus blocks with Assault Rifle_Aimed Fire (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus takes 1 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus takes 1 Low damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael hits Red VX4-Nautilus with Stun Baton_Overcharge for 2"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus gets stunned"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hannael's Stun Baton must reload"
+  },
+  {
+   "turn": 4,
+   "text": "the refugee moves to (14,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Fenrir resolves Halberd_Eviscerate (initiative 1)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Fenrir moves to (5,8)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher blocks with Chainsaw_Rip (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Halberd_Eviscerate is blocked by Blue RipperSmasher"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Booster_Quick Step (initiative 1)"
+  },
+  {
+   "turn": 4,
+   "text": "an image of Blue Flamekin moves to (8,12)"
+  },
+  {
+   "turn": 4,
+   "text": "an image of Blue Flamekin moves to (11,9)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Mystic_Utter darkness (initiative 1)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin calls down darkness: next turn nothing within 4 of it can be attacked"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Mystic_Utter darkness persists"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Elemiah draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata draws 5"
+  },
+  {
+   "turn": 5,
+   "text": "Red Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Red Fenrir draws 6"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Elemiah commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Fenrir commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Booster_Evasive Maneuvers (initiative 8)"
+  },
+  {
+   "turn": 5,
+   "text": "an image of Blue Flamekin moves to (13,13)"
+  },
+  {
+   "turn": 5,
+   "text": "an image of Blue Flamekin moves to (12,12)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Elemiah resolves Mace_Beat (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael blocks with Axe_Throw (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Mace_Beat is blocked by Red Hannael"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus resolves Shield_Push on (initiative 6)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus moves to (14,12)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Elemiah resolves Kinetic Hammer_Strike (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael takes 3 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Elemiah hits Red Hannael with Kinetic Hammer_Strike for 3"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael gets dazed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Elemiah moves to (13,0)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Fenrir resolves Halberd_Thrust (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher takes 1 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Fenrir hits Blue RipperSmasher with Halberd_Thrust for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red Fenrir moves to (6,9)"
+  },
+  {
+   "turn": 5,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher resolves Great Axe_Eviscerate (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Fenrir takes 2 Mid damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Fenrir is destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher hits Red Fenrir with Great Axe_Eviscerate for 4"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher moves to (8,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata resolves Greatsword_Parry (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_From the hip (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "refugee token destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus hits the refugee for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus moves to (14,13)"
+  },
+  {
+   "turn": 5,
+   "text": "Car Park is scored by Red"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata resolves Swarm_Crawl (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata deploys its Crawl drone at (11,12)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata moves to (11,10)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata's Crawl moves to (11,9)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael resolves Sniper Rifle_Calibrated Hit (initiative 2)"
+  },
+  {
+   "turn": 5,
+   "text": "Sniper Rifle_Calibrated Hit: target has not moved, +2 damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael takes 4 Low damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael hits Red Hannael with Sniper Rifle_Calibrated Hit for 4"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael moves to (13,9)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael resolves Axe_Split (initiative 2)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael moves to (14,1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Elemiah blocks with Mace_Beat (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Axe_Split is blocked by Blue Elemiah"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher resolves Great Axe_Cleave (initiative 2)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher moves to (10,8)"
+  },
+  {
+   "turn": 5,
+   "text": "drone token destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher hits Red Kuwagata's Crawl for 5"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael resolves Mystic_Psychic Storm (initiative 1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hannael moves to (14,7)"
+  },
+  {
+   "turn": 5,
+   "text": "a psychic storm breaks over (14,3), catching everything within 2"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Mystic_Teleport (initiative 1)"
+  },
+  {
+   "turn": 5,
+   "text": "an image of Blue Flamekin blinks to (12,14)"
+  },
+  {
+   "turn": 5,
+   "text": "an image of Blue Flamekin blinks to (12,13)"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Mystic_Utter darkness expires"
+  },
+  {
+   "turn": 5,
+   "text": "Mystic_Psychic Storm persists"
+  },
+  {
+   "turn": 5,
+   "text": "Swarm_Crawl persists"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael is caught in the storm"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael takes 1 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Hannael is destroyed"
+  },
+  {
+   "turn": 6,
+   "text": "game over"
+  },
+  {
+   "turn": 6,
+   "text": "Fugitive is scored by Blue"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Hannael",
+    "name": "Hannael",
+    "x": 12,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (4 left)",
+   "options": 60
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red VX4-Nautilus",
+    "x": 13,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (4 left)",
+   "options": 48
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Flamekin",
+    "name": "Flamekin",
+    "x": 3,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 42
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Hannael",
+    "x": 8,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 33
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue RipperSmasher",
+    "name": "RipperSmasher",
+    "x": 9,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 26
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Kuwagata",
+    "x": 6,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 20
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Elemiah",
+    "name": "Elemiah",
+    "x": 10,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 12
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Fenrir",
+    "x": 3,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 9
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t162",
+    "x": 0,
+    "y": 15
+   },
+   "prompt": "Fugitive: hide it anywhere in the enemy back row",
+   "options": 11
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t163",
+    "x": 3,
+    "y": 11
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row (3 left)",
+   "options": 158
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t164",
+    "x": 9,
+    "y": 10
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row (2 left)",
+   "options": 157
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t165",
+    "x": 12,
+    "y": 10
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row",
+   "options": 156
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t167",
+    "x": 3,
+    "y": 7
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half (3 left)",
+   "options": 103
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t168",
+    "x": 11,
+    "y": 7
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half (2 left)",
+   "options": 102
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t169",
+    "x": 5,
+    "y": 7
+   },
+   "prompt": "Refugees: put a refugee anywhere in the enemy half",
+   "options": 101
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t171",
+    "x": 0,
+    "y": 0
+   },
+   "prompt": "Fugitive: hide it anywhere in the enemy back row",
+   "options": 8
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c1",
+     "c2"
+    ]
+   },
+   "cards": [
+    "Mystic_Ephemeral Images",
+    "Mystic_Teleport"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c38",
+     "c28"
+    ]
+   },
+   "cards": [
+    "Booster_Accelerate",
+    "Cannon_Cannon"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c43",
+     "c56"
+    ]
+   },
+   "cards": [
+    "Frame_Shield",
+    "Tactician_Ennervate"
+   ],
+   "prompt": "Commit 2 actions for Blue Elemiah",
+   "frame": "Blue Elemiah",
+   "options": 7
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c68",
+     "c72"
+    ]
+   },
+   "cards": [
+    "Mystic_Ephemeral Images",
+    "Frame_Shield"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": true
+   },
+   "prompt": "Red Kuwagata: discard your hand and draw a new one?",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c96",
+     "c92"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Sword_Parry"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c114",
+     "c109"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Wunderkid_Parallel Action"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c129",
+     "c121"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Sniper Rifle_Calibrated Hit"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c151",
+     "c147"
+    ]
+   },
+   "cards": [
+    "Railgun_Snipe",
+    "Railgun_Snipe"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Accelerate",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 11,
+    "cost": 5
+   },
+   "prompt": "Accelerate: move Blue RipperSmasher (up to 5)",
+   "frame": "Blue RipperSmasher",
+   "options": 47
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Tactician_Ennervate",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Ennervate: move Blue Elemiah (up to 4)",
+   "frame": "Blue Elemiah",
+   "options": 34
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 6
+   },
+   "prompt": "Evasive Maneuvers: move Red Hannael (up to 6)",
+   "frame": "Red Hannael",
+   "options": 88
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 7
+   },
+   "prompt": "Thrust: move Red Fenrir (up to 7)",
+   "frame": "Red Fenrir",
+   "options": 52
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t169"
+   },
+   "prompt": "Choose a target for Halberd_Thrust",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Cannon_Cannon",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 9,
+    "cost": 4
+   },
+   "prompt": "Cannon: move Blue RipperSmasher (up to 4)",
+   "frame": "Blue RipperSmasher",
+   "options": 58
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Kuwagata"
+   },
+   "prompt": "Choose a target for Cannon_Cannon",
+   "frame": "Blue RipperSmasher",
+   "options": 3
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c92"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "Red Kuwagata must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Rising Cut",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 3
+   },
+   "prompt": "Rising Cut: move Red Kuwagata (up to 3)",
+   "frame": "Red Kuwagata",
+   "options": 20
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c1"
+   },
+   "cards": [
+    "Mystic_Ephemeral Images"
+   ],
+   "prompt": "5 of your actions are tied at initiative 3",
+   "options": 5
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Ephemeral Images",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 41,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 0,
+    "y": 11,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 22
+  },
+  {
+   "n": 42,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 13,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 18
+  },
+  {
+   "n": 43,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Ephemeral Images: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 20
+  },
+  {
+   "n": 44,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c92",
+    "key": "Sword_Parry",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 45,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 7
+   },
+   "prompt": "Parry: move Red Kuwagata (up to 4)",
+   "frame": "Red Kuwagata",
+   "options": 54
+  },
+  {
+   "n": 46,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c68"
+   },
+   "cards": [
+    "Mystic_Ephemeral Images"
+   ],
+   "prompt": "4 of your actions are tied at initiative 3",
+   "options": 4
+  },
+  {
+   "n": 47,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Ephemeral Images",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 48,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Ephemeral Images: move Blue Hannael (up to 3)",
+   "frame": "Blue Hannael",
+   "options": 21
+  },
+  {
+   "n": 49,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Hannael (up to 3)",
+   "frame": "Blue Hannael",
+   "options": 18
+  },
+  {
+   "n": 50,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 11,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Hannael (up to 3)",
+   "frame": "Blue Hannael",
+   "options": 23
+  },
+  {
+   "n": 51,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Parallel Action",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 52,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 10
+   },
+   "prompt": "Parallel Action: move Red Fenrir (up to 5)",
+   "frame": "Red Fenrir",
+   "options": 74
+  },
+  {
+   "n": 53,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c43"
+   },
+   "cards": [
+    "Frame_Shield"
+   ],
+   "prompt": "3 of your actions are tied at initiative 3",
+   "options": 3
+  },
+  {
+   "n": 54,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Frame_Shield",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 55,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Shield: move Blue Elemiah (up to 2)",
+   "frame": "Blue Elemiah",
+   "options": 18
+  },
+  {
+   "n": 56,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c72"
+   },
+   "cards": [
+    "Frame_Shield"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 57,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Frame_Shield",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 58,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 14,
+    "y": 10,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 17
+  },
+  {
+   "n": 59,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 10,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 22
+  },
+  {
+   "n": 60,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 10,
+    "cost": 2
+   },
+   "prompt": "Shield: move Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 22
+  },
+  {
+   "n": 61,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 1
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 203
+  },
+  {
+   "n": 62,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 7
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 203
+  },
+  {
+   "n": 63,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 0,
+    "y": 1
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 203
+  },
+  {
+   "n": 64,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sniper Rifle_Calibrated Hit",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 65,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t165"
+   },
+   "prompt": "Choose a target for Sniper Rifle_Calibrated Hit",
+   "frame": "Red Hannael",
+   "options": 6
+  },
+  {
+   "n": 66,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 6
+   },
+   "prompt": "Calibrated Hit: move Red Hannael (up to 1)",
+   "frame": "Red Hannael",
+   "options": 6
+  },
+  {
+   "n": 67,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 3,
+    "y": 12,
+    "cost": 1,
+    "token": "t163"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 7
+  },
+  {
+   "n": 68,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 9,
+    "y": 11,
+    "cost": 1,
+    "token": "t164"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 5
+  },
+  {
+   "n": 69,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 2,
+    "y": 8,
+    "cost": 1,
+    "token": "t167"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 5
+  },
+  {
+   "n": 70,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 12,
+    "y": 8,
+    "cost": 1,
+    "token": "t168"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 5
+  },
+  {
+   "n": 71,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c151",
+    "key": "Railgun_Snipe",
+    "frame": "Red VX4-Nautilus"
+   },
+   "cards": [
+    "Railgun_Snipe"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 72,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Snipe",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 73,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t163"
+   },
+   "prompt": "Choose a target for Railgun_Snipe",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 74,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 2
+   },
+   "prompt": "Snipe: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 8
+  },
+  {
+   "n": 75,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Snipe",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 76,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue RipperSmasher"
+   },
+   "prompt": "Choose a target for Railgun_Snipe",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 77,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 3
+   },
+   "prompt": "Snipe: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 17
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c6",
+     "c5"
+    ]
+   },
+   "cards": [
+    "Sword_Feint",
+    "Sword_Lunge"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c22",
+     "c35"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Disembowel",
+    "Great Axe_Split"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c49",
+     "c53"
+    ]
+   },
+   "cards": [
+    "Mace_Beat",
+    "Booster_Explosive Exit"
+   ],
+   "prompt": "Commit 2 actions for Blue Elemiah",
+   "frame": "Blue Elemiah",
+   "options": 7
+  },
+  {
+   "n": 81,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c75",
+     "c83"
+    ]
+   },
+   "cards": [
+    "Booster_Quick Step",
+    "Axe_Throw"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 82,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c91",
+     "c102"
+    ]
+   },
+   "cards": [
+    "Sword_Slice",
+    "Great Axe_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 83,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c112",
+     "c117"
+    ]
+   },
+   "cards": [
+    "Halberd_Crush",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 84,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c138",
+     "c139"
+    ]
+   },
+   "cards": [
+    "Axe_Split",
+    "Axe_Throw"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 85,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c159",
+     "c144"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 86,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 7,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 39
+  },
+  {
+   "n": 87,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Quick Step: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 64
+  },
+  {
+   "n": 88,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 14,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Move an image of Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 73
+  },
+  {
+   "n": 89,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c49"
+   },
+   "cards": [
+    "Mace_Beat"
+   ],
+   "prompt": "4 of your actions are tied at initiative 9",
+   "options": 4
+  },
+  {
+   "n": 90,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Mace_Beat",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 91,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Beat: move Blue Elemiah (up to 4)",
+   "frame": "Blue Elemiah",
+   "options": 49
+  },
+  {
+   "n": 92,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Hannael"
+   },
+   "prompt": "Choose a target for Mace_Beat",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 93,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c53"
+   },
+   "cards": [
+    "Booster_Explosive Exit"
+   ],
+   "prompt": "3 of your actions are tied at initiative 9",
+   "options": 3
+  },
+  {
+   "n": 94,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c91"
+   },
+   "cards": [
+    "Sword_Slice"
+   ],
+   "prompt": "Red Kuwagata must block Low (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 95,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 3,
+    "cost": 6
+   },
+   "prompt": "Explosive Exit: move Blue Elemiah (up to 6)",
+   "frame": "Blue Elemiah",
+   "options": 87
+  },
+  {
+   "n": 96,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c6"
+   },
+   "cards": [
+    "Sword_Feint"
+   ],
+   "prompt": "2 of your actions are tied at initiative 9",
+   "options": 2
+  },
+  {
+   "n": 97,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Feint",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 98,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 10,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 53
+  },
+  {
+   "n": 99,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 0,
+    "cost": 1
+   },
+   "prompt": "Feint: move Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 32
+  },
+  {
+   "n": 100,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 2,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 34
+  },
+  {
+   "n": 101,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Lunge",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 102,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 7,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 69
+  },
+  {
+   "n": 103,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 2,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 36
+  },
+  {
+   "n": 104,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 5,
+    "cost": 5
+   },
+   "prompt": "Lunge: move Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 24
+  },
+  {
+   "n": 105,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c139"
+   },
+   "cards": [
+    "Axe_Throw"
+   ],
+   "prompt": "Red Hannael must block Mid (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Throw",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 107,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 7,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 33
+  },
+  {
+   "n": 108,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 63
+  },
+  {
+   "n": 109,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 11,
+    "cost": 3
+   },
+   "prompt": "Throw: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 47
+  },
+  {
+   "n": 110,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red VX4-Nautilus"
+   },
+   "prompt": "Choose a target for Axe_Throw",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 111,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c159"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 112,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 113,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 5
+   },
+   "prompt": "Covering Fire: move Red VX4-Nautilus (up to 3)",
+   "frame": "Red VX4-Nautilus",
+   "options": 20
+  },
+  {
+   "n": 114,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c49"
+   },
+   "cards": [
+    "Mace_Beat"
+   ],
+   "prompt": "Blue Elemiah must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 115,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c35"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 116,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 117,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 9,
+    "cost": 4
+   },
+   "prompt": "Split: move Blue RipperSmasher (up to 4)",
+   "frame": "Blue RipperSmasher",
+   "options": 35
+  },
+  {
+   "n": 118,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c112"
+   },
+   "cards": [
+    "Halberd_Crush"
+   ],
+   "prompt": "Red Fenrir must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 119,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "done": true
+   },
+   "prompt": "Parallel Action: swap out one of Red Fenrir's actions?",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 120,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Disembowel",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 121,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Disembowel: move Blue RipperSmasher (up to 4)",
+   "frame": "Blue RipperSmasher",
+   "options": 53
+  },
+  {
+   "n": 122,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c138",
+    "key": "Axe_Split",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Split",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 124,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 3
+   },
+   "prompt": "Split: move Red Hannael (up to 3)",
+   "frame": "Red Hannael",
+   "options": 26
+  },
+  {
+   "n": 125,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 9,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 64
+  },
+  {
+   "n": 126,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 12,
+    "cost": 2
+   },
+   "prompt": "Quick Step: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 75
+  },
+  {
+   "n": 127,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 7,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 55
+  },
+  {
+   "n": 128,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Rip",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 129,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 8
+   },
+   "prompt": "Rip: move Red Fenrir (up to 2)",
+   "frame": "Red Fenrir",
+   "options": 21
+  },
+  {
+   "n": 130,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Cleave",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 131,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 8
+   },
+   "prompt": "Cleave: move Red Kuwagata (up to 1)",
+   "frame": "Red Kuwagata",
+   "options": 5
+  },
+  {
+   "n": 132,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t176"
+   },
+   "prompt": "Choose a target for Great Axe_Cleave",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 133,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 8,
+    "y": 12,
+    "cost": 1,
+    "token": "t164"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 7
+  },
+  {
+   "n": 134,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 13,
+    "y": 9,
+    "cost": 1,
+    "token": "t168"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 6
+  },
+  {
+   "n": 135,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c18"
+    ]
+   },
+   "cards": [
+    "Booster_Quick Step",
+    "Chain_Throttle"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 136,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c33",
+     "c36"
+    ]
+   },
+   "cards": [
+    "Bruiser_Lockdown",
+    "Great Axe_Whirl"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 137,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c50",
+     "c51"
+    ]
+   },
+   "cards": [
+    "Mace_Batter",
+    "Mace_Break"
+   ],
+   "prompt": "Commit 2 actions for Blue Elemiah",
+   "frame": "Blue Elemiah",
+   "options": 7
+  },
+  {
+   "n": 138,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c79",
+     "c81"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Zap",
+    "Axe_Hook"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 139,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c96",
+     "c103"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Great Axe_Split"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7
+  },
+  {
+   "n": 140,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c119",
+     "c116"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Tear",
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 141,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c136",
+     "c132"
+    ]
+   },
+   "cards": [
+    "Axe_Chop",
+    "Stun Baton_Overcharge"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 142,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c142",
+     "c148"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire",
+    "Railgun_Kinetic Barrage"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 143,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 33
+  },
+  {
+   "n": 144,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 9,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 34
+  },
+  {
+   "n": 145,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 6,
+    "cost": 4
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 33
+  },
+  {
+   "n": 146,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Zap",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 147,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 7,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Hannael (up to 3)",
+   "frame": "Blue Hannael",
+   "options": 48
+  },
+  {
+   "n": 148,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Zap: move Blue Hannael (up to 3)",
+   "frame": "Blue Hannael",
+   "options": 41
+  },
+  {
+   "n": 149,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c96"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Red Kuwagata must block High (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 1
+  },
+  {
+   "n": 150,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mace_Break",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 151,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c136",
+    "key": "Axe_Chop",
+    "exhaust": true
+   },
+   "cards": [
+    "Axe_Chop"
+   ],
+   "prompt": "Red Hannael is exhausted: choose an unresolved action to turn sideways",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 152,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c136"
+   },
+   "cards": [
+    "Axe_Chop"
+   ],
+   "prompt": "Red Hannael must block High/Mid (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 1
+  },
+  {
+   "n": 153,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 2,
+    "cost": 1
+   },
+   "prompt": "Break: move Blue Elemiah (up to 3)",
+   "frame": "Blue Elemiah",
+   "options": 25
+  },
+  {
+   "n": 154,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Lockdown",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 155,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Lockdown: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 16
+  },
+  {
+   "n": 156,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "frame": "Red Fenrir"
+   },
+   "prompt": "Lockdown: choose a frame within 3",
+   "frame": "Blue RipperSmasher",
+   "options": 4
+  },
+  {
+   "n": 157,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c18"
+   },
+   "cards": [
+    "Chain_Throttle"
+   ],
+   "prompt": "3 of your actions are tied at initiative 6",
+   "options": 3
+  },
+  {
+   "n": 158,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 159,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red VX4-Nautilus"
+   },
+   "prompt": "Choose a target for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 160,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c142"
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 161,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 19
+  },
+  {
+   "n": 162,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 1,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Throttle: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 26
+  },
+  {
+   "n": 163,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 14,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 13
+  },
+  {
+   "n": 164,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c36"
+   },
+   "cards": [
+    "Great Axe_Whirl"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 165,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Whirl",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 166,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Whirl: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 15
+  },
+  {
+   "n": 167,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Hook",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 168,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Hook: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 55
+  },
+  {
+   "n": 169,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mace_Batter",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 170,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 3,
+    "cost": 1
+   },
+   "prompt": "Batter: move Blue Elemiah (up to 2)",
+   "frame": "Blue Elemiah",
+   "options": 17
+  },
+  {
+   "n": 171,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 8,
+    "cost": 0
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 40
+  },
+  {
+   "n": 172,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 10,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 26
+  },
+  {
+   "n": 173,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 0,
+    "y": 14,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 36
+  },
+  {
+   "n": 174,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c103",
+    "key": "Great Axe_Split",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 175,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 176,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 10
+   },
+   "prompt": "Split: move Red Kuwagata (up to 2)",
+   "frame": "Red Kuwagata",
+   "options": 13
+  },
+  {
+   "n": 177,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Overcharge",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 178,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c50"
+   },
+   "cards": [
+    "Mace_Batter"
+   ],
+   "prompt": "Blue Elemiah must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 179,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c51"
+   },
+   "cards": [
+    "Mace_Break"
+   ],
+   "prompt": "Blue Elemiah must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Elemiah",
+   "options": 1
+  },
+  {
+   "n": 180,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 3
+   },
+   "prompt": "Overcharge: move Red Hannael (up to 2)",
+   "frame": "Red Hannael",
+   "options": 13
+  },
+  {
+   "n": 181,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 7,
+    "y": 13,
+    "cost": 1,
+    "token": "t164"
+   },
+   "prompt": "Move the gang (up to 1)",
+   "options": 7
+  },
+  {
+   "n": 182,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 14,
+    "y": 10,
+    "cost": 1,
+    "token": "t168"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 3
+  },
+  {
+   "n": 183,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c119",
+    "key": "Chainsaw_Tear",
+    "frame": "Red Fenrir"
+   },
+   "cards": [
+    "Chainsaw_Tear"
+   ],
+   "prompt": "3 of your actions are tied at initiative 1",
+   "options": 3
+  },
+  {
+   "n": 184,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Tear",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 185,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 7
+   },
+   "prompt": "Tear: move Red Fenrir (up to 1)",
+   "frame": "Red Fenrir",
+   "options": 8
+  },
+  {
+   "n": 186,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c148",
+    "key": "Railgun_Kinetic Barrage",
+    "frame": "Red VX4-Nautilus"
+   },
+   "cards": [
+    "Railgun_Kinetic Barrage"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 187,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Kinetic Barrage",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 188,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Elemiah"
+   },
+   "prompt": "Choose a target for Railgun_Kinetic Barrage",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 189,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 6
+   },
+   "prompt": "Kinetic Barrage: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 12
+  },
+  {
+   "n": 190,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c3"
+    ]
+   },
+   "cards": [
+    "Booster_Quick Step",
+    "Mystic_Utter darkness"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 191,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c35",
+     "c23"
+    ]
+   },
+   "cards": [
+    "Great Axe_Split",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 192,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c62",
+     "c51"
+    ]
+   },
+   "cards": [
+    "Chain_Catch",
+    "Mace_Break"
+   ],
+   "prompt": "Commit 2 actions for Blue Elemiah",
+   "frame": "Blue Elemiah",
+   "options": 7
+  },
+  {
+   "n": 193,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c76",
+     "c77"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Overcharge",
+    "Stun Baton_Shock"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 194,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c92",
+     "c99"
+    ]
+   },
+   "cards": [
+    "Sword_Parry",
+    "Booster_Accelerate"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 5
+  },
+  {
+   "n": 195,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c113",
+     "c117"
+    ]
+   },
+   "cards": [
+    "Halberd_Eviscerate",
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 7
+  },
+  {
+   "n": 196,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c120",
+     "c121"
+    ]
+   },
+   "cards": [
+    "Sniper Rifle_Headshot",
+    "Sniper Rifle_Calibrated Hit"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 197,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c161",
+     "c142"
+    ]
+   },
+   "cards": [
+    "Shield_Lock down",
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 198,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Accelerate",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 199,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 12
+   },
+   "prompt": "Accelerate: move Red Kuwagata (up to 6)",
+   "frame": "Red Kuwagata",
+   "options": 100
+  },
+  {
+   "n": 200,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 9,
+    "cost": 1
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 35
+  },
+  {
+   "n": 201,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 14,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 26
+  },
+  {
+   "n": 202,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 14,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 40
+  },
+  {
+   "n": 203,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Lock down",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 204,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 8
+   },
+   "prompt": "Lock down: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 12
+  },
+  {
+   "n": 205,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t172"
+   },
+   "prompt": "Choose a target for Shield_Lock down",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 206,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c62"
+   },
+   "cards": [
+    "Chain_Catch"
+   ],
+   "prompt": "3 of your actions are tied at initiative 6",
+   "options": 3
+  },
+  {
+   "n": 207,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 2,
+    "cost": 4
+   },
+   "prompt": "Catch: move Blue Elemiah (up to 4)",
+   "frame": "Blue Elemiah",
+   "options": 26
+  },
+  {
+   "n": 208,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c51"
+   },
+   "cards": [
+    "Mace_Break"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 209,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Mace_Break",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 210,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 2,
+    "cost": 1
+   },
+   "prompt": "Break: move Blue Elemiah (up to 3)",
+   "frame": "Blue Elemiah",
+   "options": 29
+  },
+  {
+   "n": 211,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c121",
+    "key": "Sniper Rifle_Calibrated Hit",
+    "exhaust": true
+   },
+   "cards": [
+    "Sniper Rifle_Calibrated Hit"
+   ],
+   "prompt": "Red Hannael is exhausted: choose an unresolved action to turn sideways",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 212,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c120"
+   },
+   "cards": [
+    "Sniper Rifle_Headshot"
+   ],
+   "prompt": "Red Hannael must block High/Mid (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 213,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Shock",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 214,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c161"
+   },
+   "cards": [
+    "Shield_Lock down"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 215,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 12,
+    "cost": 4
+   },
+   "prompt": "Shock: move Blue Hannael (up to 4)",
+   "frame": "Blue Hannael",
+   "options": 50
+  },
+  {
+   "n": 216,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c92",
+    "key": "Sword_Parry",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Sword_Parry"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 217,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 13
+   },
+   "prompt": "Parry: move Red Kuwagata (up to 6)",
+   "frame": "Red Kuwagata",
+   "options": 72
+  },
+  {
+   "n": 218,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c35"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "3 of your actions are tied at initiative 3",
+   "options": 3
+  },
+  {
+   "n": 219,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 220,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Split: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 14
+  },
+  {
+   "n": 221,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c117"
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Red Fenrir must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 222,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Aimed Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 223,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t164"
+   },
+   "prompt": "Choose a target for Assault Rifle_Aimed Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 224,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 11
+   },
+   "prompt": "Aimed Fire: move Red VX4-Nautilus (up to 3)",
+   "frame": "Red VX4-Nautilus",
+   "options": 26
+  },
+  {
+   "n": 225,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c23"
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 226,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Rip",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 227,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Rip: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 10
+  },
+  {
+   "n": 228,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Overcharge",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 229,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 10,
+    "cost": 2
+   },
+   "prompt": "Overcharge: move Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 23
+  },
+  {
+   "n": 230,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c142"
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Red VX4-Nautilus must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 231,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 14,
+    "y": 10,
+    "cost": 0,
+    "token": "t168"
+   },
+   "prompt": "Move the refugee (up to 1)",
+   "options": 3
+  },
+  {
+   "n": 232,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Eviscerate",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 233,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 8
+   },
+   "prompt": "Eviscerate: move Red Fenrir (up to 2)",
+   "frame": "Red Fenrir",
+   "options": 15
+  },
+  {
+   "n": 234,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c23"
+   },
+   "cards": [
+    "Chainsaw_Rip"
+   ],
+   "prompt": "Blue RipperSmasher must block High/Low (blocking is compulsory)",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 235,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Booster_Quick Step"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 236,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 12,
+    "cost": 4
+   },
+   "prompt": "Quick Step: move Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 41
+  },
+  {
+   "n": 237,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 4)",
+   "frame": "Blue Flamekin",
+   "options": 28
+  },
+  {
+   "n": 238,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c15",
+     "c2"
+    ]
+   },
+   "cards": [
+    "Booster_Evasive Maneuvers",
+    "Mystic_Teleport"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7
+  },
+  {
+   "n": 239,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c37",
+     "c34"
+    ]
+   },
+   "cards": [
+    "Great Axe_Eviscerate",
+    "Great Axe_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7
+  },
+  {
+   "n": 240,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c45",
+     "c49"
+    ]
+   },
+   "cards": [
+    "Kinetic Hammer_Strike",
+    "Mace_Beat"
+   ],
+   "prompt": "Commit 2 actions for Blue Elemiah",
+   "frame": "Blue Elemiah",
+   "options": 7
+  },
+  {
+   "n": 241,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c65",
+     "c69"
+    ]
+   },
+   "cards": [
+    "Sniper Rifle_Calibrated Hit",
+    "Mystic_Psychic Storm"
+   ],
+   "prompt": "Commit 2 actions for Blue Hannael",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 242,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c94",
+     "c105"
+    ]
+   },
+   "cards": [
+    "Greatsword_Parry",
+    "Swarm_Crawl"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 5
+  },
+  {
+   "n": 243,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c114",
+     "c109"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Wunderkid_Parallel Action"
+   ],
+   "prompt": "Commit 2 actions for Red Fenrir",
+   "frame": "Red Fenrir",
+   "options": 6
+  },
+  {
+   "n": 244,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c139",
+     "c138"
+    ]
+   },
+   "cards": [
+    "Axe_Throw",
+    "Axe_Split"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7
+  },
+  {
+   "n": 245,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c160",
+     "c143"
+    ]
+   },
+   "cards": [
+    "Shield_Push on",
+    "Assault Rifle_From the hip"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 246,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 13,
+    "y": 13,
+    "cost": 6
+   },
+   "prompt": "Move an image of Blue Flamekin (up to 6)",
+   "frame": "Blue Flamekin",
+   "options": 86
+  },
+  {
+   "n": 247,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 12,
+    "cost": 6
+   },
+   "prompt": "Evasive Maneuvers: move Blue Flamekin (up to 6)",
+   "frame": "Blue Flamekin",
+   "options": 93
+  },
+  {
+   "n": 248,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Mace_Beat",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 249,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c139"
+   },
+   "cards": [
+    "Axe_Throw"
+   ],
+   "prompt": "Red Hannael must block Mid (blocking is compulsory)",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 250,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 2,
+    "cost": 0
+   },
+   "prompt": "Beat: move Blue Elemiah (up to 4)",
+   "frame": "Blue Elemiah",
+   "options": 33
+  },
+  {
+   "n": 251,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 12
+   },
+   "prompt": "Push on: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 4
+  },
+  {
+   "n": 252,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Strike",
+   "frame": "Blue Elemiah",
+   "options": 2
+  },
+  {
+   "n": 253,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 0,
+    "cost": 2
+   },
+   "prompt": "Strike: move Blue Elemiah (up to 2)",
+   "frame": "Blue Elemiah",
+   "options": 17
+  },
+  {
+   "n": 254,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Fenrir",
+   "options": 2
+  },
+  {
+   "n": 255,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 9
+   },
+   "prompt": "Thrust: move Red Fenrir (up to 5)",
+   "frame": "Red Fenrir",
+   "options": 94
+  },
+  {
+   "n": 256,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Eviscerate",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 257,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Eviscerate: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 18
+  },
+  {
+   "n": 258,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c94",
+    "key": "Greatsword_Parry",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Greatsword_Parry"
+   ],
+   "prompt": "3 of your actions are tied at initiative 3",
+   "options": 3
+  },
+  {
+   "n": 259,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 12,
+    "y": 13
+   },
+   "prompt": "Parry: move Red Kuwagata (up to 6)",
+   "frame": "Red Kuwagata",
+   "options": 68
+  },
+  {
+   "n": 260,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c143",
+    "key": "Assault Rifle_From the hip",
+    "frame": "Red VX4-Nautilus"
+   },
+   "cards": [
+    "Assault Rifle_From the hip"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 261,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_From the hip",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 262,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "token",
+    "id": "t168"
+   },
+   "prompt": "Choose a target for Assault Rifle_From the hip",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 263,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 13
+   },
+   "prompt": "From the hip: move Red VX4-Nautilus (up to 3)",
+   "frame": "Red VX4-Nautilus",
+   "options": 7
+  },
+  {
+   "n": 264,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Crawl",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 265,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 12,
+    "reach": 0
+   },
+   "prompt": "Deploy Crawl beside it",
+   "frame": "Red Kuwagata",
+   "options": 6
+  },
+  {
+   "n": 266,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 10
+   },
+   "prompt": "Crawl: move Red Kuwagata (up to 4)",
+   "frame": "Red Kuwagata",
+   "options": 37
+  },
+  {
+   "n": 267,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 11,
+    "y": 9,
+    "cost": 3
+   },
+   "prompt": "Move Red Kuwagata's Crawl (up to 3)",
+   "frame": "Red Kuwagata",
+   "options": 34
+  },
+  {
+   "n": 268,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c65"
+   },
+   "cards": [
+    "Sniper Rifle_Calibrated Hit"
+   ],
+   "prompt": "2 of your actions are tied at initiative 2",
+   "options": 2
+  },
+  {
+   "n": 269,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sniper Rifle_Calibrated Hit",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 270,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 13,
+    "y": 9,
+    "cost": 1
+   },
+   "prompt": "Calibrated Hit: move Blue Hannael (up to 1)",
+   "frame": "Blue Hannael",
+   "options": 7
+  },
+  {
+   "n": 271,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Split",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 272,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 1
+   },
+   "prompt": "Split: move Red Hannael (up to 2)",
+   "frame": "Red Hannael",
+   "options": 15
+  },
+  {
+   "n": 273,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c49"
+   },
+   "cards": [
+    "Mace_Beat"
+   ],
+   "prompt": "Blue Elemiah must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Elemiah",
+   "options": 1
+  },
+  {
+   "n": 274,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Cleave",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 275,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Cleave: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 18
+  },
+  {
+   "n": 276,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c69"
+   },
+   "cards": [
+    "Mystic_Psychic Storm"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 277,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Psychic Storm",
+   "frame": "Blue Hannael",
+   "options": 2
+  },
+  {
+   "n": 278,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 14,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Psychic Storm: move Blue Hannael (up to 2)",
+   "frame": "Blue Hannael",
+   "options": 19
+  },
+  {
+   "n": 279,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 14,
+    "y": 3
+   },
+   "prompt": "Psychic Storm: where does it break (within 4)?",
+   "frame": "Blue Hannael",
+   "options": 37
+  },
+  {
+   "n": 280,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 14
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 213
+  },
+  {
+   "n": 281,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 12,
+    "y": 13
+   },
+   "prompt": "Teleport: reposition an image of Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 213
+  }
+ ]
+}
