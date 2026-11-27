@@ -561,12 +561,22 @@ class Agent:
         # position yet, so `plan_objectives` judges its objectives on their own
         # worth and it picks up whatever the placed frames have not claimed.
         plan = S.plan_objectives(snap, params, frames=list(snap.mine()))
+        assigned_goals: list[Pos] = []
+        if frame is not None and frame.id in plan.assigned:
+            obj_idx = plan.assigned[frame.id]
+            if 0 <= obj_idx < len(snap.objectives):
+                assigned_goals = S.objective_goals(snap, snap.objectives[obj_idx])
         values: list[float] = []
         tiles = [Pos(int(o["x"]), int(o["y"])) for o in options]
         for tile in tiles:
             value = S.terrain_value(snap, tile, params)
             if frame is not None:
                 value += S.objective_value(snap, frame, tile, params, plan)
+            if assigned_goals:
+                # Lateral corridor alignment: break Chebyshev distance saturation
+                # by gently favoring the lane of the assigned objective.
+                lat_gap = min(abs(tile.x - g.x) for g in assigned_goals)
+                value -= 0.15 * min(lat_gap, 6)
             if placed:
                 gap = min(snap.distance(tile, p) for p in placed)
                 # Two or three tiles apart: close enough to support, far enough
@@ -962,27 +972,35 @@ class Agent:
         move_first = True
         if frame is not None and card is not None and card.is_attack and frame.pos is not None:
             prof = self.opponent_profile(snap)
-            here = S._best_attack_from(
-                snap, frame, card, frame.pos, prof, self.params, self._los
-            )
             budget = S.movement_budget(frame, card)
-            elsewhere = here
-            if budget > 0 and snap.board is not None:
-                reach = snap.board.reachable(
-                    frame.pos, budget,
-                    occupied=snap.occupied(exclude=frame.id),
-                    flying=frame.flying,
+            here_hit = S._best_attack_from(
+                snap, frame, card, frame.pos, prof, self.params, self._los,
+                include_approach=False,
+            )
+            if here_hit <= 0.0 and budget > 0:
+                # No legal attack from current tile: moving first is mandatory to avoid whiffing.
+                move_first = True
+            else:
+                here = S._best_attack_from(
+                    snap, frame, card, frame.pos, prof, self.params, self._los
                 )
-                for tile in self._candidate_tiles(snap, reach, card, frame):
-                    elsewhere = max(
-                        elsewhere,
-                        S._best_attack_from(
-                            snap, frame, card, tile, prof, self.params, self._los
-                        ),
+                elsewhere = here
+                if budget > 0 and snap.board is not None:
+                    reach = snap.board.reachable(
+                        frame.pos, budget,
+                        occupied=snap.occupied(exclude=frame.id),
+                        flying=frame.flying,
                     )
-            # Already in the best spot? Then shoot first and reposition after --
-            # the move can break line of sight or grab an objective for free.
-            move_first = elsewhere > here + 1e-9
+                    for tile in self._candidate_tiles(snap, reach, card, frame):
+                        elsewhere = max(
+                            elsewhere,
+                            S._best_attack_from(
+                                snap, frame, card, tile, prof, self.params, self._los
+                            ),
+                        )
+                # Already in the best spot? Then shoot first and reposition after --
+                # the move can break line of sight or grab an objective for free.
+                move_first = elsewhere > here + 1e-9
 
         def rank(order: Sequence[str]) -> tuple:
             order = list(order)

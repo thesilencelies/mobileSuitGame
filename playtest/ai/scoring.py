@@ -1126,9 +1126,10 @@ def score_hand(
     # old scorer only ever *rewarded* covering a zone; nothing charged for
     # covering it with the wrong card.
     bait = 0.0
-    if params.bait > 0:
+    if params.bait > 0 and pressure > 0.2:
         for zone in ZONES:
-            incoming = prof.atk_freq[zone] * n
+            freq = expected_atk[zone] if expected_atk is not None else prof.atk_freq[zone]
+            incoming = freq * n * pressure
             if incoming <= 0:
                 continue
             spends = []
@@ -1535,8 +1536,8 @@ def objective_value(
             margin = our_charge - opp_charge
             cleanups_left = max(0, TURNS_PER_GAME - snap.turn + 1)
             max_opp_possible = cleanups_left * max(1, len(snap.enemies()))
-            if our_charge > opp_charge + max_opp_possible:
-                # Clinched: mathematically impossible for opponent to overtake us.
+            if our_charge > opp_charge + max_opp_possible or (margin >= 2 and cleanups_left <= 2) or (margin >= 1 and cleanups_left <= 1):
+                # Clinched or safe lead: mathematically impossible or highly unlikely to overtake, zero marginal VP.
                 farm_mult = 0.0
             else:
                 mates_on_farm = sum(
@@ -1584,7 +1585,7 @@ def _hunt_value(snap: Snapshot, pos: Pos, obj: ObjectiveView, stake: int) -> flo
     ]
     if not marks:
         return 0.0
-    return 0.35 * stake * _falloff(min(snap.distance(pos, m) for m in marks), 8)
+    return 0.85 * stake * _falloff(min(snap.distance(pos, m) for m in marks), 8)
 
 
 def _relic_value(

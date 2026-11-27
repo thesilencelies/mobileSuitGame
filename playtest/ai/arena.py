@@ -57,7 +57,7 @@ from ..engine import (
     view_for,
 )
 from .agent import Agent
-from .baseline import BaiterAgent, CamperAgent, GreedyAgent, RandomAgent
+from .baseline import BaiterAgent, CamperAgent, DuelistAgent, GreedyAgent, RandomAgent
 from .params import AIParams, PRESETS, params_from_dict, preset
 
 #: The default matchup: one squad per faction pairing, three frames a side.
@@ -111,6 +111,7 @@ PANEL: dict[str, str] = {
     "camper": "camper",
     "baiter": "baiter",
     "greedy": "greedy",
+    "duelist": "duelist",
 }
 
 #: A stall guard. A 5-turn 3v3 game is a few hundred decisions; anything past
@@ -142,7 +143,7 @@ _OVERRIDE_RE = re.compile(r"^([A-Za-z_]+)=(-?[0-9.]+)$")
 
 
 def parse_side(spec: str) -> Side:
-    """`"veteran"`, `"random"`, `"greedy"`, `"camper"` or `"standard:aggression=2"`."""
+    """`"veteran"`, `"random"`, `"greedy"`, `"camper"`, `"duelist"` or `"standard:aggression=2"`."""
     spec = spec.strip()
     if spec == "random":
         return Side("random", RandomAgent)
@@ -152,12 +153,14 @@ def parse_side(spec: str) -> Side:
         return Side("camper", CamperAgent)
     if spec == "baiter":
         return Side("baiter", BaiterAgent)
+    if spec == "duelist":
+        return Side("duelist", DuelistAgent)
     base, _, rest = spec.partition(":")
     base = base or "standard"
     if base not in PRESETS:
         raise SystemExit(
             f"unknown preset {base!r}; choose from {', '.join(sorted(PRESETS))}, "
-            "'random', 'greedy', 'camper' or 'baiter'"
+            "'random', 'greedy', 'camper', 'baiter' or 'duelist'"
         )
     params = preset(base)
     if rest:

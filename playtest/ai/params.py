@@ -86,10 +86,8 @@ class AIParams:
     caution: float = 1.0
     # What the compulsory block is expected to cost this hand. Blocking is not
     # optional, so committing a big slow attack alongside nothing cheaper to
-    # cover the same zone is committing it to be eaten before it swings. 0 is
-    # the old behaviour, which only ever rewarded covering a zone and never
-    # asked with what.
-    bait: float = 0.0
+    # cover the same zone is committing it to be eaten before it swings.
+    bait: float = 1.0
 
     # -- the board ----------------------------------------------------------
     # Objectives are about half the victory points on offer and a kill is one,
