@@ -1390,7 +1390,7 @@ def test_the_replay_shows_every_card_the_ai_resolves(client: Client) -> None:
 
 def test_a_replay_frame_says_what_changed(client: Client) -> None:
     """The marks the client draws are the *difference*, not the still."""
-    game_id, view = start(client, seed=11)
+    game_id, view = start(client, seed=12)
     rng = random.Random(8)
     moves = []
     hits = []

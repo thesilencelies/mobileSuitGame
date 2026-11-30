@@ -722,6 +722,8 @@ def _begin_resolution(state: GameState, frame: FrameState, uid: str) -> None:
             steps.append("effect")
         if card.is_attack and not effects.delegates_attack(card):
             steps.append("attack")
+            if frame.turn_flags.get("repeat_attacks") and card.key != effects.RELENTLESS:
+                steps.append("attack")
     frame.turn_flags.setdefault("committed_uids", list(frame.committed))
     # The controller picks the order, out of the orders the card allows --
     # "Must attack before moving" (Explosive Exit) and the two boosters whose
@@ -939,6 +941,21 @@ def _frame_move_decision(
     if not options:
         return False
     beyond = _out_of_reach(state, frame, card, budget, options)
+    cloaked = effects.is_cloaked(state, frame)
+    rec = effects._images(state).get(frame.id) if cloaked else None
+    real_token = rec.get("real") if rec else None
+    if cloaked and frame.pos:
+        prompt = f"{card.name}: move REAL {frame.id} at ({frame.pos.x},{frame.pos.y}) (up to {budget})"
+    else:
+        prompt = f"{card.name}: move {frame.id} (up to {budget})"
+    ctx = {"budget": budget}
+    if beyond:
+        ctx["outOfReach"] = beyond
+    if cloaked and frame.pos:
+        ctx["pos"] = {"x": frame.pos.x, "y": frame.pos.y}
+        ctx["is_real"] = True
+        if real_token:
+            ctx["token"] = real_token
     state.pending = PendingDecision(
         kind="move",
         # Normally the frame's own seat -- but System Override hands the next
@@ -948,10 +965,10 @@ def _frame_move_decision(
         # questions and the corner panel says "Gravity Well" throughout all of
         # them. Without the name here, the movement step of a card that also
         # places something reads as part of the placing.
-        prompt=f"{card.name}: move {frame.id} (up to {budget})",
+        prompt=prompt,
         options=options,
         frame_id=frame.id,
-        context={"budget": budget, "outOfReach": beyond} if beyond else {"budget": budget},
+        context=ctx,
     )
     return True
 

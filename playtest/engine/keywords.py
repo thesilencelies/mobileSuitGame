@@ -172,12 +172,43 @@ def can_use_ranged(frame: FrameState) -> bool:
 # --------------------------------------------------------------------------
 
 
-def knockback_amount(state: GameState, frame: FrameState, card: Card) -> int:
-    """Knockback(X) from the card, plus Elemiah's impact-attack knockback."""
-    amount = card.knockback
+def unconditional_knockback(state: GameState, frame: FrameState, card: Card) -> int:
+    """Knockback(X) that applies regardless of whether the attack hits.
+
+    Any Knockback(X) on the card that is not inside an "On Hit:" clause.
+    """
+    text = card.text or ""
+    from .effects import _ON_HIT_RE
+    from .cards import parse_knockback
+
+    no_on_hit = _ON_HIT_RE.sub(" ", text)
+    return parse_knockback(no_on_hit)
+
+
+def on_hit_knockback(state: GameState, frame: FrameState, card: Card) -> int:
+    """Knockback(X) that applies ONLY when the attack lands (hits).
+
+    Knockback(X) inside an "On Hit:" clause, plus Elemiah's impact attacks.
+    """
+    text = card.text or ""
+    from .effects import _ON_HIT_RE
+    from .cards import parse_knockback
+
+    amount = 0
+    match = _ON_HIT_RE.search(text)
+    if match:
+        amount = parse_knockback(match.group(1))
     if frame.spec.name == "Elemiah" and "impact" in _card_dtypes(card):
         amount = max(amount, 1)
     return amount
+
+
+def knockback_amount(state: GameState, frame: FrameState, card: Card) -> int:
+    """Maximum possible knockback from card and frame abilities on hit."""
+    return max(
+        unconditional_knockback(state, frame, card),
+        on_hit_knockback(state, frame, card),
+    )
 
 
 def bonus_attacks(

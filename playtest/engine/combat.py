@@ -733,9 +733,14 @@ def finish_target(state: GameState, attack: AttackInProgress) -> None:
         # mark anything, and a shield counter spent instead of armour is still
         # damage dealt -- so the images come down.
         effects.images_dealt_damage(state, attacker, card, defender.pos, defender)
-        steps = kw.knockback_amount(state, attacker, card)
-        if steps:
-            kw.apply_knockback(state, attacker, defender, steps)
+        steps = max(
+            kw.unconditional_knockback(state, attacker, card),
+            kw.on_hit_knockback(state, attacker, card),
+        )
+    else:
+        steps = kw.unconditional_knockback(state, attacker, card)
+    if steps:
+        kw.apply_knockback(state, attacker, defender, steps)
     effects.after_attacked(state, defender, attacker)
 
 

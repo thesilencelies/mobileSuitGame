@@ -315,14 +315,28 @@ def free_tiles_from(
 
 
 def free_tiles(
-    state: GameState, origin: Optional[Pos], reach: int, *, include_origin: bool = False
+    state: GameState,
+    origin: Optional[Pos],
+    reach: int,
+    *,
+    include_origin: bool = False,
+    allow_carriable: bool = False,
 ) -> list[Pos]:
     """Unoccupied, enterable tiles within `reach` of `origin`, in board order."""
     board = state.board
     if board is None or origin is None:
         return []
     taken = state.occupied()
-    token_tiles = {t.pos for t in state.tokens.values() if t.alive and t.pos is not None}
+    if allow_carriable:
+        token_tiles = {
+            t.pos for t in state.tokens.values()
+            if t.alive and t.pos is not None and not t.carriable
+        }
+    else:
+        token_tiles = {
+            t.pos for t in state.tokens.values()
+            if t.alive and t.pos is not None
+        }
     out: list[Pos] = []
     for y in range(board.height):
         for x in range(board.width):
@@ -338,3 +352,4 @@ def free_tiles(
                 continue
             out.append(pos)
     return out
+

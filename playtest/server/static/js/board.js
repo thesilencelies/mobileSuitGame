@@ -1034,9 +1034,29 @@ export class BoardView {
   }
 
   _drawTokens(ctx, s) {
+    const now = performance.now();
+    const pending = this.view.pending;
+    const activeTokenId = (pending && pending.context && pending.context.token) || null;
+    const activePos = (pending && pending.context && pending.context.pos) || null;
+
     for (const token of this.view.tokens || []) {
       if (!token.pos || token.alive === false) continue;
       const { x, y } = token.pos;
+      const isActive = (activeTokenId && token.id === activeTokenId)
+        || (activePos && token.pos.x === activePos.x && token.pos.y === activePos.y && token.kind === 'image');
+
+      if (isActive) {
+        const pulse = 0.5 + 0.5 * Math.sin((now - this._t0) / 180);
+        ctx.save();
+        ctx.strokeStyle = `rgba(242,193,78,${0.6 + 0.4 * pulse})`;
+        ctx.lineWidth = 4 / s;
+        ctx.shadowColor = 'rgba(242,193,78,0.85)';
+        ctx.shadowBlur = 10;
+        this._roundRect(ctx, x + 0.02, y + 0.02, 0.96, 0.96, 0.2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       // The numbered piece art encodes remaining hit points, so an undamaged
       // Tower and a Tower one hit from gone are different pictures -- which is
       // a damage read-out you can take in without reading a number.
@@ -1057,7 +1077,7 @@ export class BoardView {
           this._roundRect(ctx, x + 0.06, y + 0.06, 0.88, 0.88, 0.16);
           ctx.stroke();
         }
-        this._drawOwnerMark(ctx, token, s);
+        this._drawOwnerMark(ctx, token, s, isActive);
         continue;
       }
       const style = TOKEN_STYLE[token.kind] || {};
@@ -1080,7 +1100,7 @@ export class BoardView {
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(mark, x + 0.5, y + 0.54);
       }
-      this._drawOwnerMark(ctx, token, s);
+      this._drawOwnerMark(ctx, token, s, isActive);
     }
   }
 
@@ -1094,7 +1114,7 @@ export class BoardView {
    *  and nothing else, because *which* of the three it is remains the thing
    *  the card exists to withhold.
    */
-  _drawOwnerMark(ctx, token, s) {
+  _drawOwnerMark(ctx, token, s, isActive = false) {
     if (!token.frame || token.kind !== 'image') return;
     const { x, y } = token.pos;
     const mine = token.owner === this.seat;
@@ -1117,6 +1137,40 @@ export class BoardView {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(mark, x + 0.19, y + 0.17);
+    }
+    if (mine && s > 14) {
+      const isReal = !!token.real;
+      const text = isReal ? 'REAL' : 'IMAGE';
+      const badgeW = isReal ? 0.44 : 0.52;
+      const badgeH = 0.22;
+      const bx = x + 0.5 - badgeW / 2;
+      const by = y + 0.72;
+      ctx.fillStyle = isReal ? 'rgba(39, 174, 96, 0.95)' : 'rgba(142, 68, 173, 0.92)';
+      this._roundRect(ctx, bx, by, badgeW, badgeH, 0.06);
+      ctx.fill();
+      ctx.strokeStyle = isReal ? '#2ecc71' : '#bb86fc';
+      ctx.lineWidth = 1.2 / s;
+      this._roundRect(ctx, bx, by, badgeW, badgeH, 0.06);
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `800 ${0.15}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x + 0.5, by + badgeH / 2 + 0.01);
+    }
+    if (isActive && s > 16) {
+      const tagW = 0.54;
+      const tagH = 0.22;
+      const tx = x + 0.96 - tagW;
+      const ty = y + 0.04;
+      ctx.fillStyle = 'rgba(242, 193, 78, 0.95)';
+      this._roundRect(ctx, tx, ty, tagW, tagH, 0.06);
+      ctx.fill();
+      ctx.fillStyle = '#0a0d12';
+      ctx.font = `900 ${0.13}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('MOVING', tx + tagW / 2, ty + tagH / 2 + 0.01);
     }
     ctx.restore();
   }
@@ -1203,13 +1257,41 @@ export class BoardView {
       this._drawFrameMark(ctx, f, s);
       if (alive) this._drawCarrying(ctx, f, s);
       if (alive) this._drawStatusPips(ctx, f, s);
-      if (!alive) {
-        ctx.strokeStyle = '#ff8f8f';
-        ctx.lineWidth = 2.5 / s;
-        ctx.beginPath();
-        ctx.moveTo(x + 0.2, y + 0.2); ctx.lineTo(x + 0.8, y + 0.8);
-        ctx.moveTo(x + 0.8, y + 0.2); ctx.lineTo(x + 0.2, y + 0.8);
+      if (f.cloaked && mine && s > 14) {
+        const bx = x + 0.5 - 0.22;
+        const by = y + 0.72;
+        ctx.fillStyle = 'rgba(39, 174, 96, 0.95)';
+        this._roundRect(ctx, bx, by, 0.44, 0.22, 0.06);
+        ctx.fill();
+        ctx.strokeStyle = '#2ecc71';
+        ctx.lineWidth = 1.2 / s;
+        this._roundRect(ctx, bx, by, 0.44, 0.22, 0.06);
         ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${0.15}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('REAL', x + 0.5, by + 0.12);
+
+        const pending = this.view.pending;
+        const activePos = (pending && pending.context && pending.context.pos) || null;
+        const isActive = (pending && pending.context && pending.context.is_real)
+          || (activePos && f.pos.x === activePos.x && f.pos.y === activePos.y)
+          || (f.id === this.acting && pending && (pending.kind === 'move' || pending.kind === 'effect_choice'));
+        if (isActive && s > 16) {
+          const tagW = 0.54;
+          const tagH = 0.22;
+          const tx = x + 0.96 - tagW;
+          const ty = y + 0.04;
+          ctx.fillStyle = 'rgba(242, 193, 78, 0.95)';
+          this._roundRect(ctx, tx, ty, tagW, tagH, 0.06);
+          ctx.fill();
+          ctx.fillStyle = '#0a0d12';
+          ctx.font = `900 ${0.13}px system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('MOVING', tx + tagW / 2, ty + tagH / 2 + 0.01);
+        }
       }
       ctx.globalAlpha = 1;
     }

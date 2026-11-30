@@ -251,12 +251,25 @@ def test_knockback_lands_from_a_real_attack():
     assert dfn.pos == Pos(5, 2)
 
 
-def test_a_blocked_attack_does_not_knock_back():
+def test_blocked_attack_with_unconditional_knockback_still_pushes():
+    """Unconditional Knockback applies whether or not the attack hits."""
     state, atk, dfn = _duel(a=Pos(2, 2), b=Pos(3, 2))
-    uid = give(state, atk, "Kinetic Hammer_Batter")      # High 1, Mid 1
+    uid = give(state, atk, "Kinetic Hammer_Batter")      # High 1, Mid 1, Knockback(2)
     give(state, dfn, "Basic_Punch")
     run_attack(state, atk, uid, dfn)
-    assert dfn.pos == Pos(3, 2)
+    assert dfn.pos == Pos(5, 2), "unconditional knockback pushes even when blocked"
+
+
+def test_blocked_attack_with_on_hit_knockback_does_not_push():
+    """On Hit: knockback only applies when the attack lands."""
+    state = make_state()
+    elemiah = add_frame(state, 0, "Elemiah", Pos(2, 2))
+    dfn = add_frame(state, 1, "Hector MkI", Pos(3, 2))
+    state.phase = "action"
+    punch = give(state, elemiah, "Basic_Punch")
+    give(state, dfn, "Basic_Punch")
+    run_attack(state, elemiah, punch, dfn)
+    assert dfn.pos == Pos(3, 2), "On Hit knockback does not apply when blocked"
 
 
 # --------------------------------------------------------------------------

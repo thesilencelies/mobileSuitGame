@@ -19,11 +19,12 @@ from pathlib import Path
 
 import pytest
 
-from playtest.engine import combat, effects, resolve as R
+from playtest.engine import combat, effects, resolve
+R = resolve
 from playtest.engine import effects_state as fx
 from playtest.engine import keywords as kw
 from playtest.engine.serialize import view_for
-from playtest.engine.state import Resolution, move_card
+from playtest.engine.state import Resolution, TokenState, move_card
 from playtest.engine.types import Pos, ZONES
 
 from ._helpers import CATALOGUE, add_frame, give, make_state, run_attack
@@ -260,28 +261,22 @@ def test_all_pilot_and_drone_text_is_implemented_or_flagged():
 # --------------------------------------------------------------------------
 
 
-def test_relentless_assault_sends_other_actions_back_round_the_queue():
-    state, frame, _ = duel()
+def test_relentless_assault_resolves_other_attacks_twice():
+    state, frame, enemy = duel(gap=2)
     before = frame.base_movement
     uid, decision = play(state, frame, effects.RELENTLESS)
     assert decision is None
-    assert frame.base_movement == before, "not its own movement step"
+    assert frame.base_movement == before, "no movement penalty on Relentless Assault"
+    assert frame.turn_flags.get("repeat_attacks") is True
 
-    effects.after_card_resolved(state, frame, uid)     # the card finishes
-    assert frame.base_movement == max(0, before - 2), "-2mv on the other actions"
-
-    other = give(state, frame, "Spear_Thrust")
-    state.cards[other].init_index = 1                 # as _finish_card leaves it
-    effects.after_card_resolved(state, frame, other)
-    assert state.cards[other].init_index == 0, "the action resolves a second time"
-
-    state.cards[other].init_index = 1
-    effects.after_card_resolved(state, frame, other)
-    assert state.cards[other].init_index == 1, "twice, not for ever"
-
-    state.cards[uid].init_index = 1
-    effects.after_card_resolved(state, frame, uid)
-    assert state.cards[uid].init_index == 1, "'other actions' excludes itself"
+    # When another weapon action resolves, its attack step is repeated
+    spear = give(state, frame, "Spear_Thrust")
+    card = state.catalogue[state.cards[spear].key]
+    resolve._begin_resolution(state, frame, spear)
+    assert state.resolution is not None
+    attack_steps = [s for s in state.resolution.steps if s == "attack"]
+    assert len(attack_steps) == 2, "the attack step resolves twice"
+    assert frame.base_movement == before, "no movement reduction"
 
 
 def test_relentless_assault_does_nothing_before_it_resolves():
@@ -972,6 +967,35 @@ def test_teleport_repositions_the_frame_the_moment_it_resolves():
     assert effects.followup_decision(state) is False, "nothing is owed later"
 
 
+def test_teleport_can_target_tile_with_carriable_token():
+    state, frame, _ = duel()
+    state.tokens["shiny"] = TokenState(
+        id="shiny", kind="shiny", pos=Pos(8, 8), carriable=True, alive=True
+    )
+    _uid, decision = play(state, frame, effects.TELEPORT)
+    assert decision is not None
+    assert any(o["x"] == 8 and o["y"] == 8 for o in decision.options), "can teleport onto carriable token"
+    assert answer(state, decision, {"x": 8, "y": 8}) is None
+    assert frame.pos == Pos(8, 8)
+    assert state.tokens["shiny"].carrier == frame.id, "picked up the carriable token"
+
+
+def test_teleport_image_can_target_tile_with_carriable_token():
+    state = make_state(width=20, height=20)
+    state.phase = "action"
+    mystic = add_frame(state, 0, "Hannael", Pos(4, 4))
+    play(state, mystic, effects.EPHEMERAL)
+    state.tokens["fugitive"] = TokenState(
+        id="fugitive", kind="fugitive", pos=Pos(15, 15), carriable=True, alive=True, holders=0
+    )
+    _uid, decision = play(state, mystic, effects.TELEPORT)
+    assert decision is not None
+    assert any(o["x"] == 15 and o["y"] == 15 for o in decision.options), "image can teleport onto carriable token"
+    # Choose (15, 15) for the first image
+    answer(state, decision, {"x": 15, "y": 15})
+    assert state.tokens["fugitive"].carrier == mystic.id, "image picked up the token"
+
+
 def test_utter_darkness_makes_everything_in_its_bubble_untargetable_next_turn():
     state = make_state()
     mystic = add_frame(state, 0, "Hannael", Pos(2, 2))
@@ -1346,8 +1370,8 @@ def test_net_speed_stims_and_boosts_this_frame():
     printed = dict(effects._parse_statuses(card.text))
     move, init = frame.base_movement, frame.initiative_mod
     play(state, frame, effects.NET_SPEED)
-    assert frame.statuses["stimmed"] == printed["stimmed"] == 3
-    assert frame.statuses["boosted"] == printed["boosted"] == 3
+    assert frame.statuses["stimmed"] == printed["stimmed"]
+    assert frame.statuses["boosted"] == printed["boosted"]
     assert frame.base_movement > move
     assert frame.initiative_mod > init
     assert "committed" in card.keywords, "it is spent when it resolves"
@@ -1706,10 +1730,12 @@ def test_gravity_well_taxes_every_step_away_from_it():
 def test_precision_tuning_boosts_this_frame():
     state, frame, _ = duel()
     before = frame.base_movement
+    card = CATALOGUE[effects.PRECISION_TUNING]
+    printed = dict(effects._parse_statuses(card.text))
     play(state, frame, effects.PRECISION_TUNING)
-    assert frame.statuses["stimmed"] == 3
-    assert frame.statuses["boosted"] == 3
-    assert frame.statuses["lucid"] == 2
+    assert frame.statuses["stimmed"] == printed["stimmed"]
+    assert frame.statuses["boosted"] == printed["boosted"]
+    assert frame.statuses["lucid"] == printed["lucid"]
     assert frame.base_movement > before
 
 
@@ -2259,15 +2285,16 @@ def test_a_drone_can_be_attacked_and_dies_with_its_frame():
     assert not drone.alive, "the drone shuts down with its frame"
 
 
-def test_crawl_summons_a_drone_that_attacks_low():
+def test_crawl_summons_a_drone_that_attacks():
     state, frame, enemy = duel(gap=4)
+    card = CATALOGUE["Swarm_Crawl"]
     summon(state, frame, "Swarm_Crawl")
     next(t for t in state.tokens.values() if t.kind == fx.DRONE).pos = Pos(4, 2)
     assert effects.followup_decision(state) is True
     beside = Pos(enemy.pos.x - 1, enemy.pos.y)
     assert answer(state, state.pending, {"x": beside.x, "y": beside.y}) is None
-    assert enemy.damage["Low"] == 1
-    assert enemy.damage["Mid"] == 0
+    for zone in ("High", "Mid", "Low"):
+        assert enemy.damage[zone] == card.attacks[zone]
 
 
 def test_a_gun_tower_is_placed_at_range_and_shoots_without_moving():

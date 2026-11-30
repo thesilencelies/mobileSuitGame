@@ -819,7 +819,7 @@
     "52": {
       "name": "Kinetic Hammer Slam",
       "description": "",
-      "gm_notes": "4init\n-3mv\natk:2L impact\nBlk:1L\nAlso hits any enemies adjacent to the target",
+      "gm_notes": "4init\n-2mv\natk:2L impact\nBlk:1L\nAlso hits any enemies adjacent to the target",
       "tags": {
         "1": "Card",
         "2": "Action",
@@ -1539,7 +1539,7 @@
     "97": {
       "name": "Bruiser Relentless Assault",
       "description": "Committed: this attack is discarded after it resolves",
-      "gm_notes": "7init\n-2mv\nBlk:1H\nAll other actions this frame takes this turn resolve twice at -2mv\nCommitted (this attack is discarded after resolving)",
+      "gm_notes": "7init\n-2mv\nBlk:1H\nAll other actions this frame takes this turn resolve their attack twice\nCommitted (this attack is discarded after resolving)",
       "tags": {
         "1": "Card",
         "2": "Action",
@@ -1843,7 +1843,7 @@
     "116": {
       "name": "Wunderkid Net Speed",
       "description": "Stimmed: while stimmed a frame gets +2 init\nBoosted: while boosted a frame gets +2 mv\nCommitted: this attack is discarded after it resolves",
-      "gm_notes": "7init\n0mv\nBlk:1H\nThis frame gets 3 Stimmed (+2 init) and 3 Boosted (+2 mv)\nCommitted (this attack is discarded after resolving)",
+      "gm_notes": "7init\n0mv\nBlk:1H\nThis frame gets 3 Stimmed (+2 init) and 2 Boosted (+2 mv)\nCommitted (this attack is discarded after resolving)",
       "tags": {
         "1": "Card",
         "2": "Action",
@@ -1971,7 +1971,7 @@
     "124": {
       "name": "Engineer Precision Tuning",
       "description": "Stimmed: while stimmed a frame gets +2 init\nBoosted: while boosted a frame gets +2 mv\nLucid: while lucid a frame gets +2 cards",
-      "gm_notes": "4init\n-3mv\nBlk:1H\nThis frame gets 3 Stimmed (+2 init) 3 Boosted (+2 mv) and 2 Lucid (+2 cards)",
+      "gm_notes": "4init\n-3mv\nBlk:1H\nThis frame gets 2 Stimmed (+2 init) 2 Boosted (+2 mv) and 2 Lucid (+2 cards)",
       "tags": {
         "1": "Card",
         "2": "Action",
@@ -2131,7 +2131,7 @@
     "134": {
       "name": "Swarm Crawl",
       "description": "Drone: a token that takes this card's action every turn, using the movement and health printed beside it, until it is destroyed",
-      "gm_notes": "3init\n-2mv\natk:1L pierce\nBlk:1M\ndrone:3hp 3mv\nfaction:Ouwa\npersist:permanent\nSummon one Swarm (A unit that attacks once each turn with this card, with its own movement and health.)",
+      "gm_notes": "3init\n-2mv\natk:1M pierce\nBlk:1M\ndrone:3hp 3mv\nfaction:Ouwa\npersist:permanent\nSummon one Swarm (A unit that attacks once each turn with this card, with its own movement and health.)",
       "tags": {
         "1": "Card",
         "2": "Action",
@@ -2163,7 +2163,7 @@
     "136": {
       "name": "Gun Tower 2",
       "description": "Drone: a token that takes this card's action every turn, using the movement and health printed beside it, until it is destroyed",
-      "gm_notes": "2init\n-2mv\natk:1M@4 projectile\nBlk:1L\ndrone:2hp 0mv\nfaction:Guild\npersist:permanent\nSummon one Gun Tower within 2 (A unit that attacks once each turn with this card, with its own movement and health.)",
+      "gm_notes": "2init\n-2mv\natk:1H@4 projectile\nBlk:1L\ndrone:2hp 0mv\nfaction:Guild\npersist:permanent\nSummon one Gun Tower within 2 (A unit that attacks once each turn with this card, with its own movement and health.)",
       "tags": {
         "1": "Card",
         "2": "Action",
@@ -2195,7 +2195,7 @@
     "138": {
       "name": "Attack Dog Max and Ceaser",
       "description": "Drone: a token that takes this card's action every turn, using the movement and health printed beside it, until it is destroyed",
-      "gm_notes": "3init\n-3mv\natk:1M cut\nBlk:1L\ndrone:1hp 4mv\nfaction:Aegis\npersist:permanent\nSummon two attack dogs (A unit that attacks once each turn with this card, with its own movement and health.)",
+      "gm_notes": "3init\n-3mv\natk:1L cut\nBlk:1L\ndrone:1hp 4mv\nfaction:Aegis\npersist:permanent\nSummon two attack dogs (A unit that attacks once each turn with this card, with its own movement and health.)",
       "tags": {
         "1": "Card",
         "2": "Action",
@@ -2300,8 +2300,8 @@
     },
     "145": {
       "name": "Elemiah",
-      "description": "Shield X: put X shield counters on the frame; a counter is removed instead of taking any damage, and one counter stops a whole attack however many zones it landed in\nKnockback X: move the target frame X steps in any direction away from the source (it cannot move up elevation)",
-      "gm_notes": "4mv\narmour:3H/3M/3L\nweapons:3\nboosters:3\ndeck:21\nfaction:Church of the Net\nShield 2\nimpact attacks gain Knockback 1 (Move the target frame 1 steps in any direction away from the source)",
+      "description": "Shield X: put X shield counters on the frame; a counter is removed instead of taking any damage, and one counter stops a whole attack however many zones it landed in\nOn Hit: the text after the colon only applies if the attack hits (that is, is not blocked)\nKnockback X: move the target frame X steps in any direction away from the source (it cannot move up elevation)",
+      "gm_notes": "4mv\narmour:3H/3M/3L\nweapons:3\nboosters:3\ndeck:21\nfaction:Church of the Net\nShield 2\nimpact attacks gain On Hit: Knockback 1 (Move the target frame 1 steps in any direction away from the source)",
       "tags": {
         "1": "Card",
         "2": "Frame",
@@ -3383,8 +3383,8 @@
     },
     "7": {
       "name": "Elemiah",
-      "description": "Shield X: put X shield counters on the frame; a counter is removed instead of taking any damage, and one counter stops a whole attack however many zones it landed in\nKnockback X: move the target frame X steps in any direction away from the source (it cannot move up elevation)",
-      "gm_notes": "4mv\narmour:3H/3M/3L\nweapons:3\nboosters:3\ndeck:21\nfaction:Church of the Net\nShield 2\nimpact attacks gain Knockback 1 (Move the target frame 1 steps in any direction away from the source)",
+      "description": "Shield X: put X shield counters on the frame; a counter is removed instead of taking any damage, and one counter stops a whole attack however many zones it landed in\nOn Hit: the text after the colon only applies if the attack hits (that is, is not blocked)\nKnockback X: move the target frame X steps in any direction away from the source (it cannot move up elevation)",
+      "gm_notes": "4mv\narmour:3H/3M/3L\nweapons:3\nboosters:3\ndeck:21\nfaction:Church of the Net\nShield 2\nimpact attacks gain On Hit: Knockback 1 (Move the target frame 1 steps in any direction away from the source)",
       "tags": {
         "1": "Figurine",
         "2": "Frame",

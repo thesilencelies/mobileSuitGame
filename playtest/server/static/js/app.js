@@ -1768,8 +1768,16 @@ function renderLegend(overlays, pending) {
   if (overlays.reach.size) {
     const choosing = pending
       && ['move', 'effect_choice'].includes(pending.kind);
+    let destText = 'green = legal destination · tap twice';
+    if (choosing && pending && pending.context) {
+      if (pending.context.is_real === true) {
+        destText = 'green = destination for REAL frame · tap twice';
+      } else if (pending.context.is_real === false) {
+        destText = 'green = destination for ILLUSION · tap twice';
+      }
+    }
     bits.push(choosing
-      ? 'green = legal destination · tap twice'
+      ? destText
       : 'green = selected frame\'s reach (base movement)');
   }
   if (overlays.beyond && overlays.beyond.size) {
@@ -1790,9 +1798,17 @@ function renderLegend(overlays, pending) {
   }
   if (overlays.place && overlays.place.size) {
     const many = pending && Number(pending.pickMax) > 1;
-    bits.push(many
+    let placeText = many
       ? 'orange = where it can go · tap to mark, then commit'
-      : 'orange = where it can go · tap twice');
+      : 'orange = where it can go · tap twice';
+    if (pending && pending.context) {
+      if (pending.context.is_real === true) {
+        placeText = 'orange = teleport destination for REAL frame · tap twice';
+      } else if (pending.context.is_real === false) {
+        placeText = 'orange = teleport destination for ILLUSION · tap twice';
+      }
+    }
+    bits.push(placeText);
   }
   if (overlays.targets.size) bits.push('red pulse = legal target · tap twice');
   if (overlays.los.size) {

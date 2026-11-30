@@ -371,13 +371,17 @@ def step_orders(
         rules.append(("effect", "attack"))
 
     allowed = []
+    seen_orders: set[tuple[str, ...]] = set()
     for perm in itertools.permutations(steps):
         order = list(perm)
+        if tuple(order) in seen_orders:
+            continue
         if all(
             before not in order or after not in order
             or order.index(before) < order.index(after)
             for before, after in rules
         ):
+            seen_orders.add(tuple(order))
             allowed.append(order)
     return allowed
 
@@ -443,7 +447,8 @@ def _ask(
     the client uses it to let the player mark all three on the board before
     committing any of them, instead of stopping to confirm after each.
     """
-    fx.bag(state)["await"] = {"handler": handler, "ctx": dict(ctx or {})}
+    context = dict(ctx or {})
+    fx.bag(state)["await"] = {"handler": handler, "ctx": context}
     return PendingDecision(
         kind="effect_choice",
         seat=seat,
@@ -453,6 +458,7 @@ def _ask(
         pick_min=pick_min,
         pick_max=pick_max,
         pick_kind=pick_kind,
+        context=context,
     )
 
 
@@ -1065,17 +1071,12 @@ def _move_frame(
 
 
 def _effect_relentless(state: GameState, frame: FrameState, uid: str):
-    """"All other actions this frame takes this turn resolve twice at -2mv."
-
-    The repeat is done by winding the card's initiative index back one when it
-    finishes (`after_card_resolved`), so the repeated action goes through the
-    ordinary queue at its own initiative rather than resolving back to back.
+    """"All other actions this frame takes this turn resolve their attack twice."
     """
-    frame.turn_flags["repeat_actions"] = True
-    _owe_movement(state, frame, -2)
+    frame.turn_flags["repeat_attacks"] = True
     state.note(
         f"{frame.id} presses the attack: its other actions this turn "
-        f"resolve twice, at -2 movement"
+        f"resolve their attack twice"
     )
     return None
 
@@ -1298,7 +1299,9 @@ def _effect_teleport(state: GameState, frame: FrameState, uid: str):
         return _teleport_images(state, frame)
     options = [
         {"x": p.x, "y": p.y}
-        for p in fx.free_tiles(state, frame.pos, 10 ** 6, include_origin=True)
+        for p in fx.free_tiles(
+            state, frame.pos, 10 ** 6, include_origin=True, allow_carriable=True
+        )
     ]
     if not options:
         return None
@@ -1309,6 +1312,7 @@ def _effect_teleport(state: GameState, frame: FrameState, uid: str):
         frame_id=frame.id,
         prompt=f"Teleport: reposition {frame.id} anywhere on the map",
         options=options,
+        ctx={"pos": {"x": frame.pos.x, "y": frame.pos.y}} if frame.pos else {},
         pick_kind="place",
     )
 
@@ -1335,20 +1339,22 @@ def _next_image_teleport(state: GameState, frame: FrameState):
         if token is None or not token.alive or token.pos is None:
             record["porting"].pop(0)
             continue
-        tiles = fx.free_tiles(state, token.pos, 10 ** 6)
+        tiles = fx.free_tiles(
+            state, token.pos, 10 ** 6, include_origin=True, allow_carriable=True
+        )
         if not tiles:
             record["porting"].pop(0)
             continue
+        is_real = str(token_id) == str(record.get("real"))
+        label = "REAL" if is_real else "illusion"
         return _ask(
             state,
             "image_teleport",
             seat=frame.seat,
             frame_id=frame.id,
-            # Anonymous, like the movement step: which image is being asked
-            # about is not something the question may say.
-            prompt=f"Teleport: reposition an image of {frame.id}",
+            prompt=f"Teleport: reposition {label} {frame.id} at ({token.pos.x},{token.pos.y}) anywhere on the map",
             options=[{"x": p.x, "y": p.y} for p in tiles],
-            ctx={"token": token_id},
+            ctx={"token": token_id, "pos": {"x": token.pos.x, "y": token.pos.y}, "is_real": is_real},
             pick_kind="place",
         )
     if record is not None:
@@ -2916,11 +2922,9 @@ def image_move_decision(
         "image_move",
         seat=move_chooser(state, frame),
         frame_id=frame.id,
-        # Deliberately anonymous: naming which image is being moved would say
-        # nothing, but numbering them across a turn would.
-        prompt=f"Move an image of {frame.id} (up to {budget})",
+        prompt=f"Move illusion of {frame.id} at ({token.pos.x},{token.pos.y}) (up to {budget})",
         options=options,
-        ctx={"token": token_id, "budget": budget},
+        ctx={"token": token_id, "pos": {"x": token.pos.x, "y": token.pos.y}, "is_real": False, "budget": budget},
         pick_kind="move",
     )
 
@@ -3489,20 +3493,7 @@ def after_card_resolved(state: GameState, frame: FrameState, uid: str) -> None:
         frame.turn_flags["movement_bonus"] = (
             int(frame.turn_flags.get("movement_bonus", 0)) + owed
         )
-    # Relentless Assault: wind an action back so it resolves a second time.
-    if not frame.turn_flags.get("repeat_actions"):
-        return
-    inst = state.cards.get(uid)
-    if inst is None or inst.location != "committed":
-        return
-    if inst.key == RELENTLESS:
-        return
-    done = frame.turn_flags.setdefault("repeated", [])
-    if uid in done:
-        return
-    done.append(uid)
-    inst.init_index = max(0, inst.init_index - 1)
-    state.note(f"{inst.key} resolves again (Relentless Assault)")
+    # Relentless Assault now repeats attacks directly during card resolution.
 
 
 def end_of_turn(state: GameState) -> None:
