@@ -50,7 +50,7 @@ Cleave,,Greatsword,4,-2,0,0,1,cut,cut,cut,2,0,2,0,0,0,,0,weapon_pictures/Greatsw
 Parry,,Greatsword,3,0,0,1,2,cut,cut,cut,0,0,0,0,0,0,On Melee Block:  deals mid \smallcut,0,weapon_pictures/Greatsword_Parry_t.png,backgrounds/Greatsword_bg.png,,,1,Stephen Lilico
 Grand Sweep,,Greatsword,4,-2,0,0,1,cut,cut,cut,0,0,2,0,0,0,Hits all adjacent enemies,0,weapon_pictures/Greatsword_Grand_Sweep_t.png,backgrounds/Greatsword_bg.png,,,1,Stephen Lilico
 Rising Cut,,Greatsword,4,-1,1,1,0,cut,cut,cut,0,0,0,0,2,0,,0,weapon_pictures/Greatsword_Rising_Cut_t.png,backgrounds/Greatsword_bg.png,,,1,Stephen Lilico
-Slam,,Kinetic Hammer,4,-3,0,0,1,impact,impact,impact,0,0,0,0,2,0,Also hits any enemies adjacent to the target,0,weapon_pictures/Kinetic_Hammer_Slam_t.png,backgrounds/Kinetic_Hammer_bg.png,,,1,Stephen Lilico
+Slam,,Kinetic Hammer,4,-2,0,0,1,impact,impact,impact,0,0,0,0,2,0,Also hits any enemies adjacent to the target,0,weapon_pictures/Kinetic_Hammer_Slam_t.png,backgrounds/Kinetic_Hammer_bg.png,,,1,Stephen Lilico
 Strike,,Kinetic Hammer,4,-2,0,0,1,impact,impact,impact,3,0,0,0,0,0,On Hit: target gets 2 \fulldazed,0,weapon_pictures/Kinetic_Hammer_Strike_t.png,backgrounds/Kinetic_Hammer_bg.png,,,1,Stephen Lilico
 Heavy Swing,,Kinetic Hammer,4,-3,0,0,1,impact,impact,impact,2,0,2,0,0,0,On Hit: target gets 2 \fulldazed,0,weapon_pictures/Kinetic_Hammer_Heavy_Swing_t.png,backgrounds/Kinetic_Hammer_bg.png,,,1,Stephen Lilico
 Batter,,Kinetic Hammer,6,-2,0,0,1,impact,impact,impact,1,0,1,0,0,0,\fullknockback{2},0,weapon_pictures/Kinetic_Hammer_Batter_t.png,backgrounds/Kinetic_Hammer_bg.png,,,1,Stephen Lilico

@@ -1,5 +1,5 @@
 Name,Faction,Group,Initiative,Movement,Text,Persistence,CardImg,BackgroundLayer,ForegroundImg,Flavor,PrintID,Artist
-Relentless Assault,,Bruiser,7,-2,All other actions this frame takes this turn resolve twice at -2mv\\\fullcommitted,0,Bruiser_1.png,proxy_background.png,,,1,GoodBoy
+Relentless Assault,,Bruiser,7,-2,All other actions this frame takes this turn resolve their attack twice\\\fullcommitted,0,Bruiser_1.png,proxy_background.png,,,1,GoodBoy
 Intimidate,,Bruiser,8,0,Exhaust all enemies within 2\\\fullcommitted,0,Bruiser_1.png,proxy_background.png,,,1,GoodBoy
 Net Strength,,Bruiser,5,-2,"All attacks you make this turn and next gain guard break and gain ""On Hit: target gets \fulldazed""",1,Bruiser_1.png,proxy_background.png,,,1,GoodBoy
 Lockdown,,Bruiser,5,-1,Target frame within 3 gets 3 \fullslowed and 3 \fullstunned\\\fullcommitted,0,Bruiser_1.png,proxy_background.png,,,1,GoodBoy
@@ -18,7 +18,7 @@ Outfox,,Tactician,6,-1,Target frame within 4 gets 3 \fullrevealed and 2 \fulldaz
 Displace,,Tactician,5,-2,Move another target frame within 4 to a new position within 4 of this frame,0,Tactician.png,proxy_background.png,,,1,GoodBoy
 Ennervate,,Tactician,8,0,Allied frames within 5 get 3 \fullstimmed \\\committed,0,Tactician.png,proxy_background.png,,,1,GoodBoy
 Hyper,,Wunderkid,2,-4,Next turn: play 1 extra action,1,Wunderkid_1.png,proxy_background.png,,,1,GoodBoy
-Net Speed,,Wunderkid,7,0,This frame gets 3 \fullstimmed and 3 \fullboosted\\\fullcommitted,0,Wunderkid_1.png,proxy_background.png,,,1,GoodBoy
+Net Speed,,Wunderkid,7,0,This frame gets 3 \fullstimmed and 2 \fullboosted\\\fullcommitted,0,Wunderkid_1.png,proxy_background.png,,,1,GoodBoy
 Portal,,Wunderkid,3,-1,Create two portals within 6. Those tiles are connected.,\infty,Wunderkid_1.png,proxy_background.png,,,1,GoodBoy
 Ace Reflexes,,Wunderkid,8,+1,"Whenever this frame is attacked this turn, move 2 after the attack",0,Wunderkid_1.png,proxy_background.png,,,1,GoodBoy
 Parallel Action,,Wunderkid,3,-1,"Next turn: The next time this frame would take an action or is attacked, draw another hand and swap any face down actions you like with cards from that hand.",1,Wunderkid_1.png,proxy_background.png,,,1,GoodBoy
@@ -26,7 +26,7 @@ Showboating,,Wunderkid,7,0,"For the rest of this turn, any frame that is able to
 Battlefield Repairs,,Engineer,4,-2,Repair 5 damage from an allied frame within 3,0,Engineer_1.png,proxy_background.png,,,1,GoodBoy
 Barricade,,Engineer,4,-3,Put up to 3 barricade tokens on unoccupied locations within 3: those locations becomes impassible,\infty,Engineer_1.png,proxy_background.png,,,1,GoodBoy
 Gravity Well,,Engineer,3,-2,Create a gravity well within 5. Its an obstacle that adds an extra 1 movement penalty to any step away from it within 4,\infty,Engineer_1.png,proxy_background.png,,,1,GoodBoy
-Precision Tuning,,Engineer,4,-3,This frame gets 3 \fullstimmed 3 \fullboosted and 2 \fulllucid,0,Engineer_1.png,proxy_background.png,,,1,GoodBoy
+Precision Tuning,,Engineer,4,-3,This frame gets 2 \fullstimmed 2 \fullboosted and 2 \fulllucid,0,Engineer_1.png,proxy_background.png,,,1,GoodBoy
 System Override,,Engineer,4,-1,You choose which tile target frame within 4 moves to on their next action,1,Engineer_1.png,proxy_background.png,,,1,GoodBoy
 Sensory Overload,,Engineer,5,-1,Target frame within 6 gets 2 \fulldazed 3 \fullstunned and their ranged attacks this turn have a range of 2,0,Engineer_1.png,proxy_background.png,,,1,GoodBoy
 Combo strike,,Specialist,4,-2,"Next turn: On a weapon attack, draw 4 cards, choose up to 1 from the same weapon and put the rest to the bottom: resolve that attack after the current attack",1,Specialist_1.png,proxy_background.png,,,1,GoodBoy
