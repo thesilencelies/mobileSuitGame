@@ -747,6 +747,27 @@
   },
   "schema": "netframe.ai-policies/1",
   "team": {
+    "ga_3v3_champion": {
+      "meta": {
+        "frames": [
+          "Adam",
+          "Fenrir",
+          "Percival MkIV"
+        ],
+        "framesPerSide": 3,
+        "generations": 170,
+        "h2hVs4v4TrimScoreRate": 0.5417,
+        "source": "ga_3v3_25",
+        "vsHuman48ScoreRate": 0.5625,
+        "vsHuman48VpMargin": 0.521
+      },
+      "params": {
+        "focus_fire": 0.0,
+        "planning": 0.7033,
+        "role_synergy": 2.0
+      },
+      "preset": "standard"
+    },
     "ga_4v4_champion": {
       "meta": {
         "frames": [

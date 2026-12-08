@@ -602,6 +602,41 @@ HUMAN_ANCHOR_SQUADS: tuple[tuple[str, ...], ...] = (
     ),
 )
 
+# Four fixed 3-frame human-made anchor squads covering all 12 shipped decks (4 x 3 = 12).
+HUMAN_ANCHOR_SQUADS_3V3: tuple[tuple[str, ...], ...] = (
+    (
+        "deck_aegis_percival",
+        "deck_aegis_hector",
+        "deck_collective_fenrir",
+    ),
+    (
+        "deck_church_elemiah",
+        "deck_church_hannael",
+        "deck_guild_salaryman",
+    ),
+    (
+        "deck_ouwa_kamikiri",
+        "deck_guild_nautilus",
+        "deck_collective_adam",
+    ),
+    (
+        "deck_revolution_ripper",
+        "deck_revolution_flamekin",
+        "deck_ouwa_kuwagata",
+    ),
+)
+
+
+def human_anchors_for(frames_per_side: int) -> list[list[str]]:
+    """Return fixed human-made anchor squads covering all 12 shipped decks."""
+    if frames_per_side == 3:
+        return [list(sq) for sq in HUMAN_ANCHOR_SQUADS_3V3]
+    return [
+        list(sq[:frames_per_side])
+        for sq in HUMAN_ANCHOR_SQUADS
+        if len(sq) >= frames_per_side
+    ]
+
 
 @dataclass
 class UnitGenome:
@@ -1250,7 +1285,21 @@ def _resume_population(
         if sid in seen_ids:
             continue
         sq = SquadGenome.from_dict(item, new_id=f"r{gen_offset}_{len(loaded)}", born_gen=gen_offset)
-        if len(sq.units) != frames_per_side:
+        if len(sq.units) > frames_per_side:
+            # Adapt larger squads (e.g. 4v4 -> 3v3) by preferring to drop duplicate frames first.
+            trimmed: list[UnitGenome] = []
+            seen_fr: set[str] = set()
+            extras: list[UnitGenome] = []
+            for u in sq.units:
+                if u.frame not in seen_fr:
+                    seen_fr.add(u.frame)
+                    trimmed.append(u)
+                else:
+                    extras.append(u)
+            while len(trimmed) < frames_per_side and extras:
+                trimmed.append(extras.pop(0))
+            sq.units = trimmed[:frames_per_side]
+        elif len(sq.units) < frames_per_side:
             continue
         for u in sq.units:
             if u.frame in pools:
@@ -1497,12 +1546,8 @@ def run_ga(
                 if u.frame not in frame_archive:
                     frame_archive[u.frame] = (-99.0, u.clone())
 
-    # Trim anchor squads cleanly to `frames_per_side` (4 by default -> all 12 shipped decks).
-    anchors = [
-        list(sq[:frames_per_side])
-        for sq in HUMAN_ANCHOR_SQUADS
-        if len(sq) >= frames_per_side
-    ]
+    # Fixed human-made anchor squads covering all 12 shipped decks (3x4 in 4v4, 4x3 in 3v3).
+    anchors = human_anchors_for(frames_per_side)
     if not anchors:
         effective_anchor_games = 0
         effective_per_anchor = 0
@@ -1540,7 +1585,7 @@ def run_ga(
         else f"{effective_anchor_games}/squad/gen"
     )
     log(
-        f"[GA] Starting 4v4 joint Deck+Policy GA: pop={pop_size}, gens={generations} "
+        f"[GA] Starting {frames_per_side}v{frames_per_side} joint Deck+Policy GA: pop={pop_size}, gens={generations} "
         f"(offset={gen_offset}), cycle={cycle_gens} ({self_per_gen} self + {anchor_per_gen} anchor = "
         f"{self_per_gen + anchor_per_gen} games/gen), anchors={len(anchors)} ({anchor_desc}, "
         f"weight={effective_anchor_weight:.2f}), workers={workers}, sw={search_width}, seed={seed}"
@@ -1807,7 +1852,7 @@ def run_ga(
                     seen_ids.add(cand.id)
                     finalists.append(cand)
             if len(finalists) > 1:
-                playoff_games = 12
+                playoff_games = max(12, len(anchors) * 4)
                 log(
                     f"[GA] Running finalist playoff ({len(finalists)} squads × {playoff_games} "
                     f"anchor games at sw={search_width}) to avoid winner's curse..."
@@ -2044,7 +2089,10 @@ def run_ga(
         results_path = Path(results_out) if results_out is not None else (Path(__file__).resolve().parent / "ga_results.json")
         results_path.parent.mkdir(parents=True, exist_ok=True)
         results_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    log(f"[GA] Finished {generations} generations ({total_games} 4v4 games, total gen={total_gens_done}) in {elapsed:.1f}s.")
+    log(
+        f"[GA] Finished {generations} generations ({total_games} "
+        f"{frames_per_side}v{frames_per_side} games, total gen={total_gens_done}) in {elapsed:.1f}s."
+    )
     return report
 
 

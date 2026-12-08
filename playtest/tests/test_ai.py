@@ -2198,3 +2198,41 @@ def test_ga_smoke_run_evolves_4v4_population():
     assert len(report["history"]) == 2
     assert len(report["champion"]["units"]) == 4
     assert report["champion"]["anchorStats"]["games"] > 0
+
+
+def test_ga_3v3_anchors_cover_all_12_shipped_decks_and_4v4_resume_trims_cleanly(tmp_path):
+    """3v3 mode uses four 3-frame anchors covering all 12 decks and trims 4v4 resumes cleanly."""
+    import random
+    from playtest.ai import ga
+    from playtest.engine import load_frames
+
+    anchors3 = ga.human_anchors_for(3)
+    assert len(anchors3) == 4
+    assert all(len(sq) == 3 for sq in anchors3)
+    assert len({d for sq in anchors3 for d in sq}) == 12
+
+    catalogue = load_cards()
+    frames = load_frames()
+    pools = ga.build_frame_pools(frames, catalogue)
+    pop4 = ga.seed_population(4, 4, pools, catalogue, random.Random(31))
+    # Force a duplicate frame into slot 0 to verify duplicate-dropping preference.
+    pop4[0].units[2] = pop4[0].units[0].clone()
+    fake_report = {
+        "champion": pop4[0].to_dict(),
+        "population": [s.to_dict() for s in pop4],
+        "frameChampions": {
+            u.frame: {"score": 1.0, **u.to_dict()}
+            for s in pop4
+            for u in s.units
+        },
+        "history": [{"gen": 10}],
+    }
+    rpath = tmp_path / "prev_4v4.json"
+    rpath.write_text(json.dumps(fake_report), encoding="utf-8")
+
+    pop3, _, offset, _ = ga._resume_population(rpath, 6, 3, pools, catalogue, random.Random(32))
+    assert offset == 10
+    assert len(pop3) == 6
+    assert all(len(s.units) == 3 for s in pop3)
+    # Champion's duplicate frame should have been dropped first, leaving 3 distinct frames.
+    assert len({u.frame for u in pop3[0].units}) == 3
