@@ -1,22 +1,22 @@
 card,is_opening_hand
 Bruiser_Bind,1
-Bruiser_Intimidate,1
+Bruiser_Intimidate,0
 Bruiser_Relentless Assault,1
 Stun Baton_Strike,1
-Stun Baton_Overcharge,0
-Kinetic Hammer_Strike,0
+Stun Baton_Overcharge,1
 Stun Baton_Overcharge,0
 Stun Baton_Shock,0
-Stun Baton_Strike,0
+Stun Baton_Strike,1
 Mace_Break,0
 Stun Baton_Zap,0
 Mace_Batter,0
-Kinetic Hammer_Batter,1
-Kinetic Hammer_Slam,1
-Kinetic Hammer_Heavy Swing,0
 Stun Baton_Zap,0
 Mace_Crush,0
+Mace_Beat,0
+Railgun_Hypervelocity Shot,1
+Railgun_Kinetic Barrage,0
+Railgun_Piercing Round,0
+Railgun_Snipe,0
 Booster_Full speed ahead,0
 Booster_Quick Step,1
-Mace_Beat,0
 Basic_Throw,0

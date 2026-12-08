@@ -2,13 +2,6 @@ card,is_opening_hand
 Mystic_Doom,0
 Mystic_Encode the future,1
 Mystic_Teleport,0
-Stun Baton_Overcharge,1
-Stun Baton_Overcharge,0
-Stun Baton_Shock,1
-Stun Baton_Strike,0
-Stun Baton_Strike,0
-Stun Baton_Zap,0
-Stun Baton_Zap,0
 Railgun_Snipe,1
 Railgun_Hypervelocity Shot,1
 Railgun_Piercing Round,1
@@ -16,4 +9,11 @@ Knife_Cut,1
 Knife_Lunge,0
 Knife_Stab,0
 Knife_Slit,0
+Stun Baton_Overcharge,1
+Stun Baton_Overcharge,0
+Stun Baton_Shock,1
+Stun Baton_Strike,0
+Stun Baton_Strike,0
+Stun Baton_Zap,0
+Stun Baton_Zap,0
 Booster_Explosive Exit,0

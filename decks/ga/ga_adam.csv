@@ -1,15 +1,15 @@
 card,is_opening_hand
 Mystic_Ephemeral Images,0
-Mystic_Psychic Storm,1
+Mystic_Psychic Storm,0
 Mystic_Doom,1
-Greatsword_Cleave,1
-Greatsword_Grand Sweep,0
-Greatsword_Parry,1
-Greatsword_Rising Cut,0
-Stun Bow_Arc shot,0
-Stun Bow_Low blow,1
-Stun Bow_Rapid fire,0
-Stun Bow_Straight shot,0
+Shield_Bash,0
+Shield_Full Guard,0
+Shield_Lock down,0
+Shield_Push on,1
+Axe_Chop,1
+Axe_Hook,1
+Axe_Split,0
+Axe_Throw,1
 Frame_Call of Nature,1
 Frame_Bio-regen,0
 Basic_Kick,1

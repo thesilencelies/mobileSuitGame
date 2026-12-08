@@ -2109,7 +2109,7 @@ def test_ga_permutation_schedule_covers_all_ordered_pairings_every_5_gens():
 
 
 def test_ga_smoke_run_evolves_4v4_population():
-    """End-to-end 2-generation 4v4 GA smoke run finishes cleanly without saving."""
+    """End-to-end 2-generation 4v4 GA smoke run with fixed human-anchor games finishes cleanly."""
     from playtest.ai.ga import run_ga
 
     report = run_ga(
@@ -2119,6 +2119,7 @@ def test_ga_smoke_run_evolves_4v4_population():
         cycle_gens=2,
         elites=2,
         replace_per_gen=1,
+        anchor_games_per_squad=1,
         search_width=12,
         workers=2,
         seed=7,
@@ -2126,6 +2127,8 @@ def test_ga_smoke_run_evolves_4v4_population():
         validate_games=0,
         quiet=True,
     )
-    assert report["totalGames"] == 12
+    # 12 self-play ordered pairings + 4*2 anchor games = 20 total games.
+    assert report["totalGames"] == 20
     assert len(report["history"]) == 2
     assert len(report["champion"]["units"]) == 4
+    assert report["champion"]["anchorStats"]["games"] > 0

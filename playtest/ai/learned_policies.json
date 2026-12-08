@@ -3,54 +3,54 @@
     "Adam": {
       "meta": {
         "deck": "ga:ga_adam",
-        "fitness": 5.453,
-        "generation": 45,
+        "fitness": 2.3935,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
-        "aggression": 2.19,
-        "approach": 2.2035,
-        "approach_falloff": 0.3,
-        "bait": 0.957,
-        "caution": 0.3063,
-        "concentration": 2.3627,
-        "contact": 4.6329,
-        "defense": 1.5333,
-        "elevation": 2.2646,
-        "endgame": 0.2463,
-        "lethality": 1.2278,
-        "los_caution": 1.6061,
-        "objective_weight": 1.4064,
-        "positioning": 1.6905,
-        "reach": 0.2155,
-        "retreat": 2.0252,
-        "standoff": 1.7403,
-        "survival": 12.5259,
-        "tempo": 0.7129,
-        "token_greed": 1.1492
+        "aggression": 2.3757,
+        "approach": 2.2188,
+        "approach_falloff": 0.4208,
+        "bait": 0.9058,
+        "caution": 0.2885,
+        "concentration": 2.7071,
+        "contact": 5.9464,
+        "defense": 2.2967,
+        "elevation": 2.2863,
+        "endgame": 0.4317,
+        "lethality": 1.3372,
+        "los_caution": 1.8657,
+        "objective_weight": 2.4259,
+        "positioning": 0.7252,
+        "reach": 0.2569,
+        "retreat": 1.6086,
+        "standoff": 1.1798,
+        "survival": 17.5517,
+        "tempo": 0.5773,
+        "token_greed": 1.4679
       },
       "role": "assassin"
     },
     "Elemiah": {
       "meta": {
         "deck": "ga:ga_elemiah",
-        "fitness": 2.574,
-        "generation": 45,
+        "fitness": 2.946,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
         "aggression": 1.9612,
-        "approach": 1.4996,
-        "approach_falloff": 0.3277,
+        "approach": 1.0075,
+        "approach_falloff": 0.3262,
         "bait": 0.2245,
-        "caution": 0.5527,
-        "concentration": 2.5436,
+        "caution": 0.4095,
+        "concentration": 2.7746,
         "contact": 5.1478,
         "defense": 2.0521,
         "elevation": 1.3017,
-        "endgame": 1.0034,
+        "endgame": 1.2479,
         "lethality": 3.0383,
-        "los_caution": 2.3531,
+        "los_caution": 2.4361,
         "objective_weight": 0.0378,
         "positioning": 0.5142,
         "reach": 0.0935,
@@ -65,8 +65,8 @@
     "Fenrir": {
       "meta": {
         "deck": "ga:ga_fenrir",
-        "fitness": 5.475,
-        "generation": 45,
+        "fitness": 5.474,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -97,7 +97,7 @@
       "meta": {
         "deck": "ga:ga_flamekin",
         "fitness": 2.888,
-        "generation": 45,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -127,39 +127,39 @@
     "Hannael": {
       "meta": {
         "deck": "ga:ga_hannael",
-        "fitness": 4.715,
-        "generation": 45,
+        "fitness": 2.3935,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
-        "aggression": 0.286,
-        "approach": 1.0218,
-        "approach_falloff": 0.8966,
-        "bait": 3.952,
-        "caution": 0.4517,
-        "concentration": 3.0,
-        "contact": 0.7112,
-        "defense": 2.0929,
-        "elevation": 1.4366,
-        "endgame": 0.2,
-        "lethality": 4.0,
-        "los_caution": 0.0634,
-        "objective_weight": 4.0,
-        "positioning": 2.2769,
-        "reach": 0.5636,
-        "retreat": 0.8992,
-        "standoff": 1.3157,
-        "survival": 17.0218,
-        "tempo": 1.4404,
-        "token_greed": 0.6003
+        "aggression": 0.4182,
+        "approach": 1.4177,
+        "approach_falloff": 0.5556,
+        "bait": 0.0,
+        "caution": 0.3406,
+        "concentration": 0.953,
+        "contact": 5.2388,
+        "defense": 2.4761,
+        "elevation": 0.0,
+        "endgame": 0.3357,
+        "lethality": 3.4919,
+        "los_caution": 1.0773,
+        "objective_weight": 3.351,
+        "positioning": 2.0441,
+        "reach": 0.0,
+        "retreat": 0.5309,
+        "standoff": 2.367,
+        "survival": 6.6128,
+        "tempo": 0.0,
+        "token_greed": 1.2712
       },
-      "role": "sniper"
+      "role": "bruiser"
     },
     "Hector MkI": {
       "meta": {
         "deck": "ga:ga_hector",
         "fitness": 3.122,
-        "generation": 45,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -190,7 +190,7 @@
       "meta": {
         "deck": "ga:ga_salaryman",
         "fitness": 5.471,
-        "generation": 45,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -220,39 +220,39 @@
     "Kamikiri": {
       "meta": {
         "deck": "ga:ga_kamikiri",
-        "fitness": 3.974,
-        "generation": 45,
+        "fitness": 2.3935,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
         "aggression": 0.0,
         "approach": 1.5304,
         "approach_falloff": 0.8742,
-        "bait": 0.0595,
-        "caution": 0.5969,
-        "concentration": 1.3303,
-        "contact": 1.2883,
-        "defense": 3.0,
+        "bait": 0.1872,
+        "caution": 0.2671,
+        "concentration": 0.8727,
+        "contact": 2.2042,
+        "defense": 2.8767,
         "elevation": 0.0,
-        "endgame": 0.2,
+        "endgame": 0.8656,
         "lethality": 3.3955,
-        "los_caution": 1.8336,
-        "objective_weight": 2.696,
-        "positioning": 2.3206,
-        "reach": 0.3128,
-        "retreat": 0.294,
+        "los_caution": 2.2009,
+        "objective_weight": 2.7414,
+        "positioning": 2.5732,
+        "reach": 0.4406,
+        "retreat": 0.8331,
         "standoff": 1.0477,
         "survival": 20.0,
-        "tempo": 0.4438,
-        "token_greed": 0.6119
+        "tempo": 1.1586,
+        "token_greed": 0.7455
       },
-      "role": "objective_holder"
+      "role": "skirmisher"
     },
     "Kuwagata": {
       "meta": {
         "deck": "ga:ga_kuwagata",
         "fitness": 4.721,
-        "generation": 45,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -282,30 +282,30 @@
     "Percival MkIV": {
       "meta": {
         "deck": "ga:ga_percival",
-        "fitness": 3.297,
-        "generation": 45,
+        "fitness": 3.369,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
-        "aggression": 2.5818,
+        "aggression": 3.0,
         "approach": 0.9968,
         "approach_falloff": 0.7292,
-        "bait": 3.6581,
+        "bait": 3.748,
         "caution": 0.6383,
         "concentration": 1.7491,
-        "contact": 1.7627,
-        "defense": 2.1464,
+        "contact": 0.0,
+        "defense": 1.7398,
         "elevation": 0.8324,
         "endgame": 2.3427,
         "lethality": 0.7908,
-        "los_caution": 1.9462,
-        "objective_weight": 3.7627,
+        "los_caution": 1.5556,
+        "objective_weight": 4.0,
         "positioning": 0.9739,
-        "reach": 0.7134,
+        "reach": 0.5205,
         "retreat": 1.1549,
         "standoff": 2.6413,
-        "survival": 19.8804,
-        "tempo": 2.059,
+        "survival": 17.5269,
+        "tempo": 1.6996,
         "token_greed": 1.3351
       },
       "role": "bruiser"
@@ -313,26 +313,26 @@
     "RipperSmasher": {
       "meta": {
         "deck": "ga:ga_ripper",
-        "fitness": 4.079,
-        "generation": 45,
+        "fitness": 4.601,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
         "aggression": 2.0757,
-        "approach": 0.8258,
+        "approach": 1.2321,
         "approach_falloff": 0.6541,
-        "bait": 2.0462,
+        "bait": 2.5895,
         "caution": 0.6017,
         "concentration": 1.0035,
         "contact": 5.0621,
         "defense": 1.7138,
-        "elevation": 1.6398,
+        "elevation": 2.1704,
         "endgame": 1.936,
         "lethality": 2.8027,
-        "los_caution": 0.6523,
+        "los_caution": 0.968,
         "objective_weight": 4.0,
-        "positioning": 0.5472,
-        "reach": 0.1992,
+        "positioning": 0.0,
+        "reach": 0.0588,
         "retreat": 0.9039,
         "standoff": 2.8357,
         "survival": 3.4057,
@@ -344,25 +344,25 @@
     "VX4-Nautilus": {
       "meta": {
         "deck": "ga:ga_nautilus",
-        "fitness": 2.571,
-        "generation": 45,
+        "fitness": 3.962,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
-        "aggression": 1.2418,
+        "aggression": 1.2032,
         "approach": 0.9896,
         "approach_falloff": 0.834,
         "bait": 2.3166,
         "caution": 0.9348,
         "concentration": 1.1121,
-        "contact": 3.9276,
+        "contact": 2.8603,
         "defense": 2.743,
         "elevation": 1.1395,
         "endgame": 3.8727,
         "lethality": 0.8851,
-        "los_caution": 2.5001,
+        "los_caution": 1.6391,
         "objective_weight": 1.6703,
-        "positioning": 0.4572,
+        "positioning": 1.2459,
         "reach": 0.1459,
         "retreat": 2.0545,
         "standoff": 1.4979,
@@ -375,54 +375,54 @@
     "ga:ga_adam": {
       "meta": {
         "deck": "ga:ga_adam",
-        "fitness": 5.453,
-        "generation": 45,
+        "fitness": 2.3935,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
-        "aggression": 2.19,
-        "approach": 2.2035,
-        "approach_falloff": 0.3,
-        "bait": 0.957,
-        "caution": 0.3063,
-        "concentration": 2.3627,
-        "contact": 4.6329,
-        "defense": 1.5333,
-        "elevation": 2.2646,
-        "endgame": 0.2463,
-        "lethality": 1.2278,
-        "los_caution": 1.6061,
-        "objective_weight": 1.4064,
-        "positioning": 1.6905,
-        "reach": 0.2155,
-        "retreat": 2.0252,
-        "standoff": 1.7403,
-        "survival": 12.5259,
-        "tempo": 0.7129,
-        "token_greed": 1.1492
+        "aggression": 2.3757,
+        "approach": 2.2188,
+        "approach_falloff": 0.4208,
+        "bait": 0.9058,
+        "caution": 0.2885,
+        "concentration": 2.7071,
+        "contact": 5.9464,
+        "defense": 2.2967,
+        "elevation": 2.2863,
+        "endgame": 0.4317,
+        "lethality": 1.3372,
+        "los_caution": 1.8657,
+        "objective_weight": 2.4259,
+        "positioning": 0.7252,
+        "reach": 0.2569,
+        "retreat": 1.6086,
+        "standoff": 1.1798,
+        "survival": 17.5517,
+        "tempo": 0.5773,
+        "token_greed": 1.4679
       },
       "role": "assassin"
     },
     "ga:ga_elemiah": {
       "meta": {
         "deck": "ga:ga_elemiah",
-        "fitness": 2.574,
-        "generation": 45,
+        "fitness": 2.946,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
         "aggression": 1.9612,
-        "approach": 1.4996,
-        "approach_falloff": 0.3277,
+        "approach": 1.0075,
+        "approach_falloff": 0.3262,
         "bait": 0.2245,
-        "caution": 0.5527,
-        "concentration": 2.5436,
+        "caution": 0.4095,
+        "concentration": 2.7746,
         "contact": 5.1478,
         "defense": 2.0521,
         "elevation": 1.3017,
-        "endgame": 1.0034,
+        "endgame": 1.2479,
         "lethality": 3.0383,
-        "los_caution": 2.3531,
+        "los_caution": 2.4361,
         "objective_weight": 0.0378,
         "positioning": 0.5142,
         "reach": 0.0935,
@@ -437,8 +437,8 @@
     "ga:ga_fenrir": {
       "meta": {
         "deck": "ga:ga_fenrir",
-        "fitness": 5.475,
-        "generation": 45,
+        "fitness": 5.474,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -469,7 +469,7 @@
       "meta": {
         "deck": "ga:ga_flamekin",
         "fitness": 2.888,
-        "generation": 45,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -499,39 +499,39 @@
     "ga:ga_hannael": {
       "meta": {
         "deck": "ga:ga_hannael",
-        "fitness": 4.715,
-        "generation": 45,
+        "fitness": 2.3935,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
-        "aggression": 0.286,
-        "approach": 1.0218,
-        "approach_falloff": 0.8966,
-        "bait": 3.952,
-        "caution": 0.4517,
-        "concentration": 3.0,
-        "contact": 0.7112,
-        "defense": 2.0929,
-        "elevation": 1.4366,
-        "endgame": 0.2,
-        "lethality": 4.0,
-        "los_caution": 0.0634,
-        "objective_weight": 4.0,
-        "positioning": 2.2769,
-        "reach": 0.5636,
-        "retreat": 0.8992,
-        "standoff": 1.3157,
-        "survival": 17.0218,
-        "tempo": 1.4404,
-        "token_greed": 0.6003
+        "aggression": 0.4182,
+        "approach": 1.4177,
+        "approach_falloff": 0.5556,
+        "bait": 0.0,
+        "caution": 0.3406,
+        "concentration": 0.953,
+        "contact": 5.2388,
+        "defense": 2.4761,
+        "elevation": 0.0,
+        "endgame": 0.3357,
+        "lethality": 3.4919,
+        "los_caution": 1.0773,
+        "objective_weight": 3.351,
+        "positioning": 2.0441,
+        "reach": 0.0,
+        "retreat": 0.5309,
+        "standoff": 2.367,
+        "survival": 6.6128,
+        "tempo": 0.0,
+        "token_greed": 1.2712
       },
-      "role": "sniper"
+      "role": "bruiser"
     },
     "ga:ga_hector": {
       "meta": {
         "deck": "ga:ga_hector",
         "fitness": 3.122,
-        "generation": 45,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -561,39 +561,39 @@
     "ga:ga_kamikiri": {
       "meta": {
         "deck": "ga:ga_kamikiri",
-        "fitness": 3.974,
-        "generation": 45,
+        "fitness": 2.3935,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
         "aggression": 0.0,
         "approach": 1.5304,
         "approach_falloff": 0.8742,
-        "bait": 0.0595,
-        "caution": 0.5969,
-        "concentration": 1.3303,
-        "contact": 1.2883,
-        "defense": 3.0,
+        "bait": 0.1872,
+        "caution": 0.2671,
+        "concentration": 0.8727,
+        "contact": 2.2042,
+        "defense": 2.8767,
         "elevation": 0.0,
-        "endgame": 0.2,
+        "endgame": 0.8656,
         "lethality": 3.3955,
-        "los_caution": 1.8336,
-        "objective_weight": 2.696,
-        "positioning": 2.3206,
-        "reach": 0.3128,
-        "retreat": 0.294,
+        "los_caution": 2.2009,
+        "objective_weight": 2.7414,
+        "positioning": 2.5732,
+        "reach": 0.4406,
+        "retreat": 0.8331,
         "standoff": 1.0477,
         "survival": 20.0,
-        "tempo": 0.4438,
-        "token_greed": 0.6119
+        "tempo": 1.1586,
+        "token_greed": 0.7455
       },
-      "role": "objective_holder"
+      "role": "skirmisher"
     },
     "ga:ga_kuwagata": {
       "meta": {
         "deck": "ga:ga_kuwagata",
         "fitness": 4.721,
-        "generation": 45,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -623,25 +623,25 @@
     "ga:ga_nautilus": {
       "meta": {
         "deck": "ga:ga_nautilus",
-        "fitness": 2.571,
-        "generation": 45,
+        "fitness": 3.962,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
-        "aggression": 1.2418,
+        "aggression": 1.2032,
         "approach": 0.9896,
         "approach_falloff": 0.834,
         "bait": 2.3166,
         "caution": 0.9348,
         "concentration": 1.1121,
-        "contact": 3.9276,
+        "contact": 2.8603,
         "defense": 2.743,
         "elevation": 1.1395,
         "endgame": 3.8727,
         "lethality": 0.8851,
-        "los_caution": 2.5001,
+        "los_caution": 1.6391,
         "objective_weight": 1.6703,
-        "positioning": 0.4572,
+        "positioning": 1.2459,
         "reach": 0.1459,
         "retreat": 2.0545,
         "standoff": 1.4979,
@@ -654,30 +654,30 @@
     "ga:ga_percival": {
       "meta": {
         "deck": "ga:ga_percival",
-        "fitness": 3.297,
-        "generation": 45,
+        "fitness": 3.369,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
-        "aggression": 2.5818,
+        "aggression": 3.0,
         "approach": 0.9968,
         "approach_falloff": 0.7292,
-        "bait": 3.6581,
+        "bait": 3.748,
         "caution": 0.6383,
         "concentration": 1.7491,
-        "contact": 1.7627,
-        "defense": 2.1464,
+        "contact": 0.0,
+        "defense": 1.7398,
         "elevation": 0.8324,
         "endgame": 2.3427,
         "lethality": 0.7908,
-        "los_caution": 1.9462,
-        "objective_weight": 3.7627,
+        "los_caution": 1.5556,
+        "objective_weight": 4.0,
         "positioning": 0.9739,
-        "reach": 0.7134,
+        "reach": 0.5205,
         "retreat": 1.1549,
         "standoff": 2.6413,
-        "survival": 19.8804,
-        "tempo": 2.059,
+        "survival": 17.5269,
+        "tempo": 1.6996,
         "token_greed": 1.3351
       },
       "role": "bruiser"
@@ -685,26 +685,26 @@
     "ga:ga_ripper": {
       "meta": {
         "deck": "ga:ga_ripper",
-        "fitness": 4.079,
-        "generation": 45,
+        "fitness": 4.601,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
         "aggression": 2.0757,
-        "approach": 0.8258,
+        "approach": 1.2321,
         "approach_falloff": 0.6541,
-        "bait": 2.0462,
+        "bait": 2.5895,
         "caution": 0.6017,
         "concentration": 1.0035,
         "contact": 5.0621,
         "defense": 1.7138,
-        "elevation": 1.6398,
+        "elevation": 2.1704,
         "endgame": 1.936,
         "lethality": 2.8027,
-        "los_caution": 0.6523,
+        "los_caution": 0.968,
         "objective_weight": 4.0,
-        "positioning": 0.5472,
-        "reach": 0.1992,
+        "positioning": 0.0,
+        "reach": 0.0588,
         "retreat": 0.9039,
         "standoff": 2.8357,
         "survival": 3.4057,
@@ -717,7 +717,7 @@
       "meta": {
         "deck": "ga:ga_salaryman",
         "fitness": 5.471,
-        "generation": 45,
+        "generation": 95,
         "source": "ga"
       },
       "params": {
@@ -749,17 +749,21 @@
   "team": {
     "ga_4v4_champion": {
       "meta": {
-        "fitness": 3.275,
+        "anchorScoreRate": 0.812,
+        "anchorVpMargin": 4.125,
+        "fitness": 2.3935,
         "framesPerSide": 4,
-        "generations": 45,
-        "scoreRate": 0.812,
+        "generations": 95,
+        "scoreRate": 0.562,
         "source": "ga",
-        "vpMargin": 3.625
+        "valShippedScoreRate": 0.5833,
+        "valShippedVpMargin": 0.375,
+        "vpMargin": 0.417
       },
       "params": {
-        "focus_fire": 0.4497,
-        "planning": 0.9005,
-        "role_synergy": 1.7974
+        "focus_fire": 0.3588,
+        "planning": 1.0,
+        "role_synergy": 2.0
       },
       "preset": "standard"
     }

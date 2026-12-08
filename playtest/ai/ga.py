@@ -576,6 +576,32 @@ def _crossover_param_dict(
     return out
 
 
+#: Fixed human-made 4-frame anchor squads covering all 12 shipped decks.
+#: Including games against these unmoving anchors every generation prevents
+#: co-evolutionary drift and directly pressures evolution to surpass human-built
+#: decks and baseline two-level policies across all four objective mixes.
+HUMAN_ANCHOR_SQUADS: tuple[tuple[str, ...], ...] = (
+    (
+        "deck_aegis_percival",
+        "deck_aegis_hector",
+        "deck_guild_nautilus",
+        "deck_collective_fenrir",
+    ),
+    (
+        "deck_church_elemiah",
+        "deck_church_hannael",
+        "deck_ouwa_kamikiri",
+        "deck_guild_salaryman",
+    ),
+    (
+        "deck_revolution_ripper",
+        "deck_revolution_flamekin",
+        "deck_ouwa_kuwagata",
+        "deck_collective_adam",
+    ),
+)
+
+
 @dataclass
 class UnitGenome:
     """One frame's joint deck + opening hand + per-frame policy genome."""
@@ -603,6 +629,20 @@ class UnitGenome:
             "role": self.role,
             "params": dict(self.frame_params),
         }
+
+    @classmethod
+    def from_dict(cls, raw: Mapping[str, Any]) -> "UnitGenome":
+        return cls(
+            frame=str(raw["frame"]),
+            cards=list(raw.get("cards") or ()),
+            opening_hand=list(raw.get("openingHand") or ()),
+            role=str(raw.get("role") or "balanced"),
+            frame_params={
+                k: clamp_param(k, v)
+                for k, v in (raw.get("params") or {}).items()
+                if k in PARAM_BOUNDS
+            },
+        )
 
 
 @dataclass
@@ -669,6 +709,7 @@ class SquadGenome:
     units: list[UnitGenome]
     team_params: dict[str, Any]
     stats: RollingStats = field(default_factory=RollingStats)
+    anchor_stats: RollingStats = field(default_factory=lambda: RollingStats(max_window=16))
 
     def clone(self, new_id: str, born_gen: int) -> "SquadGenome":
         return SquadGenome(
@@ -676,6 +717,29 @@ class SquadGenome:
             born_gen=born_gen,
             units=[u.clone() for u in self.units],
             team_params=dict(self.team_params),
+        )
+
+    def combined_fitness(self, anchor_weight: float = 0.6) -> float:
+        """Blend self-play league fitness with performance vs fixed human anchors."""
+        has_self = self.stats.games > 0
+        has_anchor = self.anchor_stats.games > 0
+        if has_self and has_anchor and anchor_weight > 0:
+            return (1.0 - anchor_weight) * self.stats.fitness + anchor_weight * self.anchor_stats.fitness
+        if has_anchor and not has_self:
+            return self.anchor_stats.fitness
+        return self.stats.fitness
+
+    @classmethod
+    def from_dict(cls, raw: Mapping[str, Any], *, new_id: Optional[str] = None, born_gen: int = 0) -> "SquadGenome":
+        return cls(
+            id=str(new_id or raw.get("id") or "resumed"),
+            born_gen=born_gen,
+            units=[UnitGenome.from_dict(u) for u in (raw.get("units") or ())],
+            team_params={
+                k: clamp_param(k, v)
+                for k, v in (raw.get("teamParams") or {}).items()
+                if k in PARAM_BOUNDS
+            },
         )
 
     def policy_bundle(
@@ -704,7 +768,7 @@ class SquadGenome:
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "id": self.id,
             "bornGen": self.born_gen,
             "teamParams": dict(self.team_params),
@@ -712,6 +776,7 @@ class SquadGenome:
             "stats": {
                 "games": self.stats.games,
                 "fitness": round(self.stats.fitness, 4),
+                "combinedFitness": round(self.combined_fitness(), 4),
                 "vpMargin": round(self.stats.vp_margin, 3),
                 "scoreRate": round(self.stats.score_rate, 3),
                 "kills": round(self.stats.kills, 3),
@@ -719,6 +784,17 @@ class SquadGenome:
                 "survivors": round(self.stats.survivors, 3),
             },
         }
+        if self.anchor_stats.games > 0:
+            out["anchorStats"] = {
+                "games": self.anchor_stats.games,
+                "fitness": round(self.anchor_stats.fitness, 4),
+                "vpMargin": round(self.anchor_stats.vp_margin, 3),
+                "scoreRate": round(self.anchor_stats.score_rate, 3),
+                "kills": round(self.anchor_stats.kills, 3),
+                "objVp": round(self.anchor_stats.obj_vp, 3),
+                "survivors": round(self.anchor_stats.survivors, 3),
+            }
+        return out
 
 
 # --------------------------------------------------------------------------
@@ -1135,6 +1211,109 @@ def _squad_payload(squad: SquadGenome) -> dict[str, Any]:
     }
 
 
+def _resume_population(
+    resume_path: Path,
+    pop_size: int,
+    frames_per_side: int,
+    pools: Mapping[str, FrameCardPools],
+    catalogue: Mapping[str, Card],
+    rng: random.Random,
+) -> tuple[list[SquadGenome], dict[str, tuple[float, UnitGenome]], int, list[dict[str, Any]]]:
+    """Hydrate a starting population and frame archive from a prior `ga_results.json`."""
+    raw = json.loads(resume_path.read_text(encoding="utf-8"))
+    prev_history = list(raw.get("history") or ())
+    gen_offset = int(prev_history[-1]["gen"]) if prev_history else int(
+        (raw.get("config") or {}).get("generations") or 0
+    )
+
+    frame_archive: dict[str, tuple[float, UnitGenome]] = {}
+    for fname, entry in (raw.get("frameChampions") or {}).items():
+        if fname in pools and isinstance(entry, Mapping):
+            u = UnitGenome.from_dict(entry)
+            u.cards = repair_deck(u.cards, pools[fname], catalogue, rng)
+            u.opening_hand = repair_opening_hand(u.cards, u.opening_hand, rng)
+            frame_archive[fname] = (float(entry.get("score", 0.0)), u)
+
+    loaded: list[SquadGenome] = []
+    seen_ids: set[str] = set()
+    sources = list(raw.get("population") or ())
+    if not sources:
+        if isinstance(raw.get("champion"), Mapping):
+            sources.append(raw["champion"])
+        sources.extend(raw.get("topSquads") or ())
+    for idx, item in enumerate(sources):
+        if not isinstance(item, Mapping):
+            continue
+        sid = str(item.get("id") or f"resumed_{idx}")
+        if sid in seen_ids:
+            continue
+        sq = SquadGenome.from_dict(item, new_id=f"r{gen_offset}_{len(loaded)}", born_gen=gen_offset)
+        if len(sq.units) != frames_per_side:
+            continue
+        for u in sq.units:
+            if u.frame in pools:
+                u.cards = repair_deck(u.cards, pools[u.frame], catalogue, rng)
+                u.opening_hand = repair_opening_hand(u.cards, u.opening_hand, rng)
+        seen_ids.add(sid)
+        loaded.append(sq)
+        if len(loaded) >= pop_size:
+            break
+
+    # Build additional diverse squads from the 12 archived frame champions + bred variants.
+    all_frames = sorted(pools)
+    rng.shuffle(all_frames)
+    while len(loaded) < pop_size:
+        if len(loaded) < 3 + len(sources) and len(frame_archive) >= frames_per_side:
+            # Assemble a squad of distinct archived frame champions to ensure all 12 frames live.
+            present = Counter(u.frame for s in loaded for u in s.units)
+            ordered = sorted(all_frames, key=lambda f: (present[f], rng.random()))
+            chosen = ordered[:frames_per_side]
+            units = [
+                frame_archive[f][1].clone()
+                if f in frame_archive
+                else UnitGenome(
+                    frame=f,
+                    cards=(d := build_random_deck(pools[f], catalogue, rng))[0],
+                    opening_hand=d[1],
+                    role=rng.choice(ROLE_ORDER),
+                    frame_params=_sample_param_dict(FRAME_GENOME_KEYS, rng),
+                )
+                for f in chosen
+            ]
+            base_team = dict(loaded[0].team_params) if loaded else _sample_param_dict(TEAM_GENOME_KEYS, rng)
+            team_params = _mutate_param_dict(base_team, TEAM_GENOME_KEYS, rng, sigma=0.12, prob=0.6)
+            loaded.append(
+                SquadGenome(
+                    id=f"r{gen_offset}_{len(loaded)}",
+                    born_gen=gen_offset,
+                    units=units,
+                    team_params=team_params,
+                )
+            )
+        elif len(loaded) >= 2:
+            pa, pb = rng.sample(loaded, 2)
+            child = breed_offspring(
+                pa, pb,
+                child_id=f"r{gen_offset}_{len(loaded)}",
+                gen=0,
+                total_gens=50,
+                pools=pools,
+                catalogue=catalogue,
+                frame_archive=frame_archive,
+                missing_frames=[],
+                rng=rng,
+            )
+            child.born_gen = gen_offset
+            loaded.append(child)
+        else:
+            extra = seed_population(1, frames_per_side, pools, catalogue, rng)[0]
+            extra.id = f"r{gen_offset}_{len(loaded)}"
+            extra.born_gen = gen_offset
+            loaded.append(extra)
+
+    return loaded[:pop_size], frame_archive, gen_offset, prev_history
+
+
 def run_ga(
     *,
     generations: int = 45,
@@ -1143,11 +1322,14 @@ def run_ga(
     cycle_gens: int = 5,
     elites: int = 4,
     replace_per_gen: int = 4,
+    anchor_games_per_squad: int = 1,
+    anchor_weight: float = 0.6,
     search_width: int = 24,
     workers: int = 12,
     seed: int = 42,
+    resume_from: Optional[str | Path] = None,
     save_outputs: bool = True,
-    validate_games: int = 16,
+    validate_games: int = 24,
     quiet: bool = False,
 ) -> dict[str, Any]:
     """Run the full joint Deck + Policy 4v4 GA tournament."""
@@ -1157,20 +1339,36 @@ def run_ga(
     frames = load_frames()
     pools = build_frame_pools(frames, catalogue)
 
-    population = seed_population(pop_size, frames_per_side, pools, catalogue, rng)
-    # Keep a snapshot of Gen 0 seeds for held-out before-vs-after validation.
-    gen0_seeds = [s.clone(f"gen0_{i}", 0) for i, s in enumerate(population)]
+    # Fresh scratch reference seeds for held-out before-vs-after validation.
+    gen0_seeds = seed_population(pop_size, frames_per_side, pools, catalogue, random.Random(seed + 17))
+    prev_history: list[dict[str, Any]] = []
+    gen_offset = 0
+
+    if resume_from is not None and Path(resume_from).is_file():
+        population, frame_archive, gen_offset, prev_history = _resume_population(
+            Path(resume_from), pop_size, frames_per_side, pools, catalogue, rng
+        )
+    else:
+        population = seed_population(pop_size, frames_per_side, pools, catalogue, rng)
+        gen0_seeds = [s.clone(f"gen0_{i}", 0) for i, s in enumerate(population)]
+        frame_archive = {}
+        for sq in population:
+            for u in sq.units:
+                if u.frame not in frame_archive:
+                    frame_archive[u.frame] = (-99.0, u.clone())
+
+    # Trim anchor squads cleanly to `frames_per_side` (4 by default -> all 12 shipped decks).
+    anchors = [
+        list(sq[:frames_per_side])
+        for sq in HUMAN_ANCHOR_SQUADS
+        if len(sq) >= frames_per_side
+    ]
+    effective_anchor_games = anchor_games_per_squad if anchors else 0
+    effective_anchor_weight = anchor_weight if effective_anchor_games > 0 else 0.0
 
     schedule = PermutationSchedule(pop_size, cycle_gens=cycle_gens, seed=seed)
-    # Per-frame archive: frame_name -> (score, best UnitGenome)
-    frame_archive: dict[str, tuple[float, UnitGenome]] = {}
-    for sq in population:
-        for u in sq.units:
-            if u.frame not in frame_archive:
-                frame_archive[u.frame] = (-99.0, u.clone())
-
     best_overall: Optional[tuple[float, SquadGenome]] = None
-    history: list[dict[str, Any]] = []
+    history: list[dict[str, Any]] = list(prev_history)
     cycle_seen_pairs: set[tuple[int, int]] = set()
     total_games = 0
     next_id = pop_size
@@ -1180,13 +1378,15 @@ def run_ga(
             print(msg, file=sys.stderr, flush=True)
 
     log(
-        f"[GA] Starting 4v4 joint Deck+Policy GA: pop={pop_size}, gens={generations}, "
-        f"cycle={cycle_gens} ({schedule.total_permutations} perms/cycle), "
+        f"[GA] Starting 4v4 joint Deck+Policy GA: pop={pop_size}, gens={generations} "
+        f"(offset={gen_offset}), cycle={cycle_gens} ({schedule.total_permutations} perms/cycle), "
+        f"anchors={len(anchors)} ({effective_anchor_games}/squad/gen, weight={effective_anchor_weight:.2f}), "
         f"workers={workers}, sw={search_width}, seed={seed}"
     )
 
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init) as ex:
         for gen in range(generations):
+            global_gen = gen_offset + gen + 1
             t_gen = time.perf_counter()
             pairings = schedule.pairings_for(gen)
             if gen % cycle_gens == 0:
@@ -1194,10 +1394,12 @@ def run_ga(
             cycle_seen_pairs.update(pairings)
 
             tasks: list[dict[str, Any]] = []
+            # 1) Self-play permutation subset.
             for m_idx, (a_idx, b_idx) in enumerate(pairings):
-                terrain = OBJECTIVE_MIXES[(gen * 7 + m_idx) % len(OBJECTIVE_MIXES)]
-                match_seed = seed * 100000 + gen * 1000 + m_idx
+                terrain = OBJECTIVE_MIXES[(global_gen * 7 + m_idx) % len(OBJECTIVE_MIXES)]
+                match_seed = seed * 100000 + global_gen * 1000 + m_idx
                 tasks.append({
+                    "kind": "self",
                     "slot_a": a_idx,
                     "slot_b": b_idx,
                     "side_a": _squad_payload(population[a_idx]),
@@ -1208,35 +1410,92 @@ def run_ga(
                     "think_ms": 0,
                 })
 
+            # 2) Fixed human-made anchor squad matches for every candidate squad.
+            for s_idx in range(pop_size):
+                for a_rep in range(effective_anchor_games):
+                    anchor_idx = (gen + s_idx + a_rep) % len(anchors)
+                    terrain = OBJECTIVE_MIXES[(gen + s_idx * 3 + a_rep) % len(OBJECTIVE_MIXES)]
+                    swap = bool((gen + s_idx + a_rep) % 2)
+                    match_seed = seed * 100000 + global_gen * 1000 + 500 + s_idx * 10 + a_rep
+                    anchor_side = {
+                        "kind": "shipped",
+                        "decks": anchors[anchor_idx],
+                        "preset": DEFAULT_PRESET,
+                        "use_frame_roles": True,
+                    }
+                    cand_side = _squad_payload(population[s_idx])
+                    if swap:
+                        tasks.append({
+                            "kind": "anchor",
+                            "slot_a": -1,
+                            "slot_b": s_idx,
+                            "side_a": anchor_side,
+                            "side_b": cand_side,
+                            "terrain": terrain,
+                            "seed": match_seed,
+                            "search_width": search_width,
+                            "think_ms": 0,
+                        })
+                    else:
+                        tasks.append({
+                            "kind": "anchor",
+                            "slot_a": s_idx,
+                            "slot_b": -1,
+                            "side_a": cand_side,
+                            "side_b": anchor_side,
+                            "terrain": terrain,
+                            "seed": match_seed,
+                            "search_width": search_width,
+                            "think_ms": 0,
+                        })
+
             results = list(ex.map(_eval_match_worker, tasks))
             total_games += len(results)
 
             # Accumulate rolling stats for squads and per-frame archive scores.
             gen_unit_scores: dict[str, list[tuple[float, UnitGenome]]] = {}
-            for res in results:
-                a_idx = int(res["slot_a"])
-                b_idx = int(res["slot_b"])
+            gen_anchor_margins: list[float] = []
+            gen_anchor_scores: list[float] = []
+            for task, res in zip(tasks, results):
                 vp0, vp1 = res["vp"][0], res["vp"][1]
                 s0 = 1.0 if vp0 > vp1 else (0.5 if vp0 == vp1 else 0.0)
                 s1 = 1.0 - s0
 
-                population[a_idx].stats.add(
-                    vp0 - vp1, s0, res["kills"][0], res["obj_vp"][0], res["survivors"][0]
-                )
-                population[b_idx].stats.add(
-                    vp1 - vp0, s1, res["kills"][1], res["obj_vp"][1], res["survivors"][1]
-                )
-
-                for seat, sq_idx, margin, sc in (
-                    (0, a_idx, vp0 - vp1, s0),
-                    (1, b_idx, vp1 - vp0, s1),
-                ):
-                    sq = population[sq_idx]
-                    perfs = res["slot_perf"][seat]
-                    for u_idx, unit in enumerate(sq.units):
+                if task["kind"] == "anchor":
+                    cand_seat = 0 if int(task["slot_a"]) >= 0 else 1
+                    sq_idx = int(task["slot_a"]) if cand_seat == 0 else int(task["slot_b"])
+                    margin = (vp0 - vp1) if cand_seat == 0 else (vp1 - vp0)
+                    sc = s0 if cand_seat == 0 else s1
+                    population[sq_idx].anchor_stats.add(
+                        margin, sc, res["kills"][cand_seat], res["obj_vp"][cand_seat], res["survivors"][cand_seat]
+                    )
+                    gen_anchor_margins.append(margin)
+                    gen_anchor_scores.append(sc)
+                    # Weight anchor games strongly in the per-frame archive.
+                    perfs = res["slot_perf"][cand_seat]
+                    for u_idx, unit in enumerate(population[sq_idx].units):
                         u_perf = perfs[u_idx] if u_idx < len(perfs) else 0.5
-                        u_score = margin + 1.5 * (sc - 0.5) + 0.5 * u_perf
+                        u_score = 1.4 * (margin + 1.5 * (sc - 0.5)) + 0.5 * u_perf
                         gen_unit_scores.setdefault(unit.frame, []).append((u_score, unit))
+                else:
+                    a_idx = int(res["slot_a"])
+                    b_idx = int(res["slot_b"])
+                    population[a_idx].stats.add(
+                        vp0 - vp1, s0, res["kills"][0], res["obj_vp"][0], res["survivors"][0]
+                    )
+                    population[b_idx].stats.add(
+                        vp1 - vp0, s1, res["kills"][1], res["obj_vp"][1], res["survivors"][1]
+                    )
+                    for seat, sq_idx, margin, sc in (
+                        (0, a_idx, vp0 - vp1, s0),
+                        (1, b_idx, vp1 - vp0, s1),
+                    ):
+                        sq = population[sq_idx]
+                        perfs = res["slot_perf"][seat]
+                        for u_idx, unit in enumerate(sq.units):
+                            u_perf = perfs[u_idx] if u_idx < len(perfs) else 0.5
+                            u_score = margin + 1.5 * (sc - 0.5) + 0.5 * u_perf
+                            gen_unit_scores.setdefault(unit.frame, []).append((u_score, unit))
 
             # Update per-frame archive using mean performance of each unique unit build.
             for fname, entries in gen_unit_scores.items():
@@ -1245,40 +1504,52 @@ def run_ga(
                     sig = f"{u.role}|{'|'.join(sorted(u.cards))}"
                     by_sig.setdefault(sig, []).append((sc, u))
                 for group in by_sig.values():
-                    # Require >= 2 games when available to dampen single-game spikes.
                     mean_sc = statistics.fmean(sc for sc, _ in group)
                     adj = mean_sc * (len(group) / (len(group) + 1.5))
                     cur_best = frame_archive.get(fname)
                     if cur_best is None or adj > cur_best[0]:
                         frame_archive[fname] = (adj, group[0][1].clone())
 
-            # Rank current population by fitness.
+            # Rank current population by combined fitness (self-play + human anchors).
             ranked_indices = sorted(
                 range(pop_size),
-                key=lambda i: population[i].stats.fitness,
+                key=lambda i: population[i].combined_fitness(effective_anchor_weight),
                 reverse=True,
             )
             top_sq = population[ranked_indices[0]]
+            top_fit = top_sq.combined_fitness(effective_anchor_weight)
+            min_self = min(12, max(4, (gen + 1) * 3))
+            min_anch = min(12, max(6, effective_anchor_games * 6)) if (effective_anchor_games > 0 and gen >= 5) else 0
             if (
-                top_sq.stats.games >= 4
-                and (best_overall is None or top_sq.stats.fitness > best_overall[0])
+                top_sq.stats.games >= min_self
+                and top_sq.anchor_stats.games >= min_anch
+                and (best_overall is None or top_fit > best_overall[0])
             ):
                 snap_champ = top_sq.clone(top_sq.id, top_sq.born_gen)
                 snap_champ.stats = copy.deepcopy(top_sq.stats)
-                best_overall = (top_sq.stats.fitness, snap_champ)
+                snap_champ.anchor_stats = copy.deepcopy(top_sq.anchor_stats)
+                best_overall = (top_fit, snap_champ)
 
             gen_elapsed = time.perf_counter() - t_gen
-            mean_fit = statistics.fmean(s.stats.fitness for s in population)
+            mean_fit = statistics.fmean(
+                s.combined_fitness(effective_anchor_weight) for s in population
+            )
             live_frames = {u.frame for s in population for u in s.units}
-            gen_summary = {
-                "gen": gen + 1,
+            anchor_sr = statistics.fmean(gen_anchor_scores) if gen_anchor_scores else None
+            anchor_vp = statistics.fmean(gen_anchor_margins) if gen_anchor_margins else None
+            gen_summary: dict[str, Any] = {
+                "gen": global_gen,
                 "games": len(results),
                 "cyclePermsCovered": len(cycle_seen_pairs),
                 "cyclePermsTotal": schedule.total_permutations,
-                "topFitness": round(top_sq.stats.fitness, 4),
+                "topFitness": round(top_fit, 4),
                 "meanFitness": round(mean_fit, 4),
                 "topVpMargin": round(top_sq.stats.vp_margin, 3),
                 "topScoreRate": round(top_sq.stats.score_rate, 3),
+                "topAnchorVpMargin": round(top_sq.anchor_stats.vp_margin, 3) if top_sq.anchor_stats.games else None,
+                "topAnchorScoreRate": round(top_sq.anchor_stats.score_rate, 3) if top_sq.anchor_stats.games else None,
+                "popAnchorScoreRate": round(anchor_sr, 3) if anchor_sr is not None else None,
+                "popAnchorVpMargin": round(anchor_vp, 3) if anchor_vp is not None else None,
                 "topSquadFrames": [u.frame for u in top_sq.units],
                 "topTeamParams": dict(top_sq.team_params),
                 "distinctFramesAlive": len(live_frames),
@@ -1286,12 +1557,18 @@ def run_ga(
             }
             history.append(gen_summary)
             if (gen + 1) % 5 == 0 or gen == 0 or gen == generations - 1:
+                anch_str = (
+                    f" | vsHuman top={top_sq.anchor_stats.score_rate:.1%}"
+                    f"({top_sq.anchor_stats.vp_margin:+.2f}VP) "
+                    f"pop={anchor_sr:.1%}({anchor_vp:+.2f}VP)"
+                    if anchor_sr is not None and top_sq.anchor_stats.games > 0
+                    else ""
+                )
                 log(
-                    f"  gen {gen + 1:>2}/{generations} | games={len(results)} "
+                    f"  gen {global_gen:>2}/{gen_offset + generations} | games={len(results)} "
                     f"cycle={len(cycle_seen_pairs)}/{schedule.total_permutations} | "
-                    f"top_fit={top_sq.stats.fitness:+.3f} (VP {top_sq.stats.vp_margin:+.2f}, "
-                    f"SR {top_sq.stats.score_rate:.1%}) | frames={len(live_frames)}/{len(pools)} | "
-                    f"{gen_elapsed:.1f}s"
+                    f"top_fit={top_fit:+.3f} (self {top_sq.stats.score_rate:.1%} {top_sq.stats.vp_margin:+.2f}VP)"
+                    f"{anch_str} | frames={len(live_frames)}/{len(pools)} | {gen_elapsed:.1f}s"
                 )
 
             # Evolve bottom `replace_per_gen` squads (except after final generation).
@@ -1306,7 +1583,10 @@ def run_ga(
                 def pick_parent() -> SquadGenome:
                     k = min(3, len(survivors))
                     cand = rng.sample(survivors, k)
-                    best_i = max(cand, key=lambda i: population[i].stats.fitness)
+                    best_i = max(
+                        cand,
+                        key=lambda i: population[i].combined_fitness(effective_anchor_weight),
+                    )
                     return population[best_i]
 
                 for slot_idx in to_replace:
@@ -1315,7 +1595,7 @@ def run_ga(
                     child = breed_offspring(
                         pa,
                         pb,
-                        child_id=f"g{gen + 1}_s{next_id}",
+                        child_id=f"g{global_gen}_s{next_id}",
                         gen=gen + 1,
                         total_gens=generations,
                         pools=pools,
@@ -1324,63 +1604,131 @@ def run_ga(
                         missing_frames=missing,
                         rng=rng,
                     )
+                    child.born_gen = global_gen
                     next_id += 1
                     population[slot_idx] = child
                     for u in child.units:
                         if u.frame in missing:
                             missing.remove(u.frame)
 
-        # Finalize champion squad & per-frame archive champions.
-        ranked_final = sorted(population, key=lambda s: s.stats.fitness, reverse=True)
-        champion = (
-            best_overall[1]
-            if best_overall is not None and best_overall[0] > ranked_final[0].stats.fitness
-            else ranked_final[0]
+        # Finalize champion squad: prefer proven high-sample squad over small-sample outlier.
+        ranked_final = sorted(
+            population,
+            key=lambda s: s.combined_fitness(effective_anchor_weight),
+            reverse=True,
         )
+        proven_final = [
+            s for s in ranked_final
+            if s.stats.games >= 10 and (effective_anchor_games == 0 or s.anchor_stats.games >= 6)
+        ] or [
+            s for s in ranked_final
+            if s.stats.games >= 10 and (effective_anchor_games == 0 or s.anchor_stats.games >= 4)
+        ] or ranked_final
+        champion = proven_final[0]
+        if (
+            best_overall is not None
+            and best_overall[0] > champion.combined_fitness(effective_anchor_weight)
+        ):
+            champion = best_overall[1]
 
-        # Held-out validation at full search_width=48 on fresh seeds across all 4 terrains.
+        # When validating with anchors, de-bias champion selection against winner's curse
+        # by running a quick 12-game finalist playoff vs all 3 human anchors on separate seeds
+        # before the completely independent held-out sw=48 validation.
+        if validate_games > 0 and anchors:
+            finalists: list[SquadGenome] = []
+            seen_ids: set[str] = set()
+            for cand in [*proven_final[:3], *([best_overall[1]] if best_overall is not None else [])]:
+                if cand.id not in seen_ids:
+                    seen_ids.add(cand.id)
+                    finalists.append(cand)
+            if len(finalists) > 1:
+                playoff_games = 12
+                log(
+                    f"[GA] Running finalist playoff ({len(finalists)} squads × {playoff_games} "
+                    f"anchor games at sw={search_width}) to avoid winner's curse..."
+                )
+                po_tasks: list[dict[str, Any]] = []
+                for f_idx, cand in enumerate(finalists):
+                    for g in range(playoff_games):
+                        terrain = OBJECTIVE_MIXES[g % len(OBJECTIVE_MIXES)]
+                        swap = bool(g % 2)
+                        anchor_idx = (g // 2) % len(anchors)
+                        pseed = seed * 88883 + 4000 + g
+                        if swap:
+                            po_tasks.append({
+                                "f_idx": f_idx, "slot_a": 1, "slot_b": 0,
+                                "side_a": {"kind": "shipped", "decks": anchors[anchor_idx], "preset": "standard", "use_frame_roles": True},
+                                "side_b": _squad_payload(cand),
+                                "terrain": terrain, "seed": pseed, "search_width": search_width, "think_ms": 0,
+                            })
+                        else:
+                            po_tasks.append({
+                                "f_idx": f_idx, "slot_a": 0, "slot_b": 1,
+                                "side_a": _squad_payload(cand),
+                                "side_b": {"kind": "shipped", "decks": anchors[anchor_idx], "preset": "standard", "use_frame_roles": True},
+                                "terrain": terrain, "seed": pseed, "search_width": search_width, "think_ms": 0,
+                            })
+                po_res = list(ex.map(_eval_match_worker, po_tasks))
+                best_po: tuple[float, SquadGenome] | None = None
+                for f_idx, cand in enumerate(finalists):
+                    sub = [r for t, r in zip(po_tasks, po_res) if t["f_idx"] == f_idx]
+                    margins, scs = [], []
+                    for r in sub:
+                        cs = 0 if r["slot_a"] == 0 else 1
+                        vc, vo = r["vp"][cs], r["vp"][1 - cs]
+                        margins.append(vc - vo)
+                        scs.append(1.0 if vc > vo else (0.5 if vc == vo else 0.0))
+                    m_vp = statistics.fmean(margins)
+                    m_sr = statistics.fmean(scs)
+                    po_score = m_vp + 1.5 * (m_sr - 0.5)
+                    log(
+                        f"    finalist {cand.id} ({[u.frame for u in cand.units]}): "
+                        f"score={m_sr:.1%}, VP={m_vp:+.2f}, playoff={po_score:+.3f}"
+                    )
+                    if best_po is None or po_score > best_po[0]:
+                        best_po = (po_score, cand)
+                if best_po is not None:
+                    champion = best_po[1]
+                    log(f"  -> Playoff winner: {champion.id} ({[u.frame for u in champion.units]})")
+
+        # Held-out validation at full search_width=48 on fresh seeds across all 4 terrains
+        # and ALL 3 fixed human-made anchor squads (covering all 12 shipped decks!).
         validation: dict[str, Any] = {}
         if validate_games > 0:
             log(f"[GA] Running held-out validation ({validate_games} games each at sw=48)...")
-            shipped_4 = [
-                "deck_aegis_percival",
-                "deck_aegis_hector",
-                "deck_guild_nautilus",
-                "deck_collective_fenrir",
-            ]
-            # 1) Champion vs Gen 0 scratch seed squad
             val_tasks_g0: list[dict[str, Any]] = []
-            # 2) Champion vs Shipped baseline 4-frame squad
             val_tasks_ship: list[dict[str, Any]] = []
             for g in range(validate_games):
                 terrain = OBJECTIVE_MIXES[g % len(OBJECTIVE_MIXES)]
                 swap = bool(g % 2)
                 g0_opp = gen0_seeds[g % len(gen0_seeds)]
+                anchor_idx = (g // 2) % len(anchors) if anchors else 0
+                anchor_decks = anchors[anchor_idx] if anchors else list(HUMAN_ANCHOR_SQUADS[0][:frames_per_side])
                 vseed = seed * 99991 + 7000 + g
                 if swap:
                     val_tasks_g0.append({
-                        "slot_a": 1, "slot_b": 0,
+                        "slot_a": 1, "slot_b": 0, "anchor_idx": anchor_idx,
                         "side_a": _squad_payload(g0_opp),
                         "side_b": _squad_payload(champion),
                         "terrain": terrain, "seed": vseed, "search_width": 48, "think_ms": 0,
                     })
                     val_tasks_ship.append({
-                        "slot_a": 1, "slot_b": 0,
-                        "side_a": {"kind": "shipped", "decks": shipped_4, "preset": "standard", "use_frame_roles": True},
+                        "slot_a": 1, "slot_b": 0, "anchor_idx": anchor_idx,
+                        "side_a": {"kind": "shipped", "decks": anchor_decks, "preset": "standard", "use_frame_roles": True},
                         "side_b": _squad_payload(champion),
                         "terrain": terrain, "seed": vseed + 500, "search_width": 48, "think_ms": 0,
                     })
                 else:
                     val_tasks_g0.append({
-                        "slot_a": 0, "slot_b": 1,
+                        "slot_a": 0, "slot_b": 1, "anchor_idx": anchor_idx,
                         "side_a": _squad_payload(champion),
                         "side_b": _squad_payload(g0_opp),
                         "terrain": terrain, "seed": vseed, "search_width": 48, "think_ms": 0,
                     })
                     val_tasks_ship.append({
-                        "slot_a": 0, "slot_b": 1,
+                        "slot_a": 0, "slot_b": 1, "anchor_idx": anchor_idx,
                         "side_a": _squad_payload(champion),
-                        "side_b": {"kind": "shipped", "decks": shipped_4, "preset": "standard", "use_frame_roles": True},
+                        "side_b": {"kind": "shipped", "decks": anchor_decks, "preset": "standard", "use_frame_roles": True},
                         "terrain": terrain, "seed": vseed + 500, "search_width": 48, "think_ms": 0,
                     })
 
@@ -1405,18 +1753,33 @@ def run_ga(
                     "opponentVp": round(statistics.fmean(vp_o), 3),
                 }
 
-            validation["vsGen0Seeds"] = summarise_val(list(ex.map(_eval_match_worker, val_tasks_g0)))
-            validation["vsShippedBaseline"] = summarise_val(list(ex.map(_eval_match_worker, val_tasks_ship)))
+            g0_res = list(ex.map(_eval_match_worker, val_tasks_g0))
+            ship_res = list(ex.map(_eval_match_worker, val_tasks_ship))
+            validation["vsGen0Seeds"] = summarise_val(g0_res)
+            validation["vsShippedBaseline"] = summarise_val(ship_res)
+            # Per-anchor breakdown across all 3 human-made anchor squads.
+            per_anchor: dict[str, Any] = {}
+            for a_i in range(len(anchors)):
+                subset = [r for t, r in zip(val_tasks_ship, ship_res) if t["anchor_idx"] == a_i]
+                if subset:
+                    per_anchor[f"anchor_{a_i}"] = {
+                        "decks": anchors[a_i],
+                        **summarise_val(subset),
+                    }
+            validation["vsShippedByAnchor"] = per_anchor
             log(
-                f"  vs Gen 0 seeds:     score={validation['vsGen0Seeds']['scoreRate']:.1%}, "
+                f"  vs Gen 0 seeds:      score={validation['vsGen0Seeds']['scoreRate']:.1%}, "
                 f"VP margin={validation['vsGen0Seeds']['vpMargin']:+.2f}"
             )
             log(
-                f"  vs Shipped baseline: score={validation['vsShippedBaseline']['scoreRate']:.1%}, "
+                f"  vs Shipped (all 3):  score={validation['vsShippedBaseline']['scoreRate']:.1%}, "
                 f"VP margin={validation['vsShippedBaseline']['vpMargin']:+.2f}"
             )
+            for k, v in per_anchor.items():
+                log(f"    {k}: score={v['scoreRate']:.1%}, VP margin={v['vpMargin']:+.2f}")
 
     # Persist evolved per-frame decks (`decks/ga/ga_<slug>.csv`) and learned policies.
+    total_gens_done = gen_offset + generations
     exported_decks: dict[str, str] = {}
     if save_outputs:
         cardlib.GA_DECK_DIR.mkdir(parents=True, exist_ok=True)
@@ -1427,19 +1790,28 @@ def run_ga(
             preset_name=DEFAULT_PRESET,
             meta={
                 "source": "ga",
-                "generations": generations,
+                "generations": total_gens_done,
                 "framesPerSide": frames_per_side,
-                "fitness": round(champion.stats.fitness, 4),
+                "fitness": round(champion.combined_fitness(effective_anchor_weight), 4),
                 "vpMargin": round(champion.stats.vp_margin, 3),
                 "scoreRate": round(champion.stats.score_rate, 3),
+                **(
+                    {
+                        "anchorScoreRate": round(champion.anchor_stats.score_rate, 3),
+                        "anchorVpMargin": round(champion.anchor_stats.vp_margin, 3),
+                    }
+                    if champion.anchor_stats.games > 0
+                    else {}
+                ),
             },
         )
         # Prefer champion's own units for frames in the champion squad if they outscore archive.
+        champ_fit = champion.combined_fitness(effective_anchor_weight)
         merged_units: dict[str, tuple[float, UnitGenome]] = dict(frame_archive)
         for u in champion.units:
             cur = merged_units.get(u.frame)
-            if cur is None or champion.stats.fitness >= cur[0]:
-                merged_units[u.frame] = (champion.stats.fitness, u)
+            if cur is None or champ_fit >= cur[0]:
+                merged_units[u.frame] = (champ_fit, u)
 
         for fname in sorted(pools):
             if fname not in merged_units:
@@ -1456,11 +1828,10 @@ def run_ga(
             exported_decks[fname] = deck_ref
             meta = {
                 "source": "ga",
-                "generation": generations,
+                "generation": total_gens_done,
                 "fitness": round(fit_score, 3),
                 "deck": deck_ref,
             }
-            # Register learned policy for both the GA deck ref and the frame model name.
             store.set_frame(deck_ref, role=unit.role, params=unit.frame_params, meta=meta)
             store.set_frame(fname, role=unit.role, params=unit.frame_params, meta=meta)
 
@@ -1470,20 +1841,25 @@ def run_ga(
     report: dict[str, Any] = {
         "schema": "netframe.ga-report/1",
         "config": {
-            "generations": generations,
+            "generations": total_gens_done,
+            "runGenerations": generations,
             "popSize": pop_size,
             "framesPerSide": frames_per_side,
             "cycleGens": cycle_gens,
             "permutationsPerCycle": schedule.total_permutations,
             "elites": elites,
             "replacePerGen": replace_per_gen,
+            "anchorGamesPerSquad": effective_anchor_games,
+            "anchorWeight": effective_anchor_weight,
             "searchWidth": search_width,
             "seed": seed,
+            "resumedFrom": str(resume_from) if resume_from else None,
         },
         "totalGames": total_games,
         "elapsedSeconds": round(elapsed, 2),
         "champion": champion.to_dict(),
         "topSquads": [s.to_dict() for s in ranked_final[:4]],
+        "population": [s.to_dict() for s in ranked_final],
         "frameChampions": {
             fname: {
                 "score": round(sc, 4),
@@ -1498,7 +1874,7 @@ def run_ga(
     if save_outputs:
         results_path = Path(__file__).resolve().parent / "ga_results.json"
         results_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    log(f"[GA] Finished {generations} generations ({total_games} 4v4 games) in {elapsed:.1f}s.")
+    log(f"[GA] Finished {generations} generations ({total_games} 4v4 games, total gen={total_gens_done}) in {elapsed:.1f}s.")
     return report
 
 
@@ -1512,16 +1888,19 @@ def build_parser() -> argparse.ArgumentParser:
         prog="python -m playtest.ai.ga",
         description="Joint Deck + Policy Genetic Algorithm for 4-frame NetFrame tournaments.",
     )
-    p.add_argument("--generations", type=int, default=45, help="number of generations (>= 40)")
+    p.add_argument("--generations", type=int, default=45, help="number of generations to run")
     p.add_argument("--pop-size", type=int, default=12, help="number of squads in the population")
     p.add_argument("--frames", type=int, default=4, help="frames per side (default 4)")
     p.add_argument("--cycle-gens", type=int, default=5, help="generations per full permutation cycle")
     p.add_argument("--elites", type=int, default=4, help="top squads protected each generation")
     p.add_argument("--replace", type=int, default=4, help="bottom squads replaced each generation")
+    p.add_argument("--anchor-games", type=int, default=1, help="games per squad per gen vs fixed human-made anchor squads")
+    p.add_argument("--anchor-weight", type=float, default=0.6, help="weight on vs-human-anchor fitness (0..1)")
     p.add_argument("--search-width", type=int, default=24, help="AI search_width during GA evolution")
     p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 2))
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--validate-games", type=int, default=16, help="held-out validation games per benchmark")
+    p.add_argument("--resume-from", default=None, help="path to prior ga_results.json to continue evolving")
+    p.add_argument("--validate-games", type=int, default=24, help="held-out validation games per benchmark")
     p.add_argument("--no-save", action="store_true", help="do not write decks/ga, learned_policies.json or ga_results.json")
     p.add_argument("--quiet", action="store_true")
     return p
@@ -1536,19 +1915,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         cycle_gens=args.cycle_gens,
         elites=args.elites,
         replace_per_gen=args.replace,
+        anchor_games_per_squad=args.anchor_games,
+        anchor_weight=args.anchor_weight,
         search_width=args.search_width,
         workers=args.workers,
         seed=args.seed,
+        resume_from=args.resume_from,
         save_outputs=not args.no_save,
         validate_games=args.validate_games,
         quiet=args.quiet,
     )
     print(json.dumps({
         "totalGames": report["totalGames"],
+        "totalGenerations": report["config"]["generations"],
         "elapsedSeconds": report["elapsedSeconds"],
         "championFrames": [u["frame"] for u in report["champion"]["units"]],
         "championTeamParams": report["champion"]["teamParams"],
         "championStats": report["champion"]["stats"],
+        "championAnchorStats": report["champion"].get("anchorStats"),
         "validation": report["validation"],
     }, indent=2))
     return 0
