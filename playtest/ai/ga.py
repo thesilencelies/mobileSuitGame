@@ -1237,10 +1237,11 @@ def _resume_population(
 
     loaded: list[SquadGenome] = []
     seen_ids: set[str] = set()
-    sources = list(raw.get("population") or ())
-    if not sources:
-        if isinstance(raw.get("champion"), Mapping):
-            sources.append(raw["champion"])
+    sources: list[Any] = []
+    if isinstance(raw.get("champion"), Mapping):
+        sources.append(raw["champion"])
+    sources.extend(raw.get("population") or ())
+    if len(sources) <= 1:
         sources.extend(raw.get("topSquads") or ())
     for idx, item in enumerate(sources):
         if not isinstance(item, Mapping):
@@ -1466,6 +1467,7 @@ def run_ga(
     workers: int = 12,
     seed: int = 42,
     resume_from: Optional[str | Path] = None,
+    results_out: Optional[str | Path] = None,
     save_outputs: bool = True,
     validate_games: int = 24,
     quiet: bool = False,
@@ -1692,6 +1694,43 @@ def run_ga(
                     f"top_fit={top_fit:+.3f} (self {top_sq.stats.score_rate:.1%} {top_sq.stats.vp_margin:+.2f}VP)"
                     f"{anch_str} | frames={len(live_frames)}/{len(pools)} | {gen_elapsed:.1f}s"
                 )
+
+            # Checkpoint every 10 generations so long runs preserve progress on disk.
+            if (gen + 1) % 10 == 0 and gen < generations - 1 and (results_out is not None or save_outputs):
+                ckpt_path = Path(results_out) if results_out is not None else (Path(__file__).resolve().parent / "ga_results.json")
+                ckpt_ranked = [population[i] for i in ranked_indices]
+                ckpt_champ = best_overall[1] if best_overall is not None else ckpt_ranked[0]
+                ckpt_report = {
+                    "schema": "netframe.ga-report/1",
+                    "checkpoint": True,
+                    "config": {
+                        "generations": global_gen,
+                        "runGenerations": gen + 1,
+                        "targetGenerations": gen_offset + generations,
+                        "popSize": pop_size,
+                        "framesPerSide": frames_per_side,
+                        "cycleGens": cycle_gens,
+                        "selfGamesPerGen": self_per_gen,
+                        "anchorGamesPerAnchor": effective_per_anchor if anchor_games_per_squad is None else None,
+                        "anchorGamesPerSquad": effective_anchor_games,
+                        "anchorGamesPerGen": anchor_per_gen,
+                        "gamesPerGen": self_per_gen + anchor_per_gen,
+                        "seed": seed,
+                        "resumedFrom": str(resume_from) if resume_from else None,
+                    },
+                    "totalGames": total_games,
+                    "elapsedSeconds": round(time.perf_counter() - t_start, 2),
+                    "champion": ckpt_champ.to_dict(),
+                    "topSquads": [s.to_dict() for s in ckpt_ranked[:4]],
+                    "population": [s.to_dict() for s in ckpt_ranked],
+                    "frameChampions": {
+                        fname: {"score": round(sc, 4), **unit.to_dict()}
+                        for fname, (sc, unit) in sorted(frame_archive.items())
+                    },
+                    "history": history,
+                }
+                ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+                ckpt_path.write_text(json.dumps(ckpt_report, indent=2) + "\n", encoding="utf-8")
 
             # Evolve bottom `replace_per_gen` squads (except after final generation).
             if gen < generations - 1:
@@ -2001,8 +2040,9 @@ def run_ga(
         "validation": validation,
         "history": history,
     }
-    if save_outputs:
-        results_path = Path(__file__).resolve().parent / "ga_results.json"
+    if results_out is not None or save_outputs:
+        results_path = Path(results_out) if results_out is not None else (Path(__file__).resolve().parent / "ga_results.json")
+        results_path.parent.mkdir(parents=True, exist_ok=True)
         results_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     log(f"[GA] Finished {generations} generations ({total_games} 4v4 games, total gen={total_gens_done}) in {elapsed:.1f}s.")
     return report
@@ -2046,8 +2086,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 2))
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--resume-from", default=None, help="path to prior ga_results.json to continue evolving")
+    p.add_argument("--results-out", default=None, help="optional custom path to write the GA report JSON")
     p.add_argument("--validate-games", type=int, default=24, help="held-out validation games per benchmark")
-    p.add_argument("--no-save", action="store_true", help="do not write decks/ga, learned_policies.json or ga_results.json")
+    p.add_argument("--no-save", action="store_true", help="do not overwrite decks/ga or learned_policies.json")
     p.add_argument("--quiet", action="store_true")
     return p
 
@@ -2068,6 +2109,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         workers=args.workers,
         seed=args.seed,
         resume_from=args.resume_from,
+        results_out=args.results_out,
         save_outputs=not args.no_save,
         validate_games=args.validate_games,
         quiet=args.quiet,

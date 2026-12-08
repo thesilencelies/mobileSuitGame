@@ -1,0 +1,2218 @@
+{
+  "elapsedSeconds": 60.04,
+  "championHeadToHead_resumedVsScratch": {
+    "resumedFrames": [
+      "Adam",
+      "Fenrir",
+      "Adam",
+      "Percival MkIV"
+    ],
+    "scratchFrames": [
+      "Fenrir",
+      "Elemiah",
+      "Adam",
+      "Hannael"
+    ],
+    "overall": {
+      "games": 48,
+      "record": "25W-1D-22L",
+      "scoreRate": 0.5312,
+      "scoreRateSE": 0.072,
+      "vpMargin": -0.208,
+      "vpMarginSE": 0.504,
+      "sideVp": 5.104,
+      "oppVp": 5.312,
+      "sideKills": 0.979,
+      "oppKills": 0.854,
+      "sideObjVp": 4.125,
+      "oppObjVp": 4.458
+    },
+    "byMap": {
+      "control": {
+        "games": 12,
+        "record": "8W-0D-4L",
+        "scoreRate": 0.6667,
+        "scoreRateSE": 0.1421,
+        "vpMargin": 0.417,
+        "vpMarginSE": 0.557,
+        "sideVp": 3.417,
+        "oppVp": 3.0,
+        "sideKills": 1.25,
+        "oppKills": 0.667,
+        "sideObjVp": 2.167,
+        "oppObjVp": 2.333
+      },
+      "siege": {
+        "games": 12,
+        "record": "5W-0D-7L",
+        "scoreRate": 0.4167,
+        "scoreRateSE": 0.1486,
+        "vpMargin": -1.167,
+        "vpMarginSE": 0.983,
+        "sideVp": 5.667,
+        "oppVp": 6.833,
+        "sideKills": 0.667,
+        "oppKills": 1.25,
+        "sideObjVp": 5.0,
+        "oppObjVp": 5.583
+      },
+      "assault": {
+        "games": 12,
+        "record": "6W-0D-6L",
+        "scoreRate": 0.5,
+        "scoreRateSE": 0.1508,
+        "vpMargin": -0.083,
+        "vpMarginSE": 1.515,
+        "sideVp": 7.0,
+        "oppVp": 7.083,
+        "sideKills": 1.083,
+        "oppKills": 0.833,
+        "sideObjVp": 5.917,
+        "oppObjVp": 6.25
+      },
+      "strike": {
+        "games": 12,
+        "record": "6W-1D-5L",
+        "scoreRate": 0.5417,
+        "scoreRateSE": 0.1438,
+        "vpMargin": 0.0,
+        "vpMarginSE": 0.807,
+        "sideVp": 4.333,
+        "oppVp": 4.333,
+        "sideKills": 0.917,
+        "oppKills": 0.667,
+        "sideObjVp": 3.417,
+        "oppObjVp": 3.667
+      }
+    }
+  },
+  "top3LeagueHeadToHead_resumedVsScratch": {
+    "games": 36,
+    "record": "18W-4D-14L",
+    "scoreRate": 0.5556,
+    "scoreRateSE": 0.0791,
+    "vpMargin": 0.611,
+    "vpMarginSE": 0.762,
+    "sideVp": 5.694,
+    "oppVp": 5.083,
+    "sideKills": 0.833,
+    "oppKills": 1.306,
+    "sideObjVp": 4.861,
+    "oppObjVp": 3.778
+  },
+  "vsFixedHumanAnchors_48g": {
+    "resumed_145": {
+      "overall": {
+        "games": 48,
+        "record": "22W-9D-17L",
+        "scoreRate": 0.5521,
+        "scoreRateSE": 0.0653,
+        "vpMargin": 0.875,
+        "vpMarginSE": 0.515,
+        "sideVp": 5.688,
+        "oppVp": 4.812,
+        "sideKills": 1.167,
+        "oppKills": 0.854,
+        "sideObjVp": 4.521,
+        "oppObjVp": 3.958
+      },
+      "byAnchor": {
+        "anchor_0": {
+          "games": 16,
+          "record": "8W-2D-6L",
+          "scoreRate": 0.5625,
+          "scoreRateSE": 0.1197,
+          "vpMargin": 0.375,
+          "vpMarginSE": 1.103,
+          "sideVp": 5.438,
+          "oppVp": 5.062,
+          "sideKills": 1.062,
+          "oppKills": 1.0,
+          "sideObjVp": 4.375,
+          "oppObjVp": 4.062
+        },
+        "anchor_1": {
+          "games": 16,
+          "record": "7W-4D-5L",
+          "scoreRate": 0.5625,
+          "scoreRateSE": 0.1106,
+          "vpMargin": 1.0,
+          "vpMarginSE": 0.791,
+          "sideVp": 5.75,
+          "oppVp": 4.75,
+          "sideKills": 1.062,
+          "oppKills": 1.062,
+          "sideObjVp": 4.688,
+          "oppObjVp": 3.688
+        },
+        "anchor_2": {
+          "games": 16,
+          "record": "7W-3D-6L",
+          "scoreRate": 0.5312,
+          "scoreRateSE": 0.1161,
+          "vpMargin": 1.25,
+          "vpMarginSE": 0.793,
+          "sideVp": 5.875,
+          "oppVp": 4.625,
+          "sideKills": 1.375,
+          "oppKills": 0.5,
+          "sideObjVp": 4.5,
+          "oppObjVp": 4.125
+        }
+      },
+      "byMap": {
+        "control": {
+          "games": 12,
+          "record": "7W-2D-3L",
+          "scoreRate": 0.6667,
+          "scoreRateSE": 0.1281,
+          "vpMargin": 0.833,
+          "vpMarginSE": 0.747,
+          "sideVp": 3.75,
+          "oppVp": 2.917,
+          "sideKills": 1.083,
+          "oppKills": 0.667,
+          "sideObjVp": 2.667,
+          "oppObjVp": 2.25
+        },
+        "siege": {
+          "games": 12,
+          "record": "4W-3D-5L",
+          "scoreRate": 0.4583,
+          "scoreRateSE": 0.13,
+          "vpMargin": 0.333,
+          "vpMarginSE": 1.299,
+          "sideVp": 6.5,
+          "oppVp": 6.167,
+          "sideKills": 1.167,
+          "oppKills": 1.0,
+          "sideObjVp": 5.333,
+          "oppObjVp": 5.167
+        },
+        "assault": {
+          "games": 12,
+          "record": "6W-3D-3L",
+          "scoreRate": 0.625,
+          "scoreRateSE": 0.125,
+          "vpMargin": 1.5,
+          "vpMarginSE": 1.098,
+          "sideVp": 7.583,
+          "oppVp": 6.083,
+          "sideKills": 1.333,
+          "oppKills": 0.833,
+          "sideObjVp": 6.25,
+          "oppObjVp": 5.25
+        },
+        "strike": {
+          "games": 12,
+          "record": "5W-1D-6L",
+          "scoreRate": 0.4583,
+          "scoreRateSE": 0.1438,
+          "vpMargin": 0.833,
+          "vpMarginSE": 1.014,
+          "sideVp": 4.917,
+          "oppVp": 4.083,
+          "sideKills": 1.083,
+          "oppKills": 0.917,
+          "sideObjVp": 3.833,
+          "oppObjVp": 3.167
+        }
+      }
+    },
+    "scratch_50": {
+      "overall": {
+        "games": 48,
+        "record": "23W-6D-19L",
+        "scoreRate": 0.5417,
+        "scoreRateSE": 0.068,
+        "vpMargin": 0.812,
+        "vpMarginSE": 0.576,
+        "sideVp": 5.688,
+        "oppVp": 4.875,
+        "sideKills": 1.188,
+        "oppKills": 1.0,
+        "sideObjVp": 4.5,
+        "oppObjVp": 3.875
+      },
+      "byAnchor": {
+        "anchor_0": {
+          "games": 16,
+          "record": "10W-1D-5L",
+          "scoreRate": 0.6562,
+          "scoreRateSE": 0.1183,
+          "vpMargin": 1.062,
+          "vpMarginSE": 0.955,
+          "sideVp": 5.75,
+          "oppVp": 4.688,
+          "sideKills": 1.062,
+          "oppKills": 0.875,
+          "sideObjVp": 4.688,
+          "oppObjVp": 3.812
+        },
+        "anchor_1": {
+          "games": 16,
+          "record": "5W-2D-9L",
+          "scoreRate": 0.375,
+          "scoreRateSE": 0.1164,
+          "vpMargin": -1.125,
+          "vpMarginSE": 0.712,
+          "sideVp": 4.875,
+          "oppVp": 6.0,
+          "sideKills": 1.25,
+          "oppKills": 1.5,
+          "sideObjVp": 3.625,
+          "oppObjVp": 4.5
+        },
+        "anchor_2": {
+          "games": 16,
+          "record": "8W-3D-5L",
+          "scoreRate": 0.5938,
+          "scoreRateSE": 0.1138,
+          "vpMargin": 2.5,
+          "vpMarginSE": 1.118,
+          "sideVp": 6.438,
+          "oppVp": 3.938,
+          "sideKills": 1.25,
+          "oppKills": 0.625,
+          "sideObjVp": 5.188,
+          "oppObjVp": 3.312
+        }
+      },
+      "byMap": {
+        "control": {
+          "games": 12,
+          "record": "4W-3D-5L",
+          "scoreRate": 0.4583,
+          "scoreRateSE": 0.13,
+          "vpMargin": 0.5,
+          "vpMarginSE": 0.691,
+          "sideVp": 3.667,
+          "oppVp": 3.167,
+          "sideKills": 1.0,
+          "oppKills": 1.333,
+          "sideObjVp": 2.667,
+          "oppObjVp": 1.833
+        },
+        "siege": {
+          "games": 12,
+          "record": "4W-1D-7L",
+          "scoreRate": 0.375,
+          "scoreRateSE": 0.1393,
+          "vpMargin": -0.5,
+          "vpMarginSE": 1.3,
+          "sideVp": 5.917,
+          "oppVp": 6.417,
+          "sideKills": 1.083,
+          "oppKills": 1.0,
+          "sideObjVp": 4.833,
+          "oppObjVp": 5.417
+        },
+        "assault": {
+          "games": 12,
+          "record": "9W-0D-3L",
+          "scoreRate": 0.75,
+          "scoreRateSE": 0.1306,
+          "vpMargin": 1.75,
+          "vpMarginSE": 1.238,
+          "sideVp": 7.833,
+          "oppVp": 6.083,
+          "sideKills": 1.333,
+          "oppKills": 0.667,
+          "sideObjVp": 6.5,
+          "oppObjVp": 5.417
+        },
+        "strike": {
+          "games": 12,
+          "record": "6W-2D-4L",
+          "scoreRate": 0.5833,
+          "scoreRateSE": 0.1353,
+          "vpMargin": 1.5,
+          "vpMarginSE": 1.294,
+          "sideVp": 5.333,
+          "oppVp": 3.833,
+          "sideKills": 1.333,
+          "oppKills": 1.0,
+          "sideObjVp": 4.0,
+          "oppObjVp": 2.833
+        }
+      }
+    }
+  },
+  "analysis": {
+    "resumed_145": {
+      "name": "resumed_145",
+      "championId": "g102_s39",
+      "championFrames": [
+        "Adam",
+        "Fenrir",
+        "Adam",
+        "Percival MkIV"
+      ],
+      "championRoles": [
+        "assassin",
+        "objective_holder",
+        "assassin",
+        "objective_holder"
+      ],
+      "championTeamParams": {
+        "focus_fire": 0.4568,
+        "planning": 0.827,
+        "role_synergy": 2.0
+      },
+      "last10PopVsHuman": {
+        "scoreRate": 0.4527,
+        "vpMargin": -0.454
+      },
+      "frameCountsPop": {
+        "Adam": 23,
+        "Fenrir": 10,
+        "Percival MkIV": 3,
+        "J7R-Salaryman": 3,
+        "RipperSmasher": 2,
+        "Hannael": 1,
+        "Kamikiri": 1,
+        "Kuwagata": 1,
+        "Elemiah": 1,
+        "VX4-Nautilus": 1,
+        "Flamekin": 1,
+        "Hector MkI": 1
+      },
+      "frameCountsTop4": {
+        "Adam": 8,
+        "Fenrir": 3,
+        "Percival MkIV": 2,
+        "Hannael": 1,
+        "Kamikiri": 1,
+        "Kuwagata": 1
+      },
+      "frameCountsLast20TopSquad": {
+        "Adam": 40,
+        "Fenrir": 20,
+        "Percival MkIV": 6,
+        "Kamikiri": 5,
+        "VX4-Nautilus": 4,
+        "Hannael": 2,
+        "J7R-Salaryman": 2,
+        "RipperSmasher": 1
+      },
+      "top4TeamParamMeans": {
+        "focus_fire": 0.451,
+        "planning": 0.837,
+        "role_synergy": 1.953
+      },
+      "top4UnitParamMeans": {
+        "aggression": 1.959,
+        "defense": 1.889,
+        "objective_weight": 2.874,
+        "caution": 0.317,
+        "tempo": 0.706,
+        "range_preference": 0.0,
+        "focus_fire": 0.0,
+        "kill_bonus": 0.0,
+        "finish_weight": 0.0,
+        "standoff": 1.799,
+        "anti_bait": 0.0,
+        "block_efficiency": 0.0
+      },
+      "popCardProfile": {
+        "nUnits": 48,
+        "roles": {
+          "assassin": 17,
+          "objective_holder": 15,
+          "balanced": 6,
+          "bruiser": 6,
+          "skirmisher": 3,
+          "sniper": 1
+        },
+        "topGroups": [
+          [
+            "Basic",
+            92
+          ],
+          [
+            "Axe",
+            79
+          ],
+          [
+            "Stun Baton",
+            78
+          ],
+          [
+            "Tactician",
+            65
+          ],
+          [
+            "Frame",
+            49
+          ],
+          [
+            "Railgun",
+            47
+          ],
+          [
+            "Great Axe",
+            44
+          ],
+          [
+            "Mystic",
+            38
+          ],
+          [
+            "Mace",
+            32
+          ],
+          [
+            "Stun Bow",
+            32
+          ],
+          [
+            "Kinetic Hammer",
+            28
+          ],
+          [
+            "Shield",
+            28
+          ],
+          [
+            "Booster",
+            27
+          ],
+          [
+            "Cannon",
+            20
+          ],
+          [
+            "Halberd",
+            20
+          ]
+        ],
+        "topCards": [
+          [
+            "Basic_Kick",
+            29
+          ],
+          [
+            "Frame_Call of Nature",
+            26
+          ],
+          [
+            "Axe_Chop",
+            22
+          ],
+          [
+            "Axe_Hook",
+            22
+          ],
+          [
+            "Axe_Split",
+            22
+          ],
+          [
+            "Frame_Bio-regen",
+            22
+          ],
+          [
+            "Stun Baton_Overcharge",
+            20
+          ],
+          [
+            "Stun Baton_Strike",
+            20
+          ],
+          [
+            "Stun Baton_Zap",
+            20
+          ],
+          [
+            "Stun Baton_Shock",
+            18
+          ],
+          [
+            "Basic_Block",
+            18
+          ],
+          [
+            "Tactician_Outfox",
+            18
+          ],
+          [
+            "Tactician_Set the trap",
+            18
+          ],
+          [
+            "Basic_Throw",
+            14
+          ],
+          [
+            "Basic_Punch",
+            14
+          ],
+          [
+            "Axe_Throw",
+            13
+          ],
+          [
+            "Mystic_Doom",
+            12
+          ],
+          [
+            "Railgun_Snipe",
+            12
+          ],
+          [
+            "Railgun_Hypervelocity Shot",
+            12
+          ],
+          [
+            "Railgun_Piercing Round",
+            12
+          ]
+        ],
+        "topOpeningHandCards": [
+          [
+            "Frame_Call of Nature",
+            22
+          ],
+          [
+            "Axe_Chop",
+            21
+          ],
+          [
+            "Axe_Hook",
+            20
+          ],
+          [
+            "Basic_Kick",
+            15
+          ],
+          [
+            "Mystic_Doom",
+            11
+          ],
+          [
+            "Axe_Throw",
+            11
+          ],
+          [
+            "Tactician_Set the trap",
+            11
+          ],
+          [
+            "Mystic_Psychic Storm",
+            10
+          ],
+          [
+            "Railgun_Hypervelocity Shot",
+            9
+          ],
+          [
+            "Railgun_Piercing Round",
+            8
+          ],
+          [
+            "Frame_Bio-regen",
+            8
+          ],
+          [
+            "Great Axe_Whirl",
+            7
+          ],
+          [
+            "Railgun_Snipe",
+            6
+          ],
+          [
+            "Basic_Block",
+            6
+          ],
+          [
+            "Kinetic Hammer_Batter",
+            6
+          ]
+        ],
+        "topOpeningHandGroups": [
+          [
+            "Axe",
+            53
+          ],
+          [
+            "Basic",
+            33
+          ],
+          [
+            "Frame",
+            30
+          ],
+          [
+            "Railgun",
+            27
+          ],
+          [
+            "Mystic",
+            26
+          ],
+          [
+            "Tactician",
+            25
+          ],
+          [
+            "Shield",
+            17
+          ],
+          [
+            "Great Axe",
+            15
+          ],
+          [
+            "Stun Baton",
+            14
+          ],
+          [
+            "Bruiser",
+            13
+          ],
+          [
+            "Stun Bow",
+            11
+          ],
+          [
+            "Booster",
+            11
+          ]
+        ]
+      },
+      "top4CardProfile": {
+        "nUnits": 16,
+        "roles": {
+          "assassin": 7,
+          "objective_holder": 6,
+          "balanced": 2,
+          "sniper": 1
+        },
+        "topGroups": [
+          [
+            "Basic",
+            29
+          ],
+          [
+            "Axe",
+            25
+          ],
+          [
+            "Stun Baton",
+            23
+          ],
+          [
+            "Railgun",
+            23
+          ],
+          [
+            "Tactician",
+            18
+          ],
+          [
+            "Mystic",
+            15
+          ],
+          [
+            "Frame",
+            14
+          ],
+          [
+            "Great Axe",
+            12
+          ],
+          [
+            "Mace",
+            12
+          ],
+          [
+            "Stun Bow",
+            12
+          ],
+          [
+            "Booster",
+            11
+          ],
+          [
+            "Chain",
+            8
+          ],
+          [
+            "Spear",
+            8
+          ],
+          [
+            "Greatsword",
+            8
+          ],
+          [
+            "Cannon",
+            8
+          ]
+        ],
+        "topCards": [
+          [
+            "Basic_Kick",
+            13
+          ],
+          [
+            "Frame_Call of Nature",
+            8
+          ],
+          [
+            "Axe_Chop",
+            7
+          ],
+          [
+            "Axe_Hook",
+            7
+          ],
+          [
+            "Axe_Split",
+            7
+          ],
+          [
+            "Stun Baton_Overcharge",
+            6
+          ],
+          [
+            "Stun Baton_Strike",
+            6
+          ],
+          [
+            "Stun Baton_Zap",
+            6
+          ],
+          [
+            "Frame_Bio-regen",
+            6
+          ],
+          [
+            "Basic_Block",
+            6
+          ],
+          [
+            "Railgun_Snipe",
+            6
+          ],
+          [
+            "Railgun_Hypervelocity Shot",
+            6
+          ],
+          [
+            "Railgun_Piercing Round",
+            6
+          ],
+          [
+            "Tactician_Outfox",
+            6
+          ],
+          [
+            "Mystic_Doom",
+            5
+          ],
+          [
+            "Stun Baton_Shock",
+            5
+          ],
+          [
+            "Railgun_Kinetic Barrage",
+            5
+          ],
+          [
+            "Mystic_Ephemeral Images",
+            4
+          ],
+          [
+            "Mystic_Psychic Storm",
+            4
+          ],
+          [
+            "Axe_Throw",
+            4
+          ]
+        ],
+        "topOpeningHandCards": [
+          [
+            "Frame_Call of Nature",
+            7
+          ],
+          [
+            "Axe_Chop",
+            7
+          ],
+          [
+            "Axe_Hook",
+            7
+          ],
+          [
+            "Basic_Kick",
+            6
+          ],
+          [
+            "Mystic_Doom",
+            4
+          ],
+          [
+            "Axe_Throw",
+            4
+          ],
+          [
+            "Mystic_Psychic Storm",
+            4
+          ],
+          [
+            "Railgun_Piercing Round",
+            4
+          ],
+          [
+            "Railgun_Snipe",
+            4
+          ],
+          [
+            "Railgun_Hypervelocity Shot",
+            4
+          ],
+          [
+            "Tactician_Set the trap",
+            4
+          ],
+          [
+            "Mace_Crush",
+            3
+          ],
+          [
+            "Basic_Block",
+            3
+          ],
+          [
+            "Railgun_Kinetic Barrage",
+            3
+          ],
+          [
+            "Stun Baton_Shock",
+            2
+          ]
+        ],
+        "topOpeningHandGroups": [
+          [
+            "Axe",
+            18
+          ],
+          [
+            "Railgun",
+            15
+          ],
+          [
+            "Basic",
+            10
+          ],
+          [
+            "Frame",
+            9
+          ],
+          [
+            "Mystic",
+            9
+          ],
+          [
+            "Tactician",
+            8
+          ],
+          [
+            "Booster",
+            6
+          ],
+          [
+            "Chain",
+            4
+          ],
+          [
+            "Spear",
+            4
+          ],
+          [
+            "Attack Dog",
+            4
+          ],
+          [
+            "Stun Baton",
+            3
+          ],
+          [
+            "Great Axe",
+            3
+          ]
+        ]
+      },
+      "frameChampionCardProfile": {
+        "nUnits": 12,
+        "roles": {
+          "assassin": 5,
+          "bruiser": 3,
+          "sniper": 1,
+          "skirmisher": 1,
+          "objective_holder": 1,
+          "balanced": 1
+        },
+        "topGroups": [
+          [
+            "Basic",
+            29
+          ],
+          [
+            "Stun Baton",
+            22
+          ],
+          [
+            "Stun Bow",
+            20
+          ],
+          [
+            "Booster",
+            17
+          ],
+          [
+            "Cannon",
+            16
+          ],
+          [
+            "Shield",
+            16
+          ],
+          [
+            "Tactician",
+            14
+          ],
+          [
+            "Spear",
+            12
+          ],
+          [
+            "Axe",
+            11
+          ],
+          [
+            "Greatsword",
+            8
+          ],
+          [
+            "Halberd",
+            8
+          ],
+          [
+            "Mace",
+            8
+          ],
+          [
+            "Railgun",
+            7
+          ],
+          [
+            "Mystic",
+            6
+          ],
+          [
+            "Specialist",
+            6
+          ]
+        ],
+        "topCards": [
+          [
+            "Basic_Throw",
+            11
+          ],
+          [
+            "Basic_Dodge",
+            6
+          ],
+          [
+            "Stun Baton_Overcharge",
+            6
+          ],
+          [
+            "Stun Baton_Strike",
+            6
+          ],
+          [
+            "Stun Baton_Zap",
+            6
+          ],
+          [
+            "Stun Bow_Arc shot",
+            5
+          ],
+          [
+            "Stun Bow_Low blow",
+            5
+          ],
+          [
+            "Stun Bow_Rapid fire",
+            5
+          ],
+          [
+            "Stun Bow_Straight shot",
+            5
+          ],
+          [
+            "Booster_Full speed ahead",
+            5
+          ],
+          [
+            "Basic_Punch",
+            4
+          ],
+          [
+            "Cannon_Airburst",
+            4
+          ],
+          [
+            "Cannon_Cannon",
+            4
+          ],
+          [
+            "Cannon_Fullbore",
+            4
+          ],
+          [
+            "Cannon_Pummel",
+            4
+          ],
+          [
+            "Shield_Bash",
+            4
+          ],
+          [
+            "Shield_Full Guard",
+            4
+          ],
+          [
+            "Shield_Lock down",
+            4
+          ],
+          [
+            "Shield_Push on",
+            4
+          ],
+          [
+            "Stun Baton_Shock",
+            4
+          ]
+        ],
+        "topOpeningHandCards": [
+          [
+            "Basic_Dodge",
+            3
+          ],
+          [
+            "Stun Baton_Shock",
+            3
+          ],
+          [
+            "Frame_Call of Nature",
+            2
+          ],
+          [
+            "Basic_Kick",
+            2
+          ],
+          [
+            "Greatsword_Cleave",
+            2
+          ],
+          [
+            "Stun Bow_Low blow",
+            2
+          ],
+          [
+            "Stun Bow_Rapid fire",
+            2
+          ],
+          [
+            "Axe_Chop",
+            2
+          ],
+          [
+            "Spear_Thrust",
+            2
+          ],
+          [
+            "Shield_Full Guard",
+            2
+          ],
+          [
+            "Shield_Lock down",
+            2
+          ],
+          [
+            "Shield_Bash",
+            2
+          ],
+          [
+            "Railgun_Hypervelocity Shot",
+            2
+          ],
+          [
+            "Stun Baton_Overcharge",
+            2
+          ],
+          [
+            "Booster_Jump",
+            2
+          ]
+        ],
+        "topOpeningHandGroups": [
+          [
+            "Basic",
+            9
+          ],
+          [
+            "Booster",
+            9
+          ],
+          [
+            "Shield",
+            7
+          ],
+          [
+            "Stun Baton",
+            7
+          ],
+          [
+            "Stun Bow",
+            6
+          ],
+          [
+            "Axe",
+            5
+          ],
+          [
+            "Spear",
+            5
+          ],
+          [
+            "Plasma Rifle",
+            4
+          ],
+          [
+            "Railgun",
+            4
+          ],
+          [
+            "Mystic",
+            3
+          ],
+          [
+            "Greatsword",
+            3
+          ],
+          [
+            "Specialist",
+            3
+          ]
+        ]
+      }
+    },
+    "scratch_50": {
+      "name": "scratch_50",
+      "championId": "g33_s142",
+      "championFrames": [
+        "Fenrir",
+        "Elemiah",
+        "Adam",
+        "Hannael"
+      ],
+      "championRoles": [
+        "assassin",
+        "skirmisher",
+        "balanced",
+        "assassin"
+      ],
+      "championTeamParams": {
+        "focus_fire": 0.6561,
+        "planning": 0.0279,
+        "role_synergy": 0.3542
+      },
+      "last10PopVsHuman": {
+        "scoreRate": 0.5232,
+        "vpMargin": 0.273
+      },
+      "frameCountsPop": {
+        "Fenrir": 12,
+        "Adam": 12,
+        "Hannael": 7,
+        "Elemiah": 6,
+        "J7R-Salaryman": 3,
+        "Percival MkIV": 3,
+        "VX4-Nautilus": 1,
+        "Kuwagata": 1,
+        "Kamikiri": 1,
+        "RipperSmasher": 1,
+        "Flamekin": 1
+      },
+      "frameCountsTop4": {
+        "Fenrir": 4,
+        "Adam": 4,
+        "Hannael": 4,
+        "Elemiah": 3,
+        "J7R-Salaryman": 1
+      },
+      "frameCountsLast20TopSquad": {
+        "Fenrir": 20,
+        "Hannael": 20,
+        "Adam": 19,
+        "Elemiah": 12,
+        "Percival MkIV": 5,
+        "J7R-Salaryman": 3,
+        "Kamikiri": 1
+      },
+      "top4TeamParamMeans": {
+        "focus_fire": 0.682,
+        "planning": 0.134,
+        "role_synergy": 0.528
+      },
+      "top4UnitParamMeans": {
+        "aggression": 1.56,
+        "defense": 1.741,
+        "objective_weight": 2.694,
+        "caution": 0.509,
+        "tempo": 1.611,
+        "range_preference": 0.0,
+        "focus_fire": 0.0,
+        "kill_bonus": 0.0,
+        "finish_weight": 0.0,
+        "standoff": 1.453,
+        "anti_bait": 0.0,
+        "block_efficiency": 0.0
+      },
+      "popCardProfile": {
+        "nUnits": 48,
+        "roles": {
+          "objective_holder": 15,
+          "assassin": 12,
+          "balanced": 11,
+          "bruiser": 4,
+          "sniper": 4,
+          "skirmisher": 2
+        },
+        "topGroups": [
+          [
+            "Basic",
+            130
+          ],
+          [
+            "Sniper Rifle",
+            52
+          ],
+          [
+            "Stun Bow",
+            51
+          ],
+          [
+            "Mystic",
+            49
+          ],
+          [
+            "Stun Baton",
+            48
+          ],
+          [
+            "Mace",
+            48
+          ],
+          [
+            "Axe",
+            40
+          ],
+          [
+            "Chainsaw",
+            40
+          ],
+          [
+            "Tactician",
+            39
+          ],
+          [
+            "Bruiser",
+            38
+          ],
+          [
+            "Booster",
+            36
+          ],
+          [
+            "Greatsword",
+            36
+          ],
+          [
+            "Frame",
+            33
+          ],
+          [
+            "Great Axe",
+            32
+          ],
+          [
+            "Halberd",
+            28
+          ]
+        ],
+        "topCards": [
+          [
+            "Basic_Dodge",
+            36
+          ],
+          [
+            "Basic_Sprint",
+            34
+          ],
+          [
+            "Basic_Kick",
+            27
+          ],
+          [
+            "Basic_Throw",
+            20
+          ],
+          [
+            "Mystic_Psychic Storm",
+            15
+          ],
+          [
+            "Frame_Shield",
+            13
+          ],
+          [
+            "Tactician_Ennervate",
+            13
+          ],
+          [
+            "Sniper Rifle_Calibrated Hit",
+            13
+          ],
+          [
+            "Sniper Rifle_Headshot",
+            13
+          ],
+          [
+            "Sniper Rifle_Heartpiercer",
+            13
+          ],
+          [
+            "Sniper Rifle_Patience's Reward",
+            13
+          ],
+          [
+            "Stun Bow_Arc shot",
+            13
+          ],
+          [
+            "Stun Bow_Rapid fire",
+            13
+          ],
+          [
+            "Stun Bow_Straight shot",
+            13
+          ],
+          [
+            "Axe_Chop",
+            12
+          ],
+          [
+            "Axe_Hook",
+            12
+          ],
+          [
+            "Axe_Split",
+            12
+          ],
+          [
+            "Stun Baton_Overcharge",
+            12
+          ],
+          [
+            "Stun Baton_Shock",
+            12
+          ],
+          [
+            "Stun Baton_Strike",
+            12
+          ]
+        ],
+        "topOpeningHandCards": [
+          [
+            "Basic_Dodge",
+            27
+          ],
+          [
+            "Basic_Throw",
+            18
+          ],
+          [
+            "Basic_Kick",
+            14
+          ],
+          [
+            "Tactician_Ennervate",
+            13
+          ],
+          [
+            "Tactician_Tactical broadcast",
+            12
+          ],
+          [
+            "Sniper Rifle_Patience's Reward",
+            12
+          ],
+          [
+            "Tactician_Fog of war",
+            12
+          ],
+          [
+            "Stun Bow_Straight shot",
+            12
+          ],
+          [
+            "Basic_Sprint",
+            11
+          ],
+          [
+            "Axe_Chop",
+            9
+          ],
+          [
+            "Mystic_Utter darkness",
+            8
+          ],
+          [
+            "Mystic_Psychic Storm",
+            8
+          ],
+          [
+            "Greatsword_Cleave",
+            8
+          ],
+          [
+            "Greatsword_Rising Cut",
+            8
+          ],
+          [
+            "Greatsword_Grand Sweep",
+            8
+          ]
+        ],
+        "topOpeningHandGroups": [
+          [
+            "Basic",
+            71
+          ],
+          [
+            "Tactician",
+            37
+          ],
+          [
+            "Greatsword",
+            25
+          ],
+          [
+            "Axe",
+            21
+          ],
+          [
+            "Mystic",
+            21
+          ],
+          [
+            "Stun Bow",
+            19
+          ],
+          [
+            "Sniper Rifle",
+            18
+          ],
+          [
+            "Bruiser",
+            15
+          ],
+          [
+            "Frame",
+            15
+          ],
+          [
+            "Stun Baton",
+            13
+          ],
+          [
+            "Mace",
+            11
+          ],
+          [
+            "Assault Rifle",
+            10
+          ]
+        ]
+      },
+      "top4CardProfile": {
+        "nUnits": 16,
+        "roles": {
+          "assassin": 7,
+          "objective_holder": 4,
+          "balanced": 3,
+          "skirmisher": 1,
+          "bruiser": 1
+        },
+        "topGroups": [
+          [
+            "Basic",
+            49
+          ],
+          [
+            "Stun Baton",
+            24
+          ],
+          [
+            "Mace",
+            24
+          ],
+          [
+            "Mystic",
+            17
+          ],
+          [
+            "Sniper Rifle",
+            16
+          ],
+          [
+            "Stun Bow",
+            16
+          ],
+          [
+            "Great Axe",
+            16
+          ],
+          [
+            "Chainsaw",
+            16
+          ],
+          [
+            "Tactician",
+            15
+          ],
+          [
+            "Frame",
+            13
+          ],
+          [
+            "Bruiser",
+            12
+          ],
+          [
+            "Booster",
+            11
+          ],
+          [
+            "Axe",
+            9
+          ],
+          [
+            "Assault Rifle",
+            8
+          ],
+          [
+            "Sword",
+            8
+          ]
+        ],
+        "topCards": [
+          [
+            "Basic_Dodge",
+            13
+          ],
+          [
+            "Basic_Kick",
+            12
+          ],
+          [
+            "Basic_Sprint",
+            12
+          ],
+          [
+            "Basic_Throw",
+            8
+          ],
+          [
+            "Frame_Shield",
+            7
+          ],
+          [
+            "Stun Baton_Overcharge",
+            6
+          ],
+          [
+            "Stun Baton_Shock",
+            6
+          ],
+          [
+            "Stun Baton_Strike",
+            6
+          ],
+          [
+            "Stun Baton_Zap",
+            6
+          ],
+          [
+            "Mystic_Psychic Storm",
+            6
+          ],
+          [
+            "Mace_Batter",
+            6
+          ],
+          [
+            "Mace_Beat",
+            6
+          ],
+          [
+            "Mace_Break",
+            6
+          ],
+          [
+            "Mace_Crush",
+            6
+          ],
+          [
+            "Tactician_Ennervate",
+            5
+          ],
+          [
+            "Booster_Boomerang",
+            5
+          ],
+          [
+            "Frame_Bio-regen",
+            4
+          ],
+          [
+            "Basic_Punch",
+            4
+          ],
+          [
+            "Tactician_Tactical broadcast",
+            4
+          ],
+          [
+            "Tactician_Fog of war",
+            4
+          ]
+        ],
+        "topOpeningHandCards": [
+          [
+            "Basic_Dodge",
+            11
+          ],
+          [
+            "Basic_Throw",
+            8
+          ],
+          [
+            "Basic_Sprint",
+            6
+          ],
+          [
+            "Basic_Kick",
+            5
+          ],
+          [
+            "Tactician_Ennervate",
+            5
+          ],
+          [
+            "Tactician_Tactical broadcast",
+            4
+          ],
+          [
+            "Sniper Rifle_Patience's Reward",
+            4
+          ],
+          [
+            "Tactician_Fog of war",
+            4
+          ],
+          [
+            "Stun Bow_Straight shot",
+            4
+          ],
+          [
+            "Mystic_Utter darkness",
+            4
+          ],
+          [
+            "Frame_Shield",
+            4
+          ],
+          [
+            "Mystic_Psychic Storm",
+            4
+          ],
+          [
+            "Mace_Beat",
+            4
+          ],
+          [
+            "Axe_Chop",
+            3
+          ],
+          [
+            "Bruiser_Bind",
+            3
+          ]
+        ],
+        "topOpeningHandGroups": [
+          [
+            "Basic",
+            30
+          ],
+          [
+            "Tactician",
+            13
+          ],
+          [
+            "Mystic",
+            8
+          ],
+          [
+            "Axe",
+            7
+          ],
+          [
+            "Mace",
+            6
+          ],
+          [
+            "Stun Baton",
+            6
+          ],
+          [
+            "Sniper Rifle",
+            6
+          ],
+          [
+            "Stun Bow",
+            6
+          ],
+          [
+            "Frame",
+            6
+          ],
+          [
+            "Greatsword",
+            6
+          ],
+          [
+            "Bruiser",
+            5
+          ],
+          [
+            "Assault Rifle",
+            3
+          ]
+        ]
+      },
+      "frameChampionCardProfile": {
+        "nUnits": 12,
+        "roles": {
+          "objective_holder": 4,
+          "balanced": 2,
+          "bruiser": 2,
+          "skirmisher": 2,
+          "sniper": 1,
+          "assassin": 1
+        },
+        "topGroups": [
+          [
+            "Basic",
+            30
+          ],
+          [
+            "Booster",
+            16
+          ],
+          [
+            "Cannon",
+            16
+          ],
+          [
+            "Sniper Rifle",
+            12
+          ],
+          [
+            "Mace",
+            12
+          ],
+          [
+            "Stun Baton",
+            12
+          ],
+          [
+            "Halberd",
+            12
+          ],
+          [
+            "Chainsaw",
+            12
+          ],
+          [
+            "Plasma Rifle",
+            12
+          ],
+          [
+            "Assault Rifle",
+            12
+          ],
+          [
+            "Axe",
+            11
+          ],
+          [
+            "Mystic",
+            9
+          ],
+          [
+            "Kinetic Hammer",
+            8
+          ],
+          [
+            "Spear",
+            8
+          ],
+          [
+            "Knife",
+            8
+          ]
+        ],
+        "topCards": [
+          [
+            "Basic_Sprint",
+            8
+          ],
+          [
+            "Basic_Dodge",
+            7
+          ],
+          [
+            "Basic_Kick",
+            6
+          ],
+          [
+            "Basic_Throw",
+            4
+          ],
+          [
+            "Cannon_Airburst",
+            4
+          ],
+          [
+            "Cannon_Cannon",
+            4
+          ],
+          [
+            "Cannon_Fullbore",
+            4
+          ],
+          [
+            "Cannon_Pummel",
+            4
+          ],
+          [
+            "Basic_Block",
+            4
+          ],
+          [
+            "Sniper Rifle_Calibrated Hit",
+            3
+          ],
+          [
+            "Sniper Rifle_Headshot",
+            3
+          ],
+          [
+            "Sniper Rifle_Heartpiercer",
+            3
+          ],
+          [
+            "Sniper Rifle_Patience's Reward",
+            3
+          ],
+          [
+            "Mace_Batter",
+            3
+          ],
+          [
+            "Mace_Beat",
+            3
+          ],
+          [
+            "Mace_Break",
+            3
+          ],
+          [
+            "Mace_Crush",
+            3
+          ],
+          [
+            "Stun Baton_Overcharge",
+            3
+          ],
+          [
+            "Stun Baton_Shock",
+            3
+          ],
+          [
+            "Stun Baton_Strike",
+            3
+          ]
+        ],
+        "topOpeningHandCards": [
+          [
+            "Basic_Throw",
+            3
+          ],
+          [
+            "Bruiser_Bind",
+            3
+          ],
+          [
+            "Cannon_Fullbore",
+            3
+          ],
+          [
+            "Assault Rifle_Burst Fire",
+            3
+          ],
+          [
+            "Tactician_Ennervate",
+            2
+          ],
+          [
+            "Sniper Rifle_Patience's Reward",
+            2
+          ],
+          [
+            "Sniper Rifle_Heartpiercer",
+            2
+          ],
+          [
+            "Basic_Sprint",
+            2
+          ],
+          [
+            "Basic_Kick",
+            2
+          ],
+          [
+            "Booster_Accelerate",
+            2
+          ],
+          [
+            "Basic_Dodge",
+            2
+          ],
+          [
+            "Axe_Chop",
+            2
+          ],
+          [
+            "Axe_Split",
+            2
+          ],
+          [
+            "Cannon_Airburst",
+            2
+          ],
+          [
+            "Cannon_Cannon",
+            2
+          ]
+        ],
+        "topOpeningHandGroups": [
+          [
+            "Basic",
+            10
+          ],
+          [
+            "Cannon",
+            9
+          ],
+          [
+            "Axe",
+            6
+          ],
+          [
+            "Assault Rifle",
+            6
+          ],
+          [
+            "Booster",
+            5
+          ],
+          [
+            "Bruiser",
+            5
+          ],
+          [
+            "Plasma Rifle",
+            5
+          ],
+          [
+            "Tactician",
+            4
+          ],
+          [
+            "Sniper Rifle",
+            4
+          ],
+          [
+            "Halberd",
+            4
+          ],
+          [
+            "Mystic",
+            4
+          ],
+          [
+            "Spear",
+            4
+          ]
+        ]
+      }
+    },
+    "shippedBaseline": {
+      "nDecks": 12,
+      "topGroups": [
+        [
+          "Booster",
+          23
+        ],
+        [
+          "Basic",
+          14
+        ],
+        [
+          "Greatsword",
+          8
+        ],
+        [
+          "Assault Rifle",
+          8
+        ],
+        [
+          "Engineer",
+          8
+        ],
+        [
+          "Tactician",
+          8
+        ],
+        [
+          "Plasma Rifle",
+          8
+        ],
+        [
+          "Axe",
+          8
+        ],
+        [
+          "Sniper Rifle",
+          8
+        ],
+        [
+          "Railgun",
+          8
+        ],
+        [
+          "Specialist",
+          8
+        ],
+        [
+          "Wunderkid",
+          8
+        ],
+        [
+          "Halberd",
+          8
+        ],
+        [
+          "Chainsaw",
+          8
+        ],
+        [
+          "Kinetic Hammer",
+          8
+        ]
+      ],
+      "topOpeningHandCards": [
+        [
+          "Booster_Full speed ahead",
+          5
+        ],
+        [
+          "Booster_Quick Step",
+          3
+        ],
+        [
+          "Booster_Accelerate",
+          3
+        ],
+        [
+          "Booster_Evasive Maneuvers",
+          3
+        ],
+        [
+          "Engineer_Precision Tuning",
+          2
+        ],
+        [
+          "Sniper Rifle_Headshot",
+          2
+        ],
+        [
+          "Sniper Rifle_Calibrated Hit",
+          2
+        ],
+        [
+          "Booster_Jump",
+          2
+        ],
+        [
+          "Railgun_Snipe",
+          2
+        ],
+        [
+          "Specialist_Combo strike",
+          2
+        ],
+        [
+          "Specialist_Practiced Technique",
+          2
+        ],
+        [
+          "Booster_Boomerang",
+          2
+        ],
+        [
+          "Wunderkid_Hyper",
+          2
+        ],
+        [
+          "Halberd_Thrust",
+          2
+        ],
+        [
+          "Frame_Shield",
+          2
+        ]
+      ]
+    }
+  }
+}
