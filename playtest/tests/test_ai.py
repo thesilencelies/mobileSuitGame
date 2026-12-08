@@ -2108,6 +2108,72 @@ def test_ga_permutation_schedule_covers_all_ordered_pairings_every_5_gens():
         assert set(seen) == expected
 
 
+def test_ga_default_generation_schedule_double_round_robin_and_4_per_anchor():
+    """Default GA generation plays everyone vs everyone twice + 4 games per anchor."""
+    import random
+    from collections import Counter
+    from playtest.ai import ga
+    from playtest.engine import load_frames
+
+    rng = random.Random(19)
+    catalogue = load_cards()
+    frames = load_frames()
+    pools = ga.build_frame_pools(frames, catalogue)
+    pop = ga.seed_population(12, 4, pools, catalogue, rng)
+    anchors = [list(sq[:4]) for sq in ga.HUMAN_ANCHOR_SQUADS]
+
+    # Verify CLI defaults match double round-robin + 4 games per anchor.
+    args = ga.build_parser().parse_args([])
+    assert args.cycle_gens == 1
+    assert args.anchor_games_per_anchor == 4
+    assert args.anchor_games is None
+
+    sched = ga.PermutationSchedule(len(pop), cycle_gens=args.cycle_gens, seed=42)
+    pairings = sched.pairings_for(0)
+    tasks = ga.plan_generation_tasks(
+        pop,
+        pairings,
+        anchors,
+        gen=0,
+        global_gen=1,
+        cycle_gens=args.cycle_gens,
+        anchor_games_per_anchor=args.anchor_games_per_anchor,
+        anchor_games_per_squad=args.anchor_games,
+        seed=42,
+        search_width=20,
+    )
+
+    self_tasks = [t for t in tasks if t["kind"] == "self"]
+    anchor_tasks = [t for t in tasks if t["kind"] == "anchor"]
+
+    # 12*11 = 132 self-play games (everyone plays everyone twice, both seats)
+    # + 12*3*4 = 144 anchor games (4 per anchor per squad) = 276 games/gen.
+    assert len(self_tasks) == 132
+    assert len(anchor_tasks) == 144
+    assert len(tasks) == 276
+    assert len({t["seed"] for t in tasks}) == 276
+
+    # Every unordered pair {i, j} appears twice (both seat orders) on the same map.
+    ordered_self = {(t["slot_a"], t["slot_b"]): t["terrain"] for t in self_tasks}
+    assert len(ordered_self) == 132
+    for i in range(12):
+        for j in range(i + 1, 12):
+            assert (i, j) in ordered_self and (j, i) in ordered_self
+            assert ordered_self[(i, j)] == ordered_self[(j, i)]
+
+    # Every (squad, anchor) plays 4 games: all 4 battlefields, 2 as seat 0 and 2 as seat 1.
+    by_sq_anchor: dict[tuple[int, int], list[tuple[int, str]]] = {}
+    for t in anchor_tasks:
+        cand_seat = 0 if t["slot_a"] >= 0 else 1
+        sq_idx = t["slot_a"] if cand_seat == 0 else t["slot_b"]
+        by_sq_anchor.setdefault((sq_idx, t["anchor_idx"]), []).append((cand_seat, t["terrain"]))
+    assert len(by_sq_anchor) == 12 * 3
+    for (sq_idx, a_idx), games in by_sq_anchor.items():
+        assert len(games) == 4, (sq_idx, a_idx, games)
+        assert Counter(seat for seat, _ in games) == {0: 2, 1: 2}
+        assert {terrain for _, terrain in games} == set(ga.OBJECTIVE_MIXES)
+
+
 def test_ga_smoke_run_evolves_4v4_population():
     """End-to-end 2-generation 4v4 GA smoke run with fixed human-anchor games finishes cleanly."""
     from playtest.ai.ga import run_ga

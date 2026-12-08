@@ -5,15 +5,16 @@ Evolves complete 4-frame squads jointly:
   - 4 per-frame policies (`role` + 20 continuous `FRAME_GENOME_KEYS` weights),
   - 1 team policy (`focus_fire`, `planning`, `role_synergy`).
 
-Every generation plays a balanced subset of all `P * (P - 1)` ordered
-squad-vs-squad permutations, partitioned so that **100% of all ordered
-permutations (both seat orders)** are covered every `cycle_gens` (default 5)
-generations across all four terrain/objective mixes (`control`, `siege`,
-`assault`, `strike`).
+Every generation plays all `P * (P - 1)` ordered squad-vs-squad pairings by
+default (`cycle_gens=1`, so every pair of squads plays twice each generation —
+once in each seat on the same battlefield), plus `anchor_games_per_anchor`
+(default `4`) games per squad against **each** of the 3 fixed human-made anchor
+squads (covering all 4 terrain/objective mixes `control`, `siege`, `assault`,
+`strike` with 2 games as seat 0 and 2 as seat 1).
 
 Usage::
 
-    python -m playtest.ai.ga --generations 45 --pop-size 12 --frames 4 --workers 14
+    python -m playtest.ai.ga --generations 20 --pop-size 12 --frames 4 --workers 14
 """
 
 from __future__ import annotations
@@ -1314,15 +1315,152 @@ def _resume_population(
     return loaded[:pop_size], frame_archive, gen_offset, prev_history
 
 
+def plan_generation_tasks(
+    population: Sequence[SquadGenome],
+    pairings: Sequence[tuple[int, int]],
+    anchors: Sequence[Sequence[str]],
+    *,
+    gen: int,
+    global_gen: int,
+    cycle_gens: int,
+    anchor_games_per_anchor: int,
+    anchor_games_per_squad: Optional[int],
+    seed: int,
+    search_width: int,
+) -> list[dict[str, Any]]:
+    """Build all self-play and fixed human-anchor match tasks for one generation.
+
+    With the default ``cycle_gens=1`` and ``anchor_games_per_anchor=4``:
+    - Every unordered pair ``{i, j}`` plays twice (both seat orders) on the same
+      battlefield each generation (``P * (P - 1)`` self-play games).
+    - Every squad plays ``4`` games against **each** anchor squad covering all 4
+      battlefields (``control``, ``siege``, ``assault``, ``strike``) with 2 games
+      as seat 0 and 2 games as seat 1.
+    """
+    tasks: list[dict[str, Any]] = []
+    pop_size = len(population)
+    seed_base = seed * 100000 + global_gen * 10000
+
+    # 1) Self-play permutation pairings.
+    for m_idx, (a_idx, b_idx) in enumerate(pairings):
+        if cycle_gens == 1:
+            lo, hi = (a_idx, b_idx) if a_idx < b_idx else (b_idx, a_idx)
+            terrain = OBJECTIVE_MIXES[(lo * 3 + hi + global_gen) % len(OBJECTIVE_MIXES)]
+        else:
+            terrain = OBJECTIVE_MIXES[(global_gen * 7 + m_idx) % len(OBJECTIVE_MIXES)]
+        tasks.append({
+            "kind": "self",
+            "slot_a": a_idx,
+            "slot_b": b_idx,
+            "side_a": _squad_payload(population[a_idx]),
+            "side_b": _squad_payload(population[b_idx]),
+            "terrain": terrain,
+            "seed": seed_base + m_idx,
+            "search_width": search_width,
+            "think_ms": 0,
+        })
+
+    if not anchors:
+        return tasks
+
+    anchor_payloads = [
+        {
+            "kind": "shipped",
+            "decks": list(anchor_decks),
+            "preset": DEFAULT_PRESET,
+            "use_frame_roles": True,
+        }
+        for anchor_decks in anchors
+    ]
+    anchor_seed_cursor = seed_base + 5000
+
+    # 2) Fixed human-made anchor squad matches for every candidate squad.
+    if anchor_games_per_squad is None:
+        if anchor_games_per_anchor > 0:
+            for s_idx in range(pop_size):
+                cand_side = _squad_payload(population[s_idx])
+                for anchor_idx, anchor_side in enumerate(anchor_payloads):
+                    for rep in range(anchor_games_per_anchor):
+                        terrain = OBJECTIVE_MIXES[(rep + global_gen) % len(OBJECTIVE_MIXES)]
+                        swap = bool((rep + s_idx + anchor_idx + global_gen) % 2)
+                        match_seed = anchor_seed_cursor
+                        anchor_seed_cursor += 1
+                        if swap:
+                            tasks.append({
+                                "kind": "anchor",
+                                "anchor_idx": anchor_idx,
+                                "slot_a": -1,
+                                "slot_b": s_idx,
+                                "side_a": anchor_side,
+                                "side_b": cand_side,
+                                "terrain": terrain,
+                                "seed": match_seed,
+                                "search_width": search_width,
+                                "think_ms": 0,
+                            })
+                        else:
+                            tasks.append({
+                                "kind": "anchor",
+                                "anchor_idx": anchor_idx,
+                                "slot_a": s_idx,
+                                "slot_b": -1,
+                                "side_a": cand_side,
+                                "side_b": anchor_side,
+                                "terrain": terrain,
+                                "seed": match_seed,
+                                "search_width": search_width,
+                                "think_ms": 0,
+                            })
+    elif anchor_games_per_squad > 0:
+        for s_idx in range(pop_size):
+            cand_side = _squad_payload(population[s_idx])
+            for a_rep in range(anchor_games_per_squad):
+                anchor_idx = (gen + s_idx + a_rep) % len(anchors)
+                terrain = OBJECTIVE_MIXES[(gen + s_idx * 3 + a_rep) % len(OBJECTIVE_MIXES)]
+                swap = bool((gen + s_idx + a_rep) % 2)
+                match_seed = anchor_seed_cursor
+                anchor_seed_cursor += 1
+                anchor_side = anchor_payloads[anchor_idx]
+                if swap:
+                    tasks.append({
+                        "kind": "anchor",
+                        "anchor_idx": anchor_idx,
+                        "slot_a": -1,
+                        "slot_b": s_idx,
+                        "side_a": anchor_side,
+                        "side_b": cand_side,
+                        "terrain": terrain,
+                        "seed": match_seed,
+                        "search_width": search_width,
+                        "think_ms": 0,
+                    })
+                else:
+                    tasks.append({
+                        "kind": "anchor",
+                        "anchor_idx": anchor_idx,
+                        "slot_a": s_idx,
+                        "slot_b": -1,
+                        "side_a": cand_side,
+                        "side_b": anchor_side,
+                        "terrain": terrain,
+                        "seed": match_seed,
+                        "search_width": search_width,
+                        "think_ms": 0,
+                    })
+
+    return tasks
+
+
 def run_ga(
     *,
     generations: int = 45,
     pop_size: int = 12,
     frames_per_side: int = 4,
-    cycle_gens: int = 5,
+    cycle_gens: int = 1,
     elites: int = 4,
     replace_per_gen: int = 4,
-    anchor_games_per_squad: int = 1,
+    anchor_games_per_anchor: int = 4,
+    anchor_games_per_squad: Optional[int] = None,
     anchor_weight: float = 0.6,
     search_width: int = 24,
     workers: int = 12,
@@ -1363,10 +1501,25 @@ def run_ga(
         for sq in HUMAN_ANCHOR_SQUADS
         if len(sq) >= frames_per_side
     ]
-    effective_anchor_games = anchor_games_per_squad if anchors else 0
+    if not anchors:
+        effective_anchor_games = 0
+        effective_per_anchor = 0
+    elif anchor_games_per_squad is not None:
+        effective_anchor_games = max(0, anchor_games_per_squad)
+        effective_per_anchor = 0
+    else:
+        effective_per_anchor = max(0, anchor_games_per_anchor)
+        effective_anchor_games = effective_per_anchor * len(anchors)
     effective_anchor_weight = anchor_weight if effective_anchor_games > 0 else 0.0
 
     schedule = PermutationSchedule(pop_size, cycle_gens=cycle_gens, seed=seed)
+    self_games_per_sq_per_gen = max(1, (2 * (pop_size - 1)) // max(1, cycle_gens))
+    self_window = max(24, self_games_per_sq_per_gen * 2)
+    anchor_window = max(16, effective_anchor_games * 2)
+    for sq in population:
+        sq.stats.max_window = self_window
+        sq.anchor_stats.max_window = anchor_window
+
     best_overall: Optional[tuple[float, SquadGenome]] = None
     history: list[dict[str, Any]] = list(prev_history)
     cycle_seen_pairs: set[tuple[int, int]] = set()
@@ -1377,11 +1530,18 @@ def run_ga(
         if not quiet:
             print(msg, file=sys.stderr, flush=True)
 
+    self_per_gen = schedule.total_permutations // max(1, cycle_gens)
+    anchor_per_gen = pop_size * effective_anchor_games
+    anchor_desc = (
+        f"{effective_per_anchor}/anchor × {len(anchors)} = {effective_anchor_games}/squad/gen"
+        if anchor_games_per_squad is None and anchors
+        else f"{effective_anchor_games}/squad/gen"
+    )
     log(
         f"[GA] Starting 4v4 joint Deck+Policy GA: pop={pop_size}, gens={generations} "
-        f"(offset={gen_offset}), cycle={cycle_gens} ({schedule.total_permutations} perms/cycle), "
-        f"anchors={len(anchors)} ({effective_anchor_games}/squad/gen, weight={effective_anchor_weight:.2f}), "
-        f"workers={workers}, sw={search_width}, seed={seed}"
+        f"(offset={gen_offset}), cycle={cycle_gens} ({self_per_gen} self + {anchor_per_gen} anchor = "
+        f"{self_per_gen + anchor_per_gen} games/gen), anchors={len(anchors)} ({anchor_desc}, "
+        f"weight={effective_anchor_weight:.2f}), workers={workers}, sw={search_width}, seed={seed}"
     )
 
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init) as ex:
@@ -1393,61 +1553,18 @@ def run_ga(
                 cycle_seen_pairs = set()
             cycle_seen_pairs.update(pairings)
 
-            tasks: list[dict[str, Any]] = []
-            # 1) Self-play permutation subset.
-            for m_idx, (a_idx, b_idx) in enumerate(pairings):
-                terrain = OBJECTIVE_MIXES[(global_gen * 7 + m_idx) % len(OBJECTIVE_MIXES)]
-                match_seed = seed * 100000 + global_gen * 1000 + m_idx
-                tasks.append({
-                    "kind": "self",
-                    "slot_a": a_idx,
-                    "slot_b": b_idx,
-                    "side_a": _squad_payload(population[a_idx]),
-                    "side_b": _squad_payload(population[b_idx]),
-                    "terrain": terrain,
-                    "seed": match_seed,
-                    "search_width": search_width,
-                    "think_ms": 0,
-                })
-
-            # 2) Fixed human-made anchor squad matches for every candidate squad.
-            for s_idx in range(pop_size):
-                for a_rep in range(effective_anchor_games):
-                    anchor_idx = (gen + s_idx + a_rep) % len(anchors)
-                    terrain = OBJECTIVE_MIXES[(gen + s_idx * 3 + a_rep) % len(OBJECTIVE_MIXES)]
-                    swap = bool((gen + s_idx + a_rep) % 2)
-                    match_seed = seed * 100000 + global_gen * 1000 + 500 + s_idx * 10 + a_rep
-                    anchor_side = {
-                        "kind": "shipped",
-                        "decks": anchors[anchor_idx],
-                        "preset": DEFAULT_PRESET,
-                        "use_frame_roles": True,
-                    }
-                    cand_side = _squad_payload(population[s_idx])
-                    if swap:
-                        tasks.append({
-                            "kind": "anchor",
-                            "slot_a": -1,
-                            "slot_b": s_idx,
-                            "side_a": anchor_side,
-                            "side_b": cand_side,
-                            "terrain": terrain,
-                            "seed": match_seed,
-                            "search_width": search_width,
-                            "think_ms": 0,
-                        })
-                    else:
-                        tasks.append({
-                            "kind": "anchor",
-                            "slot_a": s_idx,
-                            "slot_b": -1,
-                            "side_a": cand_side,
-                            "side_b": anchor_side,
-                            "terrain": terrain,
-                            "seed": match_seed,
-                            "search_width": search_width,
-                            "think_ms": 0,
-                        })
+            tasks = plan_generation_tasks(
+                population,
+                pairings,
+                anchors,
+                gen=gen,
+                global_gen=global_gen,
+                cycle_gens=cycle_gens,
+                anchor_games_per_anchor=effective_per_anchor,
+                anchor_games_per_squad=anchor_games_per_squad,
+                seed=seed,
+                search_width=search_width,
+            )
 
             results = list(ex.map(_eval_match_worker, tasks))
             total_games += len(results)
@@ -1518,8 +1635,13 @@ def run_ga(
             )
             top_sq = population[ranked_indices[0]]
             top_fit = top_sq.combined_fitness(effective_anchor_weight)
-            min_self = min(12, max(4, (gen + 1) * 3))
-            min_anch = min(12, max(6, effective_anchor_games * 6)) if (effective_anchor_games > 0 and gen >= 5) else 0
+            target_self = min(self_window, max(12, self_games_per_sq_per_gen))
+            min_self = min(target_self, max(4, (gen + 1) * self_games_per_sq_per_gen))
+            if effective_anchor_games > 0:
+                target_anch = min(anchor_window, max(6, effective_anchor_games))
+                min_anch = min(target_anch, (gen + 1) * effective_anchor_games)
+            else:
+                min_anch = 0
             if (
                 top_sq.stats.games >= min_self
                 and top_sq.anchor_stats.games >= min_anch
@@ -1556,7 +1678,7 @@ def run_ga(
                 "seconds": round(gen_elapsed, 2),
             }
             history.append(gen_summary)
-            if (gen + 1) % 5 == 0 or gen == 0 or gen == generations - 1:
+            if len(tasks) >= 100 or (gen + 1) % 5 == 0 or gen == 0 or gen == generations - 1:
                 anch_str = (
                     f" | vsHuman top={top_sq.anchor_stats.score_rate:.1%}"
                     f"({top_sq.anchor_stats.vp_margin:+.2f}VP) "
@@ -1605,6 +1727,8 @@ def run_ga(
                         rng=rng,
                     )
                     child.born_gen = global_gen
+                    child.stats.max_window = self_window
+                    child.anchor_stats.max_window = anchor_window
                     next_id += 1
                     population[slot_idx] = child
                     for u in child.units:
@@ -1617,9 +1741,11 @@ def run_ga(
             key=lambda s: s.combined_fitness(effective_anchor_weight),
             reverse=True,
         )
+        final_min_self = min(self_window, max(10, self_games_per_sq_per_gen))
+        final_min_anch = min(anchor_window, max(6, effective_anchor_games)) if effective_anchor_games > 0 else 0
         proven_final = [
             s for s in ranked_final
-            if s.stats.games >= 10 and (effective_anchor_games == 0 or s.anchor_stats.games >= 6)
+            if s.stats.games >= final_min_self and s.anchor_stats.games >= final_min_anch
         ] or [
             s for s in ranked_final
             if s.stats.games >= 10 and (effective_anchor_games == 0 or s.anchor_stats.games >= 4)
@@ -1847,9 +1973,13 @@ def run_ga(
             "framesPerSide": frames_per_side,
             "cycleGens": cycle_gens,
             "permutationsPerCycle": schedule.total_permutations,
+            "selfGamesPerGen": self_per_gen,
+            "anchorGamesPerAnchor": effective_per_anchor if anchor_games_per_squad is None else None,
+            "anchorGamesPerSquad": effective_anchor_games,
+            "anchorGamesPerGen": anchor_per_gen,
+            "gamesPerGen": self_per_gen + anchor_per_gen,
             "elites": elites,
             "replacePerGen": replace_per_gen,
-            "anchorGamesPerSquad": effective_anchor_games,
             "anchorWeight": effective_anchor_weight,
             "searchWidth": search_width,
             "seed": seed,
@@ -1891,10 +2021,26 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--generations", type=int, default=45, help="number of generations to run")
     p.add_argument("--pop-size", type=int, default=12, help="number of squads in the population")
     p.add_argument("--frames", type=int, default=4, help="frames per side (default 4)")
-    p.add_argument("--cycle-gens", type=int, default=5, help="generations per full permutation cycle")
+    p.add_argument(
+        "--cycle-gens",
+        type=int,
+        default=1,
+        help="generations per full double round-robin cycle (default 1: everyone plays everyone twice each gen)",
+    )
     p.add_argument("--elites", type=int, default=4, help="top squads protected each generation")
     p.add_argument("--replace", type=int, default=4, help="bottom squads replaced each generation")
-    p.add_argument("--anchor-games", type=int, default=1, help="games per squad per gen vs fixed human-made anchor squads")
+    p.add_argument(
+        "--anchor-games-per-anchor",
+        type=int,
+        default=4,
+        help="games per squad against EACH fixed human-made anchor squad per gen (default 4: all 4 maps, 2 per seat)",
+    )
+    p.add_argument(
+        "--anchor-games",
+        type=int,
+        default=None,
+        help="optional override for total anchor games per squad per gen (overrides --anchor-games-per-anchor)",
+    )
     p.add_argument("--anchor-weight", type=float, default=0.6, help="weight on vs-human-anchor fitness (0..1)")
     p.add_argument("--search-width", type=int, default=24, help="AI search_width during GA evolution")
     p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 2))
@@ -1915,6 +2061,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         cycle_gens=args.cycle_gens,
         elites=args.elites,
         replace_per_gen=args.replace,
+        anchor_games_per_anchor=args.anchor_games_per_anchor,
         anchor_games_per_squad=args.anchor_games,
         anchor_weight=args.anchor_weight,
         search_width=args.search_width,
