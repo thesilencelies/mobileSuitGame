@@ -303,7 +303,40 @@ class Router:
                 "source": "repo",
             })
         local_out = self._local_decks_payload(specs)
-        return {"decks": out, "localDecks": local_out, "terrain": _terrain_decks()}
+        ga_out = self._ga_decks_payload(specs)
+        return {
+            "decks": out,
+            "gaDecks": ga_out,
+            "localDecks": local_out,
+            "terrain": _terrain_decks(),
+        }
+
+    def _ga_decks_payload(self, specs: Mapping[str, Any]) -> list[dict[str, Any]]:
+        catalogue = load_cards()
+        frame_specs = load_frames()
+        ga_out = []
+        for deck_ref in cardlib.available_ga_decks():
+            try:
+                cards = cardlib.load_deck(deck_ref, catalogue)
+            except (FileNotFoundError, ValueError):
+                continue
+            spec = cardlib.frame_for_deck(deck_ref, frame_specs)
+            report = validate_deck(cards, spec, deck_name=deck_ref)
+            frame_name = spec.name if spec is not None else None
+            stem = deck_ref[len(cardlib.GA_DECK_PREFIX):]
+            pretty = stem.replace("ga_", "").replace("_", " ").strip().title()
+            ga_out.append({
+                "name": deck_ref,
+                "label": f"GA {pretty}" if pretty else "GA Evolved",
+                "frame": frame_name,
+                "faction": (specs.get(frame_name) or {}).get("faction", ""),
+                "size": len(cards),
+                "handSize": len(cardlib.read_opening_hand(deck_ref)),
+                "legal": bool(report.legal),
+                "errors": list(report.errors),
+                "source": "ga",
+            })
+        return ga_out
 
     def _local_decks_payload(self, specs: Mapping[str, Any]) -> list[dict[str, Any]]:
         catalogue = load_cards()

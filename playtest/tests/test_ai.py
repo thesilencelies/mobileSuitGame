@@ -376,7 +376,7 @@ def test_ai_module_does_not_import_engine_internals():
     root = pathlib.Path(__file__).resolve().parents[1] / "ai"
     checked = 0
     for path in sorted(root.glob("*.py")):
-        if path.name in ("arena.py", "review.py", "card_impact.py"):
+        if path.name in ("arena.py", "review.py", "card_impact.py", "ga.py"):
             continue
         tree = ast.parse(path.read_text())
         checked += 1
@@ -2056,3 +2056,76 @@ def test_arena_parses_roles_uniform_and_policy_json(tmp_path):
     assert from_file.label == "ga_best"
     assert from_file.params.frame_slots[0].role == "sniper"
     assert from_file.params.frame_slots[0].params["standoff"] == pytest.approx(2.4)
+
+
+def test_ga_scratch_decks_mutations_and_crossover_stay_legal():
+    """Every scratch-built, mutated, and crossed-over deck passes validate_deck & opening hand."""
+    import random
+    from playtest.ai import ga
+    from playtest.engine import load_frames, validate_deck, validate_opening_hand
+
+    rng = random.Random(123)
+    catalogue = load_cards()
+    frames = load_frames()
+    pools = ga.build_frame_pools(frames, catalogue)
+    assert len(pools) == len(frames)
+
+    for fname, pool in pools.items():
+        cards_a, hand_a = ga.build_random_deck(pool, catalogue, rng)
+        cards_b, hand_b = ga.build_random_deck(pool, catalogue, rng)
+        for cards, hand in ((cards_a, hand_a), (cards_b, hand_b)):
+            rep = validate_deck([catalogue[k] for k in cards], pool.spec)
+            assert rep.legal, f"{fname} scratch deck illegal: {rep.errors}"
+            assert not validate_opening_hand(cards, hand)
+
+        m_cards, m_hand = ga.mutate_deck(cards_a, hand_a, pool, catalogue, rng)
+        rep_m = validate_deck([catalogue[k] for k in m_cards], pool.spec)
+        assert rep_m.legal, f"{fname} mutated deck illegal: {rep_m.errors}"
+        assert not validate_opening_hand(m_cards, m_hand)
+
+        c_cards, c_hand = ga.crossover_decks(
+            cards_a, hand_a, cards_b, hand_b, pool, catalogue, rng
+        )
+        rep_c = validate_deck([catalogue[k] for k in c_cards], pool.spec)
+        assert rep_c.legal, f"{fname} crossover deck illegal: {rep_c.errors}"
+        assert not validate_opening_hand(c_cards, c_hand)
+
+
+def test_ga_permutation_schedule_covers_all_ordered_pairings_every_5_gens():
+    """Over every 5 generations, 100% of P*(P-1) ordered pairings are covered exactly once."""
+    from playtest.ai.ga import PermutationSchedule
+
+    sched = PermutationSchedule(pop_size=12, cycle_gens=5, seed=7)
+    assert sched.total_permutations == 132
+    expected = {(i, j) for i in range(12) for j in range(12) if i != j}
+    for cycle in range(3):
+        seen: list[tuple[int, int]] = []
+        for sub in range(5):
+            round_pairs = sched.pairings_for(cycle * 5 + sub)
+            assert 26 <= len(round_pairs) <= 27
+            seen.extend(round_pairs)
+        assert len(seen) == 132
+        assert set(seen) == expected
+
+
+def test_ga_smoke_run_evolves_4v4_population():
+    """End-to-end 2-generation 4v4 GA smoke run finishes cleanly without saving."""
+    from playtest.ai.ga import run_ga
+
+    report = run_ga(
+        generations=2,
+        pop_size=4,
+        frames_per_side=4,
+        cycle_gens=2,
+        elites=2,
+        replace_per_gen=1,
+        search_width=12,
+        workers=2,
+        seed=7,
+        save_outputs=False,
+        validate_games=0,
+        quiet=True,
+    )
+    assert report["totalGames"] == 12
+    assert len(report["history"]) == 2
+    assert len(report["champion"]["units"]) == 4

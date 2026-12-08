@@ -1,0 +1,1558 @@
+"""Joint Deck + Policy Genetic Algorithm for 4-frame NetFrame tournaments.
+
+Evolves complete 4-frame squads jointly:
+  - 4 legal frame decks generated from scratch (`cards` + 7-card `opening_hand`),
+  - 4 per-frame policies (`role` + 20 continuous `FRAME_GENOME_KEYS` weights),
+  - 1 team policy (`focus_fire`, `planning`, `role_synergy`).
+
+Every generation plays a balanced subset of all `P * (P - 1)` ordered
+squad-vs-squad permutations, partitioned so that **100% of all ordered
+permutations (both seat orders)** are covered every `cycle_gens` (default 5)
+generations across all four terrain/objective mixes (`control`, `siege`,
+`assault`, `strike`).
+
+Usage::
+
+    python -m playtest.ai.ga --generations 45 --pop-size 12 --frames 4 --workers 14
+"""
+
+from __future__ import annotations
+
+import argparse
+import atexit
+import copy
+import difflib
+import json
+import math
+import os
+import random
+import re
+import shutil
+import statistics
+import sys
+import tempfile
+import time
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Mapping, Optional, Sequence
+
+from ..engine import (
+    GameConfig,
+    apply_command,
+    catalogue_json,
+    is_over,
+    load_cards,
+    load_frames,
+    new_game,
+    scores,
+    validate_deck,
+    validate_opening_hand,
+    view_for,
+)
+from ..engine import cards as cardlib
+from ..engine.types import Card, FrameSpec
+from .agent import Agent
+from .arena import MAX_DECISIONS, OBJECTIVE_MIXES
+from .params import AIParams, DEFAULT_PRESET, PARAM_BOUNDS, clamp_param
+from .policy import (
+    DEFAULT_LEARNED_PATH,
+    FRAME_GENOME_KEYS,
+    ROLE_ORDER,
+    TEAM_GENOME_KEYS,
+    FramePolicy,
+    LearnedPolicyStore,
+    PolicyBundle,
+    TeamPolicy,
+    load_learned_policies,
+    save_learned_policies,
+)
+
+# --------------------------------------------------------------------------
+# Legal card pools & scratch deck construction / mutation
+# --------------------------------------------------------------------------
+
+
+def _normalise(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def _frame_forbids_ranged(spec: FrameSpec) -> bool:
+    low = (spec.ability_text or "").lower()
+    return "ranged weapons" in low and (
+        "can't" in low or "cannot" in low or "cant" in low
+    )
+
+
+def _card_allowed_for_frame(card: Card, spec: FrameSpec) -> bool:
+    if card.faction and card.faction != spec.faction:
+        return False
+    if _frame_forbids_ranged(spec) and card.card_type in ("weapon", "drone") and card.is_ranged:
+        return False
+    lock = cardlib._frame_lock(card)
+    if lock and _normalise(lock) != _normalise(spec.name):
+        ratio = difflib.SequenceMatcher(
+            None, _normalise(lock), _normalise(spec.name)
+        ).ratio()
+        if ratio < 0.85:
+            return False
+    return True
+
+
+@dataclass(frozen=True)
+class FrameCardPools:
+    """Every legal card choice available to one `FrameSpec`."""
+
+    spec: FrameSpec
+    pilots_by_group: Mapping[str, tuple[Card, ...]]
+    weapons_by_group: Mapping[str, tuple[Card, ...]]
+    boosters: tuple[Card, ...]
+    frame_cards: tuple[Card, ...]
+    basics: tuple[Card, ...]
+
+
+def build_frame_pools(
+    frames: Mapping[str, FrameSpec], catalogue: Mapping[str, Card]
+) -> dict[str, FrameCardPools]:
+    pools: dict[str, FrameCardPools] = {}
+    for name, spec in frames.items():
+        pilots: dict[str, list[Card]] = {}
+        weapons: dict[str, list[Card]] = {}
+        boosters: list[Card] = []
+        frame_cards: list[Card] = []
+        basics: list[Card] = []
+        for card in sorted(catalogue.values(), key=lambda c: c.key):
+            if not _card_allowed_for_frame(card, spec):
+                continue
+            if card.card_type == "pilot":
+                pilots.setdefault(card.group, []).append(card)
+            elif card.card_type in ("weapon", "drone"):
+                weapons.setdefault(card.group, []).append(card)
+            elif card.card_type == "booster":
+                boosters.append(card)
+            elif card.card_type == "frame":
+                frame_cards.append(card)
+            elif card.card_type == "basic":
+                basics.append(card)
+        pools[name] = FrameCardPools(
+            spec=spec,
+            pilots_by_group={g: tuple(v) for g, v in sorted(pilots.items())},
+            weapons_by_group={g: tuple(v) for g, v in sorted(weapons.items())},
+            boosters=tuple(boosters),
+            frame_cards=tuple(frame_cards),
+            basics=tuple(basics),
+        )
+    return pools
+
+
+def repair_opening_hand(
+    cards: Sequence[str],
+    hand: Sequence[str],
+    rng: random.Random,
+    *,
+    expected_size: int = cardlib.OPENING_HAND_SIZE,
+) -> list[str]:
+    """Ensure `hand` is a legal subset of `cards` with exact opening-hand size."""
+    target = min(expected_size, len(cards))
+    deck_counts = Counter(cards)
+    kept: list[str] = []
+    used: Counter[str] = Counter()
+    for key in hand:
+        if used[key] < deck_counts.get(key, 0) and len(kept) < target:
+            kept.append(key)
+            used[key] += 1
+    if len(kept) < target:
+        remaining: list[str] = []
+        for key, count in deck_counts.items():
+            left = count - used.get(key, 0)
+            if left > 0:
+                remaining.extend([key] * left)
+        rng.shuffle(remaining)
+        kept.extend(remaining[: target - len(kept)])
+    return kept
+
+
+def repair_deck(
+    raw_keys: Sequence[str],
+    pools: FrameCardPools,
+    catalogue: Mapping[str, Card],
+    rng: random.Random,
+) -> list[str]:
+    """Repair any deck list into a 100% legal deck for `pools.spec`."""
+    spec = pools.spec
+    allowed_keys = (
+        {c.key for group in pools.pilots_by_group.values() for c in group}
+        | {c.key for group in pools.weapons_by_group.values() for c in group}
+        | {c.key for c in pools.boosters}
+        | {c.key for c in pools.frame_cards}
+        | {c.key for c in pools.basics}
+    )
+
+    pilots: list[Card] = []
+    weapons: list[Card] = []
+    boosters: list[Card] = []
+    frame_cards: list[Card] = []
+    basics: list[Card] = []
+
+    for key in raw_keys:
+        if key not in allowed_keys or key not in catalogue:
+            continue
+        card = catalogue[key]
+        if card.card_type == "pilot":
+            pilots.append(card)
+        elif card.card_type in ("weapon", "drone"):
+            weapons.append(card)
+        elif card.card_type == "booster":
+            boosters.append(card)
+        elif card.card_type == "frame":
+            frame_cards.append(card)
+        elif card.card_type == "basic":
+            basics.append(card)
+
+    # 1. Pilots: single pilot group, no duplicates, <= MAX_PILOT_CARDS.
+    if pilots:
+        group_counts = Counter(c.group for c in pilots)
+        chosen_pg = max(group_counts, key=lambda g: (group_counts[g], rng.random()))
+        seen_p: set[str] = set()
+        clean_p: list[Card] = []
+        for c in pilots:
+            if c.group == chosen_pg and c.key not in seen_p:
+                seen_p.add(c.key)
+                clean_p.append(c)
+        pilots = clean_p[: cardlib.MAX_PILOT_CARDS]
+
+    # 2. Boosters: <= spec.booster_slots.
+    if len(boosters) > spec.booster_slots:
+        rng.shuffle(boosters)
+        boosters = boosters[: spec.booster_slots]
+
+    # 3. Frame cards: no duplicates.
+    seen_f: set[str] = set()
+    clean_f: list[Card] = []
+    for c in frame_cards:
+        if c.key not in seen_f:
+            seen_f.add(c.key)
+            clean_f.append(c)
+    frame_cards = clean_f
+
+    # 4. Weapon/drone slots: sum(max copies per group) <= spec.weapon_slots.
+    while sum(cardlib.weapon_slots_used(weapons).values()) > spec.weapon_slots:
+        slots = cardlib.weapon_slots_used(weapons)
+        # Drop either a duplicated copy from a 2+ slot group, or a whole group.
+        multi = [g for g, n in slots.items() if n > 1]
+        if multi and rng.random() < 0.6:
+            g = rng.choice(multi)
+            cap = slots[g] - 1
+            kept_w: list[Card] = []
+            seen_w: Counter[str] = Counter()
+            for c in weapons:
+                if c.group != g:
+                    kept_w.append(c)
+                elif seen_w[c.key] < cap:
+                    seen_w[c.key] += 1
+                    kept_w.append(c)
+            weapons = kept_w
+        else:
+            drop_g = rng.choice(list(slots))
+            weapons = [c for c in weapons if c.group != drop_g]
+
+    combined = pilots + weapons + boosters + frame_cards + basics
+
+    # 5. Trim if over exact deck size (drop basics first, then weapon extras, etc.).
+    if len(combined) > spec.deck_size:
+        excess = len(combined) - spec.deck_size
+        for bucket in (basics, weapons, boosters, frame_cards, pilots):
+            if excess <= 0:
+                break
+            rng.shuffle(bucket)
+            drop = min(excess, len(bucket))
+            del bucket[:drop]
+            excess -= drop
+        combined = pilots + weapons + boosters + frame_cards + basics
+
+    # 6. Pad if under exact deck size: prefer unused cards from already-equipped
+    #    weapon groups (zero extra weapon slots!), then basics.
+    while len(combined) < spec.deck_size:
+        need = spec.deck_size - len(combined)
+        added = False
+        slots = cardlib.weapon_slots_used(weapons)
+        counts = Counter(c.key for c in weapons)
+        free_weapon_adds: list[Card] = []
+        for grp, cap in slots.items():
+            for c in pools.weapons_by_group.get(grp, ()):
+                if counts[c.key] < cap:
+                    free_weapon_adds.append(c)
+        if free_weapon_adds and rng.random() < 0.7:
+            pick = rng.choice(free_weapon_adds)
+            weapons.append(pick)
+            combined.append(pick)
+            added = True
+        elif pools.basics:
+            pick = rng.choice(pools.basics)
+            basics.append(pick)
+            combined.append(pick)
+            added = True
+        if not added:
+            # Fallback: add a weapon group if a slot is still free.
+            used_slots = sum(slots.values())
+            unused_groups = [g for g in pools.weapons_by_group if g not in slots]
+            if used_slots < spec.weapon_slots and unused_groups:
+                grp = rng.choice(unused_groups)
+                for c in pools.weapons_by_group[grp][:need]:
+                    weapons.append(c)
+                    combined.append(c)
+            else:
+                break
+
+    keys = [c.key for c in combined]
+    report = validate_deck([catalogue[k] for k in keys], spec)
+    if not report.legal:
+        raise RuntimeError(f"repair_deck failed for {spec.name}: {report.errors}")
+    return keys
+
+
+def build_random_deck(
+    pools: FrameCardPools,
+    catalogue: Mapping[str, Card],
+    rng: random.Random,
+) -> tuple[list[str], list[str]]:
+    """Build a brand-new legal `(cards, opening_hand)` from scratch."""
+    spec = pools.spec
+    cards: list[str] = []
+
+    # 1. Pilot group (usually 3-4 cards from 1 pilot group).
+    if pools.pilots_by_group and rng.random() < 0.92:
+        pg = rng.choice(list(pools.pilots_by_group))
+        p_cards = list(pools.pilots_by_group[pg])
+        rng.shuffle(p_cards)
+        take = rng.randint(min(2, len(p_cards)), min(cardlib.MAX_PILOT_CARDS, len(p_cards)))
+        cards.extend(c.key for c in p_cards[:take])
+
+    # 2. Boosters (up to spec.booster_slots).
+    if pools.boosters and spec.booster_slots > 0:
+        b_pool = list(pools.boosters)
+        rng.shuffle(b_pool)
+        n_boost = rng.randint(min(1, spec.booster_slots), spec.booster_slots)
+        for i in range(n_boost):
+            cards.append(b_pool[i % len(b_pool)].key)
+
+    # 3. Faction frame cards (0..all distinct).
+    if pools.frame_cards:
+        for fc in pools.frame_cards:
+            if rng.random() < 0.65:
+                cards.append(fc.key)
+
+    # 4. Weapon & drone groups up to spec.weapon_slots.
+    available_groups = list(pools.weapons_by_group)
+    rng.shuffle(available_groups)
+    slots_left = spec.weapon_slots
+    chosen_groups: list[tuple[str, int]] = []
+    idx = 0
+    while slots_left > 0 and idx < len(available_groups):
+        grp = available_groups[idx]
+        idx += 1
+        # Occasionally double up a weapon group if room permits.
+        use_slots = 2 if (slots_left >= 2 and spec.deck_size >= 18 and rng.random() < 0.18) else 1
+        chosen_groups.append((grp, use_slots))
+        slots_left -= use_slots
+
+    weapon_keys: list[str] = []
+    for grp, mult in chosen_groups:
+        grp_cards = list(pools.weapons_by_group[grp])
+        for _ in range(mult):
+            weapon_keys.extend(c.key for c in grp_cards)
+
+    # Fit weapons into remaining room, leaving optional room for 0-2 basics.
+    basic_reserve = rng.randint(0, 2) if pools.basics else 0
+    room = max(0, spec.deck_size - len(cards) - basic_reserve)
+    if len(weapon_keys) > room:
+        rng.shuffle(weapon_keys)
+        weapon_keys = weapon_keys[:room]
+    cards.extend(weapon_keys)
+
+    repaired = repair_deck(cards, pools, catalogue, rng)
+    hand = repair_opening_hand(repaired, [], rng)
+    return repaired, hand
+
+
+def mutate_deck(
+    cards: Sequence[str],
+    opening_hand: Sequence[str],
+    pools: FrameCardPools,
+    catalogue: Mapping[str, Card],
+    rng: random.Random,
+    *,
+    intensity: float = 1.0,
+) -> tuple[list[str], list[str]]:
+    """Apply legality-preserving structural mutations to deck + opening hand."""
+    spec = pools.spec
+    cur = list(cards)
+    hand = list(opening_hand)
+
+    n_edits = 1 + (1 if rng.random() < 0.45 * intensity else 0)
+    for _ in range(n_edits):
+        op = rng.random()
+        if op < 0.38 and pools.weapons_by_group:
+            # Swap one equipped weapon/drone group for another legal group.
+            cur_cards = [catalogue[k] for k in cur if k in catalogue]
+            slots = cardlib.weapon_slots_used(cur_cards)
+            if slots:
+                drop_grp = rng.choice(list(slots))
+                drop_slots = slots[drop_grp]
+                cur = [k for k in cur if catalogue[k].group != drop_grp]
+                candidates = [g for g in pools.weapons_by_group if g not in slots]
+                if candidates:
+                    new_grp = rng.choice(candidates)
+                    new_cards = list(pools.weapons_by_group[new_grp])
+                    for _copy in range(min(drop_slots, 2)):
+                        cur.extend(c.key for c in new_cards)
+        elif op < 0.56 and pools.pilots_by_group:
+            # Swap pilot group or tweak a pilot card within the group.
+            cur_pilots = [k for k in cur if catalogue[k].card_type == "pilot"]
+            if cur_pilots and rng.random() < 0.45:
+                pg = catalogue[cur_pilots[0]].group
+                all_pg = [c.key for c in pools.pilots_by_group.get(pg, ())]
+                missing = [k for k in all_pg if k not in cur_pilots]
+                if missing and len(cur_pilots) < cardlib.MAX_PILOT_CARDS:
+                    cur.append(rng.choice(missing))
+                elif len(cur_pilots) > 1:
+                    cur.remove(rng.choice(cur_pilots))
+            else:
+                cur = [k for k in cur if catalogue[k].card_type != "pilot"]
+                new_pg = rng.choice(list(pools.pilots_by_group))
+                p_list = list(pools.pilots_by_group[new_pg])
+                rng.shuffle(p_list)
+                take = rng.randint(min(2, len(p_list)), min(cardlib.MAX_PILOT_CARDS, len(p_list)))
+                cur.extend(c.key for c in p_list[:take])
+        elif op < 0.72 and pools.boosters and spec.booster_slots > 0:
+            # Swap or add/drop a booster card.
+            b_indices = [i for i, k in enumerate(cur) if catalogue[k].card_type == "booster"]
+            if b_indices:
+                idx = rng.choice(b_indices)
+                cur[idx] = rng.choice(pools.boosters).key
+            else:
+                cur.append(rng.choice(pools.boosters).key)
+        elif op < 0.85:
+            # Swap a basic / frame / weapon card copy.
+            if pools.frame_cards and rng.random() < 0.4:
+                fc = rng.choice(pools.frame_cards).key
+                if fc in cur:
+                    cur.remove(fc)
+                else:
+                    cur.append(fc)
+            elif pools.basics:
+                b_indices = [i for i, k in enumerate(cur) if catalogue[k].card_type == "basic"]
+                if b_indices:
+                    cur[rng.choice(b_indices)] = rng.choice(pools.basics).key
+                else:
+                    cur.append(rng.choice(pools.basics).key)
+        else:
+            # Mutate the opening hand (swap 1-2 cards with the rest of the deck).
+            pass
+
+    repaired = repair_deck(cur, pools, catalogue, rng)
+    hand = repair_opening_hand(repaired, hand, rng)
+
+    # Opening-hand mutation: swap 1-2 cards between hand and deck remainder.
+    if rng.random() < 0.6 * intensity and len(repaired) > len(hand):
+        deck_rem = Counter(repaired) - Counter(hand)
+        pool_rem = list(deck_rem.elements())
+        swaps = min(len(hand), len(pool_rem), rng.randint(1, 2))
+        for _ in range(swaps):
+            out_idx = rng.randrange(len(hand))
+            in_idx = rng.randrange(len(pool_rem))
+            hand[out_idx], pool_rem[in_idx] = pool_rem[in_idx], hand[out_idx]
+
+    hand = repair_opening_hand(repaired, hand, rng)
+    return repaired, hand
+
+
+def crossover_decks(
+    cards_a: Sequence[str],
+    hand_a: Sequence[str],
+    cards_b: Sequence[str],
+    hand_b: Sequence[str],
+    pools: FrameCardPools,
+    catalogue: Mapping[str, Card],
+    rng: random.Random,
+) -> tuple[list[str], list[str]]:
+    """Combine two legal decks for the same frame into a legal child deck."""
+    spec = pools.spec
+    child: list[str] = []
+
+    # Pilot group from A or B.
+    src_p = cards_a if rng.random() < 0.5 else cards_b
+    child.extend(k for k in src_p if k in catalogue and catalogue[k].card_type == "pilot")
+
+    # Boosters from A or B.
+    src_b = cards_a if rng.random() < 0.5 else cards_b
+    child.extend(k for k in src_b if k in catalogue and catalogue[k].card_type == "booster")
+
+    # Frame cards from A or B.
+    src_f = cards_a if rng.random() < 0.5 else cards_b
+    child.extend(k for k in src_f if k in catalogue and catalogue[k].card_type == "frame")
+
+    # Weapon/drone groups blended up to spec.weapon_slots.
+    slots_a = cardlib.weapon_slots_used([catalogue[k] for k in cards_a if k in catalogue])
+    slots_b = cardlib.weapon_slots_used([catalogue[k] for k in cards_b if k in catalogue])
+    all_groups = list(dict.fromkeys(list(slots_a) + list(slots_b)))
+    rng.shuffle(all_groups)
+    slots_left = spec.weapon_slots
+    for grp in all_groups:
+        in_a = grp in slots_a
+        in_b = grp in slots_b
+        src = cards_a if (in_a and (not in_b or rng.random() < 0.5)) else cards_b
+        need = (slots_a if src is cards_a else slots_b)[grp]
+        if need <= slots_left:
+            child.extend(k for k in src if k in catalogue and catalogue[k].group == grp)
+            slots_left -= need
+
+    # Basics from A or B.
+    src_bas = cards_a if rng.random() < 0.5 else cards_b
+    child.extend(k for k in src_bas if k in catalogue and catalogue[k].card_type == "basic")
+
+    repaired = repair_deck(child, pools, catalogue, rng)
+    raw_hand = list(hand_a) if rng.random() < 0.5 else list(hand_b)
+    # Mix a couple cards from the other parent's opening hand.
+    other_hand = list(hand_b) if raw_hand is hand_a else list(hand_a)
+    for k in other_hand[:2]:
+        if rng.random() < 0.5:
+            raw_hand.insert(0, k)
+    hand = repair_opening_hand(repaired, raw_hand, rng)
+    return repaired, hand
+
+
+# --------------------------------------------------------------------------
+# Joint Genomes: UnitGenome (1 frame) + SquadGenome (4 frames + team policy)
+# --------------------------------------------------------------------------
+
+
+def _sample_param_dict(keys: Sequence[str], rng: random.Random) -> dict[str, Any]:
+    """Sample a scratch parameter dict uniformly inside `PARAM_BOUNDS`."""
+    out: dict[str, Any] = {}
+    for k in keys:
+        lo, hi, kind = PARAM_BOUNDS[k]
+        val = rng.uniform(lo, hi)
+        out[k] = clamp_param(k, val)
+    return out
+
+
+def _mutate_param_dict(
+    params: Mapping[str, Any],
+    keys: Sequence[str],
+    rng: random.Random,
+    *,
+    sigma: float = 0.14,
+    prob: float = 0.35,
+) -> dict[str, Any]:
+    out = dict(params)
+    for k in keys:
+        lo, hi, _kind = PARAM_BOUNDS[k]
+        cur = float(out.get(k, getattr(AIParams(), k)))
+        if rng.random() < prob:
+            span = hi - lo
+            cur += rng.gauss(0.0, sigma * span)
+        out[k] = clamp_param(k, cur)
+    return out
+
+
+def _crossover_param_dict(
+    a: Mapping[str, Any],
+    b: Mapping[str, Any],
+    keys: Sequence[str],
+    rng: random.Random,
+) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k in keys:
+        va = float(a.get(k, getattr(AIParams(), k)))
+        vb = float(b.get(k, getattr(AIParams(), k)))
+        if rng.random() < 0.5:
+            w = rng.uniform(0.25, 0.75)
+            val = w * va + (1.0 - w) * vb
+        else:
+            val = va if rng.random() < 0.5 else vb
+        out[k] = clamp_param(k, val)
+    return out
+
+
+@dataclass
+class UnitGenome:
+    """One frame's joint deck + opening hand + per-frame policy genome."""
+
+    frame: str
+    cards: list[str]
+    opening_hand: list[str]
+    role: str
+    frame_params: dict[str, Any]
+
+    def clone(self) -> "UnitGenome":
+        return UnitGenome(
+            frame=self.frame,
+            cards=list(self.cards),
+            opening_hand=list(self.opening_hand),
+            role=self.role,
+            frame_params=dict(self.frame_params),
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "frame": self.frame,
+            "cards": list(self.cards),
+            "openingHand": list(self.opening_hand),
+            "role": self.role,
+            "params": dict(self.frame_params),
+        }
+
+
+@dataclass
+class RollingStats:
+    """Rolling fitness stats over recent tournament games (up to one 5-gen cycle)."""
+
+    max_window: int = 24
+    records: list[tuple[float, float, float, float, float]] = field(default_factory=list)
+    # Each tuple: (vp_margin, score_pts, kills, obj_vp, survivors)
+
+    def add(
+        self,
+        vp_margin: float,
+        score_pts: float,
+        kills: float,
+        obj_vp: float,
+        survivors: float,
+    ) -> None:
+        self.records.append((vp_margin, score_pts, kills, obj_vp, survivors))
+        if len(self.records) > self.max_window:
+            del self.records[: len(self.records) - self.max_window]
+
+    @property
+    def games(self) -> int:
+        return len(self.records)
+
+    @property
+    def vp_margin(self) -> float:
+        return statistics.fmean(r[0] for r in self.records) if self.records else 0.0
+
+    @property
+    def score_rate(self) -> float:
+        return statistics.fmean(r[1] for r in self.records) if self.records else 0.5
+
+    @property
+    def kills(self) -> float:
+        return statistics.fmean(r[2] for r in self.records) if self.records else 0.0
+
+    @property
+    def obj_vp(self) -> float:
+        return statistics.fmean(r[3] for r in self.records) if self.records else 0.0
+
+    @property
+    def survivors(self) -> float:
+        return statistics.fmean(r[4] for r in self.records) if self.records else 0.0
+
+    @property
+    def fitness(self) -> float:
+        """Low-variance composite fitness: VP margin + win/draw bonus."""
+        if not self.records:
+            return -99.0
+        # Small sample shrinkage toward neutral so 1 lucky game does not beat 20 strong games.
+        n = len(self.records)
+        conf = n / (n + 2.0)
+        return conf * (self.vp_margin + 1.5 * (self.score_rate - 0.5))
+
+
+@dataclass
+class SquadGenome:
+    """Complete 4-frame team genome (4 UnitGenomes + TeamPolicy)."""
+
+    id: str
+    born_gen: int
+    units: list[UnitGenome]
+    team_params: dict[str, Any]
+    stats: RollingStats = field(default_factory=RollingStats)
+
+    def clone(self, new_id: str, born_gen: int) -> "SquadGenome":
+        return SquadGenome(
+            id=new_id,
+            born_gen=born_gen,
+            units=[u.clone() for u in self.units],
+            team_params=dict(self.team_params),
+        )
+
+    def policy_bundle(
+        self,
+        deck_refs: Sequence[str],
+        *,
+        search_width: int = 24,
+        think_ms: int = 0,
+    ) -> PolicyBundle:
+        team_merged = {
+            **self.team_params,
+            "search_width": search_width,
+            "think_ms": think_ms,
+        }
+        return PolicyBundle(
+            team=TeamPolicy(
+                preset=DEFAULT_PRESET,
+                params=team_merged,
+                use_frame_roles=True,
+            ),
+            frame_slots=[
+                FramePolicy(role=u.role, params=dict(u.frame_params))
+                for u in self.units
+            ],
+            deck_names=list(deck_refs),
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "bornGen": self.born_gen,
+            "teamParams": dict(self.team_params),
+            "units": [u.to_dict() for u in self.units],
+            "stats": {
+                "games": self.stats.games,
+                "fitness": round(self.stats.fitness, 4),
+                "vpMargin": round(self.stats.vp_margin, 3),
+                "scoreRate": round(self.stats.score_rate, 3),
+                "kills": round(self.stats.kills, 3),
+                "objVp": round(self.stats.obj_vp, 3),
+                "survivors": round(self.stats.survivors, 3),
+            },
+        }
+
+
+# --------------------------------------------------------------------------
+# 5-generation full-permutation round-robin scheduler
+# --------------------------------------------------------------------------
+
+
+class PermutationSchedule:
+    """Partition all `P * (P - 1)` ordered pairings into `cycle_gens` balanced subsets.
+
+    Every generation plays `round = gen % cycle_gens`. Over every `cycle_gens`
+    consecutive generations (default 5), **every single ordered permutation
+    `(i, j)` for `i != j`** is played exactly once.
+    """
+
+    def __init__(self, pop_size: int, cycle_gens: int = 5, seed: int = 0) -> None:
+        if pop_size < 2:
+            raise ValueError("pop_size must be >= 2")
+        if cycle_gens < 1:
+            raise ValueError("cycle_gens must be >= 1")
+        self.pop_size = pop_size
+        self.cycle_gens = cycle_gens
+        self._rng = random.Random(seed)
+        self._cycle_cache: dict[int, list[list[tuple[int, int]]]] = {}
+
+    @property
+    def total_permutations(self) -> int:
+        return self.pop_size * (self.pop_size - 1)
+
+    def _build_cycle(self, cycle_idx: int) -> list[list[tuple[int, int]]]:
+        rng = random.Random(cycle_idx * 10007 + 313)
+        all_pairs = [
+            (i, j)
+            for i in range(self.pop_size)
+            for j in range(self.pop_size)
+            if i != j
+        ]
+        rng.shuffle(all_pairs)
+
+        rounds: list[list[tuple[int, int]]] = [[] for _ in range(self.cycle_gens)]
+        # Track per-round load per individual so every generation is balanced.
+        load: list[Counter[int]] = [Counter() for _ in range(self.cycle_gens)]
+        target_cap = [
+            (len(all_pairs) // self.cycle_gens) + (1 if r < len(all_pairs) % self.cycle_gens else 0)
+            for r in range(self.cycle_gens)
+        ]
+
+        for a, b in all_pairs:
+            # Pick the round with capacity left where (a, b) have lowest current load.
+            best_r = min(
+                (r for r in range(self.cycle_gens) if len(rounds[r]) < target_cap[r]),
+                key=lambda r: (
+                    load[r][a] + load[r][b],
+                    max(load[r][a], load[r][b]),
+                    len(rounds[r]),
+                ),
+            )
+            rounds[best_r].append((a, b))
+            load[best_r][a] += 1
+            load[best_r][b] += 1
+        return rounds
+
+    def pairings_for(self, gen: int) -> list[tuple[int, int]]:
+        cycle = gen // self.cycle_gens
+        if cycle not in self._cycle_cache:
+            self._cycle_cache[cycle] = self._build_cycle(cycle)
+        return list(self._cycle_cache[cycle][gen % self.cycle_gens])
+
+
+# --------------------------------------------------------------------------
+# Seed generation & evolutionary operators
+# --------------------------------------------------------------------------
+
+
+def seed_population(
+    pop_size: int,
+    frames_per_side: int,
+    pools: Mapping[str, FrameCardPools],
+    catalogue: Mapping[str, Card],
+    rng: random.Random,
+) -> list[SquadGenome]:
+    """Generate `pop_size` initial squads completely from scratch.
+
+    Distributes all available frames evenly across the initial population so
+    every frame starts with multiple independent scratch decks & policies.
+    """
+    frame_names = sorted(pools.keys())
+    bag: list[str] = []
+    total_slots = pop_size * frames_per_side
+    while len(bag) < total_slots:
+        chunk = list(frame_names)
+        rng.shuffle(chunk)
+        bag.extend(chunk)
+
+    population: list[SquadGenome] = []
+    cursor = 0
+    for idx in range(pop_size):
+        # Try to give each initial squad distinct frames.
+        chosen_frames: list[str] = []
+        for _ in range(frames_per_side):
+            pick = bag[cursor]
+            cursor += 1
+            if pick in chosen_frames:
+                alts = [f for f in frame_names if f not in chosen_frames]
+                if alts:
+                    pick = rng.choice(alts)
+            chosen_frames.append(pick)
+
+        units: list[UnitGenome] = []
+        for fname in chosen_frames:
+            cards, hand = build_random_deck(pools[fname], catalogue, rng)
+            role = rng.choice(ROLE_ORDER)
+            fparams = _sample_param_dict(FRAME_GENOME_KEYS, rng)
+            units.append(
+                UnitGenome(
+                    frame=fname,
+                    cards=cards,
+                    opening_hand=hand,
+                    role=role,
+                    frame_params=fparams,
+                )
+            )
+        team_params = _sample_param_dict(TEAM_GENOME_KEYS, rng)
+        population.append(
+            SquadGenome(
+                id=f"g0_s{idx}",
+                born_gen=0,
+                units=units,
+                team_params=team_params,
+            )
+        )
+    return population
+
+
+def breed_offspring(
+    parent_a: SquadGenome,
+    parent_b: SquadGenome,
+    *,
+    child_id: str,
+    gen: int,
+    total_gens: int,
+    pools: Mapping[str, FrameCardPools],
+    catalogue: Mapping[str, Card],
+    frame_archive: Mapping[str, tuple[float, UnitGenome]],
+    missing_frames: Sequence[str],
+    rng: random.Random,
+) -> SquadGenome:
+    """Create a joint child squad via crossover + annealed mutation."""
+    progress = gen / max(1, total_gens - 1)
+    # Anneal mutation strength from exploration (early) to fine-tuning (late).
+    sigma = 0.16 * (1.0 - 0.55 * progress)
+    deck_mut_prob = 0.65 * (1.0 - 0.4 * progress)
+    intensity = 1.15 - 0.45 * progress
+
+    team_params = _crossover_param_dict(
+        parent_a.team_params, parent_b.team_params, TEAM_GENOME_KEYS, rng
+    )
+    team_params = _mutate_param_dict(
+        team_params, TEAM_GENOME_KEYS, rng, sigma=sigma, prob=0.55
+    )
+
+    units: list[UnitGenome] = []
+    n_slots = len(parent_a.units)
+    pool_units = list(parent_a.units) + list(parent_b.units)
+    for slot in range(n_slots):
+        ua = parent_a.units[slot]
+        ub = parent_b.units[slot]
+        if ua.frame == ub.frame:
+            c_cards, c_hand = crossover_decks(
+                ua.cards, ua.opening_hand, ub.cards, ub.opening_hand,
+                pools[ua.frame], catalogue, rng,
+            )
+            c_params = _crossover_param_dict(
+                ua.frame_params, ub.frame_params, FRAME_GENOME_KEYS, rng
+            )
+            c_role = ua.role if rng.random() < 0.5 else ub.role
+            unit = UnitGenome(ua.frame, c_cards, c_hand, c_role, c_params)
+        else:
+            # Prefer co-adapted intact (frame + deck + policy) unit from either parent,
+            # avoiding triple-duplicating a frame unnecessarily.
+            choices = [u for u in (ua, ub) if sum(1 for x in units if x.frame == u.frame) < 2]
+            if not choices:
+                choices = [u for u in pool_units if sum(1 for x in units if x.frame == u.frame) < 2] or [ua]
+            picked = rng.choice(choices)
+            unit = picked.clone()
+
+        # Frame diversity injection: if a frame is missing from the live population,
+        # re-introduce it (mutated from its archive best or freshly built).
+        if slot == n_slots - 1 and missing_frames and rng.random() < 0.75:
+            fname = rng.choice(missing_frames)
+            if fname in frame_archive and rng.random() < 0.75:
+                unit = frame_archive[fname][1].clone()
+            else:
+                cards, hand = build_random_deck(pools[fname], catalogue, rng)
+                unit = UnitGenome(
+                    frame=fname,
+                    cards=cards,
+                    opening_hand=hand,
+                    role=rng.choice(ROLE_ORDER),
+                    frame_params=_sample_param_dict(FRAME_GENOME_KEYS, rng),
+                )
+        elif rng.random() < 0.08 * intensity:
+            # Squad composition mutation: swap one frame for another frame from archive/scratch.
+            other_frames = [f for f in pools if f != unit.frame]
+            if other_frames:
+                fname = rng.choice(other_frames)
+                if fname in frame_archive and rng.random() < 0.7:
+                    unit = frame_archive[fname][1].clone()
+                else:
+                    cards, hand = build_random_deck(pools[fname], catalogue, rng)
+                    unit = UnitGenome(
+                        frame=fname,
+                        cards=cards,
+                        opening_hand=hand,
+                        role=rng.choice(ROLE_ORDER),
+                        frame_params=_sample_param_dict(FRAME_GENOME_KEYS, rng),
+                    )
+
+        # Joint deck + opening-hand mutation.
+        if rng.random() < deck_mut_prob:
+            unit.cards, unit.opening_hand = mutate_deck(
+                unit.cards, unit.opening_hand, pools[unit.frame], catalogue, rng,
+                intensity=intensity,
+            )
+
+        # Per-frame policy mutation.
+        unit.frame_params = _mutate_param_dict(
+            unit.frame_params, FRAME_GENOME_KEYS, rng, sigma=sigma, prob=0.35
+        )
+        if rng.random() < 0.14 * intensity:
+            unit.role = rng.choice(ROLE_ORDER)
+
+        units.append(unit)
+
+    return SquadGenome(
+        id=child_id,
+        born_gen=gen,
+        units=units,
+        team_params=team_params,
+    )
+
+
+# --------------------------------------------------------------------------
+# Parallel worker for 4v4 games
+# --------------------------------------------------------------------------
+
+_WORKER_CAT_JSON: Optional[dict[str, Any]] = None
+_WORKER_TMP_DIR: Optional[Path] = None
+
+
+def _worker_init() -> None:
+    global _WORKER_CAT_JSON, _WORKER_TMP_DIR
+    _WORKER_CAT_JSON = catalogue_json(load_cards())
+    tmp = Path(tempfile.mkdtemp(prefix=f"nf_ga_{os.getpid()}_"))
+    _WORKER_TMP_DIR = tmp
+    os.environ["NETFRAME_LOCAL_DECKS_DIR"] = str(tmp)
+    atexit.register(shutil.rmtree, tmp, True)
+
+
+def _write_temp_deck(slot_id: str, unit: Mapping[str, Any], tmp_dir: Path) -> str:
+    saved = cardlib.save_local_deck(
+        slot_id,
+        name=slot_id,
+        frame=str(unit["frame"]),
+        cards=list(unit["cards"]),
+        opening_hand=list(unit["openingHand"]),
+        local_dir=tmp_dir,
+    )
+    return saved.deck_ref
+
+
+def _eval_match_worker(task: dict[str, Any]) -> dict[str, Any]:
+    """Play one 4v4 game between two serialized squads (or shipped baselines)."""
+    global _WORKER_CAT_JSON, _WORKER_TMP_DIR
+    if _WORKER_CAT_JSON is None or _WORKER_TMP_DIR is None:
+        _worker_init()
+    assert _WORKER_CAT_JSON is not None and _WORKER_TMP_DIR is not None
+
+    seed = int(task["seed"])
+    terrain = task.get("terrain")
+    search_width = int(task.get("search_width", 24))
+    think_ms = int(task.get("think_ms", 0))
+
+    seat_decks: dict[int, list[str]] = {}
+    seat_bundles: dict[int, Any] = {}
+
+    for seat, side_key in ((0, "side_a"), (1, "side_b")):
+        side = task[side_key]
+        if side["kind"] == "genome":
+            refs: list[str] = []
+            for idx, u in enumerate(side["units"]):
+                refs.append(_write_temp_deck(f"s{seat}_u{idx}", u, _WORKER_TMP_DIR))
+            seat_decks[seat] = refs
+            seat_bundles[seat] = PolicyBundle(
+                team=TeamPolicy(
+                    preset=DEFAULT_PRESET,
+                    params={
+                        **side["teamParams"],
+                        "search_width": search_width,
+                        "think_ms": think_ms,
+                    },
+                    use_frame_roles=True,
+                ),
+                frame_slots=[
+                    FramePolicy(role=u["role"], params=dict(u["params"]))
+                    for u in side["units"]
+                ],
+                deck_names=refs,
+            )
+        else:
+            # Shipped baseline decks + standard two-level policy.
+            refs = list(side["decks"])
+            seat_decks[seat] = refs
+            seat_bundles[seat] = PolicyBundle(
+                team=TeamPolicy(
+                    preset=str(side.get("preset", DEFAULT_PRESET)),
+                    params={"search_width": search_width, "think_ms": think_ms},
+                    use_frame_roles=bool(side.get("use_frame_roles", True)),
+                ),
+                deck_names=refs,
+            )
+
+    n_frames = min(len(seat_decks[0]), len(seat_decks[1]))
+    config = GameConfig(
+        player_decks=seat_decks[0],
+        ai_decks=seat_decks[1],
+        seed=seed,
+        frames_per_side=n_frames,
+        terrain_decks=({0: terrain, 1: terrain} if terrain else None),
+    )
+    state = new_game(config)
+    agents = {
+        seat: Agent(
+            seat=seat,
+            catalogue=_WORKER_CAT_JSON,
+            params=seat_bundles[seat],
+            seed=seed * 977 + seat,
+            decks=seat_decks[seat],
+        )
+        for seat in (0, 1)
+    }
+
+    decisions = 0
+    while not is_over(state) and decisions < MAX_DECISIONS:
+        pending = state.pending
+        if pending is None:
+            break
+        seat = int(pending.seat)
+        cmd = agents[seat].act(view_for(state, seat))
+        if cmd is None:
+            break
+        state = apply_command(state, cmd)
+        decisions += 1
+
+    pts = scores(state)
+    kills = {s: int(state.kills.get(s, 0)) for s in (0, 1)}
+    obj_vp = {s: int(pts.get(s, 0)) - kills[s] for s in (0, 1)}
+    survivors = {
+        s: sum(1 for f in state.frames.values() if f.seat == s and f.alive)
+        for s in (0, 1)
+    }
+
+    # Per-slot frame survival & remaining armour ratio for per-frame archiving.
+    slot_perf: dict[int, list[float]] = {0: [], 1: []}
+    for seat in (0, 1):
+        seat_frames = [f for f in state.frames.values() if f.seat == seat]
+        for f in seat_frames:
+            max_arm = max(1, sum(f.spec.armour.values()))
+            rem = sum(max(0, f.spec.armour[z] - f.damage.get(z, 0)) for z in f.spec.armour)
+            slot_perf[seat].append((0.6 if f.alive else 0.0) + 0.4 * (rem / max_arm))
+
+    return {
+        "slot_a": task.get("slot_a"),
+        "slot_b": task.get("slot_b"),
+        "vp": {0: int(pts.get(0, 0)), 1: int(pts.get(1, 0))},
+        "kills": kills,
+        "obj_vp": obj_vp,
+        "survivors": survivors,
+        "turns": min(int(state.turn), 5),
+        "decisions": decisions,
+        "slot_perf": slot_perf,
+    }
+
+
+# --------------------------------------------------------------------------
+# Main GA Driver
+# --------------------------------------------------------------------------
+
+
+def _frame_slug(frame_name: str) -> str:
+    """Short canonical suffix matching `frame_for_deck` token rules."""
+    tokens = {
+        "Percival MkIV": "percival",
+        "Hector MkI": "hector",
+        "Elemiah": "elemiah",
+        "Hannael": "hannael",
+        "Adam": "adam",
+        "Fenrir": "fenrir",
+        "VX4-Nautilus": "nautilus",
+        "J7R-Salaryman": "salaryman",
+        "Kamikiri": "kamikiri",
+        "Kuwagata": "kuwagata",
+        "Flamekin": "flamekin",
+        "RipperSmasher": "ripper",
+    }
+    return tokens.get(frame_name, re.sub(r"[^a-z0-9]+", "", frame_name.lower()))
+
+
+def _squad_payload(squad: SquadGenome) -> dict[str, Any]:
+    return {
+        "kind": "genome",
+        "teamParams": dict(squad.team_params),
+        "units": [u.to_dict() for u in squad.units],
+    }
+
+
+def run_ga(
+    *,
+    generations: int = 45,
+    pop_size: int = 12,
+    frames_per_side: int = 4,
+    cycle_gens: int = 5,
+    elites: int = 4,
+    replace_per_gen: int = 4,
+    search_width: int = 24,
+    workers: int = 12,
+    seed: int = 42,
+    save_outputs: bool = True,
+    validate_games: int = 16,
+    quiet: bool = False,
+) -> dict[str, Any]:
+    """Run the full joint Deck + Policy 4v4 GA tournament."""
+    t_start = time.perf_counter()
+    rng = random.Random(seed)
+    catalogue = load_cards()
+    frames = load_frames()
+    pools = build_frame_pools(frames, catalogue)
+
+    population = seed_population(pop_size, frames_per_side, pools, catalogue, rng)
+    # Keep a snapshot of Gen 0 seeds for held-out before-vs-after validation.
+    gen0_seeds = [s.clone(f"gen0_{i}", 0) for i, s in enumerate(population)]
+
+    schedule = PermutationSchedule(pop_size, cycle_gens=cycle_gens, seed=seed)
+    # Per-frame archive: frame_name -> (score, best UnitGenome)
+    frame_archive: dict[str, tuple[float, UnitGenome]] = {}
+    for sq in population:
+        for u in sq.units:
+            if u.frame not in frame_archive:
+                frame_archive[u.frame] = (-99.0, u.clone())
+
+    best_overall: Optional[tuple[float, SquadGenome]] = None
+    history: list[dict[str, Any]] = []
+    cycle_seen_pairs: set[tuple[int, int]] = set()
+    total_games = 0
+    next_id = pop_size
+
+    def log(msg: str) -> None:
+        if not quiet:
+            print(msg, file=sys.stderr, flush=True)
+
+    log(
+        f"[GA] Starting 4v4 joint Deck+Policy GA: pop={pop_size}, gens={generations}, "
+        f"cycle={cycle_gens} ({schedule.total_permutations} perms/cycle), "
+        f"workers={workers}, sw={search_width}, seed={seed}"
+    )
+
+    with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init) as ex:
+        for gen in range(generations):
+            t_gen = time.perf_counter()
+            pairings = schedule.pairings_for(gen)
+            if gen % cycle_gens == 0:
+                cycle_seen_pairs = set()
+            cycle_seen_pairs.update(pairings)
+
+            tasks: list[dict[str, Any]] = []
+            for m_idx, (a_idx, b_idx) in enumerate(pairings):
+                terrain = OBJECTIVE_MIXES[(gen * 7 + m_idx) % len(OBJECTIVE_MIXES)]
+                match_seed = seed * 100000 + gen * 1000 + m_idx
+                tasks.append({
+                    "slot_a": a_idx,
+                    "slot_b": b_idx,
+                    "side_a": _squad_payload(population[a_idx]),
+                    "side_b": _squad_payload(population[b_idx]),
+                    "terrain": terrain,
+                    "seed": match_seed,
+                    "search_width": search_width,
+                    "think_ms": 0,
+                })
+
+            results = list(ex.map(_eval_match_worker, tasks))
+            total_games += len(results)
+
+            # Accumulate rolling stats for squads and per-frame archive scores.
+            gen_unit_scores: dict[str, list[tuple[float, UnitGenome]]] = {}
+            for res in results:
+                a_idx = int(res["slot_a"])
+                b_idx = int(res["slot_b"])
+                vp0, vp1 = res["vp"][0], res["vp"][1]
+                s0 = 1.0 if vp0 > vp1 else (0.5 if vp0 == vp1 else 0.0)
+                s1 = 1.0 - s0
+
+                population[a_idx].stats.add(
+                    vp0 - vp1, s0, res["kills"][0], res["obj_vp"][0], res["survivors"][0]
+                )
+                population[b_idx].stats.add(
+                    vp1 - vp0, s1, res["kills"][1], res["obj_vp"][1], res["survivors"][1]
+                )
+
+                for seat, sq_idx, margin, sc in (
+                    (0, a_idx, vp0 - vp1, s0),
+                    (1, b_idx, vp1 - vp0, s1),
+                ):
+                    sq = population[sq_idx]
+                    perfs = res["slot_perf"][seat]
+                    for u_idx, unit in enumerate(sq.units):
+                        u_perf = perfs[u_idx] if u_idx < len(perfs) else 0.5
+                        u_score = margin + 1.5 * (sc - 0.5) + 0.5 * u_perf
+                        gen_unit_scores.setdefault(unit.frame, []).append((u_score, unit))
+
+            # Update per-frame archive using mean performance of each unique unit build.
+            for fname, entries in gen_unit_scores.items():
+                by_sig: dict[str, list[tuple[float, UnitGenome]]] = {}
+                for sc, u in entries:
+                    sig = f"{u.role}|{'|'.join(sorted(u.cards))}"
+                    by_sig.setdefault(sig, []).append((sc, u))
+                for group in by_sig.values():
+                    # Require >= 2 games when available to dampen single-game spikes.
+                    mean_sc = statistics.fmean(sc for sc, _ in group)
+                    adj = mean_sc * (len(group) / (len(group) + 1.5))
+                    cur_best = frame_archive.get(fname)
+                    if cur_best is None or adj > cur_best[0]:
+                        frame_archive[fname] = (adj, group[0][1].clone())
+
+            # Rank current population by fitness.
+            ranked_indices = sorted(
+                range(pop_size),
+                key=lambda i: population[i].stats.fitness,
+                reverse=True,
+            )
+            top_sq = population[ranked_indices[0]]
+            if (
+                top_sq.stats.games >= 4
+                and (best_overall is None or top_sq.stats.fitness > best_overall[0])
+            ):
+                snap_champ = top_sq.clone(top_sq.id, top_sq.born_gen)
+                snap_champ.stats = copy.deepcopy(top_sq.stats)
+                best_overall = (top_sq.stats.fitness, snap_champ)
+
+            gen_elapsed = time.perf_counter() - t_gen
+            mean_fit = statistics.fmean(s.stats.fitness for s in population)
+            live_frames = {u.frame for s in population for u in s.units}
+            gen_summary = {
+                "gen": gen + 1,
+                "games": len(results),
+                "cyclePermsCovered": len(cycle_seen_pairs),
+                "cyclePermsTotal": schedule.total_permutations,
+                "topFitness": round(top_sq.stats.fitness, 4),
+                "meanFitness": round(mean_fit, 4),
+                "topVpMargin": round(top_sq.stats.vp_margin, 3),
+                "topScoreRate": round(top_sq.stats.score_rate, 3),
+                "topSquadFrames": [u.frame for u in top_sq.units],
+                "topTeamParams": dict(top_sq.team_params),
+                "distinctFramesAlive": len(live_frames),
+                "seconds": round(gen_elapsed, 2),
+            }
+            history.append(gen_summary)
+            if (gen + 1) % 5 == 0 or gen == 0 or gen == generations - 1:
+                log(
+                    f"  gen {gen + 1:>2}/{generations} | games={len(results)} "
+                    f"cycle={len(cycle_seen_pairs)}/{schedule.total_permutations} | "
+                    f"top_fit={top_sq.stats.fitness:+.3f} (VP {top_sq.stats.vp_margin:+.2f}, "
+                    f"SR {top_sq.stats.score_rate:.1%}) | frames={len(live_frames)}/{len(pools)} | "
+                    f"{gen_elapsed:.1f}s"
+                )
+
+            # Evolve bottom `replace_per_gen` squads (except after final generation).
+            if gen < generations - 1:
+                survivors = ranked_indices[: max(elites, pop_size - replace_per_gen)]
+                to_replace = ranked_indices[len(survivors) :]
+                surviving_frames = {
+                    u.frame for i in survivors for u in population[i].units
+                }
+                missing = [f for f in sorted(pools) if f not in surviving_frames]
+
+                def pick_parent() -> SquadGenome:
+                    k = min(3, len(survivors))
+                    cand = rng.sample(survivors, k)
+                    best_i = max(cand, key=lambda i: population[i].stats.fitness)
+                    return population[best_i]
+
+                for slot_idx in to_replace:
+                    pa = pick_parent()
+                    pb = pick_parent()
+                    child = breed_offspring(
+                        pa,
+                        pb,
+                        child_id=f"g{gen + 1}_s{next_id}",
+                        gen=gen + 1,
+                        total_gens=generations,
+                        pools=pools,
+                        catalogue=catalogue,
+                        frame_archive=frame_archive,
+                        missing_frames=missing,
+                        rng=rng,
+                    )
+                    next_id += 1
+                    population[slot_idx] = child
+                    for u in child.units:
+                        if u.frame in missing:
+                            missing.remove(u.frame)
+
+        # Finalize champion squad & per-frame archive champions.
+        ranked_final = sorted(population, key=lambda s: s.stats.fitness, reverse=True)
+        champion = (
+            best_overall[1]
+            if best_overall is not None and best_overall[0] > ranked_final[0].stats.fitness
+            else ranked_final[0]
+        )
+
+        # Held-out validation at full search_width=48 on fresh seeds across all 4 terrains.
+        validation: dict[str, Any] = {}
+        if validate_games > 0:
+            log(f"[GA] Running held-out validation ({validate_games} games each at sw=48)...")
+            shipped_4 = [
+                "deck_aegis_percival",
+                "deck_aegis_hector",
+                "deck_guild_nautilus",
+                "deck_collective_fenrir",
+            ]
+            # 1) Champion vs Gen 0 scratch seed squad
+            val_tasks_g0: list[dict[str, Any]] = []
+            # 2) Champion vs Shipped baseline 4-frame squad
+            val_tasks_ship: list[dict[str, Any]] = []
+            for g in range(validate_games):
+                terrain = OBJECTIVE_MIXES[g % len(OBJECTIVE_MIXES)]
+                swap = bool(g % 2)
+                g0_opp = gen0_seeds[g % len(gen0_seeds)]
+                vseed = seed * 99991 + 7000 + g
+                if swap:
+                    val_tasks_g0.append({
+                        "slot_a": 1, "slot_b": 0,
+                        "side_a": _squad_payload(g0_opp),
+                        "side_b": _squad_payload(champion),
+                        "terrain": terrain, "seed": vseed, "search_width": 48, "think_ms": 0,
+                    })
+                    val_tasks_ship.append({
+                        "slot_a": 1, "slot_b": 0,
+                        "side_a": {"kind": "shipped", "decks": shipped_4, "preset": "standard", "use_frame_roles": True},
+                        "side_b": _squad_payload(champion),
+                        "terrain": terrain, "seed": vseed + 500, "search_width": 48, "think_ms": 0,
+                    })
+                else:
+                    val_tasks_g0.append({
+                        "slot_a": 0, "slot_b": 1,
+                        "side_a": _squad_payload(champion),
+                        "side_b": _squad_payload(g0_opp),
+                        "terrain": terrain, "seed": vseed, "search_width": 48, "think_ms": 0,
+                    })
+                    val_tasks_ship.append({
+                        "slot_a": 0, "slot_b": 1,
+                        "side_a": _squad_payload(champion),
+                        "side_b": {"kind": "shipped", "decks": shipped_4, "preset": "standard", "use_frame_roles": True},
+                        "terrain": terrain, "seed": vseed + 500, "search_width": 48, "think_ms": 0,
+                    })
+
+            def summarise_val(res_list: list[dict[str, Any]]) -> dict[str, Any]:
+                margins: list[float] = []
+                scores_c: list[float] = []
+                vp_c: list[float] = []
+                vp_o: list[float] = []
+                for r in res_list:
+                    c_seat = 0 if r["slot_a"] == 0 else 1
+                    o_seat = 1 - c_seat
+                    vc, vo = r["vp"][c_seat], r["vp"][o_seat]
+                    margins.append(vc - vo)
+                    vp_c.append(vc)
+                    vp_o.append(vo)
+                    scores_c.append(1.0 if vc > vo else (0.5 if vc == vo else 0.0))
+                return {
+                    "games": len(res_list),
+                    "scoreRate": round(statistics.fmean(scores_c), 4),
+                    "vpMargin": round(statistics.fmean(margins), 3),
+                    "championVp": round(statistics.fmean(vp_c), 3),
+                    "opponentVp": round(statistics.fmean(vp_o), 3),
+                }
+
+            validation["vsGen0Seeds"] = summarise_val(list(ex.map(_eval_match_worker, val_tasks_g0)))
+            validation["vsShippedBaseline"] = summarise_val(list(ex.map(_eval_match_worker, val_tasks_ship)))
+            log(
+                f"  vs Gen 0 seeds:     score={validation['vsGen0Seeds']['scoreRate']:.1%}, "
+                f"VP margin={validation['vsGen0Seeds']['vpMargin']:+.2f}"
+            )
+            log(
+                f"  vs Shipped baseline: score={validation['vsShippedBaseline']['scoreRate']:.1%}, "
+                f"VP margin={validation['vsShippedBaseline']['vpMargin']:+.2f}"
+            )
+
+    # Persist evolved per-frame decks (`decks/ga/ga_<slug>.csv`) and learned policies.
+    exported_decks: dict[str, str] = {}
+    if save_outputs:
+        cardlib.GA_DECK_DIR.mkdir(parents=True, exist_ok=True)
+        store = load_learned_policies(DEFAULT_LEARNED_PATH)
+        store.set_team(
+            "ga_4v4_champion",
+            params=champion.team_params,
+            preset_name=DEFAULT_PRESET,
+            meta={
+                "source": "ga",
+                "generations": generations,
+                "framesPerSide": frames_per_side,
+                "fitness": round(champion.stats.fitness, 4),
+                "vpMargin": round(champion.stats.vp_margin, 3),
+                "scoreRate": round(champion.stats.score_rate, 3),
+            },
+        )
+        # Prefer champion's own units for frames in the champion squad if they outscore archive.
+        merged_units: dict[str, tuple[float, UnitGenome]] = dict(frame_archive)
+        for u in champion.units:
+            cur = merged_units.get(u.frame)
+            if cur is None or champion.stats.fitness >= cur[0]:
+                merged_units[u.frame] = (champion.stats.fitness, u)
+
+        for fname in sorted(pools):
+            if fname not in merged_units:
+                continue
+            fit_score, unit = merged_units[fname]
+            slug = _frame_slug(fname)
+            deck_stem = f"ga_{slug}"
+            deck_ref = f"{cardlib.GA_DECK_PREFIX}{deck_stem}"
+            csv_path = cardlib.GA_DECK_DIR / f"{deck_stem}.csv"
+            csv_path.write_text(
+                cardlib.format_deck_csv(unit.cards, unit.opening_hand),
+                encoding="utf-8",
+            )
+            exported_decks[fname] = deck_ref
+            meta = {
+                "source": "ga",
+                "generation": generations,
+                "fitness": round(fit_score, 3),
+                "deck": deck_ref,
+            }
+            # Register learned policy for both the GA deck ref and the frame model name.
+            store.set_frame(deck_ref, role=unit.role, params=unit.frame_params, meta=meta)
+            store.set_frame(fname, role=unit.role, params=unit.frame_params, meta=meta)
+
+        save_learned_policies(store, DEFAULT_LEARNED_PATH)
+
+    elapsed = time.perf_counter() - t_start
+    report: dict[str, Any] = {
+        "schema": "netframe.ga-report/1",
+        "config": {
+            "generations": generations,
+            "popSize": pop_size,
+            "framesPerSide": frames_per_side,
+            "cycleGens": cycle_gens,
+            "permutationsPerCycle": schedule.total_permutations,
+            "elites": elites,
+            "replacePerGen": replace_per_gen,
+            "searchWidth": search_width,
+            "seed": seed,
+        },
+        "totalGames": total_games,
+        "elapsedSeconds": round(elapsed, 2),
+        "champion": champion.to_dict(),
+        "topSquads": [s.to_dict() for s in ranked_final[:4]],
+        "frameChampions": {
+            fname: {
+                "score": round(sc, 4),
+                "deckRef": exported_decks.get(fname),
+                **unit.to_dict(),
+            }
+            for fname, (sc, unit) in sorted(frame_archive.items())
+        },
+        "validation": validation,
+        "history": history,
+    }
+    if save_outputs:
+        results_path = Path(__file__).resolve().parent / "ga_results.json"
+        results_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    log(f"[GA] Finished {generations} generations ({total_games} 4v4 games) in {elapsed:.1f}s.")
+    return report
+
+
+# --------------------------------------------------------------------------
+# CLI
+# --------------------------------------------------------------------------
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="python -m playtest.ai.ga",
+        description="Joint Deck + Policy Genetic Algorithm for 4-frame NetFrame tournaments.",
+    )
+    p.add_argument("--generations", type=int, default=45, help="number of generations (>= 40)")
+    p.add_argument("--pop-size", type=int, default=12, help="number of squads in the population")
+    p.add_argument("--frames", type=int, default=4, help="frames per side (default 4)")
+    p.add_argument("--cycle-gens", type=int, default=5, help="generations per full permutation cycle")
+    p.add_argument("--elites", type=int, default=4, help="top squads protected each generation")
+    p.add_argument("--replace", type=int, default=4, help="bottom squads replaced each generation")
+    p.add_argument("--search-width", type=int, default=24, help="AI search_width during GA evolution")
+    p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 2))
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--validate-games", type=int, default=16, help="held-out validation games per benchmark")
+    p.add_argument("--no-save", action="store_true", help="do not write decks/ga, learned_policies.json or ga_results.json")
+    p.add_argument("--quiet", action="store_true")
+    return p
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    args = build_parser().parse_args(argv)
+    report = run_ga(
+        generations=args.generations,
+        pop_size=args.pop_size,
+        frames_per_side=args.frames,
+        cycle_gens=args.cycle_gens,
+        elites=args.elites,
+        replace_per_gen=args.replace,
+        search_width=args.search_width,
+        workers=args.workers,
+        seed=args.seed,
+        save_outputs=not args.no_save,
+        validate_games=args.validate_games,
+        quiet=args.quiet,
+    )
+    print(json.dumps({
+        "totalGames": report["totalGames"],
+        "elapsedSeconds": report["elapsedSeconds"],
+        "championFrames": [u["frame"] for u in report["champion"]["units"]],
+        "championTeamParams": report["champion"]["teamParams"],
+        "championStats": report["champion"]["stats"],
+        "validation": report["validation"],
+    }, indent=2))
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())

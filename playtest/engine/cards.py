@@ -42,6 +42,8 @@ from .types import Card, CardType, FrameSpec, ZONES, Zone
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DECK_DIR = REPO_ROOT / "decks"
+GA_DECK_DIR = DECK_DIR / "ga"
+GA_DECK_PREFIX = "ga:"
 LOCAL_DECK_DIR = REPO_ROOT / "local_decks"
 LOCAL_DECK_PREFIX = "local:"
 OPENING_HAND_SIZE = 7
@@ -305,6 +307,32 @@ def is_local_deck_name(name: str) -> bool:
     return str(name or "").startswith(LOCAL_DECK_PREFIX)
 
 
+def is_ga_deck_name(name: str) -> bool:
+    return str(name or "").startswith(GA_DECK_PREFIX)
+
+
+def ga_deck_path(name: str, ga_dir: Optional[Path] = None) -> Path:
+    raw = str(name or "").strip()
+    if raw.startswith(GA_DECK_PREFIX):
+        raw = raw[len(GA_DECK_PREFIX):]
+    if raw.lower().endswith(".csv"):
+        raw = raw[:-4]
+    if not raw or "/" in raw or "\\" in raw or ".." in raw:
+        raise ValueError(f"invalid GA deck id: {name!r}")
+    base = (Path(ga_dir) if ga_dir is not None else GA_DECK_DIR).resolve()
+    target = (base / f"{raw}.csv").resolve()
+    target.relative_to(base)
+    return target
+
+
+def available_ga_decks(ga_dir: Optional[Path] = None) -> list[str]:
+    """Tracked GA-evolved decks under `decks/ga/*.csv`, returned as `ga:<stem>`."""
+    base = Path(ga_dir) if ga_dir is not None else GA_DECK_DIR
+    if not base.is_dir():
+        return []
+    return sorted(f"{GA_DECK_PREFIX}{p.stem}" for p in base.glob("*.csv"))
+
+
 def local_deck_dir(override: Optional[Path] = None) -> Path:
     if override is not None:
         return Path(override)
@@ -559,12 +587,20 @@ def read_opening_hand(
     local_dir: Optional[Path] = None,
 ) -> list[str]:
     """Opening hand card keys for a repo deck (`decks/<stem>.csv` where
-    `is_opening_hand == 1`) or a local deck (`local:<id>`)."""
+    `is_opening_hand == 1`), a GA deck (`ga:<stem>`), or a local deck (`local:<id>`)."""
     if is_local_deck_name(deck_name):
         try:
             return list(load_local_deck(deck_name, local_dir).opening_hand)
         except (FileNotFoundError, ValueError):
             return []
+    if is_ga_deck_name(deck_name):
+        try:
+            path = ga_deck_path(deck_name)
+        except ValueError:
+            return []
+        if not path.is_file():
+            return []
+        return [key for key, in_hand in read_deck_entries(path) if in_hand]
     path = deck_path(deck_name, deck_dir)
     if not path.is_file():
         return []
@@ -626,11 +662,17 @@ def load_deck(
     deck_dir: Optional[Path] = None,
     local_dir: Optional[Path] = None,
 ) -> list[Card]:
-    """Load a repo deck CSV or local deck (`local:<id>`) into `Card`s. Unknown keys raise."""
+    """Load a repo deck CSV, GA deck (`ga:<stem>`), or local deck (`local:<id>`). Unknown keys raise."""
     if is_local_deck_name(name):
         local = load_local_deck(name, local_dir)
         keys: Sequence[str] = local.cards
         source_label = local.deck_ref
+    elif is_ga_deck_name(name):
+        path = ga_deck_path(name)
+        if not path.exists():
+            raise FileNotFoundError(f"no such GA deck: {name}")
+        keys = read_deck_keys(path)
+        source_label = name
     else:
         path = deck_path(name, deck_dir)
         if not path.exists():
@@ -696,6 +738,8 @@ def frame_for_deck(
                     return spec
         return None
     stem = Path(deck_name).stem
+    if stem.startswith(GA_DECK_PREFIX):
+        stem = stem[len(GA_DECK_PREFIX):]
     if stem.startswith("deck_"):
         stem = stem[len("deck_"):]
     token = _normalise(stem.split("_")[-1])

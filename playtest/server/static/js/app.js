@@ -32,6 +32,7 @@ const CARD_BEAT_DWELL = 1.35;
 const app = {
   catalogue: {},
   decks: [],
+  gaDecks: [],
   localDecks: [],
   gameId: null,
   view: null,
@@ -131,6 +132,7 @@ async function boot() {
     C.setFrames(frames);
     app.frames = frames;
     app.decks = decks.decks || [];
+    app.gaDecks = decks.gaDecks || [];
     app.localDecks = decks.localDecks || [];
     app.aiSchema = aiSchema;
     app.health = health;
@@ -290,7 +292,7 @@ function buildSpeedRow() {
 // tap adds a copy and the squad row below holds the slots, each removable, so
 // two Kuwagatas is three taps and looks like what it is.
 function allAvailableDecks() {
-  return [...app.decks, ...app.localDecks];
+  return [...app.decks, ...app.gaDecks, ...app.localDecks];
 }
 
 /** Group every available deck (shipped + local) by its frame model. */
@@ -316,9 +318,11 @@ function decksForFrame(frameName) {
 
 function deckOptionLabel(deck, siblingCount) {
   const isLocal = deck.source === 'local';
+  const isGa = deck.source === 'ga';
   const size = deck.size ? ` (${deck.size})` : '';
   const warn = !deck.legal ? ' !' : '';
   if (isLocal) return `Local: ${deck.label}${size}${warn}`;
+  if (isGa) return `GA: Evolved${size}${warn}`;
   if (siblingCount <= 1) return `Default${size}${warn}`;
   // Distinguish multiple shipped decks for the same frame using deck label.
   const pretty = deck.label || deck.name;
@@ -333,17 +337,19 @@ function renderFramePicker(host, groups, side) {
     chip.type = 'button';
     chip.className = 'deck-chip';
     chip.dataset.frame = group.frame;
-    const defaultDeck = group.decks.find((d) => d.source !== 'local') || group.decks[0];
+    const defaultDeck = group.decks.find((d) => d.source === 'repo') || group.decks[0];
     const hasLocal = group.decks.some((d) => d.source === 'local');
     const localCount = group.decks.filter((d) => d.source === 'local').length;
-    const badge = hasLocal
-      ? `<span class="deck-chip-badge">${localCount > 1 ? `${localCount} local` : 'Local'}</span>`
-      : '';
+    const hasGa = group.decks.some((d) => d.source === 'ga');
+    const badges = [
+      hasGa ? '<span class="deck-chip-badge ga">GA</span>' : '',
+      hasLocal ? `<span class="deck-chip-badge">${localCount > 1 ? `${localCount} local` : 'Local'}</span>` : '',
+    ].join('');
     const deckCountText = group.decks.length > 1
       ? `${group.decks.length} decks`
       : `${defaultDeck.size} cards`;
     const meta = [group.faction, deckCountText].filter(Boolean).join(' · ');
-    chip.innerHTML = `<b>${C.escapeHtml(group.frame)}${badge}</b>
+    chip.innerHTML = `<b>${C.escapeHtml(group.frame)}${badges}</b>
       <small>${C.escapeHtml(meta)}</small>
       <span class="chip-count"></span>`;
     if (group.decks.every((d) => !d.legal)) {
@@ -381,7 +387,7 @@ function buildSetupScreen() {
   buildTerrainPicker();
 
   const defaultDecks = frameDeckGroups().map(
-    (g) => (g.decks.find((d) => d.source !== 'local') || g.decks[0]).name
+    (g) => (g.decks.find((d) => d.source === 'repo') || g.decks[0]).name
   );
   app.selection.player = defaultDecks.slice(0, 3);
   app.selection.ai = defaultDecks.slice(3, 6);
@@ -419,6 +425,7 @@ function buildSetupScreen() {
     refreshBtn.addEventListener('click', () => guard(async () => {
       const res = await api.getDecks();
       app.decks = res.decks || [];
+      app.gaDecks = res.gaDecks || [];
       app.localDecks = res.localDecks || [];
       renderAllDeckPickers();
       toast(app.localDecks.length
@@ -445,6 +452,7 @@ function buildSetupScreen() {
           }
           const res = await api.importLocalDeck(payload);
           app.decks = res.decks || app.decks;
+          app.gaDecks = res.gaDecks || app.gaDecks;
           app.localDecks = res.localDecks || [];
           renderAllDeckPickers();
           toast(`Imported "${payload.name || file.name}"`);
@@ -550,7 +558,9 @@ function buildSquadSlotMeta(deckNames) {
     const frameLabel = copies > 1
       ? `${frameName} ${['I', 'II', 'III', 'IV', 'V'][index - 1] || index}`
       : frameName;
-    const deckTag = (deck && deck.source === 'local') ? ` · ${deck.label}` : '';
+    const deckTag = (deck && deck.source === 'local')
+      ? ` · ${deck.label}`
+      : ((deck && deck.source === 'ga') ? ' · GA' : '');
     return {
       deck: name,
       frame: frameName,
@@ -702,7 +712,7 @@ function renderSquadSlots(host, side, limit) {
 
     // Dropdown of every available deck (shipped + local) using this frame.
     const available = decksForFrame(frameName);
-    const shippedCount = available.filter((d) => d.source !== 'local').length;
+    const shippedCount = available.filter((d) => d.source === 'repo').length;
     const select = document.createElement('select');
     select.className = 'ss-deck-select';
     select.setAttribute('aria-label', `Deck for ${label.textContent}`);
