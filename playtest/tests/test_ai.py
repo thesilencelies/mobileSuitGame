@@ -376,7 +376,7 @@ def test_ai_module_does_not_import_engine_internals():
     root = pathlib.Path(__file__).resolve().parents[1] / "ai"
     checked = 0
     for path in sorted(root.glob("*.py")):
-        if path.name in ("arena.py", "review.py", "card_impact.py", "ga.py"):
+        if path.name in ("arena.py", "review.py", "card_impact.py", "ga.py", "ab_test.py"):
             continue
         tree = ast.parse(path.read_text())
         checked += 1
@@ -2236,3 +2236,180 @@ def test_ga_3v3_anchors_cover_all_12_shipped_decks_and_4v4_resume_trims_cleanly(
     assert all(len(s.units) == 3 for s in pop3)
     # Champion's duplicate frame should have been dropped first, leaving 3 distinct frames.
     assert len({u.frame for u in pop3[0].units}) == 3
+
+
+def test_ruleset_overrides_patch_engine_frames_cards_and_run_legally():
+    """RulesetSpec patches frames, cards, bans, and engine rules without touching CSVs."""
+    from playtest.engine import (
+        GameConfig,
+        apply_command,
+        is_over,
+        load_cards,
+        load_frames,
+        load_ruleset,
+        load_ruleset_data,
+        new_game,
+        scores,
+        view_for,
+    )
+
+    # Built-in template loads cleanly by short name.
+    tpl = load_ruleset("balance_chassis_and_stun")
+    assert tpl.name == "balance_chassis_and_stun"
+    assert tpl.engine.status_magnitude == 1
+
+    base_cards = load_cards()
+    base_frames = load_frames()
+    variant = load_ruleset({
+        "name": "test_variant",
+        "engine": {
+            "turns_per_game": 2,
+            "base_draw": 6,
+            "actions_per_turn": 2,
+            "status_magnitude": 1,
+            "kill_vp": 2,
+            "objective_vp_scale": 1.0,
+        },
+        "frame_overrides": {
+            "Hector MkI": {"movement_delta": 1, "armour_delta": 1},
+            "Adam": {"deck_size": 18},
+        },
+        "card_overrides": {
+            "group:Booster": {"movement_delta": 1},
+            "Basic_Kick": {"initiative_delta": 2},
+        },
+        "banned_groups": ["Chain"],
+    })
+    v_cards, v_frames, _ = load_ruleset_data(variant)
+    assert v_frames["Hector MkI"].movement == base_frames["Hector MkI"].movement + 1
+    assert v_frames["Hector MkI"].armour["High"] == base_frames["Hector MkI"].armour["High"] + 1
+    assert v_frames["Adam"].deck_size == 18
+    assert v_cards["Basic_Kick"].initiative[0] == base_cards["Basic_Kick"].initiative[0] + 2
+    assert all(c.group != "Chain" for c in v_cards.values())
+    some_booster = next(k for k, c in base_cards.items() if c.group == "Booster")
+    assert v_cards[some_booster].movement == base_cards[some_booster].movement + 1
+
+    # A deck containing a banned group is rejected cleanly by new_game.
+    with pytest.raises(ValueError, match="unknown cards"):
+        new_game(GameConfig(
+            player_decks=["deck_aegis_percival", "deck_aegis_hector"],
+            ai_decks=["deck_church_elemiah", "deck_church_hannael"],
+            seed=91,
+            frames_per_side=2,
+            terrain_decks={0: "control", 1: "control"},
+            ruleset=variant,
+        ))
+
+    # Play a full 2-turn game with legal non-banned decks under the variant ruleset.
+    cfg = GameConfig(
+        player_decks=["deck_aegis_percival", "deck_aegis_hector"],
+        ai_decks=["deck_ouwa_kamikiri", "deck_church_hannael"],
+        seed=91,
+        frames_per_side=2,
+        terrain_decks={0: "control", 1: "control"},
+        ruleset=variant,
+    )
+    state = new_game(cfg)
+    assert state.rules.turns_per_game == 2
+    assert state.rules.kill_vp == 2
+    hector = next(f for f in state.frames.values() if f.spec.name == "Hector MkI")
+    assert hector.spec.movement == base_frames["Hector MkI"].movement + 1
+    assert hector.status_magnitude == 1
+    assert hector.base_draw == 6
+
+    cat_j = catalogue_json(state.catalogue)
+    agents = {
+        0: Agent(0, cat_j, seed=101),
+        1: Agent(1, cat_j, seed=102),
+    }
+    steps = 0
+    while not is_over(state) and steps < 500:
+        assert state.pending is not None
+        cmd = agents[state.pending.seat].act(view_for(state, state.pending.seat))
+        assert cmd is not None
+        state = apply_command(state, cmd)
+        steps += 1
+    assert is_over(state)
+    # 2-turn game ends once turn rolls past 2 (state.turn == 3) or wipeout.
+    assert state.turn <= 3
+    pts = scores(state)
+    assert set(pts) == {0, 1}
+
+
+def test_ab_test_smoke_run_evolves_both_rulesets_and_runs_2x2_matrix(tmp_path):
+    """End-to-end A/B smoke test: paired GA runs from same seed + 2x2 cross-ruleset eval."""
+    from playtest.ai import ab_test
+
+    variant = {
+        "name": "smoke_kill2_adam18",
+        "description": "Smoke ruleset with kill_vp=2, status_magnitude=1, and Adam deck_size=18.",
+        "engine": {
+            "turns_per_game": 2,
+            "status_magnitude": 1,
+            "kill_vp": 2,
+            "allow_duplicate_frames": False,
+        },
+        "frame_overrides": {
+            "Adam": {"deck_size": 18},
+        },
+    }
+    baseline = {
+        "name": "smoke_current_2t",
+        "engine": {"turns_per_game": 2},
+    }
+    out_dir = tmp_path / "ab_smoke"
+    report = ab_test.run_ab_test(
+        variant,
+        baseline_ruleset=baseline,
+        generations=1,
+        pop_size=2,
+        frames_per_side=3,
+        cycle_gens=1,
+        elites=1,
+        replace_per_gen=1,
+        anchor_games_per_squad=1,
+        search_width=10,
+        eval_search_width=10,
+        final_gen_games_per_pair=1,
+        champion_h2h_games=2,
+        top3_reps=1,
+        anchor_eval_games=2,
+        validate_games=0,
+        workers=2,
+        seed=77,
+        out_dir=out_dir,
+        quiet=True,
+    )
+
+    assert (out_dir / "ga_current.json").is_file()
+    assert (out_dir / "ga_variant.json").is_file()
+    assert (out_dir / "ab_report.json").is_file()
+    assert (out_dir / "ab_report.md").is_file()
+
+    mat = report["crossRulesetMatrix"]
+    for rs_key in ("current", "variant"):
+        # 2x2 final gen = 4 games, champion H2H = 2 games, top3 (2x2) = 4 games, anchors = 2 games each.
+        assert mat[rs_key]["finalGen_variantVsCurrent"]["overall"]["games"] == 4
+        assert mat[rs_key]["champion_variantVsCurrent"]["overall"]["games"] == 2
+        assert mat[rs_key]["top3_variantVsCurrent"]["overall"]["games"] == 4
+        assert mat[rs_key]["anchors"]["currentChampVsHuman"]["games"] == 2
+        assert mat[rs_key]["anchors"]["variantChampVsHuman"]["games"] == 2
+        assert report["gameHealth"][rs_key]["games"] == 14
+
+    md = (out_dir / "ab_report.md").read_text(encoding="utf-8")
+    assert "2×2 Cross-Ruleset Matrix" in md
+    assert "smoke_kill2_adam18" in md
+
+    # compare_existing re-runs cleanly from saved artifacts.
+    recomputed = ab_test.compare_existing(
+        out_dir,
+        eval_search_width=10,
+        final_gen_games_per_pair=1,
+        champion_h2h_games=2,
+        top3_reps=1,
+        anchor_eval_games=2,
+        workers=2,
+        seed=77,
+        quiet=True,
+    )
+    assert recomputed["crossRulesetMatrix"]["variant"]["champion_variantVsCurrent"]["overall"]["games"] == 2

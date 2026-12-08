@@ -24,6 +24,7 @@ from . import effects
 from . import hazards
 from . import keywords as kw
 from . import objectives as objectivelib
+from . import rulesets as rulesetlib
 from .state import (
     CardInstance,
     FrameState,
@@ -341,7 +342,18 @@ def _build_frame(
     deck_name: str,
     catalogue: Mapping[str, Card],
 ) -> FrameState:
-    frame = FrameState(id=frame_id, seat=seat, spec=spec)
+    rules = state.rules
+    frame = FrameState(
+        id=frame_id,
+        seat=seat,
+        spec=spec,
+        status_magnitude=(
+            int(getattr(rules, "status_magnitude", 2)) if rules is not None else 2
+        ),
+        base_draw=(
+            int(getattr(rules, "base_draw", 7)) if rules is not None else 7
+        ),
+    )
     frame.shields = spec.shield
 
     deck = cardlib.load_deck(deck_name, catalogue)
@@ -370,8 +382,13 @@ def _build_frame(
 
 def new_game(config: GameConfig) -> GameState:
     """Build a fresh game. Deterministic given `config.seed`."""
-    catalogue = cardlib.load_cards()
-    frame_specs = cardlib.load_frames()
+    if config.ruleset is not None:
+        catalogue, frame_specs, rspec = rulesetlib.load_ruleset_data(config.ruleset)
+        engine_rules = rspec.engine
+    else:
+        catalogue = cardlib.load_cards()
+        frame_specs = cardlib.load_frames()
+        engine_rules = rulesetlib.DEFAULT_RULESET.engine
     seed = config.seed if config.seed is not None else random.randrange(2 ** 31)
     state = GameState(
         game_id=uuid.UUID(int=random.Random(seed).getrandbits(128)).hex[:12],
@@ -382,6 +399,7 @@ def new_game(config: GameConfig) -> GameState:
         turn=1,
         phase="setup",
         priority=0,
+        rules=engine_rules,
     )
     state.kills = {seat: 0 for seat in state.seats}
     for seat, decks in ((0, config.player_decks), (1, config.ai_decks)):
@@ -1141,7 +1159,12 @@ def _finish_cleanup(state: GameState) -> None:
         state.pending = decision
         return
     state.turn += 1
-    if state.turn > TURNS_PER_GAME:
+    max_turns = (
+        int(getattr(state.rules, "turns_per_game", TURNS_PER_GAME))
+        if state.rules is not None
+        else TURNS_PER_GAME
+    )
+    if state.turn > max_turns:
         state.phase = "finished"
         state.note("game over")
         objectivelib.latch_objectives(state)
@@ -1255,7 +1278,12 @@ def _commit_range(
     action") raises the maximum only -- taking the extra action is the point of
     the card, but committing the usual two is never made illegal by it.
     """
-    low = min(ACTIONS_PER_TURN, available)
+    base_actions = (
+        int(getattr(state.rules, "actions_per_turn", ACTIONS_PER_TURN))
+        if state.rules is not None
+        else ACTIONS_PER_TURN
+    )
+    low = min(base_actions, available)
     high = low if frame is None else min(effects.actions_to_commit(state, frame), available)
     return low, max(low, high)
 

@@ -221,6 +221,9 @@ class FrameState:
     mulligan_used: bool = False
     #: Weapons revealed before turn 1 via Long distance sensing.
     sensed_weapons: list[str] = field(default_factory=list)
+    #: Engine rules knobs carried per frame (defaults match shipped rules).
+    status_magnitude: int = STATUS_MAGNITUDE
+    base_draw: int = BASE_DRAW
 
     # -- derived stats ---------------------------------------------------
 
@@ -239,9 +242,9 @@ class FrameState:
         """Net modifier from an opposing status pair, in fixed magnitudes."""
         value = 0
         if self.statuses.get(buff, 0) > 0:
-            value += STATUS_MAGNITUDE
+            value += self.status_magnitude
         if self.statuses.get(debuff, 0) > 0:
-            value -= STATUS_MAGNITUDE
+            value -= self.status_magnitude
         return value
 
     @property
@@ -261,7 +264,7 @@ class FrameState:
 
     @property
     def draw_count(self) -> int:
-        count = BASE_DRAW + self.status_mod("dazed", "lucid")
+        count = self.base_draw + self.status_mod("dazed", "lucid")
         if self.zone_last_hit("Mid"):
             count -= 1
         return max(0, count)
@@ -396,16 +399,20 @@ class GameState:
     #: keep its bookkeeping without spreading through this module. Plain data
     #: only, so `clone()` stays a clean deep copy.
     fx: dict[str, Any] = field(default_factory=dict)
+    #: Active engine rules knobs (`EngineRules` or `None` for defaults).
+    rules: Any = None
     _uid_counter: int = 0
 
     # -- purity ----------------------------------------------------------
 
     def clone(self) -> "GameState":
-        """A deep copy that shares the immutable board and card catalogue."""
+        """A deep copy that shares the immutable board, catalogue, and rules."""
         memo: dict[int, Any] = {}
         if self.board is not None:
             memo[id(self.board)] = self.board
         memo[id(self.catalogue)] = self.catalogue
+        if self.rules is not None:
+            memo[id(self.rules)] = self.rules
         return copy.deepcopy(self, memo)
 
     # -- ids -------------------------------------------------------------
@@ -931,12 +938,16 @@ def destroy_frame(
 
 
 def victory_points(state: GameState) -> dict[Team, int]:
-    """1 per enemy frame defeated + the value of each objective scored."""
+    """VP per enemy frame defeated (default 1) + objectives scored."""
     from . import objectives as _objectives
 
-    points = {seat: state.kills.get(seat, 0) for seat in state.seats}
+    rules = state.rules
+    kill_vp = int(getattr(rules, "kill_vp", 1)) if rules is not None else 1
+    points = {seat: state.kills.get(seat, 0) * kill_vp for seat in state.seats}
     for objective in state.objectives:
         seat, value = _objectives.objective_score(state, objective)
         if seat is not None:
+            if rules is not None and hasattr(rules, "scale_objective_vp"):
+                value = rules.scale_objective_vp(value)
             points[seat] = points.get(seat, 0) + value
     return points

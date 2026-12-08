@@ -1,0 +1,7 @@
+{
+  "name": "no_duplicate_frames",
+  "description": "Disallow bringing duplicate copies of the same frame in a squad (singleton squad rule).",
+  "engine": {
+    "allow_duplicate_frames": false
+  }
+}

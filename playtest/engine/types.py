@@ -373,3 +373,5 @@ class GameConfig:
     ai_params: Mapping[str, object] = field(default_factory=dict)
     #: Terrain decks per seat; defaults to a shuffle of decks/deck_terrain_*.csv.
     terrain_decks: Optional[Mapping[Team, str]] = None
+    #: Optional `RulesetSpec`, JSON path, or override dict for ruleset A/B testing.
+    ruleset: Optional[object] = None

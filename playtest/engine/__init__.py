@@ -57,6 +57,15 @@ from .cards import (
     validate_deck,
     validate_opening_hand,
 )
+from .rulesets import (
+    DEFAULT_RULESET,
+    EngineRules,
+    RulesetSpec,
+    apply_ruleset_to_cards,
+    apply_ruleset_to_frames,
+    load_ruleset,
+    load_ruleset_data,
+)
 
 __all__ = [
     "new_game", "legal_commands", "apply_command", "view_for", "is_over",
@@ -71,6 +80,9 @@ __all__ = [
     "read_deck_entries", "parse_deck_csv", "format_deck_csv",
     "validate_deck", "validate_all_decks", "validate_opening_hand", "DeckReport",
     "catalogue_json", "card_json",
+    "EngineRules", "RulesetSpec", "DEFAULT_RULESET",
+    "load_ruleset", "load_ruleset_data",
+    "apply_ruleset_to_cards", "apply_ruleset_to_frames",
 ]
 
 

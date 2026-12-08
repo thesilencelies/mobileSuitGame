@@ -3369,8 +3369,9 @@ def commit_pool(state: GameState, frame: FrameState) -> list[str]:
 
 def actions_to_commit(state: GameState, frame: FrameState) -> int:
     """The most actions this frame may commit this turn. Hyper adds one."""
+    base = int(getattr(state.rules, "actions_per_turn", ACTIONS_PER_TURN)) if state.rules is not None else ACTIONS_PER_TURN
     extra = 1 if fx.card_active(state, frame, HYPER, this_turn=False) else 0
-    return ACTIONS_PER_TURN + extra
+    return base + extra
 
 
 # --------------------------------------------------------------------------

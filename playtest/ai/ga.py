@@ -40,12 +40,16 @@ from pathlib import Path
 from typing import Any, Mapping, Optional, Sequence
 
 from ..engine import (
+    DEFAULT_RULESET,
     GameConfig,
+    RulesetSpec,
     apply_command,
     catalogue_json,
     is_over,
     load_cards,
     load_frames,
+    load_ruleset,
+    load_ruleset_data,
     new_game,
     scores,
     validate_deck,
@@ -977,6 +981,8 @@ def breed_offspring(
     frame_archive: Mapping[str, tuple[float, UnitGenome]],
     missing_frames: Sequence[str],
     rng: random.Random,
+    allow_duplicate_frames: bool = True,
+    opening_hand_size: int = cardlib.OPENING_HAND_SIZE,
 ) -> SquadGenome:
     """Create a joint child squad via crossover + annealed mutation."""
     progress = gen / max(1, total_gens - 1)
@@ -984,6 +990,7 @@ def breed_offspring(
     sigma = 0.16 * (1.0 - 0.55 * progress)
     deck_mut_prob = 0.65 * (1.0 - 0.4 * progress)
     intensity = 1.15 - 0.45 * progress
+    max_copies = 2 if allow_duplicate_frames else 1
 
     team_params = _crossover_param_dict(
         parent_a.team_params, parent_b.team_params, TEAM_GENOME_KEYS, rng
@@ -998,7 +1005,8 @@ def breed_offspring(
     for slot in range(n_slots):
         ua = parent_a.units[slot]
         ub = parent_b.units[slot]
-        if ua.frame == ub.frame:
+        used_frames = {x.frame for x in units}
+        if ua.frame == ub.frame and sum(1 for x in units if x.frame == ua.frame) < max_copies:
             c_cards, c_hand = crossover_decks(
                 ua.cards, ua.opening_hand, ub.cards, ub.opening_hand,
                 pools[ua.frame], catalogue, rng,
@@ -1009,18 +1017,31 @@ def breed_offspring(
             c_role = ua.role if rng.random() < 0.5 else ub.role
             unit = UnitGenome(ua.frame, c_cards, c_hand, c_role, c_params)
         else:
-            # Prefer co-adapted intact (frame + deck + policy) unit from either parent,
-            # avoiding triple-duplicating a frame unnecessarily.
-            choices = [u for u in (ua, ub) if sum(1 for x in units if x.frame == u.frame) < 2]
+            choices = [u for u in (ua, ub) if sum(1 for x in units if x.frame == u.frame) < max_copies]
             if not choices:
-                choices = [u for u in pool_units if sum(1 for x in units if x.frame == u.frame) < 2] or [ua]
-            picked = rng.choice(choices)
-            unit = picked.clone()
+                choices = [u for u in pool_units if sum(1 for x in units if x.frame == u.frame) < max_copies]
+            if choices:
+                unit = rng.choice(choices).clone()
+            else:
+                alts = [f for f in pools if f not in used_frames] or list(pools)
+                fname = rng.choice(alts)
+                if fname in frame_archive:
+                    unit = frame_archive[fname][1].clone()
+                else:
+                    cards, hand = build_random_deck(pools[fname], catalogue, rng)
+                    unit = UnitGenome(
+                        frame=fname,
+                        cards=cards,
+                        opening_hand=hand,
+                        role=rng.choice(ROLE_ORDER),
+                        frame_params=_sample_param_dict(FRAME_GENOME_KEYS, rng),
+                    )
 
         # Frame diversity injection: if a frame is missing from the live population,
         # re-introduce it (mutated from its archive best or freshly built).
-        if slot == n_slots - 1 and missing_frames and rng.random() < 0.75:
-            fname = rng.choice(missing_frames)
+        avail_missing = [f for f in missing_frames if sum(1 for x in units if x.frame == f) < max_copies]
+        if slot == n_slots - 1 and avail_missing and rng.random() < 0.75:
+            fname = rng.choice(avail_missing)
             if fname in frame_archive and rng.random() < 0.75:
                 unit = frame_archive[fname][1].clone()
             else:
@@ -1034,7 +1055,10 @@ def breed_offspring(
                 )
         elif rng.random() < 0.08 * intensity:
             # Squad composition mutation: swap one frame for another frame from archive/scratch.
-            other_frames = [f for f in pools if f != unit.frame]
+            other_frames = [
+                f for f in pools
+                if f != unit.frame and sum(1 for x in units if x.frame == f) < max_copies
+            ]
             if other_frames:
                 fname = rng.choice(other_frames)
                 if fname in frame_archive and rng.random() < 0.7:
@@ -1054,6 +1078,10 @@ def breed_offspring(
             unit.cards, unit.opening_hand = mutate_deck(
                 unit.cards, unit.opening_hand, pools[unit.frame], catalogue, rng,
                 intensity=intensity,
+            )
+        if opening_hand_size != cardlib.OPENING_HAND_SIZE:
+            unit.opening_hand = repair_opening_hand(
+                unit.cards, unit.opening_hand, rng, expected_size=opening_hand_size
             )
 
         # Per-frame policy mutation.
@@ -1077,17 +1105,65 @@ def breed_offspring(
 # Parallel worker for 4v4 games
 # --------------------------------------------------------------------------
 
-_WORKER_CAT_JSON: Optional[dict[str, Any]] = None
+_WORKER_CAT_CACHE: dict[str, dict[str, Any]] = {}
+_WORKER_RULESET_CACHE: dict[str, tuple[dict[str, Card], dict[str, FrameSpec], dict[str, FrameCardPools], RulesetSpec]] = {}
 _WORKER_TMP_DIR: Optional[Path] = None
 
 
 def _worker_init() -> None:
-    global _WORKER_CAT_JSON, _WORKER_TMP_DIR
-    _WORKER_CAT_JSON = catalogue_json(load_cards())
-    tmp = Path(tempfile.mkdtemp(prefix=f"nf_ga_{os.getpid()}_"))
-    _WORKER_TMP_DIR = tmp
-    os.environ["NETFRAME_LOCAL_DECKS_DIR"] = str(tmp)
-    atexit.register(shutil.rmtree, tmp, True)
+    global _WORKER_TMP_DIR
+    if _WORKER_TMP_DIR is None:
+        tmp = Path(tempfile.mkdtemp(prefix=f"nf_ga_{os.getpid()}_"))
+        _WORKER_TMP_DIR = tmp
+        os.environ["NETFRAME_LOCAL_DECKS_DIR"] = str(tmp)
+        atexit.register(shutil.rmtree, tmp, True)
+    _worker_ruleset_bundle(None)
+
+
+def _worker_ruleset_bundle(
+    raw_ruleset: Optional[Any],
+) -> tuple[dict[str, Any], dict[str, Card], dict[str, FrameSpec], dict[str, FrameCardPools], RulesetSpec]:
+    rspec = load_ruleset(raw_ruleset)
+    ck = rspec.cache_key()
+    if ck not in _WORKER_CAT_CACHE:
+        cat, frs, rspec = load_ruleset_data(rspec)
+        _WORKER_CAT_CACHE[ck] = catalogue_json(cat)
+        _WORKER_RULESET_CACHE[ck] = (cat, frs, build_frame_pools(frs, cat), rspec)
+    cat, frs, pools, rspec = _WORKER_RULESET_CACHE[ck]
+    return _WORKER_CAT_CACHE[ck], cat, frs, pools, rspec
+
+
+def adapt_squad_for_ruleset(
+    squad: SquadGenome,
+    pools: Mapping[str, FrameCardPools],
+    catalogue: Mapping[str, Card],
+    *,
+    opening_hand_size: int = cardlib.OPENING_HAND_SIZE,
+    seed: int = 0,
+) -> tuple[SquadGenome, int]:
+    """Ensure every unit's deck is legal under `pools`/`catalogue`.
+
+    Returns `(adapted_squad, repaired_unit_count)`. Units whose decks already
+    pass `validate_deck` and `validate_opening_hand` are untouched.
+    """
+    rng = random.Random(seed)
+    out = squad.clone(squad.id, squad.born_gen)
+    repaired = 0
+    for u in out.units:
+        pool = pools.get(u.frame)
+        if pool is None:
+            continue
+        cards_present = [catalogue[k] for k in u.cards if k in catalogue]
+        all_present = len(cards_present) == len(u.cards)
+        rep = validate_deck(cards_present, pool.spec) if all_present else None
+        hand_err = validate_opening_hand(u.cards, u.opening_hand, expected_size=opening_hand_size)
+        if not all_present or rep is None or not rep.legal or hand_err:
+            u.cards = repair_deck(u.cards, pool, catalogue, rng)
+            u.opening_hand = repair_opening_hand(
+                u.cards, u.opening_hand, rng, expected_size=opening_hand_size
+            )
+            repaired += 1
+    return out, repaired
 
 
 def _write_temp_deck(slot_id: str, unit: Mapping[str, Any], tmp_dir: Path) -> str:
@@ -1103,16 +1179,18 @@ def _write_temp_deck(slot_id: str, unit: Mapping[str, Any], tmp_dir: Path) -> st
 
 
 def _eval_match_worker(task: dict[str, Any]) -> dict[str, Any]:
-    """Play one 4v4 game between two serialized squads (or shipped baselines)."""
-    global _WORKER_CAT_JSON, _WORKER_TMP_DIR
-    if _WORKER_CAT_JSON is None or _WORKER_TMP_DIR is None:
+    """Play one game between two serialized squads (or shipped baselines)."""
+    global _WORKER_TMP_DIR
+    if _WORKER_TMP_DIR is None:
         _worker_init()
-    assert _WORKER_CAT_JSON is not None and _WORKER_TMP_DIR is not None
+    assert _WORKER_TMP_DIR is not None
 
+    cat_json, cat_cards, frames_db, pools, rspec = _worker_ruleset_bundle(task.get("ruleset"))
     seed = int(task["seed"])
     terrain = task.get("terrain")
     search_width = int(task.get("search_width", 24))
     think_ms = int(task.get("think_ms", 0))
+    oh_size = rspec.engine.opening_hand_size
 
     seat_decks: dict[int, list[str]] = {}
     seat_bundles: dict[int, Any] = {}
@@ -1142,7 +1220,36 @@ def _eval_match_worker(task: dict[str, Any]) -> dict[str, Any]:
             )
         else:
             # Shipped baseline decks + standard two-level policy.
-            refs = list(side["decks"])
+            # If the active ruleset bans a card or changes a frame's deck_size,
+            # deterministically repair a temp copy so anchor matches always stay legal.
+            raw_refs = list(side["decks"])
+            refs = []
+            for idx, dref in enumerate(raw_refs):
+                if rspec.is_default:
+                    refs.append(dref)
+                    continue
+                fr = cardlib.frame_for_deck(dref, frames_db)
+                if fr is None or fr.name not in pools:
+                    refs.append(dref)
+                    continue
+                entries = [k for k, _ in cardlib.read_deck_entries(cardlib.deck_path(dref))]
+                hand = cardlib.read_opening_hand(dref)
+                all_ok = all(k in cat_cards for k in entries)
+                rep = validate_deck([cat_cards[k] for k in entries], fr) if all_ok else None
+                hand_err = validate_opening_hand(entries, hand, expected_size=oh_size)
+                if all_ok and rep is not None and rep.legal and not hand_err:
+                    refs.append(dref)
+                else:
+                    rrng = random.Random(seed * 31 + seat * 7 + idx)
+                    fixed_cards = repair_deck(entries, pools[fr.name], cat_cards, rrng)
+                    fixed_hand = repair_opening_hand(fixed_cards, hand, rrng, expected_size=oh_size)
+                    refs.append(
+                        _write_temp_deck(
+                            f"sh{seat}_u{idx}",
+                            {"frame": fr.name, "cards": fixed_cards, "openingHand": fixed_hand},
+                            _WORKER_TMP_DIR,
+                        )
+                    )
             seat_decks[seat] = refs
             seat_bundles[seat] = PolicyBundle(
                 team=TeamPolicy(
@@ -1160,12 +1267,13 @@ def _eval_match_worker(task: dict[str, Any]) -> dict[str, Any]:
         seed=seed,
         frames_per_side=n_frames,
         terrain_decks=({0: terrain, 1: terrain} if terrain else None),
+        ruleset=(None if rspec.is_default else rspec),
     )
     state = new_game(config)
     agents = {
         seat: Agent(
             seat=seat,
-            catalogue=_WORKER_CAT_JSON,
+            catalogue=cat_json,
             params=seat_bundles[seat],
             seed=seed * 977 + seat,
             decks=seat_decks[seat],
@@ -1187,7 +1295,8 @@ def _eval_match_worker(task: dict[str, Any]) -> dict[str, Any]:
 
     pts = scores(state)
     kills = {s: int(state.kills.get(s, 0)) for s in (0, 1)}
-    obj_vp = {s: int(pts.get(s, 0)) - kills[s] for s in (0, 1)}
+    kill_vp = int(rspec.engine.kill_vp)
+    obj_vp = {s: int(pts.get(s, 0)) - kills[s] * kill_vp for s in (0, 1)}
     survivors = {
         s: sum(1 for f in state.frames.values() if f.seat == s and f.alive)
         for s in (0, 1)
@@ -1209,7 +1318,7 @@ def _eval_match_worker(task: dict[str, Any]) -> dict[str, Any]:
         "kills": kills,
         "obj_vp": obj_vp,
         "survivors": survivors,
-        "turns": min(int(state.turn), 5),
+        "turns": min(int(state.turn), rspec.engine.turns_per_game),
         "decisions": decisions,
         "slot_perf": slot_perf,
     }
@@ -1515,21 +1624,29 @@ def run_ga(
     search_width: int = 24,
     workers: int = 12,
     seed: int = 42,
+    ruleset: Optional[RulesetSpec | Mapping[str, Any] | str | Path] = None,
     resume_from: Optional[str | Path] = None,
     results_out: Optional[str | Path] = None,
     save_outputs: bool = True,
     validate_games: int = 24,
     quiet: bool = False,
 ) -> dict[str, Any]:
-    """Run the full joint Deck + Policy 4v4 GA tournament."""
+    """Run the full joint Deck + Policy GA tournament (optionally under a variant ruleset)."""
     t_start = time.perf_counter()
     rng = random.Random(seed)
-    catalogue = load_cards()
-    frames = load_frames()
+    catalogue, frames, rspec = load_ruleset_data(ruleset)
+    ruleset_payload = None if rspec.is_default else rspec.to_dict()
+    oh_size = rspec.engine.opening_hand_size
+    allow_dups = rspec.engine.allow_duplicate_frames
     pools = build_frame_pools(frames, catalogue)
 
     # Fresh scratch reference seeds for held-out before-vs-after validation.
     gen0_seeds = seed_population(pop_size, frames_per_side, pools, catalogue, random.Random(seed + 17))
+    if oh_size != cardlib.OPENING_HAND_SIZE:
+        oh_rng = random.Random(seed + 19)
+        for sq in gen0_seeds:
+            for u in sq.units:
+                u.opening_hand = repair_opening_hand(u.cards, u.opening_hand, oh_rng, expected_size=oh_size)
     prev_history: list[dict[str, Any]] = []
     gen_offset = 0
 
@@ -1537,8 +1654,36 @@ def run_ga(
         population, frame_archive, gen_offset, prev_history = _resume_population(
             Path(resume_from), pop_size, frames_per_side, pools, catalogue, rng
         )
+        if not allow_dups or oh_size != cardlib.OPENING_HAND_SIZE:
+            for sq in population:
+                if not allow_dups:
+                    seen_fr: set[str] = set()
+                    for idx_u, u in enumerate(sq.units):
+                        if u.frame in seen_fr:
+                            alts = [f for f in sorted(pools) if f not in seen_fr]
+                            if alts:
+                                nf = rng.choice(alts)
+                                sq.units[idx_u] = (
+                                    frame_archive[nf][1].clone()
+                                    if nf in frame_archive
+                                    else UnitGenome(
+                                        frame=nf,
+                                        cards=(d := build_random_deck(pools[nf], catalogue, rng))[0],
+                                        opening_hand=d[1],
+                                        role=rng.choice(ROLE_ORDER),
+                                        frame_params=_sample_param_dict(FRAME_GENOME_KEYS, rng),
+                                    )
+                                )
+                        seen_fr.add(sq.units[idx_u].frame)
+                if oh_size != cardlib.OPENING_HAND_SIZE:
+                    for u in sq.units:
+                        u.opening_hand = repair_opening_hand(u.cards, u.opening_hand, rng, expected_size=oh_size)
     else:
         population = seed_population(pop_size, frames_per_side, pools, catalogue, rng)
+        if oh_size != cardlib.OPENING_HAND_SIZE:
+            for sq in population:
+                for u in sq.units:
+                    u.opening_hand = repair_opening_hand(u.cards, u.opening_hand, rng, expected_size=oh_size)
         gen0_seeds = [s.clone(f"gen0_{i}", 0) for i, s in enumerate(population)]
         frame_archive = {}
         for sq in population:
@@ -1585,10 +1730,11 @@ def run_ga(
         else f"{effective_anchor_games}/squad/gen"
     )
     log(
-        f"[GA] Starting {frames_per_side}v{frames_per_side} joint Deck+Policy GA: pop={pop_size}, gens={generations} "
-        f"(offset={gen_offset}), cycle={cycle_gens} ({self_per_gen} self + {anchor_per_gen} anchor = "
-        f"{self_per_gen + anchor_per_gen} games/gen), anchors={len(anchors)} ({anchor_desc}, "
-        f"weight={effective_anchor_weight:.2f}), workers={workers}, sw={search_width}, seed={seed}"
+        f"[GA] Starting {frames_per_side}v{frames_per_side} joint Deck+Policy GA (ruleset={rspec.name}): "
+        f"pop={pop_size}, gens={generations} (offset={gen_offset}), cycle={cycle_gens} "
+        f"({self_per_gen} self + {anchor_per_gen} anchor = {self_per_gen + anchor_per_gen} games/gen), "
+        f"anchors={len(anchors)} ({anchor_desc}, weight={effective_anchor_weight:.2f}), "
+        f"workers={workers}, sw={search_width}, seed={seed}"
     )
 
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init) as ex:
@@ -1612,6 +1758,9 @@ def run_ga(
                 seed=seed,
                 search_width=search_width,
             )
+            if ruleset_payload is not None:
+                for t in tasks:
+                    t["ruleset"] = ruleset_payload
 
             results = list(ex.map(_eval_match_worker, tasks))
             total_games += len(results)
@@ -1809,6 +1958,8 @@ def run_ga(
                         frame_archive=frame_archive,
                         missing_frames=missing,
                         rng=rng,
+                        allow_duplicate_frames=allow_dups,
+                        opening_hand_size=oh_size,
                     )
                     child.born_gen = global_gen
                     child.stats.max_window = self_window
@@ -1870,6 +2021,7 @@ def run_ga(
                                 "side_a": {"kind": "shipped", "decks": anchors[anchor_idx], "preset": "standard", "use_frame_roles": True},
                                 "side_b": _squad_payload(cand),
                                 "terrain": terrain, "seed": pseed, "search_width": search_width, "think_ms": 0,
+                                **({"ruleset": ruleset_payload} if ruleset_payload is not None else {}),
                             })
                         else:
                             po_tasks.append({
@@ -1877,6 +2029,7 @@ def run_ga(
                                 "side_a": _squad_payload(cand),
                                 "side_b": {"kind": "shipped", "decks": anchors[anchor_idx], "preset": "standard", "use_frame_roles": True},
                                 "terrain": terrain, "seed": pseed, "search_width": search_width, "think_ms": 0,
+                                **({"ruleset": ruleset_payload} if ruleset_payload is not None else {}),
                             })
                 po_res = list(ex.map(_eval_match_worker, po_tasks))
                 best_po: tuple[float, SquadGenome] | None = None
@@ -1921,12 +2074,14 @@ def run_ga(
                         "side_a": _squad_payload(g0_opp),
                         "side_b": _squad_payload(champion),
                         "terrain": terrain, "seed": vseed, "search_width": 48, "think_ms": 0,
+                        **({"ruleset": ruleset_payload} if ruleset_payload is not None else {}),
                     })
                     val_tasks_ship.append({
                         "slot_a": 1, "slot_b": 0, "anchor_idx": anchor_idx,
                         "side_a": {"kind": "shipped", "decks": anchor_decks, "preset": "standard", "use_frame_roles": True},
                         "side_b": _squad_payload(champion),
                         "terrain": terrain, "seed": vseed + 500, "search_width": 48, "think_ms": 0,
+                        **({"ruleset": ruleset_payload} if ruleset_payload is not None else {}),
                     })
                 else:
                     val_tasks_g0.append({
@@ -1934,12 +2089,14 @@ def run_ga(
                         "side_a": _squad_payload(champion),
                         "side_b": _squad_payload(g0_opp),
                         "terrain": terrain, "seed": vseed, "search_width": 48, "think_ms": 0,
+                        **({"ruleset": ruleset_payload} if ruleset_payload is not None else {}),
                     })
                     val_tasks_ship.append({
                         "slot_a": 0, "slot_b": 1, "anchor_idx": anchor_idx,
                         "side_a": _squad_payload(champion),
                         "side_b": {"kind": "shipped", "decks": anchor_decks, "preset": "standard", "use_frame_roles": True},
                         "terrain": terrain, "seed": vseed + 500, "search_width": 48, "think_ms": 0,
+                        **({"ruleset": ruleset_payload} if ruleset_payload is not None else {}),
                     })
 
             def summarise_val(res_list: list[dict[str, Any]]) -> dict[str, Any]:
@@ -2067,6 +2224,7 @@ def run_ga(
             "anchorWeight": effective_anchor_weight,
             "searchWidth": search_width,
             "seed": seed,
+            "ruleset": rspec.to_dict(),
             "resumedFrom": str(resume_from) if resume_from else None,
         },
         "totalGames": total_games,
@@ -2133,6 +2291,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--search-width", type=int, default=24, help="AI search_width during GA evolution")
     p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 2))
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--ruleset", default=None, help="optional path to ruleset JSON file (default: current rules)")
     p.add_argument("--resume-from", default=None, help="path to prior ga_results.json to continue evolving")
     p.add_argument("--results-out", default=None, help="optional custom path to write the GA report JSON")
     p.add_argument("--validate-games", type=int, default=24, help="held-out validation games per benchmark")
@@ -2156,6 +2315,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         search_width=args.search_width,
         workers=args.workers,
         seed=args.seed,
+        ruleset=args.ruleset,
         resume_from=args.resume_from,
         results_out=args.results_out,
         save_outputs=not args.no_save,

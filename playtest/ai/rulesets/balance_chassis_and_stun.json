@@ -1,0 +1,24 @@
+{
+  "name": "balance_chassis_and_stun",
+  "description": "Address GA balance findings: raise 14-card frames (Adam/Fenrir) to 18 cards, buff Mov-3 bricks to Mov 4, raise Flamekin armour to 3/3/3, and lower status magnitude from 2 to 1.",
+  "engine": {
+    "turns_per_game": 5,
+    "base_draw": 7,
+    "actions_per_turn": 2,
+    "status_magnitude": 1,
+    "kill_vp": 1,
+    "objective_vp_scale": 1.0,
+    "objective_vp_delta": 0,
+    "opening_hand_size": 7,
+    "allow_duplicate_frames": true
+  },
+  "frame_overrides": {
+    "Adam": { "deck_size": 18 },
+    "Fenrir": { "deck_size": 18 },
+    "Hector MkI": { "movement": 4 },
+    "RipperSmasher": { "movement": 4 },
+    "VX4-Nautilus": { "movement": 4 },
+    "Flamekin": { "armour": { "High": 3, "Mid": 3, "Low": 3 } }
+  },
+  "card_overrides": {}
+}

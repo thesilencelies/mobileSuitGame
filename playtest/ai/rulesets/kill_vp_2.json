@@ -1,0 +1,7 @@
+{
+  "name": "kill_vp_2",
+  "description": "Award 2 VP per enemy frame destroyed (up from 1) to test whether combat lethality balances objective control in 4v4.",
+  "engine": {
+    "kill_vp": 2
+  }
+}
