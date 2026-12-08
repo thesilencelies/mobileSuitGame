@@ -44,6 +44,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 from itertools import permutations
+from pathlib import Path
 from typing import Any, Callable, Mapping, Optional, Sequence
 
 from ..engine import (
@@ -59,6 +60,7 @@ from ..engine import (
 from .agent import Agent
 from .baseline import BaiterAgent, CamperAgent, DuelistAgent, GreedyAgent, RandomAgent
 from .params import AIParams, PRESETS, params_from_dict, preset
+from .policy import FramePolicy, PolicyBundle, TeamPolicy
 
 #: The default matchup: one squad per faction pairing, three frames a side.
 DEFAULT_DECKS_A = ("deck_aegis_percival", "deck_aegis_hector", "deck_collective_adam")
@@ -126,24 +128,45 @@ MAX_DECISIONS = 20000
 
 @dataclass(frozen=True)
 class Side:
-    """One competitor: a label, an agent factory and its parameters."""
+    """One competitor: a label, an agent factory and its parameters/policy."""
 
     label: str
     factory: Callable[..., Any]
-    params: Optional[AIParams] = None
+    params: Optional[AIParams | PolicyBundle | Mapping[str, Any]] = None
 
-    def build(self, seat: int, catalogue: Mapping[str, Any], seed: int):
-        return self.factory(
-            seat=seat, catalogue=catalogue, params=self.params, seed=seed,
-            name=self.label,
-        )
+    def build(
+        self,
+        seat: int,
+        catalogue: Mapping[str, Any],
+        seed: int,
+        decks: Optional[Sequence[str]] = None,
+    ):
+        kwargs: dict[str, Any] = {
+            "seat": seat,
+            "catalogue": catalogue,
+            "params": self.params,
+            "seed": seed,
+            "name": self.label,
+        }
+        if decks is not None and self.factory is Agent:
+            kwargs["decks"] = list(decks)
+        return self.factory(**kwargs)
 
 
 _OVERRIDE_RE = re.compile(r"^([A-Za-z_]+)=(-?[0-9.]+)$")
 
 
 def parse_side(spec: str) -> Side:
-    """`"veteran"`, `"random"`, `"greedy"`, `"camper"`, `"duelist"` or `"standard:aggression=2"`."""
+    """Parse a competitor spec.
+
+    Accepts:
+    - baseline names: `"random"`, `"greedy"`, `"camper"`, `"baiter"`, `"duelist"`
+    - policy JSON file: `"@path/to/policy.json"`
+    - preset with optional overrides:
+      `"standard"`, `"veteran"`, `"standard:aggression=2"`,
+      `"standard:use_frame_roles=0"` (legacy uniform mode),
+      `"standard:roles=bruiser/assassin/sniper"` (per-slot roles).
+    """
     spec = spec.strip()
     if spec == "random":
         return Side("random", RandomAgent)
@@ -155,23 +178,55 @@ def parse_side(spec: str) -> Side:
         return Side("baiter", BaiterAgent)
     if spec == "duelist":
         return Side("duelist", DuelistAgent)
+    if spec.startswith("@"):
+        path = Path(spec[1:].strip())
+        if not path.is_file():
+            raise SystemExit(f"policy file not found: {path}")
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        return Side(path.stem, Agent, PolicyBundle.from_input(raw))
+
     base, _, rest = spec.partition(":")
     base = base or "standard"
     if base not in PRESETS:
         raise SystemExit(
             f"unknown preset {base!r}; choose from {', '.join(sorted(PRESETS))}, "
-            "'random', 'greedy', 'camper', 'baiter' or 'duelist'"
+            "'random', 'greedy', 'camper', 'baiter', 'duelist' or '@policy.json'"
         )
     params = preset(base)
+    use_frame_roles = True
+    slot_roles: list[FramePolicy] = []
+    changes: dict[str, Any] = {}
     if rest:
-        changes: dict[str, Any] = {}
         for chunk in rest.split(","):
-            match = _OVERRIDE_RE.match(chunk.strip())
+            chunk = chunk.strip()
+            if not chunk:
+                continue
+            if chunk.startswith("roles="):
+                roles_raw = chunk.split("=", 1)[1].strip()
+                slot_roles = [
+                    FramePolicy(role=r.strip())
+                    for r in roles_raw.split("/")
+                    if r.strip()
+                ]
+                continue
+            match = _OVERRIDE_RE.match(chunk)
             if not match:
                 raise SystemExit(f"cannot parse parameter override {chunk!r}")
-            changes[match.group(1)] = float(match.group(2))
-        params = params_from_dict({**params.to_dict(), **changes})
-    return Side(spec, Agent, params)
+            key, val = match.group(1), float(match.group(2))
+            if key in ("use_frame_roles", "useFrameRoles"):
+                use_frame_roles = bool(int(val))
+                continue
+            changes[key] = val
+    resolved = params_from_dict({**params.to_dict(), **changes}) if changes else params
+    bundle = PolicyBundle(
+        team=TeamPolicy(
+            preset=base,
+            params=resolved.to_dict(),
+            use_frame_roles=use_frame_roles,
+        ),
+        frame_slots=slot_roles,
+    )
+    return Side(spec, Agent, bundle)
 
 
 # --------------------------------------------------------------------------
@@ -246,7 +301,9 @@ def play_game(
     )
     state = new_game(config)
     agents = {
-        seat: seat_side[seat].build(seat, catalogue, seed * 977 + seat)
+        seat: seat_side[seat].build(
+            seat, catalogue, seed * 977 + seat, decks=seat_decks[seat]
+        )
         for seat in (0, 1)
     }
 

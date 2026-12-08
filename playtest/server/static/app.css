@@ -578,23 +578,33 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
    Fielding two of the same frame is legal, so the picker adds copies and
    these are the slots it fills: one per frame, in build order, each one
    removable, each one saying *which* copy it is. */
-.squad-row { display: flex; gap: 6px; margin: 0 0 8px; }
+.squad-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .squad-slot {
-  flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center;
-  gap: 2px; padding: 6px 4px; border-radius: 10px; border: 1px solid var(--line);
-  background: var(--panel-2); color: var(--text); cursor: pointer; position: relative;
-  min-height: 76px; justify-content: flex-end;
+  flex: 1 1 calc(33.33% - 6px); min-width: 94px; display: flex; flex-direction: column; align-items: center;
+  gap: 3px; padding: 6px 5px 5px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--text); position: relative;
+  min-height: 94px; justify-content: flex-end;
 }
-.squad-slot[data-empty="1"] { border-style: dashed; color: var(--muted); }
-.squad-slot img { height: 38px; width: auto; max-width: 100%; object-fit: contain; }
+.squad-slot[data-empty="1"] { border-style: dashed; color: var(--muted); justify-content: center; }
+.squad-slot img { height: 36px; width: auto; max-width: 100%; object-fit: contain; }
 .squad-slot .ss-name {
-  font-size: 10.5px; line-height: 1.15; text-align: center; overflow: hidden;
+  font-size: 10.5px; font-weight: 600; line-height: 1.15; text-align: center; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap; max-width: 100%;
 }
 .squad-slot .ss-drop {
-  position: absolute; top: 2px; right: 4px; color: var(--muted); font-size: 14px;
-  line-height: 1;
+  position: absolute; top: 2px; right: 2px; width: 22px; height: 22px;
+  display: grid; place-items: center; border: 0; border-radius: 6px;
+  background: transparent; color: var(--muted); font-size: 15px; line-height: 1;
+  cursor: pointer; padding: 0;
 }
+.squad-slot .ss-drop:hover,
+.squad-slot .ss-drop:active { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+.squad-slot .ss-deck-select {
+  width: 100%; margin-top: 2px; padding: 3px 4px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  font-size: 10.5px; line-height: 1.2; min-height: 24px; cursor: pointer;
+}
+.squad-slot .ss-deck-select[data-illegal="1"] { border-color: var(--amber); color: var(--amber); }
 #ai-squad .squad-slot:not([data-empty="1"]) { border-color: #4a2226; }
 #player-squad .squad-slot:not([data-empty="1"]) { border-color: #1d4467; }
 .deck-chip { position: relative; }
@@ -696,3 +706,52 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .hand-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px;
   -webkit-overflow-scrolling: touch; }
 .hand-strip > * { flex: 0 0 88px; }
+
+/* ------------------------------------------------- two-level AI policies */
+
+.policy-toggle { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0 10px;
+  font-size: 13px; cursor: pointer; }
+.policy-toggle input { margin-top: 3px; accent-color: var(--mine); }
+.policy-toggle em { display: block; font-style: normal; }
+
+.param-group-head {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.9px;
+  color: var(--gold); padding: 10px 0 4px; border-bottom: 1px solid var(--line);
+  margin-top: 4px;
+}
+.param-group-head:first-child { margin-top: 0; padding-top: 4px; }
+
+.frame-policy-list { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 12px; }
+.fp-row {
+  border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2);
+  padding: 8px 10px;
+}
+.fp-row[data-custom="1"] { border-color: var(--amber); }
+.fp-row-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fp-row-img { width: 32px; height: 32px; object-fit: contain; flex: 0 0 32px; }
+.fp-row-info { flex: 1 1 130px; min-width: 0; }
+.fp-row-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fp-row-title b { font-size: 13px; }
+.fp-row-desc { font-size: 11px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+.fp-row-controls { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.fp-role-select {
+  background: var(--panel); border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 6px 8px; font-size: 12.5px; min-height: 34px;
+  max-width: 175px;
+}
+.fp-tune-btn[data-custom="1"] { border-color: var(--amber); color: var(--amber); }
+.fp-badge {
+  font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+  padding: 1px 5px; border-radius: 4px;
+}
+.fp-badge.custom { background: rgba(232, 163, 61, 0.18); color: var(--amber); border: 1px solid rgba(232, 163, 61, 0.4); }
+.fp-badge.learned { background: rgba(78, 201, 138, 0.16); color: var(--green); border: 1px solid rgba(78, 201, 138, 0.4); }
+
+.fp-tune-body {
+  margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-soft);
+}
+.fp-tune-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.param.compact { padding: 4px 0; }
+.param.compact .param-top b { font-size: 12.5px; }
+.param.compact .param-top b em { color: var(--amber); font-style: normal; }
+.param.compact input[type=range] { height: 22px; margin: 3px 0 0; }

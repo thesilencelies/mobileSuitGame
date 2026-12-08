@@ -31,6 +31,7 @@ from typing import Iterable, Mapping, Optional, Sequence
 from ..engine.hazards import hazard_for
 from ..engine.types import Pos, TURNS_PER_GAME, ZONES
 from .params import AIParams
+from .policy import ResolvedFramePolicy
 from .view import (
     NO_RANGED_FRAMES,
     RANGE_BONUS_FRAMES,
@@ -1293,6 +1294,13 @@ class ObjectivePlan:
     #: objective is worth its full stake to every frame, which is the smooth
     #: gradient this replaced -- so the two can be measured against each other.
     strength: float = 1.0
+    #: Team-level role preference per (frame_id, obj_index) when `role_synergy`
+    #: is active. Modulates objective pull by archetype fit (e.g. Objective
+    #: Holders -> ground sites, Snipers/Assassins -> token hunts).
+    role_weights: dict[tuple[str, int], float] = field(default_factory=dict)
+    #: Soft best-fit assignment (frame_id -> obj_index) computed even when
+    #: `planning == 0`, so deployment and TeamPlan know who anchors what.
+    preferred: dict[str, int] = field(default_factory=dict)
 
     def weight_for(self, frame_id: str, index: int) -> float:
         """How much of objective `index` this frame should be looking at."""
@@ -1302,7 +1310,8 @@ class ObjectivePlan:
             planned = OFF_PLAN         # somebody else's job
         else:
             planned = OFF_PLAN + (1.0 - OFF_PLAN) * 0.5 * self.reachable.get(index, 0.0)
-        return 1.0 - self.strength * (1.0 - planned)
+        base = 1.0 - self.strength * (1.0 - planned)
+        return base * self.role_weights.get((frame_id, index), 1.0)
 
 
 def frailty(frame: FrameView) -> float:
@@ -1355,21 +1364,56 @@ def objective_goals(snap: Snapshot, obj: ObjectiveView) -> list[Pos]:
     return list(obj.tiles)
 
 
+def _objective_role_fit(
+    frame: FrameView,
+    obj: ObjectiveView,
+    fp: ResolvedFramePolicy,
+    synergy: float,
+) -> float:
+    """How strongly the Team Policy wants `frame` to handle `obj` (around 1.0)."""
+    if synergy <= 0.0:
+        return 1.0
+    if obj.name in _TOKEN_HUNT:
+        fit = fp.hunt_affinity
+    elif obj.name in ("Dome Campus", "Shiny Thing", "Fugitive"):
+        fit = 0.5 * fp.objective_affinity + 0.5 * fp.carrier_affinity
+    else:
+        # Stand-on / hold ground: favour Objective Holders and durable frames.
+        durability = (frame.total_remaining + 2.0 * frame.shields) / 10.0
+        fit = fp.objective_affinity * (1.0 + 0.12 * max(-0.5, min(0.8, durability - 1.0)))
+    # Blend smoothly toward 1.0 by synergy; clamp so no frame ignores free VP.
+    blended = 1.0 + 0.55 * min(2.0, synergy) * (fit - 1.0)
+    return max(0.5, min(1.6, blended))
+
+
 def plan_objectives(
-    snap: Snapshot, params: AIParams, *, frames: Optional[Sequence[FrameView]] = None
+    snap: Snapshot,
+    params: AIParams,
+    *,
+    frames: Optional[Sequence[FrameView]] = None,
+    frame_policies: Optional[Mapping[str, ResolvedFramePolicy]] = None,
 ) -> ObjectivePlan:
     """Assign at most one objective to each frame, best first.
 
     `frames` overrides which of our frames are being planned for, which is
     what deployment needs: at setup nobody has a position yet, so the caller
     supplies the frames in the order they are being placed.
+
+    `frame_policies` supplies each frame's resolved per-frame policy so the
+    Team Policy can route Objective Holders to ground sites, Snipers/Assassins
+    to token hunts, and respect each frame's own `objective_weight` and
+    `retreat` weights.
     """
     plan = ObjectivePlan(
         turn=snap.turn,
         strength=max(0.0, min(1.0, params.planning)),
         signature=plan_signature(snap),
     )
-    if params.objective_weight <= 0 or plan.strength <= 0:
+    synergy = max(0.0, float(params.role_synergy))
+    has_roles = bool(frame_policies) and synergy > 0.0
+    if params.objective_weight <= 0 and not has_roles:
+        return plan
+    if plan.strength <= 0 and not has_roles:
         return plan
     mine = list(frames) if frames is not None else [
         f for f in snap.mine() if f.pos is not None
@@ -1392,6 +1436,8 @@ def plan_objectives(
         blocked = _contested(snap, obj, goals)
         best_reach = 0.0
         for frame in mine:
+            fp = frame_policies.get(frame.id) if frame_policies else None
+            fparams = fp.params if fp is not None else params
             if frame.pos is None:
                 # Deployment: nobody has walked anywhere yet, so distance is
                 # not a fact about this frame. Judge the objective on its own.
@@ -1407,7 +1453,25 @@ def plan_objectives(
             # worth a victory point to whoever finishes it, it will not win
             # the fight it is in, and ground it is standing on it is still
             # holding. `retreat` is how strongly that is believed.
-            claim = stake * reach * (1.0 + params.retreat * frailty(frame))
+            role_fit = (
+                _objective_role_fit(frame, obj, fp, synergy)
+                if (fp is not None and has_roles)
+                else 1.0
+            )
+            if has_roles and fp is not None:
+                plan.role_weights[(frame.id, index)] = role_fit
+            obj_scale = (
+                (fparams.objective_weight / max(0.1, params.objective_weight))
+                if (fp is not None and params.objective_weight > 0)
+                else 1.0
+            )
+            claim = (
+                stake
+                * reach
+                * (1.0 + fparams.retreat * frailty(frame))
+                * role_fit
+                * max(0.25, min(2.0, obj_scale))
+            )
             offers.append((claim, index, frame.id))
         plan.reachable[index] = best_reach
 
@@ -1418,7 +1482,9 @@ def plan_objectives(
             continue
         if plan.reachable.get(index, 0.0) < 0.25:
             continue                    # not worth sending anyone
-        plan.assigned[frame_id] = index
+        plan.preferred[frame_id] = index
+        if plan.strength > 0:
+            plan.assigned[frame_id] = index
         taken_frames.add(frame_id)
         taken_objectives.add(index)
     return plan

@@ -4,7 +4,7 @@ A data-driven card game toolkit that generates printable cards and Tabletop Simu
 
 ## Working in this repo
 
-**Commit and push to `master` directly** unless asked for a branch. This is a solo repo and the default "branch first" habit just adds a merge step.
+**Always commit and push changes you make directly to `master`** after verifying them (unless explicitly asked for a branch or told not to push). This is a solo repo and the user pulls changes remotely (e.g. onto a phone), so leaving finished work uncommitted/unpushed blocks remote access.
 
 ## Antigravity Customizations & Skills
 

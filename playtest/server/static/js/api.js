@@ -64,6 +64,10 @@ export const api = {
   getDecks: () => request('/api/decks'),
   importLocalDeck: (payload) => post('/api/local-decks/import', payload),
   getAiParams: () => request('/api/ai/params'),
+  getAiPolicies: () => request('/api/ai/policies'),
+  saveLearnedPolicies: (payload) => post('/api/ai/policies/learned', payload),
+  deleteLearnedPolicy: (key) =>
+    request(`/api/ai/policies/learned/${encodeURIComponent(key)}`, { method: 'DELETE' }),
 
   // -- a game --------------------------------------------------------
   newGame: (config) => post('/api/game', config),

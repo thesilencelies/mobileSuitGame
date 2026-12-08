@@ -29,31 +29,21 @@
           <button class="btn ghost sm" id="refresh-decks" type="button" title="Reload saved local decks">Refresh</button>
         </div>
       </div>
-      <p class="hint" id="setup-squad-hint">Pick three decks.</p>
+      <p class="hint" id="setup-squad-hint">Pick three frames, then choose each frame's deck from its slot.</p>
       <!-- The squad in the order it will be built, one slot per frame. Tapping
-           a deck adds another copy: fielding two of the same frame is legal,
-           and the picker used to make it impossible. -->
+           a frame adds another copy: fielding two of the same frame is legal,
+           and each slot picks which available deck that frame runs. -->
       <div class="squad-row" id="player-squad"></div>
-      <div id="player-local-section" hidden>
-        <h3 class="pick-head">Local decks</h3>
-        <div class="deck-grid" id="player-local-decks"></div>
-        <h3 class="pick-head">Shipped decks</h3>
-      </div>
       <div class="deck-grid" id="player-decks"></div>
     </div>
 
     <div class="card-panel">
       <h2>Opposing squad</h2>
       <div class="row-between">
-        <p class="hint">The AI's three frames.</p>
+        <p class="hint">The AI's frames — pick each frame's deck in its slot.</p>
         <button class="btn ghost sm" id="randomise-ai" type="button">Randomise</button>
       </div>
       <div class="squad-row" id="ai-squad"></div>
-      <div id="ai-local-section" hidden>
-        <h3 class="pick-head">Local decks</h3>
-        <div class="deck-grid" id="ai-local-decks"></div>
-        <h3 class="pick-head">Shipped decks</h3>
-      </div>
       <div class="deck-grid" id="ai-decks"></div>
     </div>
 
@@ -74,10 +64,23 @@
          are a long list nobody should have to scroll past to press Start, so
          they start folded away. -->
     <div class="card-panel">
-      <h2>Opponent</h2>
+      <div class="row-between">
+        <h2>Opponent</h2>
+        <div class="deck-toolbar">
+          <input type="file" id="import-policy-file" accept=".json,application/json" hidden>
+          <button class="btn ghost sm" id="import-learned-policies" type="button" title="Import learned per-frame or team policies JSON (e.g. from a GA run)">Import policies</button>
+        </div>
+      </div>
+      <h3 class="pick-head">Team policy</h3>
       <div class="preset-row" id="preset-row"></div>
+      <label class="toggle policy-toggle"><input type="checkbox" id="setup-use-roles" checked><span>Use per-frame roles &amp; team synergy <em class="hint">off = uniform policy across all frames</em></span></label>
+      <div id="setup-frame-policies-wrap">
+        <h3 class="pick-head">Per-frame policies</h3>
+        <p class="hint">Each frame defaults to its deck baseline role. Pick another role, select learned parameters, or expand Tune to override individual weights.</p>
+        <div class="frame-policy-list" id="setup-frame-policies"></div>
+      </div>
       <details class="fold" id="params-fold">
-        <summary>Fine-tune the AI<span class="fold-hint">optional</span></summary>
+        <summary>Fine-tune team &amp; base weights<span class="fold-hint">optional</span></summary>
         <div id="setup-params" class="params"></div>
       </details>
       <p class="hint" id="ai-source-note"></p>
@@ -250,11 +253,18 @@
       <label class="toggle"><input type="checkbox" id="opt-replay-mine"><span>Play back my own actions too <em class="hint">covers the ones with no choices left in them, which otherwise happen off screen</em></span></label>
     </section>
     <section>
-      <h3>AI parameters</h3>
+      <h3>AI policies</h3>
       <p class="hint" id="drawer-ai-note"></p>
       <div class="preset-row" id="drawer-preset-row"></div>
-      <div id="drawer-params" class="params"></div>
-      <button class="btn primary" id="apply-params" type="button">Apply to this game</button>
+      <label class="toggle policy-toggle"><input type="checkbox" id="drawer-use-roles" checked><span>Use per-frame roles &amp; team synergy</span></label>
+      <div id="drawer-frame-policies-wrap">
+        <div class="frame-policy-list" id="drawer-frame-policies"></div>
+      </div>
+      <details class="fold" id="drawer-params-fold">
+        <summary>Team &amp; base weights<span class="fold-hint">optional</span></summary>
+        <div id="drawer-params" class="params"></div>
+      </details>
+      <button class="btn primary" id="apply-params" type="button" style="margin-top:10px;width:100%">Apply to this game</button>
       <p class="hint" id="apply-note"></p>
     </section>
   </div>

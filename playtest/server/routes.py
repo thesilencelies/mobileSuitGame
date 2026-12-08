@@ -143,6 +143,9 @@ class Router:
         r("POST", "/api/local-decks/import")(self._import_local_deck)
         r("DELETE", "/api/local-decks/(?P<deck_id>[^/]+)")(self._delete_local_deck)
         r("GET", "/api/ai/params")(lambda **kw: ai_bridge.param_schema())
+        r("GET", "/api/ai/policies")(lambda **kw: ai_bridge.policy_schema())
+        r("POST", "/api/ai/policies/learned")(self._save_learned_policies)
+        r("DELETE", "/api/ai/policies/learned/(?P<key>.+)")(self._delete_learned_policy)
         r("GET", "/api/images")(lambda **kw: {"keys": images.available()})
         r("GET", "/api/card-image/(?P<key>.+)")(self._card_image)
 
@@ -373,6 +376,22 @@ class Router:
         if not delete_local_deck(unquote(deck_id)):
             raise HttpError(404, f"no such local deck {deck_id!r}", "not_found")
         return {"ok": True, **self._decks()}
+
+    def _save_learned_policies(self, body: bytes, **_: Any) -> dict[str, Any]:
+        payload = _json_body(body)
+        try:
+            schema = ai_bridge.save_learned_policies(payload)
+        except (ValueError, RuntimeError) as exc:
+            raise HttpError(400, str(exc), "bad_request") from exc
+        return schema
+
+    def _delete_learned_policy(self, key: str, **_: Any) -> dict[str, Any]:
+        from urllib.parse import unquote
+
+        removed, schema = ai_bridge.delete_learned_policy(unquote(key))
+        if not removed:
+            raise HttpError(404, f"no learned policy for {key!r}", "not_found")
+        return schema
 
     def _card_image(self, key: str, query: Mapping[str, str], **_: Any) -> Response:
         from urllib.parse import unquote

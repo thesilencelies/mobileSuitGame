@@ -25,12 +25,18 @@ from __future__ import annotations
 import random
 import re
 import time
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from itertools import combinations
 from typing import Any, Mapping, Optional, Sequence
 
 from ..engine.types import ACTIONS_PER_TURN, Command, Pos, ZONES
 from .params import AIParams, params_from_dict
+from .policy import (
+    LearnedPolicyStore,
+    PolicyBundle,
+    ResolvedFramePolicy,
+    load_learned_policies,
+)
 from . import scoring as S
 from .view import Catalogue, CardInfo, FrameView, Snapshot, build_board
 
@@ -92,10 +98,21 @@ class TeamPlan:
     score: float = 0.0
     #: How many of our frames could bring something to bear on it.
     converging: int = 0
+    #: Per-frame participation multiplier computed by the Team Policy from
+    #: each frame's role, parameters, and current objective duty.
+    frame_focus: dict[str, float] = field(default_factory=dict)
 
 
 class Agent:
     """One AI seat. Construct once per game; it remembers what it has seen.
+
+    **Two-level policy.** Every seat holds a `PolicyBundle`: a **Team Policy**
+    (`self.policy.team` / `self.params`) that coordinates focus fire, objective
+    allocation, deployment, and carrier duties, plus a **Per-Frame Policy**
+    resolved for each of its own frames (`self.policy_for(frame, snap)`). Each
+    frame scores its cards and movement under its own resolved `AIParams`,
+    while the Team Policy reads every frame's parameters and role affinities to
+    produce a cohesive squad strategy.
 
     **Compute budget.** This ships onto a phone running CPython under Termux,
     so every decision is bounded twice. `params.search_width` is a hard,
@@ -118,21 +135,27 @@ class Agent:
         self,
         seat: int,
         catalogue: Mapping[str, Mapping[str, Any]],
-        params: AIParams | Mapping[str, Any] | None = None,
+        params: AIParams | PolicyBundle | Mapping[str, Any] | None = None,
         seed: int = 0,
         name: str = "ai",
+        decks: Optional[Sequence[str]] = None,
+        learned_policies: Optional[LearnedPolicyStore] = None,
     ) -> None:
         self.seat = int(seat)
         self.catalogue = (
             catalogue if isinstance(catalogue, Catalogue) else Catalogue(catalogue)
         )
-        if isinstance(params, AIParams):
-            self.params = params
-        else:
-            self.params = params_from_dict(params)
+        self.policy = PolicyBundle.from_input(params, decks=decks)
+        self.params = self.policy.team_params()
         self.rng = random.Random(seed)
         self.name = name
 
+        self._learned_store = (
+            learned_policies
+            if learned_policies is not None
+            else load_learned_policies(self.policy.learned_path)
+        )
+        self._frame_policies: dict[str, ResolvedFramePolicy] = {}
         self._board = None
         self._prior: dict[str, S.Profile] = {}
         self._seen: list[str] = []
@@ -146,6 +169,72 @@ class Agent:
         self._objectives: Optional[S.ObjectivePlan] = None
         #: Decision counters, for the arena's diagnostics.
         self.stats: dict[str, int] = {}
+
+    # -- two-level policy resolution --------------------------------------
+
+    def _has_per_frame_policies(self) -> bool:
+        return bool(
+            self.policy.team.use_frame_roles
+            or self.policy.frame_slots
+            or self.policy.by_name
+        )
+
+    def frame_policies(self, snap: Snapshot) -> dict[str, ResolvedFramePolicy]:
+        """Resolve (and cache) the effective policy for each of our frames."""
+        mine = snap.mine(alive_only=False)
+        for slot_index, frame in enumerate(mine):
+            if frame.id not in self._frame_policies:
+                self._frame_policies[frame.id] = self.policy.resolve_frame(
+                    frame_id=frame.id,
+                    frame_name=frame.name,
+                    slot_index=slot_index,
+                    learned_store=self._learned_store,
+                )
+        return {
+            frame.id: self._frame_policies[frame.id]
+            for frame in mine
+            if frame.id in self._frame_policies
+        }
+
+    def policy_for(
+        self, frame: Optional[FrameView], snap: Optional[Snapshot] = None
+    ) -> ResolvedFramePolicy:
+        """Resolved per-frame policy for `frame` (own frames only)."""
+        if frame is None or frame.seat != self.seat:
+            return self.policy.resolve_frame(
+                frame_id=(frame.id if frame else None),
+                frame_name=(frame.name if frame else None),
+                learned_store=self._learned_store,
+            )
+        if frame.id not in self._frame_policies:
+            if snap is not None:
+                self.frame_policies(snap)
+            if frame.id not in self._frame_policies:
+                self._frame_policies[frame.id] = self.policy.resolve_frame(
+                    frame_id=frame.id,
+                    frame_name=frame.name,
+                    learned_store=self._learned_store,
+                )
+        return self._frame_policies[frame.id]
+
+    def params_for(
+        self, frame: Optional[FrameView], snap: Optional[Snapshot] = None
+    ) -> AIParams:
+        """Effective `AIParams` for `frame`, falling back to team baseline."""
+        if frame is None or frame.seat != self.seat:
+            return self.params
+        return self.policy_for(frame, snap).params
+
+    def policy_summary(self, snap: Optional[Snapshot] = None) -> dict[str, Any]:
+        """Serializable summary of active team + per-frame policies."""
+        if snap is not None:
+            self.frame_policies(snap)
+        return {
+            "team": self.policy.team.to_dict(),
+            "frames": {
+                fid: fp.summary() for fid, fp in self._frame_policies.items()
+            },
+        }
 
     # -- compute budget ---------------------------------------------------
 
@@ -354,7 +443,12 @@ class Agent:
             # not once a turn. Frames die, take damage and move inside a turn,
             # and an assignment made before that is about a board that is no
             # longer there.
-            plan = S.plan_objectives(snap, self.params)
+            fpolicies = (
+                self.frame_policies(snap)
+                if self._has_per_frame_policies()
+                else None
+            )
+            plan = S.plan_objectives(snap, self.params, frame_policies=fpolicies)
             self._objectives = plan
         return plan
 
@@ -390,20 +484,59 @@ class Agent:
             return S.has_los(snap, mine.pos, enemy, mine, self._los)
         return True
 
+    def _holding_ground(self, snap: Snapshot, frame: FrameView) -> bool:
+        """True if `frame` is currently standing on an unsettled hold objective."""
+        if frame.pos is None:
+            return False
+        for obj in snap.objectives:
+            if obj.settled or obj.value_for(self.seat) <= 0:
+                continue
+            if obj.name in (S._STAND_ON | {"Solar Farm", "Lake Crosses", "Dome Campus"}):
+                if frame.pos in obj.tiles:
+                    return True
+        return False
+
     def _choose_focus(self, snap: Snapshot) -> Optional[TeamPlan]:
-        """Score every living enemy as a convergence target and take the best."""
+        """Score every living enemy as a convergence target and take the best.
+
+        The Team Policy synthesizes each ally's role and effective parameters:
+        - Offensive frames (Assassins, Snipers, Bruisers) carry higher weight
+          in picking the focus target and get stronger convergence multipliers.
+        - An Objective Holder already anchoring a live ground objective is not
+          counted on to abandon its tile to chase a distant target, though its
+          in-range fire still contributes.
+        - Combined-arms convergence (both ranged and melee allies able to bear
+          on the same enemy) receives a team synergy bonus.
+        """
         mine = [f for f in snap.mine() if f.pos is not None]
         enemies = [e for e in snap.enemies() if e.pos is not None]
         if not mine or not enemies:
             return TeamPlan(turn=snap.turn, target_id=None)
 
+        use_roles = self._has_per_frame_policies()
+        fpolicies = self.frame_policies(snap) if use_roles else {}
+        synergy = max(0.0, float(self.params.role_synergy)) if use_roles else 0.0
+        holding = {
+            f.id: self._holding_ground(snap, f)
+            for f in mine
+        }
+
         best: Optional[TeamPlan] = None
         for enemy in enemies:
             converging = 0
+            ranged_threat = 0
+            melee_threat = 0
             inits: list[int] = []
             damage = 0.0
             closing = 0.0
             for frame in mine:
+                fp = fpolicies.get(frame.id)
+                focus_aff = fp.focus_affinity if fp is not None else 1.0
+                off_share = (
+                    max(0.5, min(1.8, 1.0 + 0.45 * min(2.0, synergy) * (focus_aff - 1.0)))
+                    if synergy > 0
+                    else 1.0
+                )
                 cards = [
                     c for c in self._squad_cards(frame)
                     if c.is_attack and S.can_use(frame, c)
@@ -411,7 +544,13 @@ class Agent:
                 usable = [c for c in cards if self._can_threaten(snap, frame, c, enemy)]
                 if usable:
                     converging += 1
-                    damage += max(sum(c.attacks.values()) for c in usable)
+                    if any(c.is_ranged for c in usable):
+                        ranged_threat += 1
+                    if any(not c.is_ranged for c in usable):
+                        melee_threat += 1
+                    damage += max(sum(c.attacks.values()) for c in usable) * (
+                        0.65 + 0.35 * off_share
+                    )
                     inits.extend(S.effective_init(frame, c) for c in usable)
                 if cards and enemy.pos is not None and frame.pos is not None:
                     # How near this frame is to being able to threaten it at
@@ -424,7 +563,17 @@ class Agent:
                             - S.movement_budget(frame, c))
                         for c in cards
                     )
-                    closing += 1.0 / (1.0 + shortfall)
+                    close_w = off_share
+                    if (
+                        synergy > 0
+                        and fp is not None
+                        and holding.get(frame.id)
+                        and fp.objective_affinity > 1.15
+                        and not usable
+                    ):
+                        # Don't plan a chase around pulling an Objective Holder off its site.
+                        close_w *= 0.4
+                    closing += close_w / (1.0 + shortfall)
             score_closing = FOCUS_CLOSING * closing
 
             # How soft a target is only counts to the extent we can act on it.
@@ -440,6 +589,9 @@ class Agent:
             weakest = enemy.remaining(soft)
             is_stripped = enemy.is_stripped(soft)
             score = FOCUS_CONVERGENCE * max(0, converging - 1) + score_closing
+            # Combined-arms synergy: ranged fire + melee pin on the same target.
+            if synergy > 0 and ranged_threat >= 1 and melee_threat >= 1:
+                score += 0.8 * min(1.5, synergy)
             softness = 0.0
             if is_stripped:
                 # Armour in this zone is already gone: any hit here kills the target!
@@ -492,14 +644,40 @@ class Agent:
                 )
         if best is None:
             return TeamPlan(turn=snap.turn, target_id=None)
+
+        # Compute cohesive per-frame focus participation multipliers.
+        if synergy > 0 and best.target_id is not None:
+            target = snap.frame(best.target_id)
+            target_stripped = bool(
+                target is not None and any(target.is_stripped(z) for z in ZONES)
+            )
+            for frame in mine:
+                fp = fpolicies.get(frame.id)
+                if fp is None:
+                    best.frame_focus[frame.id] = 1.0
+                    continue
+                mult = 1.0 + 0.5 * min(2.0, synergy) * (fp.focus_affinity - 1.0)
+                if target_stripped and fp.params.lethality > 0.25:
+                    mult *= 1.0 + 0.2 * min(1.5, synergy)
+                if holding.get(frame.id) and fp.objective_affinity > 1.15:
+                    # Keep the site anchor anchored unless it's already shooting.
+                    mult *= 0.6
+                best.frame_focus[frame.id] = max(0.35, min(1.85, mult))
+
         self.stats["focus_formed"] = self.stats.get("focus_formed", 0) + 1
         return best
 
-    def _focus_weight(self, plan: Optional[TeamPlan], scale: float) -> tuple[Optional[str], float]:
+    def _focus_weight(
+        self,
+        plan: Optional[TeamPlan],
+        scale: float,
+        frame: Optional[FrameView] = None,
+    ) -> tuple[Optional[str], float]:
         """`(target id, weight)` for a decision, or `(None, 0)` when not focusing."""
         if plan is None or plan.target_id is None or self.params.focus_fire <= 0:
             return None, 0.0
-        return plan.target_id, self.params.focus_fire * scale
+        mult = plan.frame_focus.get(frame.id, 1.0) if frame is not None else 1.0
+        return plan.target_id, self.params.focus_fire * scale * mult
 
     def _reloading(self, frame: FrameView) -> set[str]:
         """Weapon groups whose reload marker is still set aside."""
@@ -552,31 +730,60 @@ class Agent:
         beats it. Whatever fixes deployment, it is not that.
         """
         params = self.params
-        frame = snap.frame(str(options[0].get("frame")))
-        placed = [
-            f.pos for f in snap.mine()
-            if f.pos is not None and (frame is None or f.id != frame.id)
-        ]
-        # Every frame of ours, placed or not: the one being deployed has no
-        # position yet, so `plan_objectives` judges its objectives on their own
-        # worth and it picks up whatever the placed frames have not claimed.
-        plan = S.plan_objectives(snap, params, frames=list(snap.mine()))
-        assigned_goals: list[Pos] = []
-        if frame is not None and frame.id in plan.assigned:
-            obj_idx = plan.assigned[frame.id]
-            if 0 <= obj_idx < len(snap.objectives):
-                assigned_goals = S.objective_goals(snap, snap.objectives[obj_idx])
+        use_roles = self._has_per_frame_policies()
+        fpolicies = self.frame_policies(snap) if use_roles else {}
+        synergy = max(0.0, float(params.role_synergy)) if use_roles else 0.0
+        # Every frame of ours, placed or not: the ones being deployed have no
+        # position yet, so `plan_objectives` judges objectives by role fit and
+        # stake and each remaining frame picks up what placed frames left.
+        plan = S.plan_objectives(
+            snap, params, frames=list(snap.mine()),
+            frame_policies=(fpolicies if use_roles else None),
+        )
+        placed_by_id = {
+            f.id: f.pos for f in snap.mine() if f.pos is not None
+        }
+        mid_x = ((snap.board.width - 1) / 2.0) if snap.board is not None else 5.5
+        distinct_frames = {str(o.get("frame")) for o in options}
+        multi_frame = len(distinct_frames) > 1
+
         values: list[float] = []
-        tiles = [Pos(int(o["x"]), int(o["y"])) for o in options]
-        for tile in tiles:
-            value = S.terrain_value(snap, tile, params)
+        for option in options:
+            fid = str(option.get("frame"))
+            frame = snap.frame(fid)
+            tile = Pos(int(option["x"]), int(option["y"]))
+            fp = fpolicies.get(fid)
+            fparams = fp.params if fp is not None else params
+            placed = [p for other_id, p in placed_by_id.items() if other_id != fid]
+
+            value = S.terrain_value(snap, tile, fparams)
             if frame is not None:
-                value += S.objective_value(snap, frame, tile, params, plan)
-            if assigned_goals:
-                # Lateral corridor alignment: break Chebyshev distance saturation
-                # by gently favoring the lane of the assigned objective.
-                lat_gap = min(abs(tile.x - g.x) for g in assigned_goals)
-                value -= 0.15 * min(lat_gap, 6)
+                value += S.objective_value(snap, frame, tile, fparams, plan)
+
+            obj_idx = plan.assigned.get(fid)
+            if obj_idx is None and synergy > 0:
+                obj_idx = plan.preferred.get(fid)
+            if obj_idx is not None and 0 <= obj_idx < len(snap.objectives):
+                assigned_goals = S.objective_goals(snap, snap.objectives[obj_idx])
+                if assigned_goals:
+                    # Gentle lateral corridor alignment; stronger for Objective Holders.
+                    lat_gap = min(abs(tile.x - g.x) for g in assigned_goals)
+                    lat_w = 0.15 * (fp.objective_affinity if (fp and synergy > 0) else 1.0)
+                    value -= lat_w * min(lat_gap, 6)
+
+            if synergy > 0 and fp is not None:
+                # Team formation: frontline anchors (Bruisers/Holders) prefer
+                # central lanes and deploy earlier, saving Snipers/Assassins to
+                # counter-deploy on high ground or open flanks.
+                center_dist = abs(tile.x - mid_x) / max(1.0, mid_x)
+                if fp.frontline > 1.1:
+                    value += 0.25 * min(1.5, synergy) * (1.0 - center_dist)
+                elif fp.frontline < 0.85:
+                    # Flankers/Snipers appreciate slightly wider angles.
+                    value += 0.15 * min(1.5, synergy) * center_dist
+                if multi_frame:
+                    value += 0.35 * min(1.5, synergy) * (fp.frontline - 1.0)
+
             if placed:
                 gap = min(snap.distance(tile, p) for p in placed)
                 # Two or three tiles apart: close enough to support, far enough
@@ -636,14 +843,24 @@ class Agent:
         opposite kind of frame -- it is dropped the moment its carrier is
         damaged, so it goes to whichever of them is hardest to hurt.
         """
+        use_roles = self._has_per_frame_policies()
+        fpolicies = self.frame_policies(snap) if use_roles else {}
+        synergy = max(0.0, float(self.params.role_synergy)) if use_roles else 0.0
+
         if str(snap.phase) == "cleanup":
-            return Command("choose_frame", self.seat, dict(max(
-                options,
-                key=lambda o: (
-                    sum(f.health.values()) if (f := snap.frame(
-                        str(o.get("frame")))) is not None else -1.0
-                ),
-            )))
+            def relic_score(option: Mapping[str, Any]) -> float:
+                frame = snap.frame(str(option.get("frame")))
+                if frame is None:
+                    return -1.0
+                durability = float(sum(frame.health.values()) + 3 * frame.shields)
+                fp = fpolicies.get(frame.id)
+                if fp is not None and synergy > 0:
+                    role_w = 1.0 + 0.35 * min(1.5, synergy) * (fp.carrier_affinity - 1.0)
+                    def_w = 1.0 + 0.15 * (fp.params.defense - 1.0)
+                    durability *= max(0.5, role_w) * max(0.7, def_w)
+                return durability
+
+            return Command("choose_frame", self.seat, dict(max(options, key=relic_score)))
         obj = next((o for o in snap.objectives if o.name == "Dome Campus"), None)
         tiles = tuple(obj.tiles) if obj is not None else ()
 
@@ -653,7 +870,12 @@ class Agent:
                 return (99.0, 0.0)
             gap = min(snap.distance(frame.pos, t) for t in tiles)
             speed = max(1, frame.movement)
-            return (gap / float(speed), -float(sum(frame.health.values())))
+            eta = gap / float(speed)
+            fp = fpolicies.get(frame.id)
+            if fp is not None and synergy > 0:
+                # Prefer high carrier_affinity frames and avoid saddling a Sniper with the bomb.
+                eta /= max(0.55, 1.0 + 0.35 * min(1.5, synergy) * (fp.carrier_affinity - 1.0))
+            return (eta, -float(sum(frame.health.values()) + 2 * frame.shields))
 
         return Command("choose_frame", self.seat,
                        dict(min(options, key=turns)))
@@ -723,7 +945,7 @@ class Agent:
             return Command("commit_actions", self.seat, {"uids": uids[:take]})
 
         prof = self.opponent_profile(snap)
-        params = self.params
+        params = self.params_for(frame, snap)
         health = frame.health
         reloading = self._reloading(frame)
         pressure = self._pressure(snap, frame, prof)
@@ -855,8 +1077,10 @@ class Agent:
         # A preference, not a rule: a card that cannot reach the focus target
         # simply misses this bonus rather than being ruled out, so a frame with
         # a clearly better local option still takes it.
-        if plan is not None and plan.target_id and params.focus_fire > 0:
-            focus_frame = snap.frame(plan.target_id)
+        focus_id, focus_commit = self._focus_weight(plan, FOCUS_COMMIT_BONUS, frame)
+        _, focus_zone = self._focus_weight(plan, FOCUS_ZONE_BONUS, frame)
+        if focus_id and focus_commit > 0:
+            focus_frame = snap.frame(focus_id)
             if focus_frame is not None and focus_frame.alive:
                 for i in live:
                     card = cards[i]
@@ -864,11 +1088,11 @@ class Agent:
                         continue
                     if not self._can_threaten(snap, frame, card, focus_frame):
                         continue
-                    board_value[i] += params.focus_fire * FOCUS_COMMIT_BONUS
-                    if plan.zone and card.attacks.get(plan.zone, 0) > 0:
+                    board_value[i] += focus_commit
+                    if plan is not None and plan.zone and card.attacks.get(plan.zone, 0) > 0:
                         # Armour is per zone, so the kill comes through the
                         # soft one: concentrate there once the guard is gone.
-                        board_value[i] += params.focus_fire * FOCUS_ZONE_BONUS
+                        board_value[i] += focus_zone
 
         # -- trim to the pool, then score every pair -----------------------
         singles = {
@@ -972,9 +1196,10 @@ class Agent:
         move_first = True
         if frame is not None and card is not None and card.is_attack and frame.pos is not None:
             prof = self.opponent_profile(snap)
+            fparams = self.params_for(frame, snap)
             budget = S.movement_budget(frame, card)
             here_hit = S._best_attack_from(
-                snap, frame, card, frame.pos, prof, self.params, self._los,
+                snap, frame, card, frame.pos, prof, fparams, self._los,
                 include_approach=False,
             )
             if here_hit <= 0.0 and budget > 0:
@@ -982,7 +1207,7 @@ class Agent:
                 move_first = True
             else:
                 here = S._best_attack_from(
-                    snap, frame, card, frame.pos, prof, self.params, self._los
+                    snap, frame, card, frame.pos, prof, fparams, self._los
                 )
                 elsewhere = here
                 if budget > 0 and snap.board is not None:
@@ -995,7 +1220,7 @@ class Agent:
                         elsewhere = max(
                             elsewhere,
                             S._best_attack_from(
-                                snap, frame, card, tile, prof, self.params, self._los
+                                snap, frame, card, tile, prof, fparams, self._los
                             ),
                         )
                 # Already in the best spot? Then shoot first and reposition after --
@@ -1083,7 +1308,7 @@ class Agent:
         if frame is None:
             return self._random_choice("move", options)
         prof = self.opponent_profile(snap)
-        params = self.params
+        params = self.params_for(frame, snap)
         primary = self._resolving_card(snap, frame)
         primary_uid = self._resolving_uid(frame, primary)
         others = [
@@ -1099,7 +1324,7 @@ class Agent:
             tiles = self._prerank(snap, frame, tiles, primary, others, params)
 
         focus_id, focus_weight = self._focus_weight(
-            self.team_plan(snap), FOCUS_MOVE_WEIGHT
+            self.team_plan(snap), FOCUS_MOVE_WEIGHT, frame
         )
         values: list[float] = []
         for tile in tiles:
@@ -1181,8 +1406,9 @@ class Agent:
         prof = self.opponent_profile(snap)
         if frame is None or card is None:
             return self._random_choice("attack_target", options)
+        fparams = self.params_for(frame, snap)
         focus_id, focus_weight = self._focus_weight(
-            self.team_plan(snap), FOCUS_TARGET_WEIGHT
+            self.team_plan(snap), FOCUS_TARGET_WEIGHT, frame
         )
         values = []
         for option in options:
@@ -1196,7 +1422,7 @@ class Agent:
                 delta_elev = (snap.elevation(frame.pos) - snap.elevation(target.pos)) if (frame.pos and target.pos) else 0
                 exp_blk, _ = S.inferred_tactical_expectations(frame, target, cur_dist=distance, delta_elev=delta_elev)
                 value = S.zone_attack_value(
-                    card, zones, target, prof, self.params,
+                    card, zones, target, prof, fparams,
                     expected_block=exp_blk, actor=frame,
                 )
                 if target.id == focus_id:
@@ -1211,15 +1437,15 @@ class Agent:
                     continue
                 if token.kind == "image":
                     values.append(
-                        S.image_value(snap, frame, card, token, prof, self.params)
+                        S.image_value(snap, frame, card, token, prof, fparams)
                     )
                 else:
                     values.append(
                         S.token_value(
-                            snap, frame, card, frame.pos, token, self.params
+                            snap, frame, card, frame.pos, token, fparams
                         )
                     )
-        index = S.softmax_pick(values, self.params.temperature * 0.3, self.rng)
+        index = S.softmax_pick(values, fparams.temperature * 0.3, self.rng)
         chosen = options[index]
         return Command(
             "attack_target",
@@ -1338,7 +1564,8 @@ class Agent:
             # It is about to be swallowed by the reload and do nothing at all,
             # so spending it on a block forfeits nothing.
             return 0.15
-        forfeit = sum(card.attacks.values()) * self.params.aggression
+        fparams = self.params_for(frame, snap)
+        forfeit = sum(card.attacks.values()) * fparams.aggression
         forfeit += 0.4 * len(card.block_zones)
         forfeit += 0.05 * card.init
         if frame is not None and frame.pos is not None and card.is_attack:
@@ -1405,6 +1632,7 @@ class Agent:
         """Choose which card to exhaust: rate cards and exhaust the lowest-value one."""
         frame = snap.frame(pending.get("frameId"))
         prof = self.opponent_profile(snap)
+        fparams = self.params_for(frame, snap)
         health = frame.health if frame is not None else {z: 3 for z in ZONES}
         rated: list[tuple[float, Mapping[str, Any]]] = []
         for option in options:
@@ -1414,7 +1642,7 @@ class Agent:
             rated.append(
                 (
                     S.score_hand(
-                        [card], prof, self.params, health, turn=snap.turn
+                        [card], prof, fparams, health, turn=snap.turn
                     ),
                     option,
                 )
@@ -1438,6 +1666,7 @@ class Agent:
         """
         frame = snap.frame(pending.get("frameId"))
         prof = self.opponent_profile(snap)
+        fparams = self.params_for(frame, snap)
         health = frame.health if frame is not None else {z: 3 for z in ZONES}
         rated: list[tuple[float, Mapping[str, Any]]] = []
         for option in options:
@@ -1447,7 +1676,7 @@ class Agent:
             rated.append(
                 (
                     S.score_hand(
-                        [card], prof, self.params, health, turn=snap.turn
+                        [card], prof, fparams, health, turn=snap.turn
                     ),
                     option,
                 )
@@ -1544,13 +1773,14 @@ class Agent:
         if not cards:
             return False
         prof = self.opponent_profile(snap)
+        fparams = self.params_for(frame, snap)
         # Redraw a hand that cannot cover a lethal threat, or one with nothing
         # to hit with at all.
         best_pair = min(
             (
                 S.survival_deficit(
                     [a, b], prof, frame.health,
-                    caution=self.params.caution, last_hit=frame.last_hit
+                    caution=fparams.caution, last_hit=frame.last_hit
                 )
                 for a, b in combinations(cards, 2)
             ),
@@ -1595,7 +1825,8 @@ class Agent:
                     moved = replace(target, pos=dest)
                     if S.can_reach_target(snap, mine, card, mine.pos, moved, self._los):
                         score += S.attack_value(
-                            snap, mine, card, mine.pos, moved, prof, params
+                            snap, mine, card, mine.pos, moved, prof,
+                            self.params_for(mine, snap),
                         )
             if score > best_score:
                 best_score, best = score, option

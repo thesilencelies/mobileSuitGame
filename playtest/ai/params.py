@@ -148,6 +148,11 @@ class AIParams:
     # ship *on*, because nothing yet shows it winning. `planning=1` turns it
     # fully on.
     planning: float = 0.0
+    # How strongly the team policy leans into each frame's role and parameter
+    # strengths when dividing objectives, choosing focus-fire participation,
+    # selecting deployment lanes, and assigning bomb/relic carriers.
+    # 0 disables role-specific team biases (frames still use their own weights).
+    role_synergy: float = 1.0
     # How much a *damaged* frame stops trading and goes to stand on ground.
     # A frame near death loses the fight it is in and hands over a victory
     # point for losing it, while an objective it is standing on is one it is
@@ -194,10 +199,16 @@ class AIParams:
 
 
 #: The one-line `help` strings the UI shows next to each control.
+#: Each parameter also carries a `scope` ("team" or "frame"):
+#: - `team`: squad-wide coordination, target convergence, objective allocation,
+#:   and search/sampling controls owned by the Team Policy.
+#: - `frame`: individual combat, survival, and movement weights tuned per frame
+#:   by its role or learned policy.
 PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "defense",
         "label": "Defence",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -208,6 +219,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "concentration",
         "label": "Concentration",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -218,6 +230,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "aggression",
         "label": "Aggression",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -228,6 +241,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "survival",
         "label": "Survival instinct",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 20.0,
@@ -238,6 +252,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "focus_fire",
         "label": "Focus fire",
+        "scope": "team",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -248,6 +263,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "lethality",
         "label": "Killer instinct",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 4.0,
@@ -258,6 +274,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "reach",
         "label": "Wasted actions",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 1.0,
@@ -268,6 +285,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "tempo",
         "label": "Playing for later",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -278,6 +296,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "caution",
         "label": "Fear of the one-shot",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 1.0,
@@ -288,6 +307,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "bait",
         "label": "Block discipline",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 4.0,
@@ -298,6 +318,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "objective_weight",
         "label": "Objectives",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 4.0,
@@ -308,6 +329,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "positioning",
         "label": "Positioning",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -318,6 +340,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "approach",
         "label": "Closing",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -328,6 +351,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "elevation",
         "label": "Elevation play",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -338,6 +362,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "los_caution",
         "label": "Cover discipline",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -348,6 +373,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "standoff",
         "label": "Standoff",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -358,6 +384,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "contact",
         "label": "Close the gap",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 6.0,
@@ -368,6 +395,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "planning",
         "label": "Objective planning",
+        "scope": "team",
         "type": "float",
         "min": 0.0,
         "max": 1.0,
@@ -376,8 +404,20 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
         "help": "How firmly each frame commits to one objective instead of drifting toward all of them.",
     },
     {
+        "name": "role_synergy",
+        "label": "Role synergy",
+        "scope": "team",
+        "type": "float",
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.05,
+        "default": AIParams.role_synergy,
+        "help": "How strongly the team policy assigns objectives, focus targets and lanes by each frame's role and strengths.",
+    },
+    {
         "name": "retreat",
         "label": "Break off when hurt",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -388,6 +428,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "token_greed",
         "label": "Token hunting",
+        "scope": "frame",
         "type": "float",
         "min": 0.0,
         "max": 2.0,
@@ -398,6 +439,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "approach_falloff",
         "label": "Patience",
+        "scope": "frame",
         "type": "float",
         "min": 0.3,
         "max": 0.95,
@@ -408,6 +450,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "endgame",
         "label": "Endgame timing",
+        "scope": "frame",
         "type": "float",
         "min": 0.2,
         "max": 4.0,
@@ -418,6 +461,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "pool",
         "label": "Cards considered",
+        "scope": "team",
         "type": "int",
         "min": 2,
         "max": 7,
@@ -428,6 +472,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "temperature",
         "label": "Randomness",
+        "scope": "team",
         "type": "float",
         "min": 0.0,
         "max": 6.0,
@@ -438,6 +483,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "move_temperature",
         "label": "Movement randomness",
+        "scope": "team",
         "type": "float",
         "min": 0.0,
         "max": 3.0,
@@ -448,6 +494,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "search_width",
         "label": "Search width",
+        "scope": "team",
         "type": "int",
         "min": 12,
         "max": 120,
@@ -458,6 +505,7 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "think_ms",
         "label": "Think time (ms)",
+        "scope": "team",
         "type": "int",
         "min": 0,
         "max": 5000,
@@ -466,6 +514,28 @@ PARAM_SCHEMA: list[dict[str, Any]] = [
         "help": "Wall-clock ceiling per decision; the AI narrows its search rather than stalling. 0 = no limit.",
     },
 ]
+
+TEAM_PARAM_NAMES: tuple[str, ...] = tuple(
+    e["name"] for e in PARAM_SCHEMA if e.get("scope") == "team"
+)
+FRAME_PARAM_NAMES: tuple[str, ...] = tuple(
+    e["name"] for e in PARAM_SCHEMA if e.get("scope") == "frame"
+)
+PARAM_BOUNDS: dict[str, tuple[float, float, str]] = {
+    e["name"]: (float(e["min"]), float(e["max"]), str(e["type"]))
+    for e in PARAM_SCHEMA
+}
+
+
+def clamp_param(name: str, value: Any) -> Any:
+    """Coerce and clamp a parameter value into its schema bounds."""
+    spec = PARAM_BOUNDS.get(name)
+    if spec is None:
+        return value
+    lo, hi, kind = spec
+    num = float(value)
+    num = max(lo, min(hi, num))
+    return int(round(num)) if kind == "int" else round(num, 4)
 
 #: Difficulty presets. Values are partial -- anything absent keeps its default.
 PRESETS: dict[str, dict[str, Any]] = {
@@ -492,6 +562,7 @@ PRESETS: dict[str, dict[str, Any]] = {
         "elevation": 0.2,
         "los_caution": 0.2,
         "focus_fire": 0.2,
+        "role_synergy": 0.2,
         "pool": 4,
         "search_width": 20,
         "think_ms": 250,
@@ -563,9 +634,12 @@ def params_from_dict(payload: Mapping[str, Any] | None) -> AIParams:
 
 def params_schema() -> dict[str, Any]:
     """The whole payload for `GET /api/ai/params`, JSON-ready."""
+    from .policy import policy_schema
+
     return {
         "params": [dict(entry) for entry in PARAM_SCHEMA],
         "presets": {name: dict(values) for name, values in PRESETS.items()},
         "defaultPreset": DEFAULT_PRESET,
         "defaults": AIParams().to_dict(),
+        **policy_schema(),
     }

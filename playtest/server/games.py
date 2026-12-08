@@ -109,6 +109,17 @@ class Session:
         out["humanSeat"] = self.human_seat
         out["aiSeat"] = self.ai_seat
         out["aiSource"] = self.ai_source
+        out["aiParams"] = dict(self.ai_params)
+        out["aiDecks"] = list(
+            self.config.get("aiDecks")
+            if self.ai_seat == 1
+            else self.config.get("playerDecks") or ()
+        )
+        summary_fn = getattr(self.agent, "policy_summary", None)
+        if callable(summary_fn):
+            summary = summary_fn(self.state, self.ai_seat)
+            if summary is not None:
+                out["aiPolicy"] = summary
         out["over"] = is_over(self.state)
         out["scores"] = {str(k): v for k, v in scores(self.state).items()}
         out["legal"] = [
@@ -499,8 +510,10 @@ class Registry:
             terrain_decks=dict(terrain_decks or {}) or None,
         )
         state = new_game(config)
+        ai_seat = 1 - human_seat
+        seat_decks = list(ai_decks) if ai_seat == 1 else list(player_decks)
         agent = ai_bridge.make_agent(
-            params, seat=1 - human_seat, seed=int(seed or 0)
+            params, seat=ai_seat, seed=int(seed or 0), decks=seat_decks,
         )
         session = Session(
             id=uuid.uuid4().hex[:12],
@@ -603,9 +616,15 @@ class Registry:
         session = self.get(game_id)
         with session.lock:
             session.ai_params = dict(ai_params)
+            seat_decks = list(
+                session.config.get("aiDecks")
+                if session.ai_seat == 1
+                else session.config.get("playerDecks") or ()
+            )
             session.agent = ai_bridge.make_agent(
                 session.ai_params, seat=session.ai_seat,
                 seed=int(session.config.get("seed") or 0),
+                decks=seat_decks,
             )
             session.ai_source = getattr(session.agent, "source", "fallback")
             session.state.note("AI parameters changed")

@@ -5,7 +5,7 @@
 import { api } from './api.js';
 import * as C from './cards.js';
 import { BoardView, abbrev } from './board.js';
-import { ParamForm } from './params.js';
+import { ParamForm, FramePolicyEditor } from './params.js';
 import { prettyKind, renderDecision } from './decisions.js';
 
 const $ = (id) => document.getElementById(id);
@@ -37,7 +37,9 @@ const app = {
   view: null,
   board: null,
   setupForm: null,
+  setupFramePolicies: null,
   drawerForm: null,
+  drawerFramePolicies: null,
   aiSchema: null,
   selection: { player: [], ai: [] },
   selectedFrame: null,
@@ -241,11 +243,24 @@ function bindChrome() {
   $('log-save').addEventListener('click', () => guard(() => saveGameFile()));
   $('log-copy').addEventListener('click', () => guard(() => copyGameFile()));
   $('apply-params').addEventListener('click', () => guard(async () => {
-    const params = app.drawerForm.payload();
-    await api.setAiParams(app.gameId, params);
+    const useRolesBox = $('drawer-use-roles');
+    const params = {
+      ...app.drawerForm.payload(),
+      useFrameRoles: useRolesBox ? !!useRolesBox.checked : true,
+      ...(app.drawerFramePolicies ? { framePolicies: app.drawerFramePolicies.payload() } : {}),
+    };
+    const nextView = await api.setAiParams(app.gameId, params);
+    setView(nextView);
     $('apply-note').textContent = 'Applied. The AI uses these from its next decision.';
-    toast('AI parameters applied');
+    toast('AI policies applied');
   }));
+  const drawerRolesBox = $('drawer-use-roles');
+  if (drawerRolesBox) {
+    drawerRolesBox.addEventListener('change', () => {
+      const wrap = $('drawer-frame-policies-wrap');
+      if (wrap) wrap.hidden = !drawerRolesBox.checked;
+    });
+  }
   window.addEventListener('resize', syncSheetHeight);
 }
 
@@ -275,30 +290,65 @@ function buildSpeedRow() {
 // tap adds a copy and the squad row below holds the slots, each removable, so
 // two Kuwagatas is three taps and looks like what it is.
 function allAvailableDecks() {
-  return [...app.localDecks, ...app.decks];
+  return [...app.decks, ...app.localDecks];
 }
 
-function renderDeckPicker(host, list, side) {
+/** Group every available deck (shipped + local) by its frame model. */
+function frameDeckGroups() {
+  const byFrame = new Map();
+  for (const deck of allAvailableDecks()) {
+    const frameName = deck.frame || deck.label || deck.name;
+    if (!byFrame.has(frameName)) {
+      byFrame.set(frameName, {
+        frame: frameName,
+        faction: deck.faction || (app.frames && app.frames[frameName] && app.frames[frameName].faction) || '',
+        decks: [],
+      });
+    }
+    byFrame.get(frameName).decks.push(deck);
+  }
+  return [...byFrame.values()];
+}
+
+function decksForFrame(frameName) {
+  return allAvailableDecks().filter((d) => (d.frame || d.label || d.name) === frameName);
+}
+
+function deckOptionLabel(deck, siblingCount) {
+  const isLocal = deck.source === 'local';
+  const size = deck.size ? ` (${deck.size})` : '';
+  const warn = !deck.legal ? ' !' : '';
+  if (isLocal) return `Local: ${deck.label}${size}${warn}`;
+  if (siblingCount <= 1) return `Default${size}${warn}`;
+  // Distinguish multiple shipped decks for the same frame using deck label.
+  const pretty = deck.label || deck.name;
+  return `${pretty}${size}${warn}`;
+}
+
+function renderFramePicker(host, groups, side) {
   if (!host) return;
   host.innerHTML = '';
-  for (const deck of list) {
+  for (const group of groups) {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'deck-chip';
-    chip.dataset.deck = deck.name;
-    const isLocal = deck.source === 'local';
-    const title = isLocal ? deck.label : (deck.frame || deck.label);
-    const badge = isLocal ? '<span class="deck-chip-badge">Local</span>' : '';
-    const meta = isLocal
-      ? `${deck.frame || 'Unknown frame'} · ${deck.size} cards`
-        + (deck.handSize ? ` · hand ${deck.handSize}` : '')
-      : `${deck.faction || ''} · ${deck.size} cards`;
-    chip.innerHTML = `<b>${C.escapeHtml(title)}${badge}</b>
+    chip.dataset.frame = group.frame;
+    const defaultDeck = group.decks.find((d) => d.source !== 'local') || group.decks[0];
+    const hasLocal = group.decks.some((d) => d.source === 'local');
+    const localCount = group.decks.filter((d) => d.source === 'local').length;
+    const badge = hasLocal
+      ? `<span class="deck-chip-badge">${localCount > 1 ? `${localCount} local` : 'Local'}</span>`
+      : '';
+    const deckCountText = group.decks.length > 1
+      ? `${group.decks.length} decks`
+      : `${defaultDeck.size} cards`;
+    const meta = [group.faction, deckCountText].filter(Boolean).join(' · ');
+    chip.innerHTML = `<b>${C.escapeHtml(group.frame)}${badge}</b>
       <small>${C.escapeHtml(meta)}</small>
       <span class="chip-count"></span>`;
-    if (!deck.legal) {
+    if (group.decks.every((d) => !d.legal)) {
       chip.dataset.illegal = '1';
-      chip.title = (deck.errors || []).join('\n');
+      chip.title = (defaultDeck.errors || []).join('\n');
     }
     chip.addEventListener('click', () => {
       const chosen = app.selection[side];
@@ -307,7 +357,7 @@ function renderDeckPicker(host, list, side) {
         toast(`That is ${limit} frames already — remove one first`);
         return;
       }
-      chosen.push(deck.name);
+      chosen.push(defaultDeck.name);
       syncDeckChips();
     });
     host.appendChild(chip);
@@ -315,17 +365,9 @@ function renderDeckPicker(host, list, side) {
 }
 
 function renderAllDeckPickers() {
-  renderDeckPicker($('player-decks'), app.decks, 'player');
-  renderDeckPicker($('ai-decks'), app.decks, 'ai');
-  const hasLocal = app.localDecks.length > 0;
-  for (const [secId, hostId, side] of [
-    ['player-local-section', 'player-local-decks', 'player'],
-    ['ai-local-section', 'ai-local-decks', 'ai'],
-  ]) {
-    const sec = $(secId);
-    if (sec) sec.hidden = !hasLocal;
-    renderDeckPicker($(hostId), app.localDecks, side);
-  }
+  const groups = frameDeckGroups();
+  renderFramePicker($('player-decks'), groups, 'player');
+  renderFramePicker($('ai-decks'), groups, 'ai');
   // Drop any selected local deck that no longer exists.
   const validNames = new Set(allAvailableDecks().map((d) => d.name));
   for (const side of ['player', 'ai']) {
@@ -338,20 +380,34 @@ function buildSetupScreen() {
   renderAllDeckPickers();
   buildTerrainPicker();
 
-  const names = app.decks.map((d) => d.name);
-  app.selection.player = names.slice(0, 3);
-  app.selection.ai = names.slice(3, 6);
+  const defaultDecks = frameDeckGroups().map(
+    (g) => (g.decks.find((d) => d.source !== 'local') || g.decks[0]).name
+  );
+  app.selection.player = defaultDecks.slice(0, 3);
+  app.selection.ai = defaultDecks.slice(3, 6);
   syncDeckChips();
 
   $('randomise-ai').addEventListener('click', () => {
     const limit = Number($('frames-per-side').value) || 3;
-    const poolBase = app.decks.map((d) => d.name);
-    let pool = poolBase.filter((n) => !app.selection.player.includes(n));
-    if (pool.length === 0) pool = poolBase.slice();
+    const playerFrames = new Set(
+      app.selection.player.map((name) => {
+        const d = allAvailableDecks().find((x) => x.name === name);
+        return (d && d.frame) || name;
+      })
+    );
+    const groups = frameDeckGroups();
+    let pool = groups.filter((g) => !playerFrames.has(g.frame));
+    if (pool.length === 0) pool = groups.slice();
     const picked = [];
     while (picked.length < limit) {
       const shuffled = pool.slice().sort(() => Math.random() - 0.5);
-      picked.push(...shuffled);
+      for (const g of shuffled) {
+        const legalDecks = g.decks.filter((d) => d.legal);
+        const choices = legalDecks.length ? legalDecks : g.decks;
+        const chosenDeck = choices[Math.floor(Math.random() * choices.length)];
+        picked.push(chosenDeck.name);
+        if (picked.length >= limit) break;
+      }
     }
     app.selection.ai = picked.slice(0, limit);
     syncDeckChips();
@@ -401,11 +457,112 @@ function buildSetupScreen() {
 
   app.setupForm = new ParamForm($('setup-params'), $('preset-row'));
   app.setupForm.setSchema(app.aiSchema);
+  app.setupFramePolicies = new FramePolicyEditor($('setup-frame-policies'), {
+    getTeamBase: () => (app.setupForm ? app.setupForm.payload() : {}),
+    onSaveLearned: (entry) => saveLearnedFramePolicy(entry, app.setupFramePolicies),
+  });
+  app.setupFramePolicies.setSchema(app.aiSchema);
+  app.setupForm.onChange = () => {
+    if (app.setupFramePolicies) app.setupFramePolicies.render();
+  };
+
+  const setupRolesBox = $('setup-use-roles');
+  if (setupRolesBox) {
+    setupRolesBox.addEventListener('change', () => {
+      const wrap = $('setup-frame-policies-wrap');
+      if (wrap) wrap.hidden = !setupRolesBox.checked;
+    });
+  }
+
+  const importPolicyBtn = $('import-learned-policies');
+  const importPolicyInput = $('import-policy-file');
+  if (importPolicyBtn && importPolicyInput) {
+    importPolicyBtn.addEventListener('click', () => importPolicyInput.click());
+    importPolicyInput.addEventListener('change', () => {
+      const file = importPolicyInput.files && importPolicyInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        guard(async () => {
+          let payload;
+          try {
+            payload = JSON.parse(String(reader.result || ''));
+          } catch {
+            throw new Error('Expected a JSON learned-policies file');
+          }
+          const updated = await api.saveLearnedPolicies(payload);
+          refreshAiSchema(updated);
+          const count = Object.keys((updated.learnedPolicies && updated.learnedPolicies.frames) || {}).length;
+          toast(`Imported learned policies (${count} frame profile${count === 1 ? '' : 's'})`);
+        });
+      };
+      reader.readAsText(file);
+      importPolicyInput.value = '';
+    });
+  }
+
+  syncAiFramePolicySlots();
   $('ai-source-note').textContent = app.aiSchema.source === 'fallback'
     ? (app.aiSchema.note || 'Using the server\'s stand-in AI.')
     : `Parameters served by ${app.aiSchema.source}.`;
 
   $('start-game').addEventListener('click', startGame);
+}
+
+function refreshAiSchema(schema) {
+  app.aiSchema = schema;
+  if (app.setupFramePolicies) app.setupFramePolicies.setSchema(schema);
+  if (app.drawerFramePolicies) app.drawerFramePolicies.setSchema(schema);
+}
+
+async function saveLearnedFramePolicy(entry, editor) {
+  await guard(async () => {
+    const updated = await api.saveLearnedPolicies({
+      key: entry.key,
+      role: entry.role,
+      params: entry.params,
+      meta: entry.meta,
+    });
+    refreshAiSchema(updated);
+    if (editor && editor.policies[entry.slotIndex]) {
+      editor.policies[entry.slotIndex].role = 'learned';
+      editor.policies[entry.slotIndex].params = {};
+      editor.policies[entry.slotIndex].open = false;
+      editor.render();
+    }
+    toast(`Saved learned policy for ${entry.key}`);
+  });
+}
+
+function buildSquadSlotMeta(deckNames) {
+  const catalogDecks = allAvailableDecks();
+  const frames = (deckNames || []).map((name) => {
+    const deck = catalogDecks.find((d) => d.name === name);
+    return (deck && deck.frame) || name;
+  });
+  const seen = new Map();
+  return (deckNames || []).map((name, i) => {
+    const deck = catalogDecks.find((d) => d.name === name);
+    const frameName = frames[i];
+    const copies = frames.filter((f) => f === frameName).length;
+    const index = (seen.get(frameName) || 0) + 1;
+    seen.set(frameName, index);
+    const frameLabel = copies > 1
+      ? `${frameName} ${['I', 'II', 'III', 'IV', 'V'][index - 1] || index}`
+      : frameName;
+    const deckTag = (deck && deck.source === 'local') ? ` · ${deck.label}` : '';
+    return {
+      deck: name,
+      frame: frameName,
+      label: `${frameLabel}${deckTag}`,
+      imageUrl: api.frameImageUrl(frameName),
+    };
+  });
+}
+
+function syncAiFramePolicySlots() {
+  if (!app.setupFramePolicies) return;
+  app.setupFramePolicies.setSlots(buildSquadSlotMeta(app.selection.ai));
 }
 
 /** The battlefield each side brings, as chips listing its five objectives.
@@ -453,18 +610,24 @@ function syncTerrainChips() {
 
 function syncDeckChips() {
   const limit = Number($('frames-per-side').value) || 3;
-  for (const [side, hosts, slots] of [
-    ['player', [$('player-local-decks'), $('player-decks')], $('player-squad')],
-    ['ai', [$('ai-local-decks'), $('ai-decks')], $('ai-squad')]]) {
+  const catalogDecks = allAvailableDecks();
+  const deckToFrame = new Map(
+    catalogDecks.map((d) => [d.name, d.frame || d.label || d.name])
+  );
+  for (const [side, host, slots] of [
+    ['player', $('player-decks'), $('player-squad')],
+    ['ai', $('ai-decks'), $('ai-squad')]]) {
     const chosen = app.selection[side];
     while (chosen.length > limit) chosen.pop();
-    const counts = new Map();
-    for (const name of chosen) counts.set(name, (counts.get(name) || 0) + 1);
-    for (const host of hosts) {
-      if (!host) continue;
+    const frameCounts = new Map();
+    for (const name of chosen) {
+      const frame = deckToFrame.get(name) || name;
+      frameCounts.set(frame, (frameCounts.get(frame) || 0) + 1);
+    }
+    if (host) {
       for (const chip of [...host.children]) {
-        const deckName = chip.dataset.deck;
-        const count = counts.get(deckName) || 0;
+        const frameName = chip.dataset.frame;
+        const count = frameCounts.get(frameName) || 0;
         if (count) chip.dataset.on = '1';
         else delete chip.dataset.on;
         if (chosen.length >= limit && !count) chip.dataset.full = '1';
@@ -476,56 +639,92 @@ function syncDeckChips() {
     renderSquadSlots(slots, side, limit);
   }
   $('setup-squad-hint').textContent =
-    `Pick ${limit} — the same frame more than once is allowed. `
+    `Pick ${limit} frames — choose each frame's deck from its slot dropdown. `
     + `Chosen ${app.selection.player.length}/${limit}.`;
+  syncAiFramePolicySlots();
 }
 
-/** The chosen squad, one removable slot per frame, in build order. */
+/** The chosen squad, one removable slot per frame, with a deck dropdown per slot. */
 function renderSquadSlots(host, side, limit) {
   if (!host) return;
   host.innerHTML = '';
   const chosen = app.selection[side];
   const catalogDecks = allAvailableDecks();
+  const slotFrames = chosen.map((name) => {
+    const deck = catalogDecks.find((d) => d.name === name);
+    return (deck && deck.frame) || name;
+  });
   const seen = new Map();
   for (let i = 0; i < limit; i++) {
     const name = chosen[i];
-    const slot = document.createElement('button');
-    slot.type = 'button';
-    slot.className = 'squad-slot';
     if (!name) {
-      slot.dataset.empty = '1';
-      slot.innerHTML = `<span class="ss-name">empty</span>`;
-      host.appendChild(slot);
+      const empty = document.createElement('div');
+      empty.className = 'squad-slot';
+      empty.dataset.empty = '1';
+      empty.innerHTML = '<span class="ss-name">empty</span>';
+      host.appendChild(empty);
       continue;
     }
+    const slot = document.createElement('div');
+    slot.className = 'squad-slot';
     const deck = catalogDecks.find((d) => d.name === name);
-    const frameName = (deck && deck.frame) || name;
-    const displayTitle = (deck && deck.source === 'local') ? deck.label : frameName;
-    const copies = chosen.filter((n) => n === name).length;
-    const index = (seen.get(name) || 0) + 1;
-    seen.set(name, index);
+    const frameName = slotFrames[i];
+    const copies = slotFrames.filter((f) => f === frameName).length;
+    const index = (seen.get(frameName) || 0) + 1;
+    seen.set(frameName, index);
+
+    const drop = document.createElement('button');
+    drop.type = 'button';
+    drop.className = 'ss-drop';
+    drop.textContent = '×';
+    drop.title = `Remove ${frameName} from the squad`;
+    drop.setAttribute('aria-label', `Remove ${frameName}`);
+    drop.addEventListener('click', () => {
+      chosen.splice(i, 1);
+      syncDeckChips();
+    });
+    slot.appendChild(drop);
+
     const img = document.createElement('img');
     img.src = api.frameImageUrl(frameName);
     img.alt = '';
     img.addEventListener('error', () => img.remove(), { once: true });
     slot.appendChild(img);
+
     const label = document.createElement('span');
     label.className = 'ss-name';
     // Say which copy this is here too, so the squad you built reads the same
     // way the battle will.
     label.textContent = copies > 1
-      ? `${displayTitle} ${['I', 'II', 'III', 'IV', 'V'][index - 1] || index}`
-      : displayTitle;
+      ? `${frameName} ${['I', 'II', 'III', 'IV', 'V'][index - 1] || index}`
+      : frameName;
     slot.appendChild(label);
-    const drop = document.createElement('span');
-    drop.className = 'ss-drop';
-    drop.textContent = '×';
-    slot.appendChild(drop);
-    slot.title = 'Remove from the squad';
-    slot.addEventListener('click', () => {
-      chosen.splice(i, 1);
+
+    // Dropdown of every available deck (shipped + local) using this frame.
+    const available = decksForFrame(frameName);
+    const shippedCount = available.filter((d) => d.source !== 'local').length;
+    const select = document.createElement('select');
+    select.className = 'ss-deck-select';
+    select.setAttribute('aria-label', `Deck for ${label.textContent}`);
+    for (const candidate of available) {
+      const opt = document.createElement('option');
+      opt.value = candidate.name;
+      opt.textContent = deckOptionLabel(candidate, shippedCount);
+      if (candidate.name === name) opt.selected = true;
+      select.appendChild(opt);
+    }
+    if (deck && !deck.legal) {
+      select.dataset.illegal = '1';
+      select.title = (deck.errors || []).join('\n');
+    } else if (deck) {
+      select.title = deck.source === 'local' ? `${deck.label} (${deck.size} cards)` : `${deck.name} (${deck.size} cards)`;
+    }
+    select.addEventListener('change', () => {
+      chosen[i] = select.value;
       syncDeckChips();
     });
+    slot.appendChild(select);
+
     host.appendChild(slot);
   }
 }
@@ -540,6 +739,12 @@ async function startGame() {
     return;
   }
   const seedRaw = $('seed').value.trim();
+  const setupRolesBox = $('setup-use-roles');
+  const aiParams = {
+    ...app.setupForm.payload(),
+    useFrameRoles: setupRolesBox ? !!setupRolesBox.checked : true,
+    ...(app.setupFramePolicies ? { framePolicies: app.setupFramePolicies.payload() } : {}),
+  };
   await guard(async () => {
     const result = await api.newGame({
       seed: seedRaw === '' ? null : Number(seedRaw),
@@ -548,7 +753,7 @@ async function startGame() {
       playerTerrain: app.terrain.player,
       aiTerrain: app.terrain.ai,
       framesPerSide: limit,
-      aiParams: app.setupForm.payload(),
+      aiParams,
     });
     app.gameId = result.gameId;
     localStorage.setItem(STORE_KEY, app.gameId);
@@ -578,12 +783,52 @@ function enterGame(view) {
   if (!app.drawerForm) {
     app.drawerForm = new ParamForm($('drawer-params'), $('drawer-preset-row'));
     app.drawerForm.setSchema(app.aiSchema);
+    app.drawerFramePolicies = new FramePolicyEditor($('drawer-frame-policies'), {
+      getTeamBase: () => (app.drawerForm ? app.drawerForm.payload() : {}),
+      onSaveLearned: (entry) => saveLearnedFramePolicy(entry, app.drawerFramePolicies),
+    });
+    app.drawerFramePolicies.setSchema(app.aiSchema);
+    app.drawerForm.onChange = () => {
+      if (app.drawerFramePolicies) app.drawerFramePolicies.render();
+    };
     $('drawer-ai-note').textContent = app.aiSchema.source === 'fallback'
       ? (app.aiSchema.note || '')
       : `Served by ${app.aiSchema.source}.`;
   }
+  hydrateDrawerPolicies(view);
   setView(view);
   requestAnimationFrame(() => { app.board.fit(); });
+}
+
+function hydrateDrawerPolicies(view) {
+  if (!view || !app.drawerForm) return;
+  const aiParams = view.aiParams || {};
+  app.drawerForm.setFromPayload(aiParams);
+  const useRoles = aiParams.useFrameRoles !== undefined ? !!aiParams.useFrameRoles : true;
+  const box = $('drawer-use-roles');
+  if (box) box.checked = useRoles;
+  const wrap = $('drawer-frame-policies-wrap');
+  if (wrap) wrap.hidden = !useRoles;
+
+  if (app.drawerFramePolicies) {
+    const aiDecks = view.aiDecks || [];
+    const aiFrames = (view.frames || []).filter((f) => f.seat === view.aiSeat);
+    let slots;
+    if (aiDecks.length) {
+      slots = buildSquadSlotMeta(aiDecks).map((slot, i) => ({
+        ...slot,
+        label: (aiFrames[i] && aiFrames[i].id) ? C.frameLabel(aiFrames[i].id, aiFrames[i].name) : slot.label,
+      }));
+    } else {
+      slots = aiFrames.map((f) => ({
+        deck: '',
+        frame: f.name,
+        label: C.frameLabel(f.id, f.name),
+        imageUrl: api.frameImageUrl(f.name),
+      }));
+    }
+    app.drawerFramePolicies.setSlots(slots, aiParams.framePolicies || null);
+  }
 }
 
 function bindBoardTools() {

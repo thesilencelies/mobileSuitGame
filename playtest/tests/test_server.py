@@ -2163,3 +2163,87 @@ def test_local_deck_import_lists_and_starts_game(
     assert game_res.status_code == 200, game_res.text
     view = game_res.json()["view"]
     assert any(f["seat"] == 0 and f["name"] == "Percival MkIV" for f in view["frames"])
+
+
+def test_two_level_ai_policy_endpoints_and_retuning(
+    client: Client, tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Server exposes roles/baselines, persists learned policies, and applies per-frame roles."""
+    from playtest.ai import policy as policylib
+
+    learned_file = tmp_path / "learned_policies.json"
+    monkeypatch.setattr(policylib, "DEFAULT_LEARNED_PATH", learned_file)
+
+    schema_res = client.get("/api/ai/params")
+    assert schema_res.status_code == 200
+    schema = schema_res.json()
+    assert len(schema["roles"]) >= 5
+    assert "deck_aegis_percival" in schema["deckBaselines"]
+    assert "teamParamNames" in schema and "frameParamNames" in schema
+
+    # Save a learned policy for a deck via the API.
+    save_res = client.post(
+        "/api/ai/policies/learned",
+        {
+            "key": "deck_guild_nautilus",
+            "role": "sniper",
+            "params": {"standoff": 2.6, "elevation": 2.2},
+            "meta": {"source": "ga", "generation": 4},
+        },
+    )
+    assert save_res.status_code == 200, save_res.text
+    updated = save_res.json()
+    assert "deck_guild_nautilus" in updated["learnedPolicies"]["frames"]
+    assert updated["deckBaselines"]["deck_guild_nautilus"]["hasLearned"] is True
+
+    # Start a game with explicit team policy + per-frame roles (including learned).
+    create_res = client.post(
+        "/api/game",
+        {
+            "seed": 41,
+            "framesPerSide": 2,
+            "playerDecks": ["deck_aegis_percival", "deck_aegis_hector"],
+            "aiDecks": ["deck_guild_nautilus", "deck_collective_fenrir"],
+            "aiParams": {
+                "preset": "standard",
+                "role_synergy": 1.3,
+                "useFrameRoles": True,
+                "framePolicies": [
+                    {"role": "learned"},
+                    {"role": "bruiser", "params": {"aggression": 1.6}},
+                ],
+            },
+        },
+    )
+    assert create_res.status_code == 200, create_res.text
+    game_id = create_res.json()["gameId"]
+    view = create_res.json()["view"]
+    ai_policy = view["aiPolicy"]
+    frames_by_name = {f["name"]: f["id"] for f in view["frames"] if f["seat"] == view["aiSeat"]}
+    assert ai_policy["frames"][frames_by_name["VX4-Nautilus"]]["source"] == "learned"
+    assert ai_policy["frames"][frames_by_name["Fenrir"]]["role"] == "bruiser"
+    assert ai_policy["frames"][frames_by_name["Fenrir"]]["source"] == "custom"
+
+    # Retune mid-game to swap Fenrir to objective_holder.
+    retune_res = client.post(
+        f"/api/game/{game_id}/ai-params",
+        {
+            "aiParams": {
+                "preset": "standard",
+                "useFrameRoles": True,
+                "framePolicies": [
+                    {"role": "default"},
+                    {"role": "objective_holder"},
+                ],
+            }
+        },
+    )
+    assert retune_res.status_code == 200, retune_res.text
+    retuned = retune_res.json()
+    assert retuned["aiPolicy"]["frames"][frames_by_name["Fenrir"]]["role"] == "objective_holder"
+    assert retuned["aiPolicy"]["frames"][frames_by_name["VX4-Nautilus"]]["source"] == "baseline"
+
+    # Delete the learned policy via API.
+    del_res = client.delete("/api/ai/policies/learned/deck_guild_nautilus")
+    assert del_res.status_code == 200
+    assert "deck_guild_nautilus" not in del_res.json()["learnedPolicies"]["frames"]

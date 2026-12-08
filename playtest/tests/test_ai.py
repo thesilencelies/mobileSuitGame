@@ -1822,3 +1822,237 @@ def test_stripped_armor_survival_imperative(cat):
         f"Holding a block for a stripped zone must score significantly higher: "
         f"got {score_low} vs {score_high}"
     )
+
+
+# --------------------------------------------------------------------------
+# Two-level AI policies (Team Policy + Per-Frame Policies + Learned / GA)
+# --------------------------------------------------------------------------
+
+
+def test_every_shipped_deck_has_a_valid_baseline_policy():
+    """Every shipped deck CSV has a baseline role and valid parameter nudges."""
+    from playtest.ai.policy import DECK_BASELINES, ROLES, PolicyBundle, default_role_for
+    from playtest.engine import available_decks, load_frames
+
+    frame_names = set(load_frames())
+    decks = available_decks()
+    assert decks, "expected shipped decks"
+    for deck in decks:
+        assert deck in DECK_BASELINES, f"missing baseline policy for {deck}"
+        baseline = DECK_BASELINES[deck]
+        assert baseline.role in ROLES
+        assert baseline.frame in frame_names
+        assert default_role_for(deck) == baseline.role
+        # Resolving against standard preset stays strictly inside schema bounds.
+        resolved = PolicyBundle().resolve_frame(deck_name=deck, frame_name=baseline.frame)
+        assert resolved.role == baseline.role
+        assert resolved.source == "baseline"
+        bounds = {e["name"]: (e["min"], e["max"]) for e in PARAM_SCHEMA}
+        for key, val in resolved.params.to_dict().items():
+            lo, hi = bounds[key]
+            assert lo <= val <= hi, f"{deck}.{key}={val} outside [{lo},{hi}]"
+
+
+def test_per_frame_policies_differentiate_duplicate_frames_and_custom_params(catalogue):
+    """Two copies of the same frame can hold distinct roles and custom weights."""
+    from playtest.ai.policy import FramePolicy, PolicyBundle, TeamPolicy
+
+    state = deployed(
+        new_game(
+            GameConfig(
+                player_decks=["deck_aegis_percival", "deck_aegis_hector"],
+                ai_decks=["deck_ouwa_kuwagata", "deck_ouwa_kuwagata"],
+                seed=7,
+                frames_per_side=2,
+            )
+        ),
+        seed=7,
+    )
+    bundle = PolicyBundle(
+        team=TeamPolicy(preset="standard", params={"role_synergy": 1.2}),
+        frame_slots=[
+            FramePolicy(role="assassin", params={"lethality": 2.2}),
+            FramePolicy(role="objective_holder", params={"objective_weight": 3.6}),
+        ],
+        deck_names=["deck_ouwa_kuwagata", "deck_ouwa_kuwagata"],
+    )
+    agent = Agent(seat=1, catalogue=catalogue, params=bundle, seed=4)
+    snap = Snapshot(json.loads(json.dumps(view_for(state, 1))))
+    mine = snap.mine()
+    assert len(mine) == 2
+
+    fp0 = agent.policy_for(mine[0], snap)
+    fp1 = agent.policy_for(mine[1], snap)
+    assert fp0.role == "assassin"
+    assert fp1.role == "objective_holder"
+    assert fp0.params.lethality == pytest.approx(2.2)
+    assert fp1.params.objective_weight == pytest.approx(3.6)
+    assert fp0.focus_affinity > fp1.focus_affinity
+    assert fp1.objective_affinity > fp0.objective_affinity
+
+
+def test_team_policy_routes_objectives_and_focus_by_frame_roles(catalogue):
+    """Objective Holders claim stand-on ground while Snipers/Assassins hunt & focus."""
+    from playtest.ai.policy import FramePolicy, PolicyBundle, TeamPolicy
+
+    state = deployed(
+        new_game(
+            GameConfig(
+                player_decks=["deck_aegis_percival", "deck_aegis_hector", "deck_collective_adam"],
+                ai_decks=["deck_aegis_hector", "deck_guild_nautilus", "deck_collective_fenrir"],
+                seed=19,
+                frames_per_side=3,
+                terrain_decks={0: "control", 1: "siege"},
+            )
+        ),
+        seed=19,
+    )
+    bundle = PolicyBundle(
+        team=TeamPolicy(preset="standard", params={"planning": 1.0, "role_synergy": 1.4}),
+        frame_slots=[
+            FramePolicy(role="objective_holder"),
+            FramePolicy(role="sniper"),
+            FramePolicy(role="assassin"),
+        ],
+        deck_names=["deck_aegis_hector", "deck_guild_nautilus", "deck_collective_fenrir"],
+    )
+    agent = Agent(seat=1, catalogue=catalogue, params=bundle, seed=9)
+    snap = Snapshot(json.loads(json.dumps(view_for(state, 1))))
+    mine = snap.mine()
+    holder, sniper, assassin = mine[0], mine[1], mine[2]
+
+    # TeamPlan gives the Assassin/Sniper higher focus participation than the Objective Holder.
+    team_plan = agent.team_plan(snap)
+    assert team_plan is not None and team_plan.target_id is not None
+    assert team_plan.frame_focus[assassin.id] > team_plan.frame_focus[holder.id]
+    assert team_plan.frame_focus[sniper.id] > team_plan.frame_focus[holder.id]
+
+    # ObjectivePlan assigns higher role weight on stand-on objectives to the Objective Holder
+    # and higher role weight on token hunts to the Sniper.
+    obj_plan = agent.objective_plan(snap)
+    stand_idx = next(
+        (
+            i for i, o in enumerate(snap.objectives)
+            if o.name in S._STAND_ON and o.value_for(1) > 0 and S.objective_goals(snap, o)
+        ),
+        None,
+    )
+    hunt_idx = next(
+        (
+            i for i, o in enumerate(snap.objectives)
+            if o.name in S._TOKEN_HUNT and o.value_for(1) > 0 and S.objective_goals(snap, o)
+        ),
+        None,
+    )
+    assert stand_idx is not None or hunt_idx is not None
+    if stand_idx is not None:
+        assert obj_plan.role_weights[(holder.id, stand_idx)] > obj_plan.role_weights[(sniper.id, stand_idx)]
+    if hunt_idx is not None:
+        assert obj_plan.role_weights[(sniper.id, hunt_idx)] > obj_plan.role_weights[(holder.id, hunt_idx)]
+
+
+def test_learned_policies_roundtrip_and_ga_genome_encoding(tmp_path, catalogue):
+    """Learned policies persist to JSON, load in Agent, and round-trip GA genomes."""
+    from playtest.ai.policy import (
+        FRAME_GENOME_KEYS,
+        TEAM_GENOME_KEYS,
+        FramePolicy,
+        LearnedPolicyStore,
+        PolicyBundle,
+        TeamPolicy,
+        decode_frame_genome,
+        decode_team_genome,
+        encode_frame_genome,
+        encode_team_genome,
+        genome_bounds,
+        load_learned_policies,
+        save_learned_policies,
+    )
+
+    # GA genome encode/decode round-trip.
+    frame_vec = encode_frame_genome(AIParams().replace(aggression=1.75, lethality=1.5))
+    assert len(frame_vec) == len(FRAME_GENOME_KEYS)
+    assert len(genome_bounds(FRAME_GENOME_KEYS)) == len(FRAME_GENOME_KEYS)
+    decoded_fp = decode_frame_genome(frame_vec, role="assassin", meta={"generation": 5})
+    assert decoded_fp.params["aggression"] == pytest.approx(1.75)
+    assert decoded_fp.params["lethality"] == pytest.approx(1.5)
+    assert decoded_fp.meta["generation"] == 5
+
+    team_vec = encode_team_genome(AIParams().replace(focus_fire=1.1, planning=0.4, role_synergy=1.3))
+    assert len(team_vec) == len(TEAM_GENOME_KEYS)
+    decoded_tp = decode_team_genome(team_vec)
+    assert decoded_tp.params["focus_fire"] == pytest.approx(1.1)
+    assert decoded_tp.params["role_synergy"] == pytest.approx(1.3)
+
+    # Disk persistence + Agent resolution under role="learned".
+    store = LearnedPolicyStore()
+    store.set_frame(
+        "deck_collective_fenrir",
+        role="assassin",
+        params={"aggression": 1.9, "lethality": 2.4, "tempo": 1.8},
+        meta={"generation": 12, "fitness": 1.65},
+    )
+    path = save_learned_policies(store, tmp_path / "learned.json")
+    loaded = load_learned_policies(path)
+    assert "deck_collective_fenrir" in loaded.frames
+
+    bundle = PolicyBundle(
+        team=TeamPolicy(preset="standard"),
+        frame_slots=[FramePolicy(role="learned")],
+        deck_names=["deck_collective_fenrir"],
+        learned_path=str(path),
+    )
+    agent = Agent(seat=1, catalogue=catalogue, params=bundle, seed=1)
+    state = deployed(
+        new_game(
+            GameConfig(
+                player_decks=["deck_aegis_percival"],
+                ai_decks=["deck_collective_fenrir"],
+                seed=5,
+                frames_per_side=1,
+            )
+        ),
+        seed=5,
+    )
+    snap = Snapshot(json.loads(json.dumps(view_for(state, 1))))
+    resolved = agent.policy_for(snap.mine()[0], snap)
+    assert resolved.source == "learned"
+    assert resolved.params.aggression == pytest.approx(1.9)
+    assert resolved.params.lethality == pytest.approx(2.4)
+    # Full game plays legally under learned policies.
+    final = play(
+        make_game(seed=13),
+        {
+            0: Agent(seat=0, catalogue=catalogue, params=bundle, seed=1),
+            1: Agent(seat=1, catalogue=catalogue, params={"useFrameRoles": False}, seed=2),
+        },
+    )
+    assert is_over(final)
+
+
+def test_arena_parses_roles_uniform_and_policy_json(tmp_path):
+    """Arena supports uniform mode, per-slot roles, and @policy.json bundles."""
+    from playtest.ai.policy import FramePolicy, PolicyBundle, TeamPolicy
+
+    uniform = arena.parse_side("standard:use_frame_roles=0")
+    assert isinstance(uniform.params, PolicyBundle)
+    assert uniform.params.team.use_frame_roles is False
+
+    roled = arena.parse_side("standard:roles=bruiser/sniper/objective_holder,role_synergy=1.4")
+    assert [fp.role for fp in roled.params.frame_slots] == ["bruiser", "sniper", "objective_holder"]
+    assert roled.params.team_params().role_synergy == pytest.approx(1.4)
+
+    pfile = tmp_path / "ga_best.json"
+    pfile.write_text(
+        json.dumps(
+            PolicyBundle(
+                team=TeamPolicy(preset="veteran", params={"role_synergy": 1.3}),
+                frame_slots=[FramePolicy(role="sniper", params={"standoff": 2.4})],
+            ).to_dict()
+        ),
+        encoding="utf-8",
+    )
+    from_file = arena.parse_side(f"@{pfile}")
+    assert from_file.label == "ga_best"
+    assert from_file.params.frame_slots[0].role == "sniper"
+    assert from_file.params.frame_slots[0].params["standoff"] == pytest.approx(2.4)

@@ -160,7 +160,7 @@ def _normalise_entry(name: str, entry: Any) -> Optional[dict[str, Any]]:
         step = 1
     if step is not None:
         out["step"] = step
-    for extra in ("group", "advanced", "unit"):
+    for extra in ("group", "advanced", "unit", "scope"):
         if extra in entry:
             out[extra] = entry[extra]
     return out
@@ -237,12 +237,34 @@ FALLBACK_SCHEMA: list[dict[str, Any]] = [
 ]
 
 
+_POLICY_PASSTHROUGH_KEYS = (
+    "defaultPreset",
+    "defaults",
+    "roles",
+    "deckBaselines",
+    "frameDefaultRoles",
+    "learnedPolicies",
+    "teamParamNames",
+    "frameParamNames",
+)
+
+
 def param_schema() -> dict[str, Any]:
     """`GET /api/ai/params` -- always a usable schema, D landed or not."""
     mods = _candidates()
     raw = _first_attr(mods, _SCHEMA_ATTRS)
-    params = _normalise_schema(raw)
-    presets_raw = _first_attr(mods, _PRESET_ATTRS)
+    resolved_raw = raw
+    if callable(raw) and not isinstance(raw, type):
+        try:
+            resolved_raw = raw()
+        except Exception:
+            resolved_raw = None
+    params = _normalise_schema(resolved_raw)
+    presets_raw = (
+        resolved_raw.get("presets")
+        if isinstance(resolved_raw, Mapping) and isinstance(resolved_raw.get("presets"), Mapping)
+        else _first_attr(mods, _PRESET_ATTRS)
+    )
     if callable(presets_raw) and not isinstance(presets_raw, type):
         try:
             presets_raw = presets_raw()
@@ -250,13 +272,18 @@ def param_schema() -> dict[str, Any]:
             presets_raw = None
     presets = presets_raw if isinstance(presets_raw, Mapping) else {}
     if params:
-        return {
+        out: dict[str, Any] = {
             "source": AI_MODULE,
             "available": True,
             "params": params,
             "presets": {str(k): dict(v) for k, v in presets.items()
                         if isinstance(v, Mapping)},
         }
+        if isinstance(resolved_raw, Mapping):
+            for key in _POLICY_PASSTHROUGH_KEYS:
+                if key in resolved_raw:
+                    out[key] = resolved_raw[key]
+        return out
     return {
         "source": "fallback",
         "available": bool(mods),
@@ -270,7 +297,79 @@ def param_schema() -> dict[str, Any]:
             "standard": {"aggression": 1.0, "temperature": 0.1, "pool": 7},
             "ruthless": {"aggression": 1.4, "temperature": 0.0, "pool": 14},
         },
+        "roles": [],
+        "deckBaselines": {},
+        "frameDefaultRoles": {},
+        "learnedPolicies": {"team": {}, "frames": {}},
     }
+
+
+def policy_schema() -> dict[str, Any]:
+    """`GET /api/ai/policies` -- roles, deck baselines, and learned policies."""
+    mod = _import(f"{AI_MODULE}.policy")
+    fn = getattr(mod, "policy_schema", None) if mod is not None else None
+    if callable(fn):
+        return dict(fn())
+    return {
+        "roles": [],
+        "deckBaselines": {},
+        "frameDefaultRoles": {},
+        "learnedPolicies": {"team": {}, "frames": {}},
+    }
+
+
+def save_learned_policies(payload: Mapping[str, Any]) -> dict[str, Any]:
+    """Merge and persist learned team/frame policies, returning refreshed schema."""
+    mod = _import(f"{AI_MODULE}.policy")
+    if mod is None:
+        raise RuntimeError("playtest.ai.policy is not available")
+    store = mod.load_learned_policies()
+    # Two accepted shapes:
+    # 1) Full policy document: {"frames": {key: {role, params, meta}}, "team": {...}}
+    # 2) Single entry: {"key": "deck_aegis_percival", "role": "...", "params": {...}, "scope": "frame"|"team"}
+    if "frames" in payload or "team" in payload:
+        incoming = mod.LearnedPolicyStore.from_dict(payload)
+        store.frames.update(incoming.frames)
+        store.team.update(incoming.team)
+    elif payload.get("key"):
+        key = str(payload["key"]).strip()
+        scope = str(payload.get("scope") or "frame").strip().lower()
+        params = payload.get("params") if isinstance(payload.get("params"), Mapping) else {}
+        meta = payload.get("meta") if isinstance(payload.get("meta"), Mapping) else None
+        if scope == "team":
+            store.set_team(
+                key,
+                params=params,
+                preset_name=str(payload.get("preset") or "standard"),
+                meta=meta,
+            )
+        else:
+            store.set_frame(
+                key,
+                params=params,
+                role=str(payload.get("role") or "balanced"),
+                meta=meta,
+            )
+    else:
+        raise ValueError("learned policy payload needs 'frames'/'team' or a 'key'")
+    mod.save_learned_policies(store)
+    return param_schema()
+
+
+def delete_learned_policy(key: str) -> tuple[bool, dict[str, Any]]:
+    """Delete a learned frame policy (or `team:<name>`) from disk."""
+    mod = _import(f"{AI_MODULE}.policy")
+    if mod is None:
+        return False, param_schema()
+    store = mod.load_learned_policies()
+    removed = False
+    if key.startswith("team:"):
+        removed = store.team.pop(key[len("team:"):], None) is not None
+    else:
+        removed = store.frames.pop(key, None) is not None
+    if removed:
+        mod.save_learned_policies(store)
+    return removed, param_schema()
 
 
 def defaults() -> dict[str, Any]:
@@ -336,6 +435,18 @@ class _DelegatingAgent(Agent):
             return None
         return _as_command(result, state, seat)
 
+    def policy_summary(self, state: GameState, seat: int) -> Optional[dict[str, Any]]:
+        """Public summary of active team + per-frame role assignments."""
+        fn = getattr(self._inner, "policy_summary", None)
+        snap_fn = getattr(self._inner, "_snapshot", None)
+        if not callable(fn):
+            return None
+        try:
+            snap = snap_fn(view_for(state, seat)) if callable(snap_fn) else None
+            return dict(fn(snap))
+        except Exception:
+            return None
+
 
 def _as_command(result: Any, state: GameState, seat: int) -> Optional[Command]:
     if isinstance(result, Command):
@@ -351,12 +462,16 @@ def _as_command(result: Any, state: GameState, seat: int) -> Optional[Command]:
 
 
 def _construct(factory: Any, *, seat: int, catalogue: Any, params: Mapping[str, Any],
-               seed: int) -> Optional[Any]:
+               seed: int, decks: Optional[Sequence[str]] = None) -> Optional[Any]:
     """Call `factory` with whatever subset of our arguments it accepts."""
     import inspect
 
-    pool = {"seat": seat, "catalogue": catalogue, "cards": catalogue,
-            "params": params, "seed": seed}
+    pool: dict[str, Any] = {
+        "seat": seat, "catalogue": catalogue, "cards": catalogue,
+        "params": params, "seed": seed,
+    }
+    if decks is not None:
+        pool["decks"] = list(decks)
     try:
         signature = inspect.signature(factory)
     except (TypeError, ValueError):
@@ -388,6 +503,7 @@ def make_agent(
     seat: int = 1,
     catalogue: Optional[Mapping[str, Any]] = None,
     seed: int = 0,
+    decks: Optional[Sequence[str]] = None,
 ) -> Agent:
     """Workstream D's agent if it exists, otherwise the built-in stand-in."""
     params = dict(params or {})
@@ -400,7 +516,8 @@ def make_agent(
             if factory is None:
                 continue
             inner = _construct(
-                factory, seat=seat, catalogue=catalogue, params=params, seed=seed
+                factory, seat=seat, catalogue=catalogue, params=params,
+                seed=seed, decks=decks,
             )
             if inner is None:
                 continue
