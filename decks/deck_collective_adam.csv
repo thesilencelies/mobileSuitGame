@@ -1,14 +1,15 @@
-Spear_Thrust
-Spear_Jab
-Spear_Impale
-Spear_Sweep
-Frame_Bio-regen
-Frame_Call of Nature
-Stun Bow_Rapid fire
-Stun Bow_Arc shot
-Stun Bow_Straight shot
-Stun Bow_Low blow
-Specialist_Combo strike
-Specialist_Cage Fight
-Specialist_Master duelist
-Specialist_Practiced Technique
+card,is_opening_hand
+Spear_Thrust,1
+Spear_Jab,1
+Spear_Impale,0
+Spear_Sweep,0
+Frame_Bio-regen,0
+Frame_Call of Nature,0
+Stun Bow_Rapid fire,1
+Stun Bow_Arc shot,1
+Stun Bow_Straight shot,0
+Stun Bow_Low blow,0
+Specialist_Combo strike,1
+Specialist_Cage Fight,1
+Specialist_Master duelist,0
+Specialist_Practiced Technique,1

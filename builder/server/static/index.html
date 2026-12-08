@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>NetFrame Deckbuilder</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header & Live Budget Strip -->
+    <header class="topbar">
+      <div class="topbar-main">
+        <div class="deck-name-wrap">
+          <span class="brand-mark" title="NetFrame Deckbuilder">NF</span>
+          <input
+            type="text"
+            id="deck-name-input"
+            class="deck-name-input"
+            placeholder="Deck name..."
+            spellcheck="false"
+            aria-label="Deck name"
+          >
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-save" class="btn primary sm" type="button">Save</button>
+          <button id="btn-load" class="btn sm" type="button">Load</button>
+        </div>
+      </div>
+
+      <div class="budget-strip" id="budget-strip">
+        <button class="pill pill-frame" id="pill-frame" type="button" title="Jump to Frame tab">
+          <span id="stat-frame-name">Frame</span>
+        </button>
+        <div class="pill" id="pill-cards" title="Total cards / Frame deck size">
+          <span class="pill-k">Cards</span>
+          <b id="stat-cards">0/0</b>
+        </div>
+        <div class="pill" id="pill-weapons" title="Weapon & Drone slots used">
+          <span class="pill-k">Wpn</span>
+          <b id="stat-weapons">0/0</b>
+        </div>
+        <div class="pill" id="pill-boosters" title="Booster cards used">
+          <span class="pill-k">Bst</span>
+          <b id="stat-boosters">0/0</b>
+        </div>
+        <div class="pill" id="pill-pilot" title="Pilot cards used (max 4, single pilot)">
+          <span class="pill-k">Plt</span>
+          <b id="stat-pilot">0/4</b>
+        </div>
+        <div class="pill" id="pill-hand" title="Opening hand cards chosen">
+          <span class="pill-k">Hand</span>
+          <b id="stat-hand">0/7</b>
+        </div>
+        <button class="pill pill-status" id="pill-status" type="button" title="Tap to inspect deck legality">
+          <b id="stat-status">Check</b>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Tab Views -->
+    <main class="stage">
+      <!-- TAB 1: FRAME -->
+      <section class="tab-view" id="view-frame" data-active="1">
+        <div class="panel selected-frame-card" id="selected-frame-summary"></div>
+
+        <div class="panel">
+          <div class="row-between">
+            <h2>Choose Frame</h2>
+            <button id="btn-load-shipped" class="btn ghost sm" type="button">Load shipped deck</button>
+          </div>
+          <div class="chip-row" id="frame-faction-filters"></div>
+          <div class="frame-grid" id="frame-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LOADOUT (Weapons, Pilot, Boosters, Frame/Basic) -->
+      <section class="tab-view" id="view-loadout">
+        <div class="panel">
+          <div class="row-between">
+            <h2>Weapons &amp; Drones</h2>
+            <span class="section-meter" id="meter-weapons">0 / 0 slots</span>
+          </div>
+          <p class="hint">Tap + to equip a weapon slot (adds 1 of each card in that weapon; tap a weapon to fine-tune individual cards).</p>
+          <div class="filter-row">
+            <input type="search" id="weapon-search" class="search-input" placeholder="Search weapons..." spellcheck="false">
+            <div class="chip-row compact" id="weapon-type-filters">
+              <button class="chip" data-wfilter="all" data-on="1" type="button">All</button>
+              <button class="chip" data-wfilter="melee" type="button">Melee</button>
+              <button class="chip" data-wfilter="ranged" type="button">Ranged</button>
+              <button class="chip" data-wfilter="drone" type="button">Drones</button>
+              <button class="chip" data-wfilter="equipped" type="button">Equipped</button>
+            </div>
+          </div>
+          <div class="weapon-list" id="weapon-group-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="row-between">
+            <h2>Pilot</h2>
+            <span class="section-meter" id="meter-pilot">0 / 4</span>
+          </div>
+          <p class="hint">Up to 4 unique cards from one pilot. Every pilot card also blocks High.</p>
+          <div class="chip-row" id="pilot-selector"></div>
+          <div class="card-rows" id="pilot-card-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="row-between">
+            <h2>Boosters</h2>
+            <span class="section-meter" id="meter-boosters">0 / 0</span>
+          </div>
+          <p class="hint" id="boosters-hint">Up to your frame's booster count (duplicates allowed).</p>
+          <div class="card-rows" id="booster-card-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="row-between">
+            <h2>Faction Frame &amp; Basic</h2>
+            <span class="section-meter" id="meter-basics">0 cards</span>
+          </div>
+          <p class="hint">Up to 1 of each frame card for your faction, plus any number of Basic cards.</p>
+          <div id="faction-frame-cards-wrap">
+            <h3 class="subhead">Faction Frame Cards</h3>
+            <div class="card-rows" id="frame-card-list"></div>
+          </div>
+          <h3 class="subhead">Basic Cards</h3>
+          <div class="card-rows" id="basic-card-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EXACT CARDS -->
+      <section class="tab-view" id="view-cards">
+        <div class="panel stats-summary-panel" id="deck-analytics"></div>
+
+        <div class="panel">
+          <div class="row-between">
+            <h2>Exact Deck List</h2>
+            <div class="seg-group">
+              <button class="seg" id="btn-cards-list" data-on="1" type="button">List</button>
+              <button class="seg" id="btn-cards-grid" type="button">Art</button>
+              <button class="seg" id="btn-cards-browse" type="button">+ Browse</button>
+            </div>
+          </div>
+          <div class="row-between sub-toolbar">
+            <span class="hint" id="cards-tab-hint">0 cards in deck</span>
+            <button class="btn danger sm" id="btn-clear-deck" type="button">Clear deck</button>
+          </div>
+          <div id="deck-cards-container"></div>
+        </div>
+
+        <div class="panel" id="browse-cards-panel" hidden>
+          <div class="row-between">
+            <h2>Browse All Cards</h2>
+            <button class="btn ghost sm" id="btn-close-browse" type="button">Done</button>
+          </div>
+          <div class="filter-row">
+            <input type="search" id="browse-search" class="search-input" placeholder="Search name, group, keyword, text..." spellcheck="false">
+            <div class="chip-row compact" id="browse-type-filters">
+              <button class="chip" data-btype="all" data-on="1" type="button">All</button>
+              <button class="chip" data-btype="weapon" type="button">Weapons</button>
+              <button class="chip" data-btype="drone" type="button">Drones</button>
+              <button class="chip" data-btype="pilot" type="button">Pilot</button>
+              <button class="chip" data-btype="booster" type="button">Boosters</button>
+              <button class="chip" data-btype="frame" type="button">Frame</button>
+              <button class="chip" data-btype="basic" type="button">Basic</button>
+            </div>
+          </div>
+          <div class="card-rows" id="browse-cards-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: OPENING HAND -->
+      <section class="tab-view" id="view-hand">
+        <div class="panel hand-tray-panel">
+          <div class="row-between">
+            <h2>Opening Hand</h2>
+            <span class="section-meter" id="meter-hand">0 / 7</span>
+          </div>
+          <p class="hint">Pick 7 cards from your deck to start on top on Turn 1. Saved locally (used by Playtest) and in the <code>is_opening_hand</code> column of repo deck CSVs.</p>
+          <div class="hand-slots" id="hand-slots"></div>
+          <div class="hand-actions">
+            <button class="btn primary sm" id="btn-suggest-hand" type="button">Auto-fill suggested</button>
+            <button class="btn ghost sm" id="btn-clear-hand" type="button">Clear hand</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Cards in Your Deck</h2>
+          <p class="hint">Tap + to put a card into your opening hand (up to the copies in your deck).</p>
+          <div class="card-rows" id="hand-pool-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-tab" data-tab="frame" data-active="1" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span>Frame</span>
+      </button>
+      <button class="nav-tab" data-tab="loadout" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>Loadout</span>
+      </button>
+      <button class="nav-tab" data-tab="cards" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="16" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v14"/></svg>
+        <span>Cards</span>
+        <span class="nav-badge" id="nav-badge-cards">0</span>
+      </button>
+      <button class="nav-tab" data-tab="hand" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l4-12 5 2-4 12z"/><path d="M11 6l5-2 4 12-5 2"/></svg>
+        <span>Hand</span>
+        <span class="nav-badge" id="nav-badge-hand">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Save / Load Modal -->
+  <div class="modal-backdrop" id="modal-storage" hidden>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="storage-modal-title">Save / Load Deck</h2>
+        <button class="icon-btn" id="btn-close-storage" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab" data-stab="local" data-on="1" type="button">Local (Playtest)</button>
+        <button class="modal-tab" data-stab="repo" type="button">Repo decks/</button>
+        <button class="modal-tab" data-stab="file" type="button">Device File</button>
+      </div>
+
+      <!-- Storage Tab 1: Local Decks -->
+      <div class="storage-panel" id="spanel-local" data-on="1">
+        <div class="storage-box">
+          <h3>Save Locally</h3>
+          <p class="hint">Saved to <code>local_decks/</code> (gitignored). Immediately available in the NetFrame playtest app.</p>
+          <div class="input-row">
+            <input type="text" id="local-save-name" class="text-input" placeholder="My custom deck name" spellcheck="false">
+            <button class="btn primary sm" id="btn-local-save" type="button">Save Local</button>
+          </div>
+          <p class="hint" id="local-save-hint"></p>
+        </div>
+        <div class="storage-box">
+          <div class="row-between">
+            <h3>Saved Local Decks</h3>
+            <label class="inline-check"><input type="checkbox" id="local-filter-frame"> This frame only</label>
+          </div>
+          <div class="saved-list" id="local-decks-list"></div>
+        </div>
+      </div>
+
+      <!-- Storage Tab 2: Repo decks/ -->
+      <div class="storage-panel" id="spanel-repo">
+        <div class="storage-box">
+          <h3>Save to Repository <code>decks/</code></h3>
+          <p class="hint" id="repo-save-path-hint">Writes <code>decks/deck_*.csv</code> (<code>card,is_opening_hand</code>).</p>
+          <div class="input-row">
+            <input type="text" id="repo-save-name" class="text-input" placeholder="deck_aegis_percival" spellcheck="false">
+            <button class="btn primary sm" id="btn-repo-save" type="button">Save to Repo</button>
+          </div>
+          <div class="warn-box" id="repo-save-warning" hidden></div>
+        </div>
+        <div class="storage-box">
+          <h3>Repository Decks (<code>decks/</code>)</h3>
+          <div class="saved-list" id="repo-decks-list"></div>
+        </div>
+      </div>
+
+      <!-- Storage Tab 3: Device File -->
+      <div class="storage-panel" id="spanel-file">
+        <div class="storage-box">
+          <h3>Export to Device</h3>
+          <p class="hint">Download a JSON bundle (frame + deck + opening hand — can be imported into Playtest) or a unified <code>card,is_opening_hand</code> CSV.</p>
+          <div class="btn-stack">
+            <button class="btn primary" id="btn-dl-json" type="button">Download Deck Bundle (.json)</button>
+            <button class="btn" id="btn-dl-csv" type="button">Download Deck CSV (.csv)</button>
+          </div>
+        </div>
+        <div class="storage-box">
+          <h3>Import from Device</h3>
+          <p class="hint">Load a <code>.json</code> deck bundle or a <code>card,is_opening_hand</code> <code>.csv</code> file (uses current frame for CSV).</p>
+          <input type="file" id="file-import-input" accept=".json,.csv,application/json,text/csv" hidden>
+          <button class="btn" id="btn-import-file" type="button">Choose .json or .csv File</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Validation Issues Modal -->
+  <div class="modal-backdrop" id="modal-issues" hidden>
+    <div class="modal-sheet compact">
+      <div class="modal-head">
+        <h2>Deck Check</h2>
+        <button class="icon-btn" id="btn-close-issues" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="issues-body"></div>
+    </div>
+  </div>
+
+  <!-- Card Detail Lightbox Modal -->
+  <div class="modal-backdrop" id="modal-card" hidden>
+    <div class="modal-sheet card-modal-sheet">
+      <div class="modal-head">
+        <h2 id="card-modal-title">Card</h2>
+        <button class="icon-btn" id="btn-close-card" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="card-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

@@ -32,6 +32,7 @@ const CARD_BEAT_DWELL = 1.35;
 const app = {
   catalogue: {},
   decks: [],
+  localDecks: [],
   gameId: null,
   view: null,
   board: null,
@@ -128,6 +129,7 @@ async function boot() {
     C.setFrames(frames);
     app.frames = frames;
     app.decks = decks.decks || [];
+    app.localDecks = decks.localDecks || [];
     app.aiSchema = aiSchema;
     app.health = health;
     app.terrainDecks = decks.terrain || [];
@@ -272,47 +274,80 @@ function buildSpeedRow() {
 // picker used to be a toggle, so tapping Kuwagata twice *removed* it. Now a
 // tap adds a copy and the squad row below holds the slots, each removable, so
 // two Kuwagatas is three taps and looks like what it is.
-function buildSetupScreen() {
-  const legal = app.decks;
-  const pick = (host, side) => {
-    host.innerHTML = '';
-    for (const deck of legal) {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'deck-chip';
-      chip.innerHTML = `<b>${C.escapeHtml(deck.frame || deck.label)}</b>
-        <small>${C.escapeHtml(deck.faction || '')} · ${deck.size} cards</small>
-        <span class="chip-count"></span>`;
-      if (!deck.legal) {
-        chip.dataset.illegal = '1';
-        chip.title = deck.errors.join('\n');
-      }
-      chip.addEventListener('click', () => {
-        const chosen = app.selection[side];
-        const limit = Number($('frames-per-side').value) || 3;
-        if (chosen.length >= limit) {
-          toast(`That is ${limit} frames already — remove one first`);
-          return;
-        }
-        chosen.push(deck.name);
-        syncDeckChips();
-      });
-      host.appendChild(chip);
+function allAvailableDecks() {
+  return [...app.localDecks, ...app.decks];
+}
+
+function renderDeckPicker(host, list, side) {
+  if (!host) return;
+  host.innerHTML = '';
+  for (const deck of list) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'deck-chip';
+    chip.dataset.deck = deck.name;
+    const isLocal = deck.source === 'local';
+    const title = isLocal ? deck.label : (deck.frame || deck.label);
+    const badge = isLocal ? '<span class="deck-chip-badge">Local</span>' : '';
+    const meta = isLocal
+      ? `${deck.frame || 'Unknown frame'} · ${deck.size} cards`
+        + (deck.handSize ? ` · hand ${deck.handSize}` : '')
+      : `${deck.faction || ''} · ${deck.size} cards`;
+    chip.innerHTML = `<b>${C.escapeHtml(title)}${badge}</b>
+      <small>${C.escapeHtml(meta)}</small>
+      <span class="chip-count"></span>`;
+    if (!deck.legal) {
+      chip.dataset.illegal = '1';
+      chip.title = (deck.errors || []).join('\n');
     }
-  };
-  pick($('player-decks'), 'player');
-  pick($('ai-decks'), 'ai');
+    chip.addEventListener('click', () => {
+      const chosen = app.selection[side];
+      const limit = Number($('frames-per-side').value) || 3;
+      if (chosen.length >= limit) {
+        toast(`That is ${limit} frames already — remove one first`);
+        return;
+      }
+      chosen.push(deck.name);
+      syncDeckChips();
+    });
+    host.appendChild(chip);
+  }
+}
+
+function renderAllDeckPickers() {
+  renderDeckPicker($('player-decks'), app.decks, 'player');
+  renderDeckPicker($('ai-decks'), app.decks, 'ai');
+  const hasLocal = app.localDecks.length > 0;
+  for (const [secId, hostId, side] of [
+    ['player-local-section', 'player-local-decks', 'player'],
+    ['ai-local-section', 'ai-local-decks', 'ai'],
+  ]) {
+    const sec = $(secId);
+    if (sec) sec.hidden = !hasLocal;
+    renderDeckPicker($(hostId), app.localDecks, side);
+  }
+  // Drop any selected local deck that no longer exists.
+  const validNames = new Set(allAvailableDecks().map((d) => d.name));
+  for (const side of ['player', 'ai']) {
+    app.selection[side] = app.selection[side].filter((n) => validNames.has(n));
+  }
+  syncDeckChips();
+}
+
+function buildSetupScreen() {
+  renderAllDeckPickers();
   buildTerrainPicker();
 
-  const names = legal.map((d) => d.name);
+  const names = app.decks.map((d) => d.name);
   app.selection.player = names.slice(0, 3);
   app.selection.ai = names.slice(3, 6);
   syncDeckChips();
 
   $('randomise-ai').addEventListener('click', () => {
     const limit = Number($('frames-per-side').value) || 3;
-    let pool = names.filter((n) => !app.selection.player.includes(n));
-    if (pool.length === 0) pool = names.slice();
+    const poolBase = app.decks.map((d) => d.name);
+    let pool = poolBase.filter((n) => !app.selection.player.includes(n));
+    if (pool.length === 0) pool = poolBase.slice();
     const picked = [];
     while (picked.length < limit) {
       const shuffled = pool.slice().sort(() => Math.random() - 0.5);
@@ -322,6 +357,47 @@ function buildSetupScreen() {
     syncDeckChips();
   });
   $('frames-per-side').addEventListener('change', syncDeckChips);
+
+  const refreshBtn = $('refresh-decks');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => guard(async () => {
+      const res = await api.getDecks();
+      app.decks = res.decks || [];
+      app.localDecks = res.localDecks || [];
+      renderAllDeckPickers();
+      toast(app.localDecks.length
+        ? `Loaded ${app.localDecks.length} local deck${app.localDecks.length === 1 ? '' : 's'}`
+        : 'Decks refreshed (no local decks yet)');
+    }));
+  }
+
+  const importBtn = $('import-local-deck');
+  const importInput = $('import-deck-file');
+  if (importBtn && importInput) {
+    importBtn.addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', () => {
+      const file = importInput.files && importInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        guard(async () => {
+          let payload;
+          try {
+            payload = JSON.parse(String(reader.result || ''));
+          } catch {
+            throw new Error('Expected a JSON deck file exported from the deckbuilder');
+          }
+          const res = await api.importLocalDeck(payload);
+          app.decks = res.decks || app.decks;
+          app.localDecks = res.localDecks || [];
+          renderAllDeckPickers();
+          toast(`Imported "${payload.name || file.name}"`);
+        });
+      };
+      reader.readAsText(file);
+      importInput.value = '';
+    });
+  }
 
   app.setupForm = new ParamForm($('setup-params'), $('preset-row'));
   app.setupForm.setSchema(app.aiSchema);
@@ -377,23 +453,26 @@ function syncTerrainChips() {
 
 function syncDeckChips() {
   const limit = Number($('frames-per-side').value) || 3;
-  for (const [side, host, slots] of [
-    ['player', $('player-decks'), $('player-squad')],
-    ['ai', $('ai-decks'), $('ai-squad')]]) {
+  for (const [side, hosts, slots] of [
+    ['player', [$('player-local-decks'), $('player-decks')], $('player-squad')],
+    ['ai', [$('ai-local-decks'), $('ai-decks')], $('ai-squad')]]) {
     const chosen = app.selection[side];
     while (chosen.length > limit) chosen.pop();
     const counts = new Map();
     for (const name of chosen) counts.set(name, (counts.get(name) || 0) + 1);
-    [...host.children].forEach((chip, i) => {
-      const deck = app.decks[i];
-      const count = counts.get(deck.name) || 0;
-      if (count) chip.dataset.on = '1';
-      else delete chip.dataset.on;
-      if (chosen.length >= limit && !count) chip.dataset.full = '1';
-      else delete chip.dataset.full;
-      const badge = chip.querySelector('.chip-count');
-      if (badge) badge.textContent = count > 1 ? `×${count}` : '';
-    });
+    for (const host of hosts) {
+      if (!host) continue;
+      for (const chip of [...host.children]) {
+        const deckName = chip.dataset.deck;
+        const count = counts.get(deckName) || 0;
+        if (count) chip.dataset.on = '1';
+        else delete chip.dataset.on;
+        if (chosen.length >= limit && !count) chip.dataset.full = '1';
+        else delete chip.dataset.full;
+        const badge = chip.querySelector('.chip-count');
+        if (badge) badge.textContent = count > 1 ? `×${count}` : '';
+      }
+    }
     renderSquadSlots(slots, side, limit);
   }
   $('setup-squad-hint').textContent =
@@ -406,6 +485,7 @@ function renderSquadSlots(host, side, limit) {
   if (!host) return;
   host.innerHTML = '';
   const chosen = app.selection[side];
+  const catalogDecks = allAvailableDecks();
   const seen = new Map();
   for (let i = 0; i < limit; i++) {
     const name = chosen[i];
@@ -418,8 +498,9 @@ function renderSquadSlots(host, side, limit) {
       host.appendChild(slot);
       continue;
     }
-    const deck = app.decks.find((d) => d.name === name);
+    const deck = catalogDecks.find((d) => d.name === name);
     const frameName = (deck && deck.frame) || name;
+    const displayTitle = (deck && deck.source === 'local') ? deck.label : frameName;
     const copies = chosen.filter((n) => n === name).length;
     const index = (seen.get(name) || 0) + 1;
     seen.set(name, index);
@@ -433,8 +514,8 @@ function renderSquadSlots(host, side, limit) {
     // Say which copy this is here too, so the squad you built reads the same
     // way the battle will.
     label.textContent = copies > 1
-      ? `${frameName} ${['I', 'II', 'III', 'IV', 'V'][index - 1] || index}`
-      : frameName;
+      ? `${displayTitle} ${['I', 'II', 'III', 'IV', 'V'][index - 1] || index}`
+      : displayTitle;
     slot.appendChild(label);
     const drop = document.createElement('span');
     drop.className = 'ss-drop';

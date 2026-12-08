@@ -39,12 +39,23 @@ from .resolve import IllegalCommand, FlatBoard, set_board_factory, watching
 from .serialize import view_for as _view_for, catalogue_json, card_json
 from .cards import (
     DeckReport,
+    LocalDeck,
     available_decks,
+    available_local_decks,
+    default_repo_deck_name,
+    delete_local_deck,
+    format_deck_csv,
     load_cards,
     load_deck,
     load_frames,
+    load_local_deck,
+    parse_deck_csv,
+    read_deck_entries,
+    read_opening_hand,
+    save_local_deck,
     validate_all_decks,
     validate_deck,
+    validate_opening_hand,
 )
 
 __all__ = [
@@ -55,7 +66,10 @@ __all__ = [
     "Card", "FrameSpec", "Pos", "Tile", "Zone", "ZONES", "Team", "Phase",
     "DecisionKind", "FlatBoard", "set_board_factory", "watching",
     "load_cards", "load_frames", "load_deck", "available_decks",
-    "validate_deck", "validate_all_decks", "DeckReport",
+    "LocalDeck", "available_local_decks", "load_local_deck", "save_local_deck",
+    "delete_local_deck", "default_repo_deck_name", "read_opening_hand",
+    "read_deck_entries", "parse_deck_csv", "format_deck_csv",
+    "validate_deck", "validate_all_decks", "validate_opening_hand", "DeckReport",
     "catalogue_json", "card_json",
 ]
 

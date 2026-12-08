@@ -1,21 +1,22 @@
-Frame_Shield
-Kinetic Hammer_Slam
-Kinetic Hammer_Strike
-Kinetic Hammer_Heavy Swing
-Kinetic Hammer_Batter
-Mace_Crush
-Mace_Beat
-Mace_Batter
-Mace_Break
-Booster_Shoulder barge
-Booster_Explosive Exit
-Booster_Full speed ahead
-Tactician_Displace
-Tactician_Ennervate
-Tactician_Set the trap
-Tactician_Outfox
-Chain_Whip
-Chain_Tangle
-Chain_Throttle
-Chain_Catch
-Basic_Sprint
+card,is_opening_hand
+Frame_Shield,1
+Kinetic Hammer_Slam,0
+Kinetic Hammer_Strike,0
+Kinetic Hammer_Heavy Swing,0
+Kinetic Hammer_Batter,0
+Mace_Crush,0
+Mace_Beat,0
+Mace_Batter,0
+Mace_Break,0
+Booster_Shoulder barge,1
+Booster_Explosive Exit,0
+Booster_Full speed ahead,1
+Tactician_Displace,0
+Tactician_Ennervate,1
+Tactician_Set the trap,1
+Tactician_Outfox,0
+Chain_Whip,1
+Chain_Tangle,1
+Chain_Throttle,0
+Chain_Catch,0
+Basic_Sprint,0

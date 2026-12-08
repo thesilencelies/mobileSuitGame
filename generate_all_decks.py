@@ -88,7 +88,23 @@ def process_deck(prefix, print_mode=False):
     deck_type = "terrain" if is_terrain else "card"
 
     deck_csv = DECKS_DIR / f"deck_{prefix}.csv"
-    num_cards = sum(1 for line in deck_csv.read_text().splitlines() if line.strip())
+    import csv as _csv
+    num_cards = 0
+    first_seen = False
+    with open(deck_csv, newline="", encoding="utf-8-sig") as _fh:
+        for _row in _csv.reader(_fh):
+            if not _row:
+                continue
+            _cell = _row[0].strip()
+            if not _cell or _cell.startswith("#"):
+                continue
+            if not first_seen and _cell.lower() in ("card", "card_name", "name") and (
+                len(_row) < 2 or _row[1].strip().lower() in ("is_opening_hand", "opening_hand", "hand")
+            ):
+                first_seen = True
+                continue
+            first_seen = True
+            num_cards += 1
 
     if print_mode:
         cols = PRINT_COLS

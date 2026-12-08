@@ -284,3 +284,55 @@ def test_every_shipped_deck_loads_without_unknown_cards(name):
     deck = cardlib.load_deck(name, CATALOGUE)
     assert deck, f"{name} is empty"
     assert cardlib.frame_for_deck(name, FRAMES) is not None
+    hand = cardlib.read_opening_hand(name)
+    assert len(hand) == cardlib.OPENING_HAND_SIZE
+    assert cardlib.validate_opening_hand([c.key for c in deck], hand) == ()
+
+
+def test_unified_deck_csv_parses_header_headerless_and_duplicates():
+    # Headerless with spaces around comma
+    raw = "Basic_Sprint, 1\nBruiser_Lockdown, 0\nBasic_Sprint, 0\n"
+    cards, hand = cardlib.parse_deck_csv(raw)
+    assert cards == ["Basic_Sprint", "Bruiser_Lockdown", "Basic_Sprint"]
+    assert hand == ["Basic_Sprint"]
+
+    # Round-trip via format_deck_csv keeps exact multiset hand count (1 of 2 copies)
+    formatted = cardlib.format_deck_csv(cards, hand)
+    assert formatted.splitlines() == [
+        "card,is_opening_hand",
+        "Basic_Sprint,1",
+        "Bruiser_Lockdown,0",
+        "Basic_Sprint,0",
+    ]
+    rt_cards, rt_hand = cardlib.parse_deck_csv(formatted)
+    assert rt_cards == cards
+    assert rt_hand == hand
+
+
+def test_fenrir_cannot_use_ranged_weapons():
+    ranged = next(
+        c for c in CATALOGUE.values() if c.card_type == "weapon" and c.is_ranged
+    )
+    errors = validate_deck([ranged], FRAMES["Fenrir"]).errors
+    assert any("ranged weapon" in e for e in errors)
+
+
+def test_local_deck_round_trip_and_opening_hand(tmp_path, monkeypatch):
+    monkeypatch.setenv("NETFRAME_LOCAL_DECKS_DIR", str(tmp_path))
+    shipped_keys = cardlib.read_deck_keys(cardlib.DECK_DIR / "deck_aegis_percival.csv")
+    custom_hand = shipped_keys[:7]
+    saved = cardlib.save_local_deck(
+        "percival_local",
+        name="Percival Local",
+        frame="Percival MkIV",
+        cards=shipped_keys,
+        opening_hand=custom_hand,
+    )
+    assert saved.deck_ref == "local:percival_local"
+    assert cardlib.frame_for_deck(saved.deck_ref, FRAMES).name == "Percival MkIV"
+    loaded = cardlib.load_deck(saved.deck_ref, CATALOGUE)
+    assert [c.key for c in loaded] == shipped_keys
+    assert cardlib.read_opening_hand(saved.deck_ref) == custom_hand
+    assert cardlib.validate_opening_hand(shipped_keys, custom_hand) == ()
+    assert cardlib.delete_local_deck(saved.id) is True
+    assert cardlib.available_local_decks() == []

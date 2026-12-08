@@ -23,6 +23,7 @@ moves, and is dropped toward the damage source when its carrier is hit.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from typing import Any, Callable, Mapping, Optional, Sequence
 
 from .state import (
@@ -82,12 +83,12 @@ OBJECTIVE_TOKENS: Mapping[str, TokenSpec] = {
     ),
     "Lake Crosses": TokenSpec("relic", 1, carriable=True, start="withheld"),
     "Riverside": TokenSpec(
-        "gang", 3, hp=1, movement=1, initiative=1,
+        "gang", 3, hp=1, movement=2, initiative=1,
         creator="enemy", start="off_back_row",
         prompt="Gangs: put a gang anywhere off your own back row",
     ),
     "Car Park": TokenSpec(
-        "refugee", 3, hp=1, movement=1, initiative=1,
+        "refugee", 3, hp=1, movement=2, initiative=1,
         start="enemy_half",
         prompt="Refugees: put a refugee anywhere in the enemy half",
     ),
@@ -127,6 +128,15 @@ def creator_seat(state: GameState, objective: ObjectiveState) -> Team:
 # --------------------------------------------------------------------------
 
 
+_MV_RE = re.compile(r"\b(\d+)\s*mv\b", re.IGNORECASE)
+
+
+def _movement_from_text(text: str, default: int) -> int:
+    """Read `Nmv` / `N mv` from the card's printed rules text when present."""
+    match = _MV_RE.search(text or "")
+    return int(match.group(1)) if match else default
+
+
 def create_objective(
     state: GameState,
     name: str,
@@ -158,6 +168,7 @@ def create_objective(
     spec = OBJECTIVE_TOKENS.get(name)
     if spec is None:
         return objective
+    movement = _movement_from_text(text, spec.movement) if spec.movement else 0
     placed = spec.start == "spawn"
     places = list(spawns) or list(tiles)
     token_ids: list[str] = []
@@ -177,7 +188,7 @@ def create_objective(
             carriable=spec.carriable,
             holders=owner if spec.holders == "owner" else None,
             damage_reduction=spec.damage_reduction,
-            movement=spec.movement,
+            movement=movement,
             initiative=spec.initiative,
         )
         token_ids.append(token_id)

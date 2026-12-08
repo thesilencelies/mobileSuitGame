@@ -1,21 +1,22 @@
-Shield_Bash
-Shield_Full Guard
-Shield_Push on
-Shield_Lock down
-Greatsword_Cleave
-Greatsword_Parry
-Greatsword_Grand Sweep
-Assault Rifle_Burst Fire
-Assault Rifle_Aimed Fire
-Assault Rifle_From the hip
-Engineer_System Override
-Engineer_Battlefield Repairs
-Engineer_Barricade
-Engineer_Precision Tuning
-Booster_Quick Step
-Booster_Accelerate
-Assault Rifle_Covering Fire
-Greatsword_Rising Cut
-Basic_Block
-Attack Dog_Rex and Rover
-Attack Dog_Max and Ceaser
+card,is_opening_hand
+Shield_Bash,0
+Shield_Full Guard,0
+Shield_Push on,0
+Shield_Lock down,0
+Greatsword_Cleave,0
+Greatsword_Parry,0
+Greatsword_Grand Sweep,0
+Assault Rifle_Burst Fire,1
+Assault Rifle_Aimed Fire,1
+Assault Rifle_From the hip,0
+Engineer_System Override,0
+Engineer_Battlefield Repairs,0
+Engineer_Barricade,1
+Engineer_Precision Tuning,1
+Booster_Quick Step,1
+Booster_Accelerate,1
+Assault Rifle_Covering Fire,0
+Greatsword_Rising Cut,0
+Basic_Block,0
+Attack Dog_Rex and Rover,1
+Attack Dog_Max and Ceaser,0

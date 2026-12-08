@@ -24,7 +24,11 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
+import json
+import os
 import re
+import time
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -38,6 +42,9 @@ from .types import Card, CardType, FrameSpec, ZONES, Zone
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DECK_DIR = REPO_ROOT / "decks"
+LOCAL_DECK_DIR = REPO_ROOT / "local_decks"
+LOCAL_DECK_PREFIX = "local:"
+OPENING_HAND_SIZE = 7
 
 #: source CSV -> card type. `Basic actions.csv` holds two types; rows whose
 #: Group is "Frame" are faction frame cards, everything else is a basic.
@@ -274,6 +281,321 @@ def load_frames(root: Optional[Path] = None) -> dict[str, FrameSpec]:
 
 
 # --------------------------------------------------------------------------
+# Local decks (gitignored, shared between builder and playtest)
+# --------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class LocalDeck:
+    """One custom deck stored locally on disk (with its frame and opening hand)."""
+
+    id: str
+    name: str
+    frame: str
+    cards: tuple[str, ...]
+    opening_hand: tuple[str, ...] = ()
+    updated: float = 0.0
+
+    @property
+    def deck_ref(self) -> str:
+        return f"{LOCAL_DECK_PREFIX}{self.id}"
+
+
+def is_local_deck_name(name: str) -> bool:
+    return str(name or "").startswith(LOCAL_DECK_PREFIX)
+
+
+def local_deck_dir(override: Optional[Path] = None) -> Path:
+    if override is not None:
+        return Path(override)
+    env = os.environ.get("NETFRAME_LOCAL_DECKS_DIR")
+    if env:
+        return Path(env)
+    return LOCAL_DECK_DIR
+
+
+def sanitize_local_deck_id(raw: str) -> str:
+    text = str(raw or "").strip()
+    if text.startswith(LOCAL_DECK_PREFIX):
+        text = text[len(LOCAL_DECK_PREFIX):]
+    if text.lower().endswith(".json"):
+        text = text[:-5]
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", text).strip("_-").lower()
+    return slug or "custom_deck"
+
+
+def local_deck_path(deck_id: str, local_dir: Optional[Path] = None) -> Path:
+    raw = str(deck_id or "").strip()
+    if raw.startswith(LOCAL_DECK_PREFIX):
+        raw = raw[len(LOCAL_DECK_PREFIX):]
+    if raw.lower().endswith(".json"):
+        raw = raw[:-5]
+    if not raw or "/" in raw or "\\" in raw or ".." in raw:
+        raise ValueError(f"invalid local deck id: {deck_id!r}")
+    safe = sanitize_local_deck_id(raw)
+    base = local_deck_dir(local_dir).resolve()
+    target = (base / f"{safe}.json").resolve()
+    target.relative_to(base)
+    return target
+
+
+def load_local_deck(
+    deck_id: str, local_dir: Optional[Path] = None
+) -> LocalDeck:
+    path = local_deck_path(deck_id, local_dir)
+    if not path.is_file():
+        raise FileNotFoundError(f"no such local deck: {deck_id}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, Mapping):
+        raise ValueError(f"{path.name}: expected a JSON object")
+    cards_raw = data.get("cards") or []
+    hand_raw = data.get("openingHand") or data.get("opening_hand") or []
+    cards = tuple(
+        str(k).strip()[5:] if str(k).strip().startswith("card/") else str(k).strip()
+        for k in cards_raw
+        if str(k).strip()
+    )
+    hand = tuple(
+        str(k).strip()[5:] if str(k).strip().startswith("card/") else str(k).strip()
+        for k in hand_raw
+        if str(k).strip()
+    )
+    did = sanitize_local_deck_id(str(data.get("id") or path.stem))
+    name = str(data.get("name") or did).strip() or did
+    frame = str(data.get("frame") or "").strip()
+    try:
+        updated = float(data.get("updated") or path.stat().st_mtime)
+    except (TypeError, ValueError, OSError):
+        updated = 0.0
+    return LocalDeck(
+        id=did,
+        name=name,
+        frame=frame,
+        cards=cards,
+        opening_hand=hand,
+        updated=updated,
+    )
+
+
+def save_local_deck(
+    deck_id: str,
+    *,
+    name: str,
+    frame: str,
+    cards: Sequence[str],
+    opening_hand: Sequence[str] = (),
+    local_dir: Optional[Path] = None,
+) -> LocalDeck:
+    safe_id = sanitize_local_deck_id(deck_id or name)
+    base = local_deck_dir(local_dir)
+    base.mkdir(parents=True, exist_ok=True)
+    target = local_deck_path(safe_id, base)
+    clean_name = (name or safe_id).strip() or safe_id
+    clean_frame = (frame or "").strip()
+    clean_cards = [str(k).strip() for k in cards if str(k).strip()]
+    clean_hand = [str(k).strip() for k in opening_hand if str(k).strip()]
+    now = time.time()
+    payload = {
+        "schema": "netframe.deck/1",
+        "id": safe_id,
+        "name": clean_name,
+        "frame": clean_frame,
+        "cards": clean_cards,
+        "openingHand": clean_hand,
+        "updated": now,
+    }
+    target.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return LocalDeck(
+        id=safe_id,
+        name=clean_name,
+        frame=clean_frame,
+        cards=tuple(clean_cards),
+        opening_hand=tuple(clean_hand),
+        updated=now,
+    )
+
+
+def delete_local_deck(
+    deck_id: str, local_dir: Optional[Path] = None
+) -> bool:
+    try:
+        target = local_deck_path(deck_id, local_dir)
+    except ValueError:
+        return False
+    if not target.is_file():
+        return False
+    target.unlink()
+    return True
+
+
+def available_local_decks(
+    local_dir: Optional[Path] = None,
+) -> list[LocalDeck]:
+    base = local_deck_dir(local_dir)
+    if not base.is_dir():
+        return []
+    found: list[LocalDeck] = []
+    for path in sorted(base.glob("*.json")):
+        try:
+            found.append(load_local_deck(path.stem, base))
+        except Exception:
+            continue
+    found.sort(key=lambda d: (-d.updated, d.name.lower()))
+    return found
+
+
+def default_repo_deck_name(frame: FrameSpec) -> str:
+    """Canonical `decks/deck_<faction>_<frame>` stem for a frame."""
+    if frame.image:
+        stem = Path(frame.image).stem
+        if stem:
+            return stem if stem.startswith("deck_") else f"deck_{stem}"
+    faction_slug = re.sub(r"[^a-z0-9]+", "_", frame.faction.lower()).strip("_")
+    frame_slug = re.sub(r"[^a-z0-9]+", "_", frame.name.lower()).strip("_")
+    return f"deck_{faction_slug}_{frame_slug}" if faction_slug else f"deck_{frame_slug}"
+
+
+def _is_deck_header(row: Sequence[str]) -> bool:
+    """True for an optional header row like `card,is_opening_hand`."""
+    if not row:
+        return False
+    first = row[0].strip().lower()
+    if len(row) >= 2:
+        second = row[1].strip().lower()
+        if first in ("card", "card_name", "name") and second in (
+            "is_opening_hand",
+            "opening_hand",
+            "hand",
+        ):
+            return True
+    return first in ("card", "card_name")
+
+
+def _parse_opening_flag(cell: str) -> bool:
+    return cell.strip().lower() in ("1", "true", "yes", "y")
+
+
+def parse_deck_csv(text: str) -> tuple[list[str], list[str]]:
+    """Parse a deck CSV into `(cards, opening_hand)`.
+
+    Supports:
+    - Unified 2-column format (`card,is_opening_hand`, optional header):
+      `Basic_Sprint,1` or `Bruiser_Lockdown,0`
+    - Legacy 1-column format (`Group_Name`, one per line) -> empty opening hand
+    - Optional `card/` prefix and `#` comment lines.
+    """
+    cards: list[str] = []
+    hand: list[str] = []
+    first_data_seen = False
+    for row in csv.reader(io.StringIO(text)):
+        if not row:
+            continue
+        raw_key = row[0].strip()
+        if not raw_key or raw_key.startswith("#"):
+            continue
+        if not first_data_seen and _is_deck_header(row):
+            first_data_seen = True
+            continue
+        first_data_seen = True
+        key = raw_key[5:] if raw_key.startswith("card/") else raw_key
+        in_hand = len(row) >= 2 and _parse_opening_flag(row[1])
+        cards.append(key)
+        if in_hand:
+            hand.append(key)
+    return cards, hand
+
+
+def format_deck_csv(
+    cards: Sequence[str], opening_hand: Sequence[str] = ()
+) -> str:
+    """Serialize `(cards, opening_hand)` to the unified `card,is_opening_hand` CSV.
+
+    For duplicate cards, marks at most as many copies with `1` as appear in
+    `opening_hand`.
+    """
+    remaining = Counter(str(k).strip() for k in opening_hand if str(k).strip())
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["card", "is_opening_hand"])
+    for raw in cards:
+        key = str(raw).strip()
+        if not key:
+            continue
+        if remaining[key] > 0:
+            writer.writerow([key, "1"])
+            remaining[key] -= 1
+        else:
+            writer.writerow([key, "0"])
+    return out.getvalue()
+
+
+def read_deck_entries(path: Path) -> list[tuple[str, bool]]:
+    """Read `(card_key, is_opening_hand)` pairs from a deck CSV."""
+    entries: list[tuple[str, bool]] = []
+    first_data_seen = False
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        for row in csv.reader(fh):
+            if not row:
+                continue
+            raw_key = row[0].strip()
+            if not raw_key or raw_key.startswith("#"):
+                continue
+            if not first_data_seen and _is_deck_header(row):
+                first_data_seen = True
+                continue
+            first_data_seen = True
+            key = raw_key[5:] if raw_key.startswith("card/") else raw_key
+            in_hand = len(row) >= 2 and _parse_opening_flag(row[1])
+            entries.append((key, in_hand))
+    return entries
+
+
+def read_opening_hand(
+    deck_name: str,
+    deck_dir: Optional[Path] = None,
+    local_dir: Optional[Path] = None,
+) -> list[str]:
+    """Opening hand card keys for a repo deck (`decks/<stem>.csv` where
+    `is_opening_hand == 1`) or a local deck (`local:<id>`)."""
+    if is_local_deck_name(deck_name):
+        try:
+            return list(load_local_deck(deck_name, local_dir).opening_hand)
+        except (FileNotFoundError, ValueError):
+            return []
+    path = deck_path(deck_name, deck_dir)
+    if not path.is_file():
+        return []
+    return [key for key, in_hand in read_deck_entries(path) if in_hand]
+
+
+def validate_opening_hand(
+    deck_keys: Sequence[str],
+    hand_keys: Sequence[str],
+    *,
+    expected_size: int = OPENING_HAND_SIZE,
+) -> tuple[str, ...]:
+    """Check that an opening hand has the right size and comes from the deck."""
+    errors: list[str] = []
+    target = min(expected_size, len(deck_keys)) if deck_keys else expected_size
+    if len(hand_keys) != target:
+        errors.append(
+            f"opening hand has {len(hand_keys)} cards (expected {target})"
+        )
+    deck_counts = Counter(deck_keys)
+    hand_counts = Counter(hand_keys)
+    for key in sorted(hand_counts):
+        if hand_counts[key] > deck_counts.get(key, 0):
+            errors.append(
+                f"opening hand lists {hand_counts[key]}x {key} but deck has "
+                f"{deck_counts.get(key, 0)}"
+            )
+    return tuple(errors)
+
+
+# --------------------------------------------------------------------------
 # Decks
 # --------------------------------------------------------------------------
 
@@ -294,36 +616,37 @@ def deck_path(name: str, deck_dir: Optional[Path] = None) -> Path:
 
 
 def read_deck_keys(path: Path) -> list[str]:
-    """One bare `Group_Name` per line; blanks and `#` comments skipped."""
-    keys: list[str] = []
-    with open(path, encoding="utf-8-sig") as fh:
-        for line in fh:
-            entry = line.strip()
-            if not entry or entry.startswith("#"):
-                continue
-            keys.append(entry[5:] if entry.startswith("card/") else entry)
-    return keys
+    """Read bare `Group_Name` card keys from a 1- or 2-column deck CSV."""
+    return [key for key, _ in read_deck_entries(path)]
 
 
 def load_deck(
     name: str,
     catalogue: Mapping[str, Card],
     deck_dir: Optional[Path] = None,
+    local_dir: Optional[Path] = None,
 ) -> list[Card]:
-    """Load a deck CSV into `Card`s, in file order. Unknown keys raise."""
-    path = deck_path(name, deck_dir)
-    if not path.exists():
-        raise FileNotFoundError(f"no such deck: {name}")
+    """Load a repo deck CSV or local deck (`local:<id>`) into `Card`s. Unknown keys raise."""
+    if is_local_deck_name(name):
+        local = load_local_deck(name, local_dir)
+        keys: Sequence[str] = local.cards
+        source_label = local.deck_ref
+    else:
+        path = deck_path(name, deck_dir)
+        if not path.exists():
+            raise FileNotFoundError(f"no such deck: {name}")
+        keys = read_deck_keys(path)
+        source_label = path.name
     deck: list[Card] = []
     missing: list[str] = []
-    for key in read_deck_keys(path):
+    for key in keys:
         card = catalogue.get(key)
         if card is None:
             missing.append(key)
         else:
             deck.append(card)
     if missing:
-        raise ValueError(f"{path.name}: unknown cards {missing}")
+        raise ValueError(f"{source_label}: unknown cards {missing}")
     return deck
 
 
@@ -348,14 +671,30 @@ def _normalise(text: str) -> str:
 
 
 def frame_for_deck(
-    deck_name: str, frames: Mapping[str, FrameSpec]
+    deck_name: str,
+    frames: Mapping[str, FrameSpec],
+    local_dir: Optional[Path] = None,
 ) -> Optional[FrameSpec]:
-    """Guess a deck's frame from its filename (`deck_<faction>_<frame>`).
+    """Resolve a deck's frame -- explicitly for `local:<id>`, or by filename
+    for shipped decks (`deck_<faction>_<frame>`).
 
     The shipped decks name the frame loosely -- `deck_revolution_ripper` is
     `RipperSmasher`, `deck_guild_salaryman` is `J7R-Salaryman` -- so the last
     filename token is matched as a substring of the normalised frame name.
     """
+    if is_local_deck_name(deck_name):
+        try:
+            local = load_local_deck(deck_name, local_dir)
+        except (FileNotFoundError, ValueError):
+            return None
+        if local.frame in frames:
+            return frames[local.frame]
+        target = _normalise(local.frame)
+        if target:
+            for spec in frames.values():
+                if _normalise(spec.name) == target:
+                    return spec
+        return None
     stem = Path(deck_name).stem
     if stem.startswith("deck_"):
         stem = stem[len("deck_"):]
@@ -465,11 +804,20 @@ def validate_deck(
     if dupe_frames:
         errors.append(f"duplicate frame cards: {sorted(dupe_frames)}")
 
-    # -- faction lock ----------------------------------------------------
+    # -- faction lock & frame restrictions -------------------------------
+    forbid_ranged = "ranged weapons" in (frame.ability_text or "").lower() and (
+        "can't" in (frame.ability_text or "").lower()
+        or "cannot" in (frame.ability_text or "").lower()
+        or "cant" in (frame.ability_text or "").lower()
+    )
     for card in sorted({c.key: c for c in deck}.values(), key=lambda c: c.key):
         if card.faction and card.faction != frame.faction:
             errors.append(
                 f"{card.key} is {card.faction}-only, frame is {frame.faction}"
+            )
+        if forbid_ranged and card.card_type in ("weapon", "drone") and card.is_ranged:
+            errors.append(
+                f"{card.key} is a ranged weapon ({frame.name} cannot use ranged weapons)"
             )
         lock = _frame_lock(card)
         if lock and _normalise(lock) != _normalise(frame.name):

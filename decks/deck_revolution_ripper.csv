@@ -1,21 +1,22 @@
-Chainsaw_Disembowel
-Chainsaw_Rip
-Chainsaw_Grind
-Chainsaw_Tear
-Cannon_Fullbore
-Cannon_Airburst
-Cannon_Cannon
-Cannon_Pummel
-Bruiser_Relentless Assault
-Bruiser_Intimidate
-Bruiser_Net Strength
-Bruiser_Lockdown
-Great Axe_Cleave
-Great Axe_Split
-Great Axe_Whirl
-Great Axe_Eviscerate
-Booster_Accelerate
-Booster_Jump
-Basic_Throw
-Basic_Sprint
-Basic_Dodge
+card,is_opening_hand
+Chainsaw_Disembowel,0
+Chainsaw_Rip,0
+Chainsaw_Grind,0
+Chainsaw_Tear,0
+Cannon_Fullbore,0
+Cannon_Airburst,1
+Cannon_Cannon,1
+Cannon_Pummel,0
+Bruiser_Relentless Assault,1
+Bruiser_Intimidate,1
+Bruiser_Net Strength,1
+Bruiser_Lockdown,0
+Great Axe_Cleave,0
+Great Axe_Split,0
+Great Axe_Whirl,0
+Great Axe_Eviscerate,0
+Booster_Accelerate,1
+Booster_Jump,1
+Basic_Throw,0
+Basic_Sprint,0
+Basic_Dodge,0

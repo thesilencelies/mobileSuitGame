@@ -19,7 +19,7 @@ The schema matches:
     }
 
 The "true"/"false" string indicates whether the card is included in the frame's
-starting hand (from decks/hands/deck_<prefix>_hand.csv).
+starting hand (column `is_opening_hand` in `decks/deck_<prefix>.csv`).
 
 Usage:
     python generate_deck_json.py
@@ -40,7 +40,6 @@ from urllib.parse import quote
 WORKSPACE = Path(__file__).parent
 FRAMES_CSV = WORKSPACE / "Frames.csv"
 DECKS_DIR = WORKSPACE / "decks"
-HANDS_DIR = DECKS_DIR / "hands"
 TTS_IMAGES_DIR = WORKSPACE / "TTSImages"
 DEFAULT_OUTPUT = WORKSPACE / "json" / "decks.json"
 
@@ -170,44 +169,30 @@ def generate_decks_data(card_map: dict[str, str], quiet: bool = False) -> dict[s
         back_image_name = f"{prefix}_back.png"
         back_url = TTS_IMAGES_URL + quote(back_image_name)
 
-        # Read starting hand cards if available
-        hand_csv_path = HANDS_DIR / f"deck_{prefix}_hand.csv"
-        hand_keys: set[str] = set()
-        if hand_csv_path.is_file():
-            with open(hand_csv_path, newline="", encoding="utf-8") as hfh:
-                for line in hfh:
-                    token = line.strip()
-                    if not token or token.startswith("#"):
-                        continue
-                    stripped = token[5:] if token.startswith("card/") else token
-                    hand_keys.add(token)
-                    hand_keys.add(stripped)
-                    disp = card_map.get(token) or card_map.get(stripped)
-                    if disp:
-                        hand_keys.add(disp)
-        elif not quiet:
-            print(f"Warning: hand file not found for frame '{frame_name}': {hand_csv_path}", file=sys.stderr)
-
-        # Read deck cards
-        with open(deck_csv_path, newline="", encoding="utf-8") as dfh:
-            card_lines = [line.strip() for line in dfh if line.strip() and not line.startswith("#")]
-
+        # Read deck cards and opening hand flags from the unified 2-column CSV
         cards_dict: dict[str, str] = {}
-        for key in card_lines:
-            disp_name = card_map.get(key)
-            if disp_name is None:
-                # Fallback: if key starts with 'card/', strip it and retry
-                stripped_key = key[5:] if key.startswith("card/") else key
-                disp_name = card_map.get(stripped_key, key)
-            else:
-                stripped_key = key[5:] if key.startswith("card/") else key
+        with open(deck_csv_path, newline="", encoding="utf-8-sig") as dfh:
+            first_seen = False
+            for row in csv.reader(dfh):
+                if not row:
+                    continue
+                key = row[0].strip()
+                if not key or key.startswith("#"):
+                    continue
+                if not first_seen and key.lower() in ("card", "card_name", "name") and (
+                    len(row) < 2 or row[1].strip().lower() in ("is_opening_hand", "opening_hand", "hand")
+                ):
+                    first_seen = True
+                    continue
+                first_seen = True
 
-            is_in_hand = (
-                key in hand_keys
-                or stripped_key in hand_keys
-                or disp_name in hand_keys
-            )
-            cards_dict[disp_name] = "true" if is_in_hand else "false"
+                stripped_key = key[5:] if key.startswith("card/") else key
+                disp_name = card_map.get(key) or card_map.get(stripped_key, key)
+                in_hand = len(row) >= 2 and row[1].strip().lower() in ("1", "true", "yes", "y")
+
+                # Preserve "true" if any copy of a duplicate card is in the opening hand.
+                if in_hand or disp_name not in cards_dict:
+                    cards_dict[disp_name] = "true" if in_hand else "false"
 
         decks_data[frame_name] = {
             "back": back_url,

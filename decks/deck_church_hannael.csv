@@ -1,21 +1,22 @@
-Sniper Rifle_Headshot
-Sniper Rifle_Calibrated Hit
-Sniper Rifle_Heartpiercer
-Sniper Rifle_Patience's Reward
-Mystic_Ephemeral Images
-Mystic_Psychic Storm
-Mystic_Utter darkness
-Mystic_Doom
-Frame_Shield
-Booster_Evasive Maneuvers
-Booster_Boomerang
-Booster_Quick Step
-Stun Baton_Overcharge
-Stun Baton_Shock
-Stun Baton_Strike
-Stun Baton_Zap
-Axe_Chop
-Axe_Hook
-Axe_Split
-Axe_Throw
-Basic_Sprint
+card,is_opening_hand
+Sniper Rifle_Headshot,1
+Sniper Rifle_Calibrated Hit,1
+Sniper Rifle_Heartpiercer,0
+Sniper Rifle_Patience's Reward,0
+Mystic_Ephemeral Images,1
+Mystic_Psychic Storm,1
+Mystic_Utter darkness,0
+Mystic_Doom,0
+Frame_Shield,1
+Booster_Evasive Maneuvers,1
+Booster_Boomerang,1
+Booster_Quick Step,0
+Stun Baton_Overcharge,0
+Stun Baton_Shock,0
+Stun Baton_Strike,0
+Stun Baton_Zap,0
+Axe_Chop,0
+Axe_Hook,0
+Axe_Split,0
+Axe_Throw,0
+Basic_Sprint,0

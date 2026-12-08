@@ -21,12 +21,24 @@
     <h1 class="brand">NetFrame<span>playtest</span></h1>
 
     <div class="card-panel">
-      <h2>Your squad</h2>
+      <div class="row-between">
+        <h2>Your squad</h2>
+        <div class="deck-toolbar">
+          <input type="file" id="import-deck-file" accept=".json,application/json" hidden>
+          <button class="btn ghost sm" id="import-local-deck" type="button" title="Import a deck JSON saved from the deckbuilder">Import deck</button>
+          <button class="btn ghost sm" id="refresh-decks" type="button" title="Reload saved local decks">Refresh</button>
+        </div>
+      </div>
       <p class="hint" id="setup-squad-hint">Pick three decks.</p>
       <!-- The squad in the order it will be built, one slot per frame. Tapping
            a deck adds another copy: fielding two of the same frame is legal,
            and the picker used to make it impossible. -->
       <div class="squad-row" id="player-squad"></div>
+      <div id="player-local-section" hidden>
+        <h3 class="pick-head">Local decks</h3>
+        <div class="deck-grid" id="player-local-decks"></div>
+        <h3 class="pick-head">Shipped decks</h3>
+      </div>
       <div class="deck-grid" id="player-decks"></div>
     </div>
 
@@ -37,6 +49,11 @@
         <button class="btn ghost sm" id="randomise-ai" type="button">Randomise</button>
       </div>
       <div class="squad-row" id="ai-squad"></div>
+      <div id="ai-local-section" hidden>
+        <h3 class="pick-head">Local decks</h3>
+        <div class="deck-grid" id="ai-local-decks"></div>
+        <h3 class="pick-head">Shipped decks</h3>
+      </div>
       <div class="deck-grid" id="ai-decks"></div>
     </div>
 

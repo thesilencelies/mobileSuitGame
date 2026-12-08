@@ -151,10 +151,10 @@ whoever brought the card; green (`Defend Points`) is the defender's score, red
 | Church | If only one team has a frame within 2 of the church, they score |
 | The Tower | 4 HP token that takes 1 less damage from every zone of every attack; attacker scores if destroyed, else defender |
 | The Egg | First frame to end two consecutive turns standing on the Egg scores it |
-| Riverside | The *attacker* puts down 3 gang tokens (1 HP, 1 MV, initiative 1) anywhere off its own back row of cards, and moves them each turn. Defender scores if all three are killed, else attacker |
+| Riverside | The *attacker* puts down 3 gang tokens (1 HP, 2 MV, initiative 1) anywhere off its own back row of cards, and moves them each turn. Defender scores if all three are killed, else attacker |
 | Solar Farm | 1 charge per frame per turn ending on the farm. Most charge at the end scores; a tie scores for nobody |
 | Lake Crosses | The relic is off the board until one team ends a turn with a frame on *both* platforms, which hands it to one of them. It is then an ordinary carried token; whoever holds it at the end scores |
-| Car Park | The *defender* puts down 3 refugee tokens (1 HP, 1 MV, initiative 1) in the enemy half, and moves them each turn. Attacker scores if all three are killed, else defender |
+| Car Park | The *defender* puts down 3 refugee tokens (1 HP, 2 MV, initiative 1) in the enemy half, and moves them each turn. Attacker scores if all three are killed, else defender |
 | Dome Campus | The attacker names one of its frames the bomb carrier after deployment. If that frame ends a turn on the site the attacker scores, else the defender |
 
 Scoring timing is under-specified in the rulebook. **Assume:** everything is evaluated at the

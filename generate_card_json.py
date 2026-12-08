@@ -137,7 +137,7 @@ TTS_ASSET_TOKENS: dict[str, dict] = {
     "Gangs.png": {
         "name": "Gangs",
         "description": "Mobile objective unit from Riverside",
-        "gm_notes": "1hp 1mv 1init",
+        "gm_notes": "1hp 2mv 1init",
         "tags": ("Tile", "Token", "Objective"),
     },
     "GravityWell.png": {
@@ -191,7 +191,7 @@ TTS_ASSET_TOKENS: dict[str, dict] = {
     "Refugees.png": {
         "name": "Refugees",
         "description": "Mobile objective unit from Car Park",
-        "gm_notes": "1hp 1mv 1init",
+        "gm_notes": "1hp 2mv 1init",
         "tags": ("Tile", "Token", "Objective"),
     },
     "Relic.png": {

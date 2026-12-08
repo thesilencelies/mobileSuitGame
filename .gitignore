@@ -245,6 +245,7 @@ TSWLatexianTemp*
 !tts_assets/*.png
 
 build
+local_decks
 .idea
 
 #python

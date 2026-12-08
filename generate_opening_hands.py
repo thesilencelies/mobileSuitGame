@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate seeded opening-hand CSVs (7 cards each) for every faction deck.
+"""Generate seeded opening hands (7 cards each) inside every faction deck CSV.
 
-Writes decks/hands/<deckname>_hand.csv, one bare `Group_Name` per row, matching
-the naming culture of the parent decks/ folder (parent deck name + `_hand`).
+Updates `decks/<deckname>.csv` in place with two columns (`card,is_opening_hand`),
+marking the 7 chosen opening-hand rows with `1` and the rest with `0`.
 
 The hand is a *baseline* the designer edits by hand afterwards. Seeding rules:
   - 2 booster cards
@@ -30,7 +30,6 @@ import random
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 DECKS_DIR = os.path.join(REPO, "decks")
-HANDS_DIR = os.path.join(DECKS_DIR, "hands")
 
 HAND_SIZE = 7
 
@@ -248,16 +247,40 @@ def pick_hand(deck_keys, db, rng):
 
 def load_deck(path):
     keys = []
-    with open(path) as f:
-        for line in f:
-            k = line.strip()
-            if k:
-                keys.append(k)
+    first_seen = False
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for row in csv.reader(f):
+            if not row:
+                continue
+            k = row[0].strip()
+            if not k or k.startswith("#"):
+                continue
+            if not first_seen and k.lower() in ("card", "card_name", "name") and (
+                len(row) < 2 or row[1].strip().lower() in ("is_opening_hand", "opening_hand", "hand")
+            ):
+                first_seen = True
+                continue
+            first_seen = True
+            keys.append(k[5:] if k.startswith("card/") else k)
     return keys
 
 
+def write_deck_with_hand(path, deck_keys, hand_keys):
+    from collections import Counter
+
+    remaining = Counter(hand_keys)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["card", "is_opening_hand"])
+        for k in deck_keys:
+            if remaining[k] > 0:
+                writer.writerow([k, "1"])
+                remaining[k] -= 1
+            else:
+                writer.writerow([k, "0"])
+
+
 def main():
-    os.makedirs(HANDS_DIR, exist_ok=True)
     db = load_cards()
     deck_paths = sorted(glob.glob(os.path.join(DECKS_DIR, "deck_*.csv")))
     for path in deck_paths:
@@ -270,10 +293,7 @@ def main():
             print(f"{base:32s} !! not defined in any card CSV: {', '.join(unknown)}")
         # Seed per deck so re-running leaves the other hands byte-identical.
         hand = pick_hand(deck_keys, db, random.Random(base))
-        out = os.path.join(HANDS_DIR, base.replace(".csv", "_hand.csv"))
-        with open(out, "w", newline="") as f:
-            for k in hand:
-                f.write(k + "\n")
+        write_deck_with_hand(path, deck_keys, hand)
         print(f"{base:32s} -> {len(hand)} cards")
         for k in hand:
             print(f"    {k}")

@@ -1,25 +1,26 @@
-Cannon_Fullbore
-Cannon_Airburst
-Cannon_Cannon
-Cannon_Pummel
-Plasma Rifle_Charged Shot
-Plasma Rifle_Single Shot
-Plasma Rifle_Plasma Stream
-Plasma Rifle_Vent
-Missile Rack_Missile Rack 1
-Missile Rack_Missile Rack 2
-Missile Rack_Missile Rack 3
-Engineer_Battlefield Repairs
-Engineer_Sensory Overload
-Engineer_Precision Tuning
-Engineer_Gravity Well
-Booster_Evasive Maneuvers
-Knife_Stab
-Knife_Cut
-Knife_Slit
-Knife_Lunge
-Gun Tower_Gun Tower 1
-Gun Tower_Gun Tower 2
-Basic_Dodge
-Basic_Sprint
-Basic_Sprint
+card,is_opening_hand
+Cannon_Fullbore,1
+Cannon_Airburst,1
+Cannon_Cannon,1
+Cannon_Pummel,0
+Plasma Rifle_Charged Shot,0
+Plasma Rifle_Single Shot,0
+Plasma Rifle_Plasma Stream,0
+Plasma Rifle_Vent,0
+Missile Rack_Missile Rack 1,0
+Missile Rack_Missile Rack 2,0
+Missile Rack_Missile Rack 3,0
+Engineer_Battlefield Repairs,0
+Engineer_Sensory Overload,0
+Engineer_Precision Tuning,1
+Engineer_Gravity Well,0
+Booster_Evasive Maneuvers,1
+Knife_Stab,0
+Knife_Cut,0
+Knife_Slit,0
+Knife_Lunge,0
+Gun Tower_Gun Tower 1,1
+Gun Tower_Gun Tower 2,1
+Basic_Dodge,0
+Basic_Sprint,0
+Basic_Sprint,0

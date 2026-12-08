@@ -2119,3 +2119,47 @@ def test_an_area_token_carries_its_area_into_the_view() -> None:
     for kind, token in tokens.items():
         assert ("aura" in token) == (
             effects.token_aura(live[kind]) is not None), kind
+
+
+def test_local_deck_import_lists_and_starts_game(
+    client: Client, tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from playtest.engine import cards as cardlib
+
+    monkeypatch.setenv("NETFRAME_LOCAL_DECKS_DIR", str(tmp_path))
+    keys = cardlib.read_deck_keys(cardlib.DECK_DIR / "deck_aegis_percival.csv")
+    hand = keys[:7]
+
+    imp = client.post(
+        "/api/local-decks/import",
+        {
+            "name": "Phone Build",
+            "frame": "Percival MkIV",
+            "cards": keys,
+            "openingHand": hand,
+        },
+    )
+    assert imp.status_code == 200, imp.text
+    payload = imp.json()
+    deck_ref = payload["deck"]
+    assert deck_ref.startswith("local:")
+    assert any(d["name"] == deck_ref and d["legal"] for d in payload["localDecks"])
+
+    # Shipped decks list stays unaffected
+    listed = client.get("/api/decks").json()
+    assert len(listed["decks"]) == len(DECKS)
+    assert any(d["name"] == deck_ref for d in listed["localDecks"])
+
+    # Game can be started with the imported local deck
+    game_res = client.post(
+        "/api/game",
+        {
+            "seed": 99,
+            "framesPerSide": 1,
+            "playerDecks": [deck_ref],
+            "aiDecks": [DECKS[0]],
+        },
+    )
+    assert game_res.status_code == 200, game_res.text
+    view = game_res.json()["view"]
+    assert any(f["seat"] == 0 and f["name"] == "Percival MkIV" for f in view["frames"])

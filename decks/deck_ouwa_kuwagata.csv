@@ -1,21 +1,22 @@
-Wunderkid_Hyper
-Wunderkid_Net Speed
-Wunderkid_Parallel Action
-Wunderkid_Ace Reflexes
-Sword_Lunge
-Sword_Feint
-Sword_Slice
-Sword_Parry
-Greatsword_Cleave
-Greatsword_Parry
-Greatsword_Grand Sweep
-Greatsword_Rising Cut
-Booster_Full speed ahead
-Booster_Quick Step
-Booster_Accelerate
-Swarm_Swarm
-Great Axe_Eviscerate
-Great Axe_Cleave
-Great Axe_Split
-Great Axe_Whirl
-Swarm_Crawl
+card,is_opening_hand
+Wunderkid_Hyper,1
+Wunderkid_Net Speed,0
+Wunderkid_Parallel Action,0
+Wunderkid_Ace Reflexes,0
+Sword_Lunge,1
+Sword_Feint,1
+Sword_Slice,0
+Sword_Parry,0
+Greatsword_Cleave,0
+Greatsword_Parry,0
+Greatsword_Grand Sweep,0
+Greatsword_Rising Cut,0
+Booster_Full speed ahead,1
+Booster_Quick Step,1
+Booster_Accelerate,0
+Swarm_Swarm,1
+Great Axe_Eviscerate,0
+Great Axe_Cleave,0
+Great Axe_Split,0
+Great Axe_Whirl,0
+Swarm_Crawl,1

@@ -61,9 +61,20 @@ def load_deck_counts():
             continue
         deck_path = os.path.join(DECKS_DIR, fname)
         deck_files_used.append(fname)
-        with open(deck_path, newline="", encoding="utf-8") as f:
-            for line in f:
-                tex = line.strip()
+        with open(deck_path, newline="", encoding="utf-8-sig") as f:
+            first_seen = False
+            for row in csv.reader(f):
+                if not row:
+                    continue
+                tex = row[0].strip()
+                if not tex or tex.startswith("#"):
+                    continue
+                if not first_seen and tex.lower() in ("card", "card_name", "name") and (
+                    len(row) < 2 or row[1].strip().lower() in ("is_opening_hand", "opening_hand", "hand")
+                ):
+                    first_seen = True
+                    continue
+                first_seen = True
                 # Deck CSVs list base names without the .tex extension; append
                 # it so keys match those built in load_defined_cards().
                 if not tex.endswith(".tex"):

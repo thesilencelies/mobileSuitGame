@@ -1,21 +1,22 @@
-Mystic_Ephemeral Images
-Mystic_Teleport
-Mystic_Utter darkness
-Mystic_Encode the future
-Sword_Lunge
-Sword_Feint
-Sword_Slice
-Sword_Parry
-Kinetic Hammer_Slam
-Kinetic Hammer_Strike
-Kinetic Hammer_Heavy Swing
-Kinetic Hammer_Batter
-Booster_Full speed ahead
-Booster_Quick Step
-Booster_Evasive Maneuvers
-Chain_Whip
-Chain_Tangle
-Chain_Throttle
-Chain_Catch
-Basic_Dodge
-Basic_Sprint
+card,is_opening_hand
+Mystic_Ephemeral Images,1
+Mystic_Teleport,1
+Mystic_Utter darkness,0
+Mystic_Encode the future,1
+Sword_Lunge,0
+Sword_Feint,0
+Sword_Slice,0
+Sword_Parry,0
+Kinetic Hammer_Slam,0
+Kinetic Hammer_Strike,0
+Kinetic Hammer_Heavy Swing,0
+Kinetic Hammer_Batter,0
+Booster_Full speed ahead,1
+Booster_Quick Step,0
+Booster_Evasive Maneuvers,1
+Chain_Whip,1
+Chain_Tangle,1
+Chain_Throttle,0
+Chain_Catch,0
+Basic_Dodge,0
+Basic_Sprint,0

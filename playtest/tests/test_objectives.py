@@ -24,11 +24,13 @@ from playtest.engine.types import Pos
 
 from ._helpers import add_frame, give, make_state, run_attack
 
+TERRAIN_CARDS = load_terrain_cards()
+
 #: Points as printed on the terrain cards, read from `Terrain_square.csv`
 #: itself: a balance edit to a card must not need a second edit here to agree.
 POINTS = {
     name: (card.defend_points, card.attack_points)
-    for name, card in load_terrain_cards().items()
+    for name, card in TERRAIN_CARDS.items()
     if card.is_objective
 }
 
@@ -36,7 +38,14 @@ POINTS = {
 def setup_objective(state, name, owner=0, tiles=(), spawns=()):
     defend, attack = POINTS[name]
     return create_objective(
-        state, name, owner, defend=defend, attack=attack, tiles=tiles, spawns=spawns
+        state,
+        name,
+        owner,
+        defend=defend,
+        attack=attack,
+        tiles=tiles,
+        spawns=spawns,
+        text=TERRAIN_CARDS[name].rules_text,
     )
 
 
@@ -682,10 +691,11 @@ def test_the_gangs_belong_to_the_attacker_who_places_and_moves_them():
     state = make_state()
     obj = setup_objective(state, "Riverside", owner=0)
     tokens = O.tokens_of(state, obj)
+    expected_mv = OBJECTIVE_TOKENS["Riverside"].movement
     assert len(tokens) == 3
     assert all(t.owner == 1 for t in tokens), "created by the other side"
     assert all(t.pos is None for t in tokens), "not placed until deployment"
-    assert all(t.hp == 1 and t.movement == 1 and t.initiative == 1 for t in tokens)
+    assert all(t.hp == 1 and t.movement == expected_mv == 2 and t.initiative == 1 for t in tokens)
     assert O.creator_seat(state, obj) == 1
 
 
@@ -721,7 +731,9 @@ def test_the_refugees_belong_to_the_defender_who_brought_the_card():
     state = make_state()
     obj = setup_objective(state, "Car Park", owner=1)
     tokens = O.tokens_of(state, obj)
+    expected_mv = OBJECTIVE_TOKENS["Car Park"].movement
     assert len(tokens) == 3 and all(t.owner == 1 for t in tokens)
+    assert all(t.hp == 1 and t.movement == expected_mv == 2 and t.initiative == 1 for t in tokens)
     assert O.creator_seat(state, obj) == 1
 
 
@@ -1007,14 +1019,24 @@ def test_a_gang_moves_at_its_own_initiative_and_only_once_a_turn():
     assert decision.kind == "move_token" and decision.seat == 1
     assert decision.pick_kind == "move"
     spots = {(o["x"], o["y"]) for o in decision.options}
-    assert (5, 5) in spots and (6, 6) in spots, "one tile in any direction"
-    assert (7, 5) not in spots, "and no further"
+    mv = token.movement
+    assert (5, 5) in spots and (5 + mv, 5) in spots and (5 + mv, 5 + mv) in spots
+    assert (5 + mv + 1, 5) not in spots, "and no further"
 
     O.move_token(state, token, Pos(6, 6))
     assert token.pos == Pos(6, 6)
     assert O.token_decision(state, 1) is None, "it has had its move this turn"
     state.turn = 3
     assert O.token_decision(state, 1) is not None, "and gets another next turn"
+
+
+def test_mobile_objective_token_movement_is_read_from_card_text():
+    state = make_state()
+    obj = create_objective(
+        state, "Car Park", owner=0, defend=2, attack=1,
+        text="Create 3 refugee tokens. These are init 1 1hp and 3 mv.",
+    )
+    assert all(t.movement == 3 for t in O.tokens_of(state, obj))
 
 
 def test_a_token_that_cannot_move_is_never_asked_about():

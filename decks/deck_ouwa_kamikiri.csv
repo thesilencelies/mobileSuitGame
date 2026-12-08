@@ -1,19 +1,19 @@
-Bruiser_Suplex
-Bruiser_Intimidate
-Bruiser_Net Strength
-Bruiser_Bind
-Stun Baton_Overcharge
-Stun Baton_Shock
-Stun Baton_Zap
-Swarm_Swarm
-Halberd_Crush
-Halberd_Eviscerate
-Halberd_Thrust
-Halberd_Sweep
-Booster_Quick Step
-Booster_Accelerate
-Spear_Thrust
-Spear_Jab
-Spear_Impale
-Spear_Sweep
-
+card,is_opening_hand
+Bruiser_Suplex,1
+Bruiser_Intimidate,0
+Bruiser_Net Strength,1
+Bruiser_Bind,0
+Stun Baton_Overcharge,0
+Stun Baton_Shock,0
+Stun Baton_Zap,0
+Swarm_Swarm,1
+Halberd_Crush,0
+Halberd_Eviscerate,0
+Halberd_Thrust,1
+Halberd_Sweep,0
+Booster_Quick Step,1
+Booster_Accelerate,1
+Spear_Thrust,0
+Spear_Jab,1
+Spear_Impale,0
+Spear_Sweep,0

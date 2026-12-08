@@ -62,6 +62,7 @@ export const api = {
   getCatalogue: () => request('/api/cards'),
   getFrames: () => request('/api/frames'),
   getDecks: () => request('/api/decks'),
+  importLocalDeck: (payload) => post('/api/local-decks/import', payload),
   getAiParams: () => request('/api/ai/params'),
 
   // -- a game --------------------------------------------------------

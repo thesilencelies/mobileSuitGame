@@ -2849,7 +2849,7 @@
     "183": {
       "name": "Riverside",
       "description": "",
-      "gm_notes": "{10:height_1}\ndefend:2pts\nattack:1pts\ntokens:3\nGangs:\nAfter deployment your opponent creates 3 gang tokens outside their back row of cards. These are init 1 1hp tokens with 1mv. Defender scores if all gangs are defeated, else attackers score",
+      "gm_notes": "{10:height_1}\ndefend:2pts\nattack:1pts\ntokens:3\nGangs:\nAfter deployment your opponent creates 3 gang tokens outside their back row of cards. These are init 1 1hp tokens with 2mv. Defender scores if all gangs are defeated, else attackers score",
       "tags": {
         "1": "Card",
         "2": "Terrain",
@@ -2894,7 +2894,7 @@
     "186": {
       "name": "Car Park",
       "description": "",
-      "gm_notes": "defend:2pts\nattack:1pts\ntokens:3\nProtect the Refugees:\nAt the start of the game create 3 refugee tokens in your opponents half of the map. These are init 1 1hp and 1 mv. Attackers score if they kill all the refugees, else defenders score.",
+      "gm_notes": "defend:2pts\nattack:1pts\ntokens:3\nProtect the Refugees:\nAt the start of the game create 3 refugee tokens in your opponents half of the map. These are init 1 1hp and 2 mv. Attackers score if they kill all the refugees, else defenders score.",
       "tags": {
         "1": "Card",
         "2": "Terrain",
@@ -3124,7 +3124,7 @@
     "9": {
       "name": "Gangs",
       "description": "Mobile objective unit from Riverside",
-      "gm_notes": "1hp 1mv 1init",
+      "gm_notes": "1hp 2mv 1init",
       "tags": {
         "1": "Tile",
         "2": "Token",
@@ -3188,7 +3188,7 @@
     "13": {
       "name": "Refugees",
       "description": "Mobile objective unit from Car Park",
-      "gm_notes": "1hp 1mv 1init",
+      "gm_notes": "1hp 2mv 1init",
       "tags": {
         "1": "Tile",
         "2": "Token",

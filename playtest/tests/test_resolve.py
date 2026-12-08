@@ -569,22 +569,42 @@ def test_all_randomness_goes_through_the_state_rng():
 
 def test_view_for_hides_the_other_seats_hand_and_deck_order():
     state = start(seed=13)
+    saw_planning_commit = False
     # Commit for every frame so both sides have face-down cards.
     while state.phase == "planning":
         state = apply_command(state, legal_commands(state, state.pending.seat)[0])
+        if state.phase == "planning":
+            mid_view = view_for(state, 0)
+            for frame in [f for f in mid_view["frames"] if f["seat"] == 1]:
+                assert "hand" not in frame, "an opponent's hand is never in the view"
+                assert "deck" not in frame
+                for card in frame["committed"]:
+                    saw_planning_commit = True
+                    assert card["faceDown"] is True
+                    assert "key" not in card, "face-down commitments are redacted"
 
     view = view_for(state, 0)
     mine = [f for f in view["frames"] if f["seat"] == 0]
     theirs = [f for f in view["frames"] if f["seat"] == 1]
     assert mine and theirs
 
+    # Once action begins, the single highest-initiative card is revealed to act;
+    # every other opponent commitment must remain face-down and redacted.
+    face_up_theirs = 0
+    face_down_theirs = 0
     for frame in theirs:
         assert "hand" not in frame, "an opponent's hand is never in the view"
         assert "deck" not in frame
         assert isinstance(frame["deckCount"], int)
         for card in frame["committed"]:
-            assert card["faceDown"] is True
-            assert "key" not in card, "face-down commitments are redacted"
+            if card["faceDown"]:
+                face_down_theirs += 1
+                assert "key" not in card, "face-down commitments are redacted"
+            else:
+                face_up_theirs += 1
+    assert face_up_theirs <= 1
+    assert face_down_theirs > 0
+    assert saw_planning_commit or face_down_theirs > 0
 
 
 def test_view_for_shows_the_seat_its_own_cards():

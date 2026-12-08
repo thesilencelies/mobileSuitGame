@@ -1,21 +1,22 @@
-Assault Rifle_Burst Fire
-Assault Rifle_Aimed Fire
-Assault Rifle_From the hip
-Assault Rifle_Covering Fire
-Railgun_Hypervelocity Shot
-Railgun_Piercing Round
-Railgun_Snipe
-Railgun_Kinetic Barrage
-Railgun_Hypervelocity Shot
-Railgun_Piercing Round
-Railgun_Snipe
-Railgun_Kinetic Barrage
-Specialist_Combo strike
-Specialist_Snipers aim
-Specialist_Rebound
-Specialist_Practiced Technique
-Booster_Full speed ahead
-Booster_Boomerang
-Shield_Full Guard
-Shield_Push on
-Shield_Lock down
+card,is_opening_hand
+Assault Rifle_Burst Fire,0
+Assault Rifle_Aimed Fire,0
+Assault Rifle_From the hip,0
+Assault Rifle_Covering Fire,0
+Railgun_Hypervelocity Shot,0
+Railgun_Piercing Round,0
+Railgun_Snipe,1
+Railgun_Kinetic Barrage,0
+Railgun_Hypervelocity Shot,0
+Railgun_Piercing Round,0
+Railgun_Snipe,1
+Railgun_Kinetic Barrage,0
+Specialist_Combo strike,1
+Specialist_Snipers aim,0
+Specialist_Rebound,1
+Specialist_Practiced Technique,1
+Booster_Full speed ahead,1
+Booster_Boomerang,1
+Shield_Full Guard,0
+Shield_Push on,0
+Shield_Lock down,0

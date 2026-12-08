@@ -86,8 +86,16 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .deck-chip b { display: block; font-size: 13.5px; }
 .deck-chip small { color: var(--muted); font-size: 11px; }
 .deck-chip[data-on="1"] { border-color: var(--mine); background: #10283c; }
-#ai-decks .deck-chip[data-on="1"] { border-color: var(--theirs); background: #331a1c; }
+#ai-decks .deck-chip[data-on="1"],
+#ai-local-decks .deck-chip[data-on="1"] { border-color: var(--theirs); background: #331a1c; }
 .deck-chip[data-illegal="1"] b::after { content: " !"; color: var(--amber); }
+.deck-toolbar { display: flex; gap: 6px; align-items: center; }
+.deck-chip-badge {
+  display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 4px;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;
+  background: rgba(78, 201, 138, 0.16); color: var(--green); border: 1px solid rgba(78, 201, 138, 0.4);
+  vertical-align: middle;
+}
 .setup-actions { margin-top: 6px; display: flex; flex-direction: column; gap: 8px; }
 .field { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
 .field span { font-size: 14px; }

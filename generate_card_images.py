@@ -73,14 +73,24 @@ def read_card_list(csv_path: Path) -> list[str]:
         sys.exit(f"Error: CSV file not found: {csv_path}")
 
     cards = []
-    with open(csv_path, newline="", encoding="utf-8") as fh:
+    first_seen = False
+    with open(csv_path, newline="", encoding="utf-8-sig") as fh:
         reader = csv.reader(fh)
         for row in reader:
-            if row and row[0].strip():
-                filename = row[0].strip()
-                if not filename.endswith(".tex"):
-                    filename += ".tex"
-                cards.append(filename)
+            if not row:
+                continue
+            filename = row[0].strip()
+            if not filename or filename.startswith("#"):
+                continue
+            if not first_seen and filename.lower() in ("card", "card_name", "name") and (
+                len(row) < 2 or row[1].strip().lower() in ("is_opening_hand", "opening_hand", "hand")
+            ):
+                first_seen = True
+                continue
+            first_seen = True
+            if not filename.endswith(".tex"):
+                filename += ".tex"
+            cards.append(filename)
 
     if not cards:
         sys.exit("Error: No card filenames found in the CSV.")

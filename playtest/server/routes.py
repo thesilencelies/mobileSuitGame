@@ -32,11 +32,16 @@ from ..engine import (
     IllegalCommand,
     Pos,
     available_decks,
+    available_local_decks,
     catalogue_json,
+    delete_local_deck,
     load_cards,
     load_frames,
+    save_local_deck,
     validate_all_decks,
+    validate_deck,
 )
+from ..engine import cards as cardlib
 from . import ai_bridge, assets, build, images
 from .games import REGISTRY, GameNotFound, Registry, Session, default_decks
 
@@ -135,6 +140,8 @@ class Router:
         r("GET", "/api/cards")(lambda **kw: self.catalogue())
         r("GET", "/api/frames")(lambda **kw: self.frames())
         r("GET", "/api/decks")(self._decks)
+        r("POST", "/api/local-decks/import")(self._import_local_deck)
+        r("DELETE", "/api/local-decks/(?P<deck_id>[^/]+)")(self._delete_local_deck)
         r("GET", "/api/ai/params")(lambda **kw: ai_bridge.param_schema())
         r("GET", "/api/images")(lambda **kw: {"keys": images.available()})
         r("GET", "/api/card-image/(?P<key>.+)")(self._card_image)
@@ -290,8 +297,82 @@ class Router:
                 "size": report.size if report else 0,
                 "legal": bool(report.legal) if report else True,
                 "errors": list(report.errors) if report else [],
+                "source": "repo",
             })
-        return {"decks": out, "terrain": _terrain_decks()}
+        local_out = self._local_decks_payload(specs)
+        return {"decks": out, "localDecks": local_out, "terrain": _terrain_decks()}
+
+    def _local_decks_payload(self, specs: Mapping[str, Any]) -> list[dict[str, Any]]:
+        catalogue = load_cards()
+        frame_specs = load_frames()
+        local_out = []
+        for local in available_local_decks():
+            missing = [k for k in local.cards if k not in catalogue]
+            cards = [catalogue[k] for k in local.cards if k in catalogue]
+            spec = frame_specs.get(local.frame)
+            if spec is None and local.frame:
+                spec = cardlib.frame_for_deck(local.deck_ref, frame_specs)
+            report = validate_deck(cards, spec, deck_name=local.deck_ref)
+            errors = list(report.errors)
+            if missing:
+                errors.insert(0, f"unknown cards: {missing}")
+            frame_name = spec.name if spec is not None else (local.frame or None)
+            local_out.append({
+                "name": local.deck_ref,
+                "id": local.id,
+                "label": local.name,
+                "frame": frame_name,
+                "faction": (specs.get(frame_name) or {}).get("faction", ""),
+                "size": len(local.cards),
+                "handSize": len(local.opening_hand),
+                "legal": len(errors) == 0,
+                "errors": errors,
+                "source": "local",
+                "updated": local.updated,
+            })
+        return local_out
+
+    def _import_local_deck(self, body: bytes, **_: Any) -> dict[str, Any]:
+        payload = _json_body(body)
+        name = str(payload.get("name") or "").strip()
+        frame_name = str(payload.get("frame") or "").strip()
+        raw_cards = payload.get("cards")
+        raw_hand = payload.get("openingHand")
+        if raw_hand is None:
+            raw_hand = payload.get("opening_hand")
+        if raw_cards is None and isinstance(payload.get("csv"), str):
+            parsed_cards, parsed_hand = cardlib.parse_deck_csv(payload["csv"])
+            raw_cards = parsed_cards
+            if raw_hand is None:
+                raw_hand = parsed_hand
+        if not isinstance(raw_cards, list):
+            raise HttpError(400, "deck import needs a 'cards' list or 'csv' text", "bad_request")
+        cards = [str(k).strip() for k in raw_cards if str(k).strip()]
+        hand = [str(k).strip() for k in (raw_hand or []) if str(k).strip()]
+
+        frame_specs = load_frames()
+        if frame_name not in frame_specs:
+            raise HttpError(400, f"unknown frame {frame_name!r}", "bad_request")
+        catalogue = load_cards()
+        missing = [k for k in cards if k not in catalogue]
+        if missing:
+            raise HttpError(400, f"unknown cards: {missing}", "bad_request")
+        deck_id = str(payload.get("id") or name or frame_name).strip()
+        saved = save_local_deck(
+            deck_id,
+            name=name or f"{frame_name} (imported)",
+            frame=frame_name,
+            cards=cards,
+            opening_hand=hand,
+        )
+        return {"deck": saved.deck_ref, "id": saved.id, **self._decks()}
+
+    def _delete_local_deck(self, deck_id: str, **_: Any) -> dict[str, Any]:
+        from urllib.parse import unquote
+
+        if not delete_local_deck(unquote(deck_id)):
+            raise HttpError(404, f"no such local deck {deck_id!r}", "not_found")
+        return {"ok": True, **self._decks()}
 
     def _card_image(self, key: str, query: Mapping[str, str], **_: Any) -> Response:
         from urllib.parse import unquote

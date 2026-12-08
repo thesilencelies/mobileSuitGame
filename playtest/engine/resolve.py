@@ -313,11 +313,8 @@ def _build_battlefield(state: GameState, config: GameConfig) -> None:
 
 
 def _opening_hand(deck_name: str) -> list[str]:
-    """`decks/hands/<deck>_hand.csv`, if the repo ships one."""
-    path = cardlib.DECK_DIR / "hands" / f"{cardlib.deck_path(deck_name).stem}_hand.csv"
-    if not path.exists():
-        return []
-    return cardlib.read_deck_keys(path)
+    """Opening hand from the deck CSV (`is_opening_hand == 1`) or `local:<id>`."""
+    return cardlib.read_opening_hand(deck_name)
 
 
 def _seat_frame_ids(

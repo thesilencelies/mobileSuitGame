@@ -296,11 +296,20 @@ def load_deck(deck_path: str, cards: dict) -> list:
                 break
     deck: list[Card] = []
     missing: list[str] = []
-    with open(path, encoding="utf-8-sig") as fh:
-        for line in fh:
-            entry = line.strip()
+    first_seen = False
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        for row in csv.reader(fh):
+            if not row:
+                continue
+            entry = row[0].strip()
             if not entry or entry.startswith("#"):
                 continue  # blank line or a `# ...` comment/description
+            if not first_seen and entry.lower() in ("card", "card_name", "name") and (
+                len(row) < 2 or row[1].strip().lower() in ("is_opening_hand", "opening_hand", "hand")
+            ):
+                first_seen = True
+                continue
+            first_seen = True
             key = entry[5:] if entry.startswith("card/") else entry
             card = cards.get(key)
             if card is None:

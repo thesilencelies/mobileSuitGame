@@ -1,14 +1,15 @@
-Frame_Bio-regen
-Frame_Call of Nature
-Wunderkid_Hyper
-Wunderkid_Parallel Action
-Wunderkid_Portal
-Wunderkid_Showboating
-Halberd_Crush
-Halberd_Eviscerate
-Halberd_Thrust
-Halberd_Sweep
-Chainsaw_Disembowel
-Chainsaw_Rip
-Chainsaw_Grind
-Chainsaw_Tear
+card,is_opening_hand
+Frame_Bio-regen,1
+Frame_Call of Nature,1
+Wunderkid_Hyper,1
+Wunderkid_Parallel Action,1
+Wunderkid_Portal,1
+Wunderkid_Showboating,0
+Halberd_Crush,0
+Halberd_Eviscerate,0
+Halberd_Thrust,1
+Halberd_Sweep,0
+Chainsaw_Disembowel,0
+Chainsaw_Rip,0
+Chainsaw_Grind,1
+Chainsaw_Tear,0
