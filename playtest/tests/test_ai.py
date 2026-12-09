@@ -2550,3 +2550,175 @@ def test_ai_commits_full_speed_ahead_for_turn_1_objective_instead_of_vetoing(cat
     assert "Booster_Full speed ahead" in chosen_keys, (
         f"Expected Full speed ahead to reach the 8-tile objective on Turn 1, got {chosen_keys}"
     )
+
+
+def test_escape_tile_safety_and_stripped_exposure(cat, catalogue):
+    """Escape safety scores full/melee exit, honors Dodge text, and stripped exposure climbs."""
+    from playtest.engine.types import Pos
+
+    dodge = cat.cards["Basic_Dodge"]
+    fsa = cat.cards["Booster_Full speed ahead"]
+    assert S.ranged_defense_from_text(dodge) == 8
+    assert S.ranged_defense_from_text(fsa) == 0
+
+    view = _flat_view(catalogue, "Basic_Punch")
+    view["frames"][0].update(
+        name="Percival", faction="Aegis", movement=4, pos={"x": 5, "y": 5},
+        armour={"High": 4, "Mid": 4, "Low": 4},
+        damage={"High": 0, "Mid": 0, "Low": 0},
+        lastHit={"High": False, "Mid": False, "Low": False},
+    )
+    view["frames"][1].update(
+        name="Kamikiri", faction="Ouwa", movement=3, pos={"x": 5, "y": 4},
+    )
+    view["board"]["objectives"] = [{
+        "name": "The Egg", "owner": 1, "defend": 2, "attack": 2,
+        "tiles": [[1, 9]], "settled": False, "latched": None,
+        "tokens": [], "text": "",
+    }, {
+        "name": "Holo Spires", "owner": 1, "defend": 2, "attack": 2,
+        "tiles": [[5, 5]], "settled": False, "latched": None,
+        "tokens": [], "text": "",
+    }]
+    snap = Snapshot(json.loads(json.dumps(view)))
+    me = snap.frames["a0"]
+    prof = S.profile(cat.playable_for("Ouwa"), peak_q=0.9)
+    params = AIParams()
+
+    # Adjacent to enemy (dist 1, enemy chase reach = 5): unsafe (0.0).
+    assert S.escape_tile_safety(snap, me, Pos(5, 5), prof) == 0.0
+    # Outside melee chase reach (dist > 5): melee-clear (0.65) while in ranged LoS,
+    # and completely safe (1.0) once ranged_reduction=8 (Dodge) or past ranged reach (dist 10).
+    s_mid = S.escape_tile_safety(snap, me, Pos(5, 9), prof)  # dist 5 (within chase reach) -> 0.3 (new_min = cur+4 >= cur+3)
+    s_far = S.escape_tile_safety(snap, me, Pos(0, 9), prof)  # dist 5 (Chebyshev) vs (5,4)
+    # Move enemy to (5, 1) so (5, 9) is Chebyshev dist 8 (> chase 5, <= ranged 9)
+    view_far = json.loads(json.dumps(view))
+    view_far["frames"][1]["pos"] = {"x": 5, "y": 1}
+    snap_far = Snapshot(view_far)
+    me_far = snap_far.frames["a0"]
+    assert S.escape_tile_safety(snap_far, me_far, Pos(5, 9), prof) >= 0.65
+    assert S.escape_tile_safety(snap_far, me_far, Pos(5, 9), prof, ranged_reduction=8) == pytest.approx(1.0)
+
+    assert S.is_uncontested_objective_tile(snap, Pos(1, 9)) is True
+    assert S.is_uncontested_objective_tile(snap, Pos(5, 5)) is False
+    assert S.is_escape_mobility_card(me, fsa) is True
+    assert S.is_escape_mobility_card(me, dodge) is True
+    assert S.is_escape_mobility_card(me, cat.cards["Booster_Jump"]) is True
+    assert S.is_escape_mobility_card(me, cat.cards["Sword_Parry"]) is False
+    assert S.is_escape_mobility_card(me, cat.cards["Basic_Block"]) is False
+
+    # Stripped frame executing an escape move strongly increases exposure penalty.
+    exp_healthy = S.exposure(snap, me, Pos(5, 5), prof, params)
+    stripped_view = json.loads(json.dumps(view))
+    stripped_view["frames"][0]["damage"] = {"High": 4, "Mid": 0, "Low": 0}
+    stripped_view["frames"][0]["lastHit"] = {"High": True, "Mid": False, "Low": False}
+    snap_stripped = Snapshot(stripped_view)
+    exp_normal = S.exposure(snap_stripped, snap_stripped.frames["a0"], Pos(5, 5), prof, params)
+    exp_escaping = S.exposure(
+        snap_stripped, snap_stripped.frames["a0"], Pos(5, 5), prof, params, escaping=True
+    )
+    assert exp_escaping > exp_normal * 1.8 > exp_healthy
+
+
+def test_ai_escapes_jeopardy_with_high_init_booster_onto_uncontested_objective(catalogue):
+    """A stripped frame in melee jeopardy commits a high-init Booster and flees to safety."""
+    view = _flat_view(catalogue, "Basic_Punch")
+    view["turn"] = 3
+    # Stripped in High and Low (lastHit=True), adjacent to an enemy melee bruiser.
+    view["frames"][0].update(
+        name="Percival", faction="Aegis", movement=4, pos={"x": 5, "y": 4},
+        armour={"High": 4, "Mid": 4, "Low": 4},
+        damage={"High": 4, "Mid": 2, "Low": 4},
+        lastHit={"High": True, "Mid": False, "Low": True},
+    )
+    view["frames"][1].update(
+        name="Hector MkI", faction="Aegis", movement=3, pos={"x": 5, "y": 3},
+        armour={"High": 5, "Mid": 4, "Low": 4},
+        damage={"High": 0, "Mid": 0, "Low": 0},
+        lastHit={"High": False, "Mid": False, "Low": False},
+    )
+    # An uncontested objective is 6 tiles away at (1, 8): Full speed ahead (+4 -> 8)
+    # reaches (1, 8) at Initiative 9, completely escaping enemy melee reach onto it.
+    view["board"]["objectives"] = [{
+        "name": "The Egg", "owner": 1, "defend": 2, "attack": 3,
+        "tiles": [[1, 8]], "settled": False, "latched": None,
+        "tokens": [], "text": "",
+    }]
+    hand_keys = [
+        "Booster_Full speed ahead",
+        "Basic_Punch",
+        "Basic_Kick",
+        "Basic_Block",
+        "Axe_Chop",
+        "Axe_Split",
+        "Halberd_Thrust",
+    ]
+    hand_opts = [{"uid": f"c{i}", "key": k} for i, k in enumerate(hand_keys)]
+    view["frames"][0]["hand"] = hand_opts
+    view["pending"] = {
+        "kind": "commit_actions", "seat": 0, "frameId": "a0",
+        "prompt": "Commit 2", "options": hand_opts, "pickMin": 2, "pickMax": 2,
+    }
+
+    agent = Agent(
+        0, catalogue,
+        params=AIParams().replace(temperature=0.0, move_temperature=0.0),
+        seed=7,
+    )
+    cmd = agent.act(view)
+    assert cmd is not None and cmd.kind == "commit_actions"
+    chosen_keys = {hand_keys[int(uid[1:])] for uid in cmd.payload["uids"]}
+    assert "Booster_Full speed ahead" in chosen_keys, (
+        f"Expected stripped frame in melee jeopardy to commit Full speed ahead to escape, got {chosen_keys}"
+    )
+
+    # Now verify the move choice itself flees out of enemy reach onto the safe
+    # objective even when > move_candidates tiles are reachable (exercising _prerank).
+    move_view = json.loads(json.dumps(view))
+    move_view["frames"][0]["committed"] = [
+        {"uid": "c0", "key": "Booster_Full speed ahead", "resolved": False, "faceDown": False},
+        {"uid": "c3", "key": "Basic_Block", "resolved": False, "faceDown": False},
+    ]
+    all_reach = [
+        {"x": x, "y": y}
+        for x in range(10)
+        for y in range(10)
+        if abs(x - 5) + abs(y - 4) <= 8 and (x, y) != (5, 3)
+    ]
+    move_view["pending"] = {
+        "kind": "move", "seat": 0, "frameId": "a0",
+        "prompt": "Move up to 8", "budget": 8,
+        "cardUid": "c0", "cardKey": "Booster_Full speed ahead",
+        "climbFree": False,
+        "options": all_reach,
+    }
+    move_cmd = agent.act(move_view)
+    assert move_cmd is not None and move_cmd.kind == "move"
+    assert (move_cmd.payload["x"], move_cmd.payload["y"]) == (1, 8), (
+        f"Expected stripped frame to flee onto safe uncontested objective (1, 8), got {move_cmd.payload}"
+    )
+
+    # Also verify the unblocked-stripped case: stripped in High with NO High
+    # block in hand still picks Full speed ahead over standing unblocked to die.
+    no_blk_view = json.loads(json.dumps(view))
+    no_blk_view["frames"][0]["damage"] = {"High": 4, "Mid": 0, "Low": 0}
+    no_blk_view["frames"][0]["lastHit"] = {"High": True, "Mid": False, "Low": False}
+    no_blk_keys = [
+        "Booster_Full speed ahead",
+        "Basic_Kick",
+        "Halberd_Thrust",
+        "Halberd_Sweep",
+        "Spear_Thrust",
+    ]
+    no_blk_opts = [{"uid": f"n{i}", "key": k} for i, k in enumerate(no_blk_keys)]
+    no_blk_view["frames"][0]["hand"] = no_blk_opts
+    no_blk_view["pending"] = {
+        "kind": "commit_actions", "seat": 0, "frameId": "a0",
+        "prompt": "Commit 2", "options": no_blk_opts, "pickMin": 2, "pickMax": 2,
+    }
+    no_blk_cmd = agent.act(no_blk_view)
+    assert no_blk_cmd is not None and no_blk_cmd.kind == "commit_actions"
+    no_blk_chosen = {no_blk_keys[int(uid[1:])] for uid in no_blk_cmd.payload["uids"]}
+    assert "Booster_Full speed ahead" in no_blk_chosen, (
+        f"Expected unblocked stripped frame to commit Full speed ahead to escape, got {no_blk_chosen}"
+    )

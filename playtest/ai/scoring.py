@@ -391,6 +391,87 @@ def enemy_reposition_from_text(card: Optional[CardInfo]) -> tuple[int, int]:
     return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
 
+def ranged_defense_from_text(card: Optional[CardInfo]) -> int:
+    """Ranged-attack range reduction parsed from card text (`Basic_Dodge` -> 8)."""
+    if card is None or not card.text:
+        return 0
+    m = re.search(r"ranged attacks target at\s*-\s*(\d+)\s*range", card.text.lower())
+    return int(m.group(1)) if m else 0
+
+
+def is_escape_mobility_card(frame: FrameView, card: Optional[CardInfo]) -> bool:
+    """True for high-init non-attack cards designed to disengage or dodge out of jeopardy.
+
+    Matches Boosters with extra mobility or free climb (Full speed ahead, Jump,
+    Evasive Maneuvers, Quick Step at Init 8+) and ranged-defense dodges (Basic_Dodge),
+    without firing on stationary defensive/economy cards like Parry or Parallel Action.
+    """
+    if card is None or card.is_attack:
+        return False
+    if effective_init(frame, card) < 8:
+        return False
+    if ranged_defense_from_text(card) > 0 or card_climb_free(card):
+        return True
+    return card.movement > 0 or card.group == "Booster"
+
+
+def escape_tile_safety(
+    snap: Snapshot,
+    frame: FrameView,
+    pos: Pos,
+    prof: Profile,
+    los_cache: Optional[dict] = None,
+    *,
+    ranged_reduction: int = 0,
+) -> float:
+    """How cleanly standing on `pos` gets `frame` out of enemy attack jeopardy, 0..1.
+
+    1.0 means outside every alive enemy's immediate melee reach (`movement + 1`)
+    AND clear of ranged line-of-sight (accounting for `Basic_Dodge`'s range
+    reduction). 0.65 means clear of immediate melee contact even if a ranged
+    shot still has LoS. 0.3 means not yet clear of melee reach, but strictly
+    creates >= 3 tiles of extra separation from the closest threat.
+    """
+    enemies = [e for e in snap.enemies() if e.pos is not None]
+    if not enemies:
+        return 1.0
+
+    melee_clear = True
+    ranged_clear = True
+    ranged_cap = max(1, 8 - max(0, ranged_reduction))
+    for enemy in enemies:
+        dist = snap.distance(pos, enemy.pos)
+        if dist <= enemy.movement + 1:
+            melee_clear = False
+        if prof.ranged_share > 0.05 and 1 < dist <= ranged_cap:
+            if has_los(snap, pos, enemy, frame, los_cache):
+                ranged_clear = False
+
+    if melee_clear and ranged_clear:
+        return 1.0
+    if melee_clear:
+        # Clear of immediate melee reach: how safe that is depends on how much
+        # of the opponent's deck can actually shoot us from range.
+        return max(0.50, 1.0 - 0.65 * min(1.0, prof.ranged_share))
+    if frame.pos is not None:
+        cur_min = min(snap.distance(frame.pos, e.pos) for e in enemies)
+        new_min = min(snap.distance(pos, e.pos) for e in enemies)
+        if new_min >= cur_min + 3:
+            return 0.3
+    return 0.0
+
+
+def is_uncontested_objective_tile(snap: Snapshot, pos: Pos) -> bool:
+    """True if `pos` is on an unsettled objective tile with no enemy within 2 tiles."""
+    enemies = [e.pos for e in snap.enemies() if e.pos is not None]
+    for obj in snap.objectives:
+        if obj.settled or pos not in obj.tiles:
+            continue
+        if not any(snap.distance(pos, ep) <= 2 for ep in enemies):
+            return True
+    return False
+
+
 def card_utility_value(
     card: Optional[CardInfo],
     frame: FrameView,
@@ -1080,6 +1161,7 @@ def score_hand(
     frame_movement: int = 4,
     expected_block: Optional[Mapping[str, float]] = None,
     expected_atk: Optional[Mapping[str, float]] = None,
+    escape_conf: float = 0.0,
 ) -> float:
     """Rate a combination of cards as one turn's actions.
 
@@ -1228,12 +1310,23 @@ def score_hand(
             continue
         held = need_lethal[zone] if has_super[zone] else len(block_avail[zone])
         weight = params.survival if one_shot[zone] else params.survival * 0.5
-        survival += weight * pressure * min(held, need_lethal[zone])
-        # SURVIVAL IMPERATIVE: If self has stripped zone, MUST block it!
         is_zone_stripped = bool((last_hit and last_hit.get(zone)) or health.get(zone, 1) <= 0)
+        block_cov = float(min(held, need_lethal[zone]))
+        esc_cov = (
+            escape_conf * need_lethal[zone]
+            if (is_zone_stripped and escape_conf >= 0.60)
+            else 0.0
+        )
+        survival += weight * pressure * max(block_cov, esc_cov)
+        # SURVIVAL IMPERATIVE: If self has a stripped zone under pressure,
+        # either block it OR escape cleanly out of threat at high initiative.
         if is_zone_stripped and pressure > 0.3:
             if held > 0:
                 survival += 4.0 * weight * pressure
+            elif escape_conf >= 0.60:
+                # Verified high-init exit avoids the fatal blow when no block
+                # for this zone is held (scaled by confidence).
+                survival += (2.0 * escape_conf - 1.0) * 4.0 * weight * pressure
             else:
                 survival -= 4.0 * weight * pressure
 
@@ -1901,6 +1994,8 @@ def exposure(
     prof: Profile,
     params: AIParams,
     los_cache: Optional[dict] = None,
+    *,
+    escaping: bool = False,
 ) -> float:
     """How dangerous standing on `pos` is, in expected incoming damage.
 
@@ -1936,11 +2031,17 @@ def exposure(
             # Only a frame that can see us can shoot us.
             if has_los(snap, pos, enemy, frame, los_cache):
                 threat += incoming * prof.ranged_share * _falloff(distance, 10)
-    # A frame close to death cares far more about being shot at.
-    frailty = 1.0 + 1.5 * (
-        1.0 - frame.total_remaining / max(1, sum(frame.armour.values()))
-    )
-    return params.los_caution * threat * frailty
+    # A frame close to death cares far more about being shot at or caught in
+    # melee -- especially when a zone is already stripped (one hit from dying),
+    # so escaping out of threat reach or onto an uncontested objective outweighs
+    # lingering in combat.
+    frac_hurt = 1.0 - frame.total_remaining / max(1, sum(frame.armour.values()))
+    frailty_mult = 1.0 + 1.5 * frac_hurt
+    if escaping and params.caution > 0:
+        # Stripped frame actively executing a non-attack Booster / escape move:
+        # strongly prefer tiles completely clear of enemy melee & LoS reach.
+        frailty_mult += 1.8 * params.caution
+    return params.los_caution * threat * frailty_mult
 
 
 def terrain_value(snap: Snapshot, pos: Pos, params: AIParams) -> float:
@@ -1983,6 +2084,18 @@ def position_value(
     planning tractable, because every frame then knows where it is heading.
     """
     value = 0.0
+    # Only engage active escape mode when the frame is stripped, is currently
+    # threatened at its starting tile, AND is resolving a high-init escape
+    # mobility/dodge card (e.g. Full speed ahead, Jump, Evasive Maneuvers,
+    # Quick Step, Dodge) — never on Parry/Parallel Action or once already safe.
+    escaping = False
+    if (
+        any(frame.is_stripped(z) for z in ZONES)
+        and is_escape_mobility_card(frame, primary)
+        and frame.pos is not None
+    ):
+        cur_safe = escape_tile_safety(snap, frame, frame.pos, prof, los_cache)
+        escaping = cur_safe < 0.65
     if primary is not None and primary.is_attack:
         value += params.positioning * _best_attack_from(
             snap, frame, primary, pos, prof, params, los_cache,
@@ -1993,6 +2106,11 @@ def position_value(
         )
     for card in cards:
         if card.is_attack and card is not primary:
+            # When a stripped frame is executing a high-init Booster escape
+            # out of jeopardy, don't let a slow melee partner card drag it back
+            # into melee contact to die before that card resolves.
+            if escaping and not card.is_ranged:
+                continue
             value += 0.7 * params.positioning * _best_attack_from(
                 snap, frame, card, pos, prof, params, los_cache,
                 focus_id=focus_id, focus_weight=focus_weight,
@@ -2002,8 +2120,17 @@ def position_value(
             )
     value += objective_value(snap, frame, pos, params, plan)
     value += terrain_value(snap, pos, params)
-    value -= exposure(snap, frame, pos, prof, params, los_cache)
-    value += _standoff_value(snap, frame, pos, cards, primary, prof, params)
+    value -= exposure(snap, frame, pos, prof, params, los_cache, escaping=escaping)
+    if escaping and params.caution > 0:
+        ranged_def = ranged_defense_from_text(primary)
+        safe = escape_tile_safety(
+            snap, frame, pos, prof, los_cache, ranged_reduction=ranged_def
+        )
+        # Keep below a 2-3 VP objective so an escaping frame prefers a safe
+        # uncontested objective over an empty corner tile.
+        value += params.caution * 1.6 * safe
+    else:
+        value += _standoff_value(snap, frame, pos, cards, primary, prof, params)
     return value
 
 

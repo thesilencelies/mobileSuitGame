@@ -1117,6 +1117,55 @@ class Agent:
                     focus_bonus[i] = bonus
                     board_value[i] += bonus
 
+        # -- high-initiative escape options when currently in jeopardy ------
+        # A high-initiative Booster (Full speed ahead 9, Jump 9, Evasive 8,
+        # Quick Step 8, Explosive Exit 7, Dodge 8) resolves *before* slow
+        # lethal attacks and can walk the frame completely out of threat --
+        # ideally onto an uncontested objective -- without needing blocks in
+        # every zone.
+        is_stripped = any(frame.is_stripped(z) for z in ZONES)
+        cur_safety = (
+            S.escape_tile_safety(snap, frame, frame.pos, prof, self._los)
+            if (is_stripped and pressure > 0.3 and frame.pos is not None)
+            else 1.0
+        )
+        escape_info: dict[int, tuple[float, bool]] = {i: (0.0, False) for i in live}
+        if is_stripped and pressure > 0.3 and cur_safety < 0.65 and frame.pos is not None:
+            esc_cache: dict[tuple[int, bool, int], tuple[float, bool]] = {}
+            for i in live:
+                card = cards[i]
+                if not S.is_escape_mobility_card(frame, card):
+                    continue
+                eff_init = S.effective_init(frame, card)
+                ranged_def = S.ranged_defense_from_text(card)
+                # Use single-activation movement_budget (NOT multi-init total):
+                # only the FIRST high-init activation moves before the enemy swings.
+                first_budget = S.movement_budget(frame, card)
+                if first_budget <= 0 and ranged_def <= 0:
+                    continue
+                ekey = (first_budget, climb_frees[i], ranged_def)
+                if ekey not in esc_cache:
+                    best_safe = cur_safety
+                    best_obj = False
+                    for tile in reach(first_budget, climb_frees[i]):
+                        if tile == frame.pos and ranged_def <= 0:
+                            continue
+                        s_val = S.escape_tile_safety(
+                            snap, frame, tile, prof, self._los,
+                            ranged_reduction=ranged_def,
+                        )
+                        if s_val > best_safe:
+                            best_safe = s_val
+                            best_obj = s_val >= 0.65 and S.is_uncontested_objective_tile(snap, tile)
+                        elif s_val == best_safe and s_val >= 0.65 and not best_obj:
+                            if S.is_uncontested_objective_tile(snap, tile):
+                                best_obj = True
+                    esc_cache[ekey] = (best_safe, best_obj)
+                best_safe, best_obj = esc_cache[ekey]
+                if best_safe - cur_safety > 0.25:
+                    init_conf = max(S.rel_init(card, prof), 0.92 if eff_init >= 9 else 0.84)
+                    escape_info[i] = (init_conf * best_safe, best_obj)
+
         # -- trim to the pool, then score every pair -----------------------
         singles = {
             i: S.score_hand(
@@ -1131,14 +1180,16 @@ class Agent:
                 frame_movement=frame.movement,
                 expected_block=expected_block,
                 expected_atk=expected_atk,
+                escape_conf=escape_info[i][0],
             )
             for i in live
         }
         pool = max(take, min(int(params.pool), len(live)))
         considered = sorted(live, key=lambda i: (-singles[i], i))[:pool]
-        # Never prune the best mobility/climb booster, summon, or active utility
-        # card before pair scoring: Boosters like `Full speed ahead` / `Jump`
-        # have 0 attacks and 0 blocks alone, and only pay off inside a pair.
+        # Never prune the best mobility/climb booster, escape booster, summon,
+        # or active utility card before pair scoring: Boosters like
+        # `Full speed ahead` / `Jump` have 0 attacks and 0 blocks alone, and
+        # only pay off inside a pair.
         if len(considered) < len(live):
             protected: list[int] = []
             best_mob = max(
@@ -1153,6 +1204,7 @@ class Agent:
                     or S.boosted_turns_from_text(c) > 0
                     or (c is not None and c.summons)
                     or utilities[i] > 0.8
+                    or escape_info[i][0] >= 0.55
                 ):
                     protected.append(i)
             for i in protected:
@@ -1192,7 +1244,21 @@ class Agent:
             # than summing two overlapping single-card walks).
             pair_pos_gain = positional_gain(pair_budget, pair_climb)
             pair_pos_each = (params.positioning * 0.85 * pair_pos_gain) / max(1, len(combo))
-            pair_board = {k: pair_pos_each + focus_bonus[i] for k, i in enumerate(combo)}
+            best_esc_conf, best_esc_obj = max(
+                (escape_info[i] for i in combo), default=(0.0, False)
+            )
+            esc_bonus = 0.0
+            if is_stripped and best_esc_conf >= 0.55 and params.caution > 0:
+                # On the final turn, only reward escaping if it lands on an
+                # uncontested objective (no Turn 6 to leverage staying alive).
+                base_esc = 1.0 if snap.turn < S.TURNS_PER_GAME else 0.0
+                obj_esc = 1.4 * params.objective_weight if best_esc_obj else 0.0
+                esc_bonus = params.caution * best_esc_conf * (base_esc + obj_esc)
+            esc_each = esc_bonus / max(1, len(combo))
+            pair_board = {
+                k: pair_pos_each + esc_each + focus_bonus[i]
+                for k, i in enumerate(combo)
+            }
             pair_util = {k: utilities[i] for k, i in enumerate(combo)}
 
             scores.append(
@@ -1208,13 +1274,35 @@ class Agent:
                     frame_movement=frame.movement,
                     expected_block=expected_block,
                     expected_atk=expected_atk,
+                    escape_conf=best_esc_conf,
                 )
             )
-            deficits.append(
-                S.survival_deficit(
-                    hand, prof, health, caution=params.caution, last_hit=frame.last_hit
-                )
+            raw_def = S.survival_deficit(
+                hand, prof, health, caution=params.caution, last_hit=frame.last_hit
             )
+            if is_stripped and best_esc_conf >= 0.60:
+                # Discount ONLY the deficit on stripped zones (leaving intact
+                # zones untouched). If the hand ALREADY holds at least one real
+                # block on every stripped zone, escaping at high init covers the
+                # 2nd-attack deficit completely; if a stripped zone is unblocked,
+                # only apply partial relief so a real block is never vetoed by a
+                # 0-block escape, while escaping still beats standing unblocked.
+                stripped_only = S.survival_deficit(
+                    hand, prof,
+                    {z: health[z] if frame.is_stripped(z) else 99 for z in ZONES},
+                    caution=params.caution,
+                    last_hit={z: frame.is_stripped(z) for z in ZONES},
+                )
+                all_stripped_blocked = all(
+                    any(c.blocks.get(z, 0) > 0 for c in hand)
+                    for z in ZONES
+                    if frame.is_stripped(z)
+                )
+                relief = best_esc_conf if all_stripped_blocked else (0.5 * best_esc_conf)
+                eff_def = raw_def - relief * min(raw_def, stripped_only)
+            else:
+                eff_def = raw_def
+            deficits.append(eff_def)
 
         # Never gamble with survival when an enemy can actually threaten this
         # frame (`pressure > 0.3`). When no enemy can reach or shoot us (e.g.
@@ -1453,6 +1541,13 @@ class Agent:
         if attackers and all(c.is_ranged for c in attackers):
             ideal = (2 + max(c.max_range for c in attackers) + S.range_bonus(frame, attackers[0])) / 2.0
         enemies = [e.pos for e in snap.enemies() if e.pos is not None]
+        is_stripped = any(frame.is_stripped(z) for z in ZONES)
+        escaping = (
+            frame.seat == self.seat
+            and params.caution > 0
+            and is_stripped
+            and S.is_escape_mobility_card(frame, primary)
+        )
 
         plan = self.objective_plan(snap)
 
@@ -1461,7 +1556,12 @@ class Agent:
                 snap, frame, tile, params, plan
             ) + S.terrain_value(snap, tile, params)
             if enemies:
-                score -= 0.5 * min(abs(snap.distance(tile, e) - ideal) for e in enemies)
+                if escaping:
+                    # Stripped frame moving on a Booster/non-attack card: keep
+                    # distant retreat tiles & uncontested objectives in the pool.
+                    score += 0.5 * min(snap.distance(tile, e) for e in enemies)
+                else:
+                    score -= 0.5 * min(abs(snap.distance(tile, e) - ideal) for e in enemies)
             return -score
 
         # A frame that is not ours is being moved *against* its own interest
@@ -1470,6 +1570,32 @@ class Agent:
         shortlist = sorted(
             tiles, key=lambda p: (sign * key(p), p.y, p.x)
         )[: self.move_candidates]
+        # Even when a stripped frame is resolving an attack card (e.g.
+        # Explosive Exit), keep a few top retreat tiles in the shortlist so
+        # position_value can compare fleeing against pressing the fight.
+        if (
+            frame.seat == self.seat
+            and is_stripped
+            and params.caution > 0
+            and not escaping
+            and enemies
+        ):
+            retreat_k = max(4, self.move_candidates // 4)
+            retreat = sorted(
+                tiles,
+                key=lambda p: (
+                    -(
+                        S.objective_value(snap, frame, p, params, plan)
+                        + S.terrain_value(snap, p, params)
+                        + 0.5 * min(snap.distance(p, e) for e in enemies)
+                    ),
+                    p.y,
+                    p.x,
+                ),
+            )[:retreat_k]
+            for p in retreat:
+                if p not in shortlist:
+                    shortlist.append(p)
         if frame.pos is not None and frame.pos in tiles and frame.pos not in shortlist:
             shortlist.append(frame.pos)
         return shortlist
