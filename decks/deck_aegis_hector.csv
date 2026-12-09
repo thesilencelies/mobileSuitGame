@@ -1,22 +1,22 @@
 card,is_opening_hand
-Tactician_Tactical broadcast,1
-Tactician_Fog of war,1
-Tactician_Displace,1
-Tactician_Outfox,0
 Plasma Rifle_Charged Shot,0
-Plasma Rifle_Single Shot,0
+Plasma Rifle_Single Shot,1
 Plasma Rifle_Plasma Stream,0
 Plasma Rifle_Vent,0
 Axe_Chop,0
 Axe_Hook,0
 Axe_Split,0
 Axe_Throw,0
-Sniper Rifle_Headshot,1
-Sniper Rifle_Calibrated Hit,1
-Sniper Rifle_Heartpiercer,0
-Sniper Rifle_Patience's Reward,0
 Booster_Full speed ahead,1
-Booster_Jump,1
-Basic_Kick,0
-Basic_Sprint,0
-Basic_Sprint,0
+Booster_Jump,0
+Booster_Accelerate,0
+Attack Dog_Max and Ceaser,1
+Attack Dog_Rex and Rover,1
+Wunderkid_Showboating,0
+Wunderkid_Portal,1
+Wunderkid_Net Speed,1
+Wunderkid_Hyper,1
+Halberd_Crush,0
+Halberd_Eviscerate,0
+Halberd_Sweep,0
+Halberd_Thrust,0

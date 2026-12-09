@@ -1,7 +1,7 @@
 card,is_opening_hand
 Mystic_Ephemeral Images,1
 Mystic_Teleport,1
-Mystic_Utter darkness,0
+Mystic_Utter darkness,1
 Mystic_Encode the future,1
 Sword_Lunge,0
 Sword_Feint,0
@@ -11,12 +11,9 @@ Kinetic Hammer_Slam,0
 Kinetic Hammer_Strike,0
 Kinetic Hammer_Heavy Swing,0
 Kinetic Hammer_Batter,0
-Booster_Full speed ahead,1
 Booster_Quick Step,0
 Booster_Evasive Maneuvers,1
 Chain_Whip,1
-Chain_Tangle,1
+Chain_Tangle,0
 Chain_Throttle,0
-Chain_Catch,0
-Basic_Dodge,0
-Basic_Sprint,0
+Chain_Catch,1
