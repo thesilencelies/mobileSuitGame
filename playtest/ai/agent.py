@@ -975,34 +975,55 @@ class Agent:
             frame, target, cur_dist=cur_dist, delta_elev=delta_elev
         )
 
-        budgets = {i: S.movement_budget(frame, cards[i]) for i in live}
-        reach_cache: dict[int, Mapping[Pos, int]] = {}
+        budgets = {i: S.effective_movement_budget(frame, cards[i]) for i in live}
+        climb_frees = {i: S.card_climb_free(cards[i]) for i in live}
+        utilities = {i: S.card_utility_value(cards[i], frame, snap, params) for i in live}
+        reach_cache: dict[tuple[int, bool], Mapping[Pos, int]] = {}
 
-        def reach(budget: int) -> Mapping[Pos, int]:
-            if budget not in reach_cache:
+        def reach(budget: int, climb_free: bool = False) -> Mapping[Pos, int]:
+            key = (budget, climb_free)
+            if key not in reach_cache:
                 if frame.pos is None or snap.board is None:
-                    reach_cache[budget] = {}
+                    reach_cache[key] = {}
                 else:
-                    reach_cache[budget] = snap.board.reachable(
-                        frame.pos,
-                        budget,
-                        occupied=snap.occupied(exclude=frame.id),
-                        flying=frame.flying,
-                    )
-            return reach_cache[budget]
+                    occ = snap.occupied(exclude=frame.id)
+                    if climb_free:
+                        try:
+                            reach_cache[key] = snap.board.reachable(
+                                frame.pos,
+                                budget,
+                                occupied=occ,
+                                flying=frame.flying,
+                                climb_free=True,
+                            )
+                        except TypeError:
+                            reach_cache[key] = snap.board.reachable(
+                                frame.pos,
+                                budget,
+                                occupied=occ,
+                                flying=frame.flying,
+                            )
+                    else:
+                        reach_cache[key] = snap.board.reachable(
+                            frame.pos,
+                            budget,
+                            occupied=occ,
+                            flying=frame.flying,
+                        )
+            return reach_cache[key]
 
         # -- what each card can actually do this turn ----------------------
-        best_by_budget: dict[tuple[int, int], float] = {}
+        best_by_budget: dict[tuple[int, int, bool], float] = {}
 
-        def opportunity_of(index: int, budget: int) -> float:
+        def opportunity_of(index: int, budget: int, climb_free: bool = False) -> float:
             card = cards[index]
-            memo = (index, budget)
+            memo = (index, budget, climb_free)
             if memo in best_by_budget:
                 return best_by_budget[memo]
             value = 0.0
             if card is not None and card.is_attack and S.can_use(frame, card):
-                for index, tile in enumerate(
-                    self._candidate_tiles(snap, reach(budget), card, frame)
+                for c_idx, tile in enumerate(
+                    self._candidate_tiles(snap, reach(budget, climb_free), card, frame)
                 ):
                     # Strictly "can this card hit something *this turn*" -- the
                     # approach gradient belongs to movement, not to whether an
@@ -1016,29 +1037,26 @@ class Agent:
                     )
                     if value > 0:
                         break              # the question is yes/no, so stop
-                    if index >= MIN_CANDIDATES and self._out_of_time():
+                    if c_idx >= MIN_CANDIDATES and self._out_of_time():
                         self.stats["timeout"] = self.stats.get("timeout", 0) + 1
                         break
             best_by_budget[memo] = value
             return value
 
-        max_budget = max((budgets[i] for i in live), default=0)
-        opp_scale: dict[int, float] = {}
+        # Own-budget reachability for single-card ranking; pair-specific reach
+        # chaining is evaluated for each committed pair below so holding an
+        # unplayed Booster never gives free PAIR_ASSIST credit to other cards.
+        own_hit: dict[int, bool] = {}
+        single_opp: dict[int, float] = {}
         for i in live:
             card = cards[i]
-            if card is None or not card.is_attack:
-                opp_scale[i] = 1.0
+            if card is None or not card.is_attack or card.summons:
+                own_hit[i] = True
+                single_opp[i] = 1.0
                 continue
-            own = opportunity_of(i, budgets[i])
-            if own > 0:
-                opp_scale[i] = 1.0
-            elif opportunity_of(i, max_budget) > 0:
-                opp_scale[i] = S.PAIR_ASSIST
-            else:
-                # Nothing this card could be pointed at, however far the frame
-                # walks. `reach` is what that is still worth -- it can block,
-                # and there is a next turn.
-                opp_scale[i] = max(0.0, float(params.reach))
+            own = opportunity_of(i, budgets[i], climb_frees[i])
+            own_hit[i] = own > 0
+            single_opp[i] = 1.0 if own > 0 else max(0.0, float(params.reach))
 
         # -- positional worth of the movement each card buys ---------------
         # Deliberately cheap: objectives, high ground and closing distance, all
@@ -1059,24 +1077,27 @@ class Agent:
             return value
 
         base_pos = ground_value(frame.pos) if frame.pos is not None else 0.0
-        gain_cache: dict[int, float] = {}
+        gain_cache: dict[tuple[int, bool], float] = {}
 
-        def positional_gain(budget: int) -> float:
-            if budget not in gain_cache:
+        def positional_gain(budget: int, climb_free: bool = False) -> float:
+            key = (budget, climb_free)
+            if key not in gain_cache:
                 best = base_pos
-                for tile in reach(budget):
+                for tile in reach(budget, climb_free):
                     best = max(best, ground_value(tile))
-                gain_cache[budget] = max(0.0, best - base_pos)
-            return gain_cache[budget]
+                gain_cache[key] = max(0.0, best - base_pos)
+            return gain_cache[key]
 
         board_value = {
-            i: params.positioning * 0.5 * positional_gain(budgets[i]) for i in live
+            i: params.positioning * 0.5 * positional_gain(budgets[i], climb_frees[i])
+            for i in live
         }
 
         # -- converge on the squad's shared target -------------------------
         # A preference, not a rule: a card that cannot reach the focus target
         # simply misses this bonus rather than being ruled out, so a frame with
         # a clearly better local option still takes it.
+        focus_bonus: dict[int, float] = {i: 0.0 for i in live}
         focus_id, focus_commit = self._focus_weight(plan, FOCUS_COMMIT_BONUS, frame)
         _, focus_zone = self._focus_weight(plan, FOCUS_ZONE_BONUS, frame)
         if focus_id and focus_commit > 0:
@@ -1088,11 +1109,13 @@ class Agent:
                         continue
                     if not self._can_threaten(snap, frame, card, focus_frame):
                         continue
-                    board_value[i] += focus_commit
+                    bonus = focus_commit
                     if plan is not None and plan.zone and card.attacks.get(plan.zone, 0) > 0:
                         # Armour is per zone, so the kill comes through the
                         # soft one: concentrate there once the guard is gone.
-                        board_value[i] += focus_zone
+                        bonus += focus_zone
+                    focus_bonus[i] = bonus
+                    board_value[i] += bonus
 
         # -- trim to the pool, then score every pair -----------------------
         singles = {
@@ -1100,10 +1123,12 @@ class Agent:
                 [cards[i]], prof, params, health,
                 last_hit=frame.last_hit,
                 reloading=reloading,
-                opportunity={0: opp_scale[i]},
+                opportunity={0: single_opp[i]},
                 board_value={0: board_value[i]},
+                utility_value={0: utilities[i]},
                 pressure=pressure,
                 turn=snap.turn,
+                frame_movement=frame.movement,
                 expected_block=expected_block,
                 expected_atk=expected_atk,
             )
@@ -1111,6 +1136,28 @@ class Agent:
         }
         pool = max(take, min(int(params.pool), len(live)))
         considered = sorted(live, key=lambda i: (-singles[i], i))[:pool]
+        # Never prune the best mobility/climb booster, summon, or active utility
+        # card before pair scoring: Boosters like `Full speed ahead` / `Jump`
+        # have 0 attacks and 0 blocks alone, and only pay off inside a pair.
+        if len(considered) < len(live):
+            protected: list[int] = []
+            best_mob = max(
+                live,
+                key=lambda i: (budgets[i], 1 if climb_frees[i] else 0, cards[i].init),
+            )
+            protected.append(best_mob)
+            for i in live:
+                c = cards[i]
+                if (
+                    climb_frees[i]
+                    or S.boosted_turns_from_text(c) > 0
+                    or (c is not None and c.summons)
+                    or utilities[i] > 0.8
+                ):
+                    protected.append(i)
+            for i in protected:
+                if i not in considered:
+                    considered.append(i)
 
         hands = list(combinations(considered, take))
         if not hands:
@@ -1120,15 +1167,45 @@ class Agent:
         deficits: list[float] = []
         for combo in hands:
             hand = [cards[i] for i in combo]
+            pair_budget = sum(budgets[i] for i in combo)
+            pair_climb = any(climb_frees[i] for i in combo)
+            pair_opp: dict[int, float] = {}
+            for k, i in enumerate(combo):
+                card = cards[i]
+                if card is None or not card.is_attack or card.summons:
+                    pair_opp[k] = 1.0
+                elif own_hit[i]:
+                    pair_opp[k] = 1.0
+                elif pair_budget > budgets[i] and opportunity_of(i, pair_budget, pair_climb) > 0:
+                    # A higher-initiative mobility partner (e.g. Full speed
+                    # ahead at Init 9 or Jump at Init 9) moves *before* this
+                    # weapon resolves, making the chained attack far more reliable.
+                    earlier_mover = any(
+                        j != i and budgets[j] > 0 and cards[j].init > card.init
+                        for j in combo
+                    )
+                    pair_opp[k] = 0.85 if earlier_mover else S.PAIR_ASSIST
+                else:
+                    pair_opp[k] = max(0.0, float(params.reach))
+
+            # Evaluate the pair's true combined 2-action movement reach (rather
+            # than summing two overlapping single-card walks).
+            pair_pos_gain = positional_gain(pair_budget, pair_climb)
+            pair_pos_each = (params.positioning * 0.85 * pair_pos_gain) / max(1, len(combo))
+            pair_board = {k: pair_pos_each + focus_bonus[i] for k, i in enumerate(combo)}
+            pair_util = {k: utilities[i] for k, i in enumerate(combo)}
+
             scores.append(
                 S.score_hand(
                     hand, prof, params, health,
                     last_hit=frame.last_hit,
                     reloading=reloading,
-                    opportunity={k: opp_scale[i] for k, i in enumerate(combo)},
-                    board_value={k: board_value[i] for k, i in enumerate(combo)},
+                    opportunity=pair_opp,
+                    board_value=pair_board,
+                    utility_value=pair_util,
                     pressure=pressure,
                     turn=snap.turn,
+                    frame_movement=frame.movement,
                     expected_block=expected_block,
                     expected_atk=expected_atk,
                 )
@@ -1139,9 +1216,15 @@ class Agent:
                 )
             )
 
-        # Never gamble with survival: mix only among the survival-safest hands.
-        floor = min(deficits)
-        safe = [i for i, d in enumerate(deficits) if d <= floor + 1e-9]
+        # Never gamble with survival when an enemy can actually threaten this
+        # frame (`pressure > 0.3`). When no enemy can reach or shoot us (e.g.
+        # Turn 1 across the board), allow 0-block Boosters, Drones, and setup
+        # cards instead of hard-vetoing them.
+        if pressure > 0.3:
+            floor = min(deficits)
+            safe = [i for i, d in enumerate(deficits) if d <= floor + 1e-9]
+        else:
+            safe = list(range(len(hands)))
 
         # Do not spend an action on a card another *available* card dominates.
         dominators = {

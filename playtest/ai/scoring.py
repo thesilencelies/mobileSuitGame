@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field
 from typing import Iterable, Mapping, Optional, Sequence
@@ -314,6 +315,129 @@ def movement_budget(frame: FrameView, card: Optional[CardInfo]) -> int:
                 move = max(move, -1)
         budget += move
     return max(0, budget)
+
+
+_BOOSTED_SELF_RE = re.compile(r"boosted\s*[({]?\s*(\d+)")
+_REPAIR_RE = re.compile(r"repair\s+(\d+)")
+_REPOSITION_RE = re.compile(r"opposing frame within\s+(\d+).*?move them\s+(\d+)")
+_SUMMON_COUNT_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4}
+_SUMMON_COUNT_RE = re.compile(r"summon\s+(one|two|three|four|\d+)")
+_FRAME_SHIELD_CAP: Mapping[str, int] = {
+    "Elemiah": 3,   # Shield 2 -> max 3
+    "Hannael": 2,   # Shield 1 -> max 2
+}
+
+
+def card_climb_free(card: Optional[CardInfo]) -> bool:
+    """True for cards whose text lets movement ignore elevation climb costs (`Booster_Jump`)."""
+    return bool(card is not None and "ignores elevation" in (card.text or "").lower())
+
+
+def effective_movement_budget(frame: FrameView, card: Optional[CardInfo]) -> int:
+    """Total tiles this card lets `frame` traverse in a turn (including multi-initiative cards).
+
+    `Booster_Quick Step` has `initiative = (8, 1)` and acts twice if not
+    consumed, giving two full movement steps rather than one.
+    """
+    base = movement_budget(frame, card)
+    if card is not None and len(card.initiative) > 1:
+        return base * len(card.initiative)
+    return base
+
+
+def boosted_turns_from_text(card: Optional[CardInfo]) -> int:
+    """Duration of a self-applied `Boosted N` buff parsed from card text (`Booster_Accelerate`)."""
+    if card is None or not card.text:
+        return 0
+    low = card.text.lower()
+    if any(w in low for w in ("opposing", "enemy", "target")):
+        return 0
+    m = _BOOSTED_SELF_RE.search(low)
+    return int(m.group(1)) if m else 0
+
+
+def summon_count_from_text(card: Optional[CardInfo]) -> int:
+    """How many drones a summon card places (e.g. `Summon two attack dogs` -> 2)."""
+    if card is None or not card.summons:
+        return 0
+    m = _SUMMON_COUNT_RE.search((card.text or "").lower())
+    if not m:
+        return 1
+    tok = m.group(1)
+    return _SUMMON_COUNT_WORDS.get(tok, int(tok) if tok.isdigit() else 1)
+
+
+def repair_amount_from_text(card: Optional[CardInfo]) -> int:
+    """Armour marks repaired by card text (`Frame_Bio-regen` -> 2)."""
+    if card is None or not card.text:
+        return 0
+    m = _REPAIR_RE.search(card.text.lower())
+    return int(m.group(1)) if m else 0
+
+
+def adds_shield_from_text(card: Optional[CardInfo]) -> bool:
+    """True for cards that add a shield counter (`Frame_Shield`)."""
+    if card is None or not card.text:
+        return False
+    low = card.text.lower()
+    return "add a shield" in low or "gain a shield" in low
+
+
+def enemy_reposition_from_text(card: Optional[CardInfo]) -> tuple[int, int]:
+    """`(reach, steps)` for cards that displace an opposing frame (`Frame_Call of Nature`)."""
+    if card is None or not card.text:
+        return (0, 0)
+    m = _REPOSITION_RE.search(card.text.lower())
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+
+
+def card_utility_value(
+    card: Optional[CardInfo],
+    frame: FrameView,
+    snap: Snapshot,
+    params: AIParams,
+) -> float:
+    """Contextual value for non-attack / utility card text (repair, shields, pull/shove).
+
+    Zero when the condition is absent (e.g. repairing at full health, adding a
+    shield at cap, or pulling with no enemy in range) so the AI plays these
+    cards when they actually matter and keeps attacks/boosters when they don't.
+    """
+    if card is None or not card.text:
+        return 0.0
+    total = 0.0
+
+    # Repair (e.g. Frame_Bio-regen: "Repair 2")
+    rep = repair_amount_from_text(card)
+    if rep > 0:
+        dmg = sum(int(frame.damage.get(z, 0)) for z in ZONES)
+        if dmg > 0:
+            healed = min(rep, dmg)
+            stripped = sum(1 for z in ZONES if frame.is_stripped(z))
+            total += params.defense * (0.75 * healed + (1.8 if stripped else 0.0))
+
+    # Add a shield (e.g. Frame_Shield)
+    if adds_shield_from_text(card):
+        cap = _FRAME_SHIELD_CAP.get(frame.name, 1)
+        if frame.shields < cap:
+            total += params.defense * (1.4 + 0.9 * frailty(frame))
+
+    # Reposition an enemy (e.g. Frame_Call of Nature: within 6, move them 2)
+    reach, steps = enemy_reposition_from_text(card)
+    if reach > 0 and steps > 0 and frame.pos is not None:
+        in_range = [
+            e for e in snap.enemies()
+            if e.pos is not None and snap.distance(frame.pos, e.pos) <= reach
+        ]
+        if in_range:
+            obj_tiles: set[Pos] = set()
+            for obj in snap.objectives:
+                if not obj.settled:
+                    obj_tiles.update(obj.tiles)
+            on_obj = any(e.pos in obj_tiles for e in in_range)
+            total += 0.7 * params.positioning + (1.5 * params.objective_weight if on_obj else 0.0)
+
+    return total
 
 
 def effective_init(frame: FrameView, card: CardInfo, index: int = 0) -> int:
@@ -950,8 +1074,10 @@ def score_hand(
     reloading: Iterable[str] = (),
     opportunity: Optional[Mapping[int, float]] = None,
     board_value: Optional[Mapping[int, float]] = None,
+    utility_value: Optional[Mapping[int, float]] = None,
     pressure: float = 1.0,
     turn: int = 1,
+    frame_movement: int = 4,
     expected_block: Optional[Mapping[str, float]] = None,
     expected_atk: Optional[Mapping[str, float]] = None,
 ) -> float:
@@ -973,6 +1099,7 @@ def score_hand(
         return 0.0
     opportunity = opportunity or {}
     board_value = board_value or {}
+    utility_value = utility_value or {}
     n = len(cards)
 
     # -- reload: which chosen attacks are spent reloading -------------------
@@ -1172,11 +1299,21 @@ def score_hand(
             if card.summons:
                 # A summoned attacker costs no action on any turn after this
                 # one, which is the whole of its value: this turn it does what
-                # any other card would.
-                per_turn = sum(card.attacks.values()) or 1
+                # any other card would. Account for multi-drone summons (e.g.
+                # Attack Dog summons two dogs).
+                count = summon_count_from_text(card)
+                per_turn = (sum(card.attacks.values()) or 1) * count
                 tempo += (
                     params.tempo * SUMMON_CONFIDENCE * per_turn * turns_left
                 )
+            boost_turns = boosted_turns_from_text(card)
+            if boost_turns > 0 and turns_left > 0:
+                # Self-Boosted (+2 movement for N turns): pays off on every
+                # future action, and matters proportionally more for slower
+                # frames (e.g. Mov 3 -> Mov 5 is a +67% speed jump).
+                eff_turns = min(boost_turns, turns_left)
+                slow_scale = 4.5 / max(2.0, float(frame_movement))
+                tempo += params.tempo * 0.85 * eff_turns * slow_scale
             bought = ACTION_ECONOMY.get(card.key, 0.0)
             if bought:
                 # An action next turn is worth nothing on the last turn.
@@ -1188,6 +1325,7 @@ def score_hand(
         landing[z] for z in ZONES if hitters[z] >= 2
     )
     positional = sum(board_value.get(i, 0.0) for i in range(n))
+    utility = sum(utility_value.get(i, 0.0) for i in range(n))
 
     # A slot spent on a shot that will be swallowed by a reload is a slot that
     # did nothing at all. Charge for it explicitly, in proportion to the attack
@@ -1202,7 +1340,7 @@ def score_hand(
         ) * opportunity.get(i, 1.0)
 
     return (
-        offense + defense + concentration + survival + positional + tempo
+        offense + defense + concentration + survival + positional + tempo + utility
         - waste - bait
     )
 
@@ -1443,7 +1581,9 @@ def plan_objectives(
                 # not a fact about this frame. Judge the objective on its own.
                 reach = 1.0
             else:
-                speed = max(1, frame.movement + 1)
+                # Two actions per turn: a Mov-3 frame traverses ~5 tiles/turn
+                # even before Boosters, not 4.
+                speed = max(2, frame.movement * 2 - 1)
                 turns = min(snap.distance(frame.pos, g) for g in goals) / speed
                 reach = PLAN_TRAVEL_DECAY ** max(0.0, turns - (turns_left - 1))
             reach *= blocked

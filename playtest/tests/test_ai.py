@@ -2413,3 +2413,140 @@ def test_ab_test_smoke_run_evolves_both_rulesets_and_runs_2x2_matrix(tmp_path):
         quiet=True,
     )
     assert recomputed["crossRulesetMatrix"]["variant"]["champion_variantVsCurrent"]["overall"]["games"] == 2
+
+
+def test_ai_models_booster_text_multi_init_and_multi_drone_summons(cat):
+    """Jump, Quick Step, Accelerate, and multi-drone Attack Dogs are parsed and valued."""
+    from playtest.ai.view import FrameView
+    from playtest.engine.types import Pos
+
+    slow = FrameView(
+        id="Blue Hector MkI", seat=0, name="Hector MkI", faction="Aegis",
+        pos=Pos(5, 14), elev=0, alive=True,
+        armour={"High": 5, "Mid": 4, "Low": 4},
+        damage={"High": 0, "Mid": 0, "Low": 0},
+        last_hit={"High": False, "Mid": False, "Low": False},
+        movement=3, shields=0, statuses={}, committed=[], on_field=[], aside=[],
+        deck_count=14, discard_count=0,
+    )
+    fast = FrameView(
+        id="Blue Fenrir", seat=0, name="Fenrir", faction="Collective",
+        pos=Pos(5, 14), elev=0, alive=True,
+        armour={"High": 3, "Mid": 3, "Low": 3},
+        damage={"High": 0, "Mid": 0, "Low": 0},
+        last_hit={"High": False, "Mid": False, "Low": False},
+        movement=6, shields=0, statuses={}, committed=[], on_field=[], aside=[],
+        deck_count=7, discard_count=0,
+    )
+
+    jump = cat.cards["Booster_Jump"]
+    quick = cat.cards["Booster_Quick Step"]
+    accel = cat.cards["Booster_Accelerate"]
+    dogs = cat.cards["Attack Dog_Rex and Rover"]
+
+    assert S.card_climb_free(jump) is True
+    assert S.card_climb_free(accel) is False
+    assert S.effective_movement_budget(slow, quick) == 2 * S.movement_budget(slow, quick)
+    assert S.boosted_turns_from_text(accel) == 2
+    assert S.summon_count_from_text(dogs) == 2
+
+    prof = S.profile(cat.playable_for("Church of the Net"), peak_q=0.9)
+    params = AIParams().replace(defense=0.0, survival=0.0, caution=0.0, concentration=0.0)
+    # Accelerate is worth more on a Mov-3 frame than on a Mov-6 frame, and 0 on Turn 5.
+    slow_t1 = S.score_hand([accel], prof, params, slow.health, turn=1, frame_movement=slow.movement)
+    fast_t1 = S.score_hand([accel], prof, params, fast.health, turn=1, frame_movement=fast.movement)
+    slow_t5 = S.score_hand([accel], prof, params, slow.health, turn=5, frame_movement=slow.movement)
+    assert slow_t1 > fast_t1 > 0.0
+    assert slow_t5 == pytest.approx(0.0)
+
+
+def test_ai_models_frame_utility_cards_contextually(cat, catalogue):
+    """Bio-regen, Shield, and Call of Nature score high only when their condition is live."""
+    view = _flat_view(catalogue, "Basic_Punch")
+    view["frames"][0].update(
+        name="Adam", faction="Collective", pos={"x": 5, "y": 8},
+        armour={"High": 3, "Mid": 3, "Low": 3},
+        damage={"High": 0, "Mid": 0, "Low": 0},
+        lastHit={"High": False, "Mid": False, "Low": False},
+        shields=0,
+    )
+    view["frames"][1].update(pos={"x": 5, "y": 5})  # distance 3 (within 6)
+    view["board"]["objectives"] = [{
+        "name": "Triangle", "owner": 1, "defend": 2, "attack": 2,
+        "tiles": [[5, 5]], "settled": False, "latched": None,
+        "tokens": [], "text": "",
+    }]
+    snap_healthy = Snapshot(json.loads(json.dumps(view)))
+    params = AIParams()
+
+    bio = cat.cards["Frame_Bio-regen"]
+    shield = cat.cards["Frame_Shield"]
+    call = cat.cards["Frame_Call of Nature"]
+
+    # Healthy frame gets 0 from Bio-regen; damaged/stripped frame values it strongly.
+    assert S.card_utility_value(bio, snap_healthy.frames["a0"], snap_healthy, params) == 0.0
+    hurt_view = json.loads(json.dumps(view))
+    hurt_view["frames"][0]["damage"] = {"High": 3, "Mid": 1, "Low": 0}
+    hurt_view["frames"][0]["lastHit"] = {"High": True, "Mid": False, "Low": False}
+    snap_hurt = Snapshot(hurt_view)
+    assert S.card_utility_value(bio, snap_hurt.frames["a0"], snap_hurt, params) > 2.5
+
+    # Shield scores positive below cap and 0 at cap.
+    assert S.card_utility_value(shield, snap_healthy.frames["a0"], snap_healthy, params) > 1.0
+    capped_view = json.loads(json.dumps(view))
+    capped_view["frames"][0]["shields"] = 1
+    snap_capped = Snapshot(capped_view)
+    assert S.card_utility_value(shield, snap_capped.frames["a0"], snap_capped, params) == 0.0
+
+    # Call of Nature values pulling an enemy off an unsettled objective much higher than open ground.
+    on_obj = S.card_utility_value(call, snap_healthy.frames["a0"], snap_healthy, params)
+    off_view = json.loads(json.dumps(view))
+    off_view["frames"][1]["pos"] = {"x": 5, "y": 3}  # within 6, off objective
+    snap_off = Snapshot(off_view)
+    off_obj = S.card_utility_value(call, snap_off.frames["a0"], snap_off, params)
+    assert on_obj > off_obj > 0.0
+
+
+def test_ai_commits_full_speed_ahead_for_turn_1_objective_instead_of_vetoing(catalogue):
+    """At low pressure (Turn 1 across the board), 0-block Boosters are not vetoed by survival_deficit."""
+    view = _flat_view(catalogue, "Basic_Punch")
+    view["turn"] = 1
+    view["frames"][0].update(
+        name="Hector MkI", faction="Aegis", movement=3, pos={"x": 5, "y": 9},
+        armour={"High": 5, "Mid": 4, "Low": 4},
+        damage={"High": 0, "Mid": 0, "Low": 0},
+        lastHit={"High": False, "Mid": False, "Low": False},
+    )
+    view["frames"][1].update(
+        name="Elemiah", faction="Church of the Net", movement=4, pos={"x": 5, "y": 0},
+    )
+    # Objective 8 tiles away on the 10x10 board (y=9 -> y=1): two Mov-3 cards
+    # (6 tiles) cannot reach it, whereas Full speed ahead (+4 -> 7) + Halberd (2) = 9 tiles lands on it.
+    view["board"]["objectives"] = [{
+        "name": "Triangle", "owner": 1, "defend": 2, "attack": 3,
+        "tiles": [[5, 1]], "settled": False, "latched": None,
+        "tokens": [], "text": "",
+    }]
+    hand_keys = [
+        "Booster_Full speed ahead",
+        "Halberd_Thrust",
+        "Halberd_Sweep",
+        "Axe_Chop",
+        "Axe_Split",
+        "Basic_Block",
+        "Basic_Punch",
+    ]
+    hand_opts = [{"uid": f"c{i}", "key": k} for i, k in enumerate(hand_keys)]
+    view["frames"][0]["hand"] = hand_opts
+    view["pending"] = {
+        "kind": "commit_actions", "seat": 0, "frameId": "a0",
+        "prompt": "Commit 2", "options": hand_opts, "pickMin": 2, "pickMax": 2,
+    }
+
+    agent = Agent(0, catalogue, params=AIParams().replace(temperature=0.0), seed=7)
+    cmd = agent.act(view)
+    assert cmd is not None and cmd.kind == "commit_actions"
+    chosen_keys = {hand_keys[int(uid[1:])] for uid in cmd.payload["uids"]}
+    assert "Booster_Full speed ahead" in chosen_keys, (
+        f"Expected Full speed ahead to reach the 8-tile objective on Turn 1, got {chosen_keys}"
+    )
