@@ -1,0 +1,50 @@
+{
+  "name": "before_7ccb312",
+  "description": "Exact snapshot of commit 84f112a (before 7ccb312 rebalancing): Basic Punch/Kick init 6, Adam 4/3/3, Fenrir 3/4/3, Flamekin 21-card/3-booster, Hector 3-weapon/2-booster, Nautilus 2-booster, plus pre-rebalance Hector & Flamekin shipped decks.",
+  "engine": {
+    "turns_per_game": 5,
+    "base_draw": 7,
+    "actions_per_turn": 2,
+    "status_magnitude": 2,
+    "kill_vp": 1,
+    "objective_vp_scale": 1.0,
+    "objective_vp_delta": 0,
+    "opening_hand_size": 7,
+    "allow_duplicate_frames": true
+  },
+  "data_dir": null,
+  "deck_dir": "/home/stephen/mobileSuitGame/playtest/ai/rulesets/pre_7ccb312_decks",
+  "frame_overrides": {
+    "Adam": {
+      "armour_high": 4
+    },
+    "Fenrir": {
+      "armour_mid": 4
+    },
+    "Flamekin": {
+      "deck_size": 21,
+      "booster_slots": 3
+    },
+    "Hector MkI": {
+      "weapon_slots": 3,
+      "booster_slots": 2
+    },
+    "VX4-Nautilus": {
+      "booster_slots": 2
+    }
+  },
+  "card_overrides": {
+    "Basic_Punch": {
+      "initiative": [
+        6
+      ]
+    },
+    "Basic_Kick": {
+      "initiative": [
+        6
+      ]
+    }
+  },
+  "banned_cards": [],
+  "banned_groups": []
+}

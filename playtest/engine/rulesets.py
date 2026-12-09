@@ -91,6 +91,7 @@ class RulesetSpec:
     description: str = ""
     engine: EngineRules = field(default_factory=EngineRules)
     data_dir: Optional[str] = None
+    deck_dir: Optional[str] = None
     frame_overrides: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
     card_overrides: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
     banned_cards: tuple[str, ...] = ()
@@ -101,6 +102,7 @@ class RulesetSpec:
         return (
             self.engine == EngineRules()
             and not self.data_dir
+            and not self.deck_dir
             and not self.frame_overrides
             and not self.card_overrides
             and not self.banned_cards
@@ -113,6 +115,7 @@ class RulesetSpec:
             "description": self.description,
             "engine": self.engine.to_dict(),
             "data_dir": self.data_dir,
+            "deck_dir": self.deck_dir,
             "frame_overrides": {k: dict(v) for k, v in self.frame_overrides.items()},
             "card_overrides": {k: dict(v) for k, v in self.card_overrides.items()},
             "banned_cards": list(self.banned_cards),
@@ -137,11 +140,18 @@ class RulesetSpec:
             if not p.is_absolute() and base_dir is not None:
                 p = (base_dir / p).resolve()
             data_dir = str(p)
+        deck_dir = raw.get("deck_dir")
+        if deck_dir is not None:
+            p = Path(str(deck_dir))
+            if not p.is_absolute() and base_dir is not None:
+                p = (base_dir / p).resolve()
+            deck_dir = str(p)
         return cls(
             name=str(raw.get("name") or "variant"),
             description=str(raw.get("description") or ""),
             engine=EngineRules.from_dict(raw.get("engine")),
             data_dir=data_dir,
+            deck_dir=deck_dir,
             frame_overrides={
                 str(k): copy.deepcopy(dict(v))
                 for k, v in (raw.get("frame_overrides") or {}).items()

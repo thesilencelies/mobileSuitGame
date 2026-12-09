@@ -1,0 +1,1231 @@
+{
+  "schema": "netframe.ab-report/1",
+  "elapsedSeconds": 218.85,
+  "evalConfig": {
+    "evalSearchWidth": 48,
+    "framesPerSide": 4,
+    "finalGenGamesPerPair": 1,
+    "championH2hGames": 48,
+    "top3Reps": 4,
+    "anchorEvalGames": 48,
+    "totalEvalGames": 648,
+    "seed": 7000
+  },
+  "rulesets": {
+    "current": {
+      "name": "before_7ccb312",
+      "description": "Exact snapshot of commit 84f112a (before 7ccb312 rebalancing): Basic Punch/Kick init 6, Adam 4/3/3, Fenrir 3/4/3, Flamekin 21-card/3-booster, Hector 3-weapon/2-booster, Nautilus 2-booster, plus pre-rebalance Hector & Flamekin shipped decks.",
+      "engine": {
+        "turns_per_game": 5,
+        "base_draw": 7,
+        "actions_per_turn": 2,
+        "status_magnitude": 2,
+        "kill_vp": 1,
+        "objective_vp_scale": 1.0,
+        "objective_vp_delta": 0,
+        "opening_hand_size": 7,
+        "allow_duplicate_frames": true
+      },
+      "data_dir": null,
+      "deck_dir": "/home/stephen/mobileSuitGame/playtest/ai/rulesets/pre_7ccb312_decks",
+      "frame_overrides": {
+        "Adam": {
+          "armour_high": 4
+        },
+        "Fenrir": {
+          "armour_mid": 4
+        },
+        "Flamekin": {
+          "deck_size": 21,
+          "booster_slots": 3
+        },
+        "Hector MkI": {
+          "weapon_slots": 3,
+          "booster_slots": 2
+        },
+        "VX4-Nautilus": {
+          "booster_slots": 2
+        }
+      },
+      "card_overrides": {
+        "Basic_Punch": {
+          "initiative": [
+            6
+          ]
+        },
+        "Basic_Kick": {
+          "initiative": [
+            6
+          ]
+        }
+      },
+      "banned_cards": [],
+      "banned_groups": []
+    },
+    "variant": {
+      "name": "after_7ccb312",
+      "description": "Commit 7ccb312 rebalancing (HEAD): Basic Punch init 5, Kick init 4; Adam 3/3/3, Fenrir 3/3/3; Flamekin 18-card/2-booster; Hector 4-weapon/3-booster; Nautilus 3-booster; updated Hector & Flamekin shipped decks.",
+      "engine": {
+        "turns_per_game": 5,
+        "base_draw": 7,
+        "actions_per_turn": 2,
+        "status_magnitude": 2,
+        "kill_vp": 1,
+        "objective_vp_scale": 1.0,
+        "objective_vp_delta": 0,
+        "opening_hand_size": 7,
+        "allow_duplicate_frames": true
+      },
+      "data_dir": null,
+      "deck_dir": null,
+      "frame_overrides": {},
+      "card_overrides": {},
+      "banned_cards": [],
+      "banned_groups": []
+    }
+  },
+  "crossRulesetMatrix": {
+    "current": {
+      "rulesetName": "before_7ccb312",
+      "adaptation": {
+        "popARepairedUnits": 0,
+        "popBRepairedUnits": 2,
+        "champARepairedUnits": 0,
+        "champBRepairedUnits": 0
+      },
+      "finalGen_variantVsCurrent": {
+        "overall": {
+          "games": 144,
+          "record": "66W-21D-57L",
+          "scoreRate": 0.5312,
+          "scoreRateSE": 0.0386,
+          "vpMargin": -0.132,
+          "vpMarginSE": 0.356,
+          "drawRate": 0.1458,
+          "sideVp": 5.125,
+          "oppVp": 5.257,
+          "sideKills": 0.965,
+          "oppKills": 1.16,
+          "sideObjVp": 4.16,
+          "oppObjVp": 4.097,
+          "sideSurvivors": 2.84,
+          "oppSurvivors": 3.035,
+          "avgTurns": 5.0
+        },
+        "byMap": {
+          "control": {
+            "games": 36,
+            "record": "17W-5D-14L",
+            "scoreRate": 0.5417,
+            "scoreRateSE": 0.0781,
+            "vpMargin": -0.167,
+            "vpMarginSE": 0.535,
+            "drawRate": 0.1389,
+            "sideVp": 2.972,
+            "oppVp": 3.139,
+            "sideKills": 0.833,
+            "oppKills": 1.111,
+            "sideObjVp": 2.139,
+            "oppObjVp": 2.028,
+            "sideSurvivors": 2.889,
+            "oppSurvivors": 3.167,
+            "avgTurns": 5.0
+          },
+          "siege": {
+            "games": 36,
+            "record": "15W-4D-17L",
+            "scoreRate": 0.4722,
+            "scoreRateSE": 0.0795,
+            "vpMargin": -1.306,
+            "vpMarginSE": 0.683,
+            "drawRate": 0.1111,
+            "sideVp": 5.75,
+            "oppVp": 7.056,
+            "sideKills": 0.944,
+            "oppKills": 1.25,
+            "sideObjVp": 4.806,
+            "oppObjVp": 5.806,
+            "sideSurvivors": 2.75,
+            "oppSurvivors": 3.056,
+            "avgTurns": 5.0
+          },
+          "assault": {
+            "games": 36,
+            "record": "13W-9D-14L",
+            "scoreRate": 0.4861,
+            "scoreRateSE": 0.0732,
+            "vpMargin": -0.5,
+            "vpMarginSE": 0.87,
+            "drawRate": 0.25,
+            "sideVp": 6.444,
+            "oppVp": 6.944,
+            "sideKills": 1.0,
+            "oppKills": 1.194,
+            "sideObjVp": 5.444,
+            "oppObjVp": 5.75,
+            "sideSurvivors": 2.806,
+            "oppSurvivors": 3.0,
+            "avgTurns": 5.0
+          },
+          "strike": {
+            "games": 36,
+            "record": "21W-3D-12L",
+            "scoreRate": 0.625,
+            "scoreRateSE": 0.0781,
+            "vpMargin": 1.444,
+            "vpMarginSE": 0.671,
+            "drawRate": 0.0833,
+            "sideVp": 5.333,
+            "oppVp": 3.889,
+            "sideKills": 1.083,
+            "oppKills": 1.083,
+            "sideObjVp": 4.25,
+            "oppObjVp": 2.806,
+            "sideSurvivors": 2.917,
+            "oppSurvivors": 2.917,
+            "avgTurns": 5.0
+          }
+        }
+      },
+      "champion_variantVsCurrent": {
+        "overall": {
+          "games": 48,
+          "record": "22W-5D-21L",
+          "scoreRate": 0.5104,
+          "scoreRateSE": 0.069,
+          "vpMargin": 0.042,
+          "vpMarginSE": 0.531,
+          "drawRate": 0.1042,
+          "sideVp": 5.438,
+          "oppVp": 5.396,
+          "sideKills": 0.917,
+          "oppKills": 1.583,
+          "sideObjVp": 4.521,
+          "oppObjVp": 3.812,
+          "sideSurvivors": 2.417,
+          "oppSurvivors": 3.083,
+          "avgTurns": 5.0
+        },
+        "byMap": {
+          "control": {
+            "games": 12,
+            "record": "6W-1D-5L",
+            "scoreRate": 0.5417,
+            "scoreRateSE": 0.1438,
+            "vpMargin": -0.167,
+            "vpMarginSE": 0.726,
+            "drawRate": 0.0833,
+            "sideVp": 3.0,
+            "oppVp": 3.167,
+            "sideKills": 0.917,
+            "oppKills": 1.583,
+            "sideObjVp": 2.083,
+            "oppObjVp": 1.583,
+            "sideSurvivors": 2.417,
+            "oppSurvivors": 3.083,
+            "avgTurns": 5.0
+          },
+          "siege": {
+            "games": 12,
+            "record": "6W-1D-5L",
+            "scoreRate": 0.5417,
+            "scoreRateSE": 0.1438,
+            "vpMargin": 0.583,
+            "vpMarginSE": 1.49,
+            "drawRate": 0.0833,
+            "sideVp": 7.0,
+            "oppVp": 6.417,
+            "sideKills": 1.083,
+            "oppKills": 1.583,
+            "sideObjVp": 5.917,
+            "oppObjVp": 4.833,
+            "sideSurvivors": 2.417,
+            "oppSurvivors": 2.917,
+            "avgTurns": 5.0
+          },
+          "assault": {
+            "games": 12,
+            "record": "4W-2D-6L",
+            "scoreRate": 0.4167,
+            "scoreRateSE": 0.1353,
+            "vpMargin": -0.583,
+            "vpMarginSE": 1.305,
+            "drawRate": 0.1667,
+            "sideVp": 6.5,
+            "oppVp": 7.083,
+            "sideKills": 0.667,
+            "oppKills": 1.5,
+            "sideObjVp": 5.833,
+            "oppObjVp": 5.583,
+            "sideSurvivors": 2.5,
+            "oppSurvivors": 3.333,
+            "avgTurns": 5.0
+          },
+          "strike": {
+            "games": 12,
+            "record": "6W-1D-5L",
+            "scoreRate": 0.5417,
+            "scoreRateSE": 0.1438,
+            "vpMargin": 0.333,
+            "vpMarginSE": 0.541,
+            "drawRate": 0.0833,
+            "sideVp": 5.25,
+            "oppVp": 4.917,
+            "sideKills": 1.0,
+            "oppKills": 1.667,
+            "sideObjVp": 4.25,
+            "oppObjVp": 3.25,
+            "sideSurvivors": 2.333,
+            "oppSurvivors": 3.0,
+            "avgTurns": 5.0
+          }
+        }
+      },
+      "top3_variantVsCurrent": {
+        "overall": {
+          "games": 36,
+          "record": "20W-6D-10L",
+          "scoreRate": 0.6389,
+          "scoreRateSE": 0.0735,
+          "vpMargin": 0.833,
+          "vpMarginSE": 0.472,
+          "drawRate": 0.1667,
+          "sideVp": 5.806,
+          "oppVp": 4.972,
+          "sideKills": 1.25,
+          "oppKills": 0.917,
+          "sideObjVp": 4.556,
+          "oppObjVp": 4.056,
+          "sideSurvivors": 3.083,
+          "oppSurvivors": 2.75,
+          "avgTurns": 5.0
+        }
+      },
+      "anchors": {
+        "currentChampVsHuman": {
+          "games": 48,
+          "record": "24W-4D-20L",
+          "scoreRate": 0.5417,
+          "scoreRateSE": 0.0696,
+          "vpMargin": 0.062,
+          "vpMarginSE": 0.61,
+          "drawRate": 0.0833,
+          "sideVp": 5.271,
+          "oppVp": 5.208,
+          "sideKills": 1.438,
+          "oppKills": 0.688,
+          "sideObjVp": 3.833,
+          "oppObjVp": 4.521,
+          "sideSurvivors": 3.312,
+          "oppSurvivors": 2.562,
+          "avgTurns": 5.0
+        },
+        "variantChampVsHuman": {
+          "games": 48,
+          "record": "27W-7D-14L",
+          "scoreRate": 0.6354,
+          "scoreRateSE": 0.0644,
+          "vpMargin": 1.083,
+          "vpMarginSE": 0.562,
+          "drawRate": 0.1458,
+          "sideVp": 5.646,
+          "oppVp": 4.562,
+          "sideKills": 1.271,
+          "oppKills": 0.708,
+          "sideObjVp": 4.375,
+          "oppObjVp": 3.854,
+          "sideSurvivors": 3.292,
+          "oppSurvivors": 2.729,
+          "avgTurns": 5.0
+        }
+      }
+    },
+    "variant": {
+      "rulesetName": "after_7ccb312",
+      "adaptation": {
+        "popARepairedUnits": 3,
+        "popBRepairedUnits": 0,
+        "champARepairedUnits": 0,
+        "champBRepairedUnits": 0
+      },
+      "finalGen_variantVsCurrent": {
+        "overall": {
+          "games": 144,
+          "record": "56W-13D-75L",
+          "scoreRate": 0.434,
+          "scoreRateSE": 0.0395,
+          "vpMargin": -0.333,
+          "vpMarginSE": 0.299,
+          "drawRate": 0.0903,
+          "sideVp": 5.083,
+          "oppVp": 5.417,
+          "sideKills": 0.958,
+          "oppKills": 1.167,
+          "sideObjVp": 4.125,
+          "oppObjVp": 4.25,
+          "sideSurvivors": 2.833,
+          "oppSurvivors": 3.042,
+          "avgTurns": 5.0
+        },
+        "byMap": {
+          "control": {
+            "games": 36,
+            "record": "13W-4D-19L",
+            "scoreRate": 0.4167,
+            "scoreRateSE": 0.0784,
+            "vpMargin": -0.583,
+            "vpMarginSE": 0.5,
+            "drawRate": 0.1111,
+            "sideVp": 3.0,
+            "oppVp": 3.583,
+            "sideKills": 0.972,
+            "oppKills": 1.194,
+            "sideObjVp": 2.028,
+            "oppObjVp": 2.389,
+            "sideSurvivors": 2.806,
+            "oppSurvivors": 3.028,
+            "avgTurns": 5.0
+          },
+          "siege": {
+            "games": 36,
+            "record": "13W-4D-19L",
+            "scoreRate": 0.4167,
+            "scoreRateSE": 0.0784,
+            "vpMargin": -0.222,
+            "vpMarginSE": 0.717,
+            "drawRate": 0.1111,
+            "sideVp": 6.194,
+            "oppVp": 6.417,
+            "sideKills": 0.944,
+            "oppKills": 1.25,
+            "sideObjVp": 5.25,
+            "oppObjVp": 5.167,
+            "sideSurvivors": 2.75,
+            "oppSurvivors": 3.056,
+            "avgTurns": 5.0
+          },
+          "assault": {
+            "games": 36,
+            "record": "16W-2D-18L",
+            "scoreRate": 0.4722,
+            "scoreRateSE": 0.082,
+            "vpMargin": -0.222,
+            "vpMarginSE": 0.583,
+            "drawRate": 0.0556,
+            "sideVp": 6.583,
+            "oppVp": 6.806,
+            "sideKills": 0.889,
+            "oppKills": 1.111,
+            "sideObjVp": 5.694,
+            "oppObjVp": 5.694,
+            "sideSurvivors": 2.889,
+            "oppSurvivors": 3.111,
+            "avgTurns": 5.0
+          },
+          "strike": {
+            "games": 36,
+            "record": "14W-3D-19L",
+            "scoreRate": 0.4306,
+            "scoreRateSE": 0.0801,
+            "vpMargin": -0.306,
+            "vpMarginSE": 0.592,
+            "drawRate": 0.0833,
+            "sideVp": 4.556,
+            "oppVp": 4.861,
+            "sideKills": 1.028,
+            "oppKills": 1.111,
+            "sideObjVp": 3.528,
+            "oppObjVp": 3.75,
+            "sideSurvivors": 2.889,
+            "oppSurvivors": 2.972,
+            "avgTurns": 5.0
+          }
+        }
+      },
+      "champion_variantVsCurrent": {
+        "overall": {
+          "games": 48,
+          "record": "17W-6D-25L",
+          "scoreRate": 0.4167,
+          "scoreRateSE": 0.0671,
+          "vpMargin": -0.688,
+          "vpMarginSE": 0.49,
+          "drawRate": 0.125,
+          "sideVp": 4.729,
+          "oppVp": 5.417,
+          "sideKills": 0.708,
+          "oppKills": 1.417,
+          "sideObjVp": 4.021,
+          "oppObjVp": 4.0,
+          "sideSurvivors": 2.583,
+          "oppSurvivors": 3.292,
+          "avgTurns": 5.0
+        },
+        "byMap": {
+          "control": {
+            "games": 12,
+            "record": "4W-3D-5L",
+            "scoreRate": 0.4583,
+            "scoreRateSE": 0.13,
+            "vpMargin": -0.333,
+            "vpMarginSE": 0.376,
+            "drawRate": 0.25,
+            "sideVp": 3.0,
+            "oppVp": 3.333,
+            "sideKills": 0.917,
+            "oppKills": 1.5,
+            "sideObjVp": 2.083,
+            "oppObjVp": 1.833,
+            "sideSurvivors": 2.5,
+            "oppSurvivors": 3.083,
+            "avgTurns": 5.0
+          },
+          "siege": {
+            "games": 12,
+            "record": "4W-0D-8L",
+            "scoreRate": 0.3333,
+            "scoreRateSE": 0.1421,
+            "vpMargin": -1.25,
+            "vpMarginSE": 1.36,
+            "drawRate": 0.0,
+            "sideVp": 5.167,
+            "oppVp": 6.417,
+            "sideKills": 0.583,
+            "oppKills": 1.167,
+            "sideObjVp": 4.583,
+            "oppObjVp": 5.25,
+            "sideSurvivors": 2.833,
+            "oppSurvivors": 3.417,
+            "avgTurns": 5.0
+          },
+          "assault": {
+            "games": 12,
+            "record": "5W-3D-4L",
+            "scoreRate": 0.5417,
+            "scoreRateSE": 0.13,
+            "vpMargin": -0.5,
+            "vpMarginSE": 1.132,
+            "drawRate": 0.25,
+            "sideVp": 6.5,
+            "oppVp": 7.0,
+            "sideKills": 0.667,
+            "oppKills": 1.5,
+            "sideObjVp": 5.833,
+            "oppObjVp": 5.5,
+            "sideSurvivors": 2.5,
+            "oppSurvivors": 3.333,
+            "avgTurns": 5.0
+          },
+          "strike": {
+            "games": 12,
+            "record": "4W-0D-8L",
+            "scoreRate": 0.3333,
+            "scoreRateSE": 0.1421,
+            "vpMargin": -0.667,
+            "vpMarginSE": 0.89,
+            "drawRate": 0.0,
+            "sideVp": 4.25,
+            "oppVp": 4.917,
+            "sideKills": 0.667,
+            "oppKills": 1.5,
+            "sideObjVp": 3.583,
+            "oppObjVp": 3.417,
+            "sideSurvivors": 2.5,
+            "oppSurvivors": 3.333,
+            "avgTurns": 5.0
+          }
+        }
+      },
+      "top3_variantVsCurrent": {
+        "overall": {
+          "games": 36,
+          "record": "18W-2D-16L",
+          "scoreRate": 0.5278,
+          "scoreRateSE": 0.082,
+          "vpMargin": -0.556,
+          "vpMarginSE": 0.649,
+          "drawRate": 0.0556,
+          "sideVp": 4.722,
+          "oppVp": 5.278,
+          "sideKills": 0.944,
+          "oppKills": 1.139,
+          "sideObjVp": 3.778,
+          "oppObjVp": 4.139,
+          "sideSurvivors": 2.861,
+          "oppSurvivors": 3.056,
+          "avgTurns": 5.0
+        }
+      },
+      "anchors": {
+        "currentChampVsHuman": {
+          "games": 48,
+          "record": "31W-4D-13L",
+          "scoreRate": 0.6875,
+          "scoreRateSE": 0.0642,
+          "vpMargin": 1.458,
+          "vpMarginSE": 0.513,
+          "drawRate": 0.0833,
+          "sideVp": 5.792,
+          "oppVp": 4.333,
+          "sideKills": 1.479,
+          "oppKills": 0.542,
+          "sideObjVp": 4.312,
+          "oppObjVp": 3.792,
+          "sideSurvivors": 3.458,
+          "oppSurvivors": 2.521,
+          "avgTurns": 5.0
+        },
+        "variantChampVsHuman": {
+          "games": 48,
+          "record": "26W-6D-16L",
+          "scoreRate": 0.6042,
+          "scoreRateSE": 0.0665,
+          "vpMargin": 1.062,
+          "vpMarginSE": 0.493,
+          "drawRate": 0.125,
+          "sideVp": 5.375,
+          "oppVp": 4.312,
+          "sideKills": 1.271,
+          "oppKills": 0.646,
+          "sideObjVp": 4.104,
+          "oppObjVp": 3.667,
+          "sideSurvivors": 3.354,
+          "oppSurvivors": 2.729,
+          "avgTurns": 5.0
+        }
+      }
+    }
+  },
+  "specializationIndex": {
+    "finalGenScoreRateDelta": -0.0972,
+    "finalGenVpMarginDelta": -0.201,
+    "championScoreRateDelta": -0.0937,
+    "championVpMarginDelta": -0.73,
+    "top3ScoreRateDelta": -0.1111,
+    "top3VpMarginDelta": -1.389
+  },
+  "gameHealth": {
+    "current": {
+      "games": 324,
+      "avgTotalVpPerGame": 10.481,
+      "avgKillsPerGame": 2.164,
+      "avgKillVpPerGame": 2.164,
+      "avgObjVpPerGame": 8.318,
+      "killVpShare": 0.2064,
+      "avgSurvivorsTotal": 5.836,
+      "avgAbsVpMargin": 3.074,
+      "drawRate": 0.1327,
+      "avgTurns": 5.0
+    },
+    "variant": {
+      "games": 324,
+      "avgTotalVpPerGame": 10.216,
+      "avgKillsPerGame": 2.074,
+      "avgKillVpPerGame": 2.074,
+      "avgObjVpPerGame": 8.142,
+      "killVpShare": 0.203,
+      "avgSurvivorsTotal": 5.926,
+      "avgAbsVpMargin": 2.889,
+      "drawRate": 0.0957,
+      "avgTurns": 5.0
+    }
+  },
+  "metaProfiles": {
+    "current": {
+      "rulesetName": "before_7ccb312",
+      "championId": "g40_s170",
+      "championFrames": [
+        "Percival MkIV",
+        "Hannael",
+        "J7R-Salaryman",
+        "Kuwagata"
+      ],
+      "championRoles": [
+        "balanced",
+        "bruiser",
+        "sniper",
+        "sniper"
+      ],
+      "championTeamParams": {
+        "focus_fire": 0.5668,
+        "planning": 0.3754,
+        "role_synergy": 0.6345
+      },
+      "last10PopVsHuman": {
+        "scoreRate": 0.4813,
+        "vpMargin": -0.264
+      },
+      "frameCountsPop": {
+        "J7R-Salaryman": 14,
+        "Percival MkIV": 13,
+        "Hannael": 10,
+        "Kuwagata": 3,
+        "Flamekin": 3,
+        "Hector MkI": 1,
+        "Fenrir": 1,
+        "Adam": 1,
+        "Kamikiri": 1,
+        "VX4-Nautilus": 1
+      },
+      "frameCountsTop4": {
+        "J7R-Salaryman": 5,
+        "Percival MkIV": 4,
+        "Hannael": 4,
+        "Kuwagata": 2,
+        "Hector MkI": 1
+      },
+      "frameCountsLast20TopSquad": {
+        "Percival MkIV": 22,
+        "J7R-Salaryman": 20,
+        "Hannael": 15,
+        "Flamekin": 14,
+        "Kuwagata": 4,
+        "Fenrir": 2,
+        "Elemiah": 1,
+        "Kamikiri": 1,
+        "Hector MkI": 1
+      },
+      "distinctFramesPop": 10,
+      "distinctFramesTop4": 5,
+      "distinctFramesLast20Top": 9,
+      "frameEntropyPop": 2.582,
+      "frameEntropyPopNorm": 0.72,
+      "frameEntropyLast20": 2.491,
+      "frameEntropyLast20Norm": 0.695,
+      "top4GroupRates": {
+        "Great Axe": 3.5,
+        "Booster": 1.938,
+        "Railgun": 1.688,
+        "Assault Rifle": 1.688,
+        "Axe": 1.5,
+        "Engineer": 1.438,
+        "Basic": 1.438,
+        "Tactician": 1.438,
+        "Sniper Rifle": 1.25,
+        "Missile Rack": 0.938,
+        "Mace": 0.75,
+        "Spear": 0.75,
+        "Plasma Rifle": 0.75,
+        "Shield": 0.688,
+        "Knife": 0.5,
+        "Mystic": 0.5,
+        "Cannon": 0.25,
+        "Frame": 0.25,
+        "Swarm": 0.25,
+        "Stun Baton": 0.25,
+        "Stun Bow": 0.25,
+        "Specialist": 0.125,
+        "Attack Dog": 0.125
+      },
+      "popGroupRates": {
+        "Great Axe": 2.833,
+        "Railgun": 1.917,
+        "Booster": 1.896,
+        "Engineer": 1.458,
+        "Basic": 1.438,
+        "Assault Rifle": 1.438,
+        "Mace": 1.25,
+        "Tactician": 1.229,
+        "Sniper Rifle": 1.083,
+        "Axe": 1.062,
+        "Missile Rack": 0.875,
+        "Shield": 0.771,
+        "Spear": 0.667,
+        "Cannon": 0.583,
+        "Plasma Rifle": 0.5,
+        "Kinetic Hammer": 0.5,
+        "Stun Baton": 0.417,
+        "Frame": 0.271,
+        "Knife": 0.25,
+        "Mystic": 0.25,
+        "Stun Bow": 0.25,
+        "Wunderkid": 0.25,
+        "Swarm": 0.125,
+        "Specialist": 0.083,
+        "Chain": 0.083,
+        "Bruiser": 0.083,
+        "Halberd": 0.083,
+        "Sword": 0.083,
+        "Attack Dog": 0.042,
+        "Gun Tower": 0.042
+      },
+      "frameChampionGroupRates": {
+        "Basic": 2.25,
+        "Great Axe": 2.0,
+        "Booster": 1.75,
+        "Tactician": 1.167,
+        "Shield": 1.083,
+        "Plasma Rifle": 1.0,
+        "Mace": 1.0,
+        "Knife": 1.0,
+        "Railgun": 0.917,
+        "Engineer": 0.75,
+        "Cannon": 0.667,
+        "Wunderkid": 0.667,
+        "Kinetic Hammer": 0.667,
+        "Chainsaw": 0.667,
+        "Axe": 0.667,
+        "Mystic": 0.583,
+        "Chain": 0.5,
+        "Frame": 0.333,
+        "Halberd": 0.333,
+        "Greatsword": 0.333,
+        "Sniper Rifle": 0.333,
+        "Stun Bow": 0.333,
+        "Stun Baton": 0.333,
+        "Missile Rack": 0.25,
+        "Attack Dog": 0.167,
+        "Swarm": 0.167
+      },
+      "top4TeamParamMeans": {
+        "focus_fire": 0.477,
+        "planning": 0.369,
+        "role_synergy": 0.539
+      },
+      "top4UnitParamMeans": {
+        "aggression": 2.041,
+        "defense": 0.792,
+        "objective_weight": 3.298,
+        "caution": 0.73,
+        "tempo": 2.059,
+        "standoff": 1.352
+      }
+    },
+    "variant": {
+      "rulesetName": "after_7ccb312",
+      "championId": "g23_s103",
+      "championFrames": [
+        "Percival MkIV",
+        "Hannael",
+        "Adam",
+        "RipperSmasher"
+      ],
+      "championRoles": [
+        "skirmisher",
+        "objective_holder",
+        "assassin",
+        "assassin"
+      ],
+      "championTeamParams": {
+        "focus_fire": 0.3164,
+        "planning": 0.2216,
+        "role_synergy": 1.2757
+      },
+      "last10PopVsHuman": {
+        "scoreRate": 0.4966,
+        "vpMargin": -0.121
+      },
+      "frameCountsPop": {
+        "Percival MkIV": 12,
+        "Hannael": 12,
+        "Adam": 12,
+        "RipperSmasher": 5,
+        "Fenrir": 1,
+        "Flamekin": 1,
+        "Kuwagata": 1,
+        "Kamikiri": 1,
+        "Hector MkI": 1,
+        "VX4-Nautilus": 1,
+        "J7R-Salaryman": 1
+      },
+      "frameCountsTop4": {
+        "Percival MkIV": 4,
+        "Hannael": 4,
+        "Adam": 4,
+        "RipperSmasher": 3,
+        "Fenrir": 1
+      },
+      "frameCountsLast20TopSquad": {
+        "Percival MkIV": 20,
+        "Hannael": 20,
+        "Adam": 19,
+        "RipperSmasher": 19,
+        "Kuwagata": 1,
+        "Flamekin": 1
+      },
+      "distinctFramesPop": 11,
+      "distinctFramesTop4": 5,
+      "distinctFramesLast20Top": 6,
+      "frameEntropyPop": 2.654,
+      "frameEntropyPopNorm": 0.74,
+      "frameEntropyLast20": 2.143,
+      "frameEntropyLast20Norm": 0.598,
+      "top4GroupRates": {
+        "Basic": 3.312,
+        "Chain": 2.125,
+        "Knife": 2.0,
+        "Mace": 1.75,
+        "Engineer": 1.125,
+        "Greatsword": 1.0,
+        "Railgun": 1.0,
+        "Plasma Rifle": 1.0,
+        "Sniper Rifle": 1.0,
+        "Wunderkid": 0.938,
+        "Axe": 0.75,
+        "Kinetic Hammer": 0.75,
+        "Booster": 0.688,
+        "Frame": 0.625,
+        "Specialist": 0.5,
+        "Stun Baton": 0.25
+      },
+      "popGroupRates": {
+        "Basic": 2.854,
+        "Knife": 2.0,
+        "Chain": 1.958,
+        "Mace": 1.562,
+        "Greatsword": 1.146,
+        "Railgun": 1.083,
+        "Plasma Rifle": 1.0,
+        "Sniper Rifle": 1.0,
+        "Wunderkid": 0.958,
+        "Kinetic Hammer": 0.833,
+        "Booster": 0.792,
+        "Engineer": 0.792,
+        "Axe": 0.667,
+        "Specialist": 0.562,
+        "Frame": 0.562,
+        "Halberd": 0.333,
+        "Stun Baton": 0.188,
+        "Stun Bow": 0.167,
+        "Mystic": 0.146,
+        "Bruiser": 0.104,
+        "Assault Rifle": 0.083,
+        "Cannon": 0.083,
+        "Chainsaw": 0.083,
+        "Tactician": 0.062,
+        "Gun Tower": 0.042
+      },
+      "frameChampionGroupRates": {
+        "Basic": 1.917,
+        "Knife": 1.667,
+        "Axe": 1.667,
+        "Railgun": 1.333,
+        "Booster": 1.25,
+        "Chain": 1.167,
+        "Mace": 1.0,
+        "Spear": 1.0,
+        "Kinetic Hammer": 1.0,
+        "Mystic": 0.917,
+        "Engineer": 0.667,
+        "Sniper Rifle": 0.667,
+        "Cannon": 0.667,
+        "Halberd": 0.667,
+        "Greatsword": 0.583,
+        "Specialist": 0.5,
+        "Tactician": 0.5,
+        "Assault Rifle": 0.333,
+        "Plasma Rifle": 0.333,
+        "Chainsaw": 0.333,
+        "Wunderkid": 0.333,
+        "Stun Bow": 0.333,
+        "Frame": 0.25,
+        "Great Axe": 0.25,
+        "Bruiser": 0.25,
+        "Stun Baton": 0.083
+      },
+      "top4TeamParamMeans": {
+        "focus_fire": 0.389,
+        "planning": 0.175,
+        "role_synergy": 1.246
+      },
+      "top4UnitParamMeans": {
+        "aggression": 1.573,
+        "defense": 1.206,
+        "objective_weight": 2.687,
+        "caution": 0.342,
+        "tempo": 1.149,
+        "standoff": 1.941
+      }
+    }
+  },
+  "shifts": {
+    "frames": [
+      {
+        "frame": "J7R-Salaryman",
+        "currentPopCount": 14,
+        "variantPopCount": 1,
+        "currentPopShare": 0.2917,
+        "variantPopShare": 0.0208,
+        "popShareDelta": -0.2708,
+        "currentLast20Top": 20,
+        "variantLast20Top": 0
+      },
+      {
+        "frame": "Adam",
+        "currentPopCount": 1,
+        "variantPopCount": 12,
+        "currentPopShare": 0.0208,
+        "variantPopShare": 0.25,
+        "popShareDelta": 0.2292,
+        "currentLast20Top": 0,
+        "variantLast20Top": 19
+      },
+      {
+        "frame": "RipperSmasher",
+        "currentPopCount": 0,
+        "variantPopCount": 5,
+        "currentPopShare": 0.0,
+        "variantPopShare": 0.1042,
+        "popShareDelta": 0.1042,
+        "currentLast20Top": 0,
+        "variantLast20Top": 19
+      },
+      {
+        "frame": "Flamekin",
+        "currentPopCount": 3,
+        "variantPopCount": 1,
+        "currentPopShare": 0.0625,
+        "variantPopShare": 0.0208,
+        "popShareDelta": -0.0417,
+        "currentLast20Top": 14,
+        "variantLast20Top": 1
+      },
+      {
+        "frame": "Hannael",
+        "currentPopCount": 10,
+        "variantPopCount": 12,
+        "currentPopShare": 0.2083,
+        "variantPopShare": 0.25,
+        "popShareDelta": 0.0417,
+        "currentLast20Top": 15,
+        "variantLast20Top": 20
+      },
+      {
+        "frame": "Kuwagata",
+        "currentPopCount": 3,
+        "variantPopCount": 1,
+        "currentPopShare": 0.0625,
+        "variantPopShare": 0.0208,
+        "popShareDelta": -0.0417,
+        "currentLast20Top": 4,
+        "variantLast20Top": 1
+      },
+      {
+        "frame": "Percival MkIV",
+        "currentPopCount": 13,
+        "variantPopCount": 12,
+        "currentPopShare": 0.2708,
+        "variantPopShare": 0.25,
+        "popShareDelta": -0.0208,
+        "currentLast20Top": 22,
+        "variantLast20Top": 20
+      },
+      {
+        "frame": "Elemiah",
+        "currentPopCount": 0,
+        "variantPopCount": 0,
+        "currentPopShare": 0.0,
+        "variantPopShare": 0.0,
+        "popShareDelta": 0.0,
+        "currentLast20Top": 1,
+        "variantLast20Top": 0
+      },
+      {
+        "frame": "Fenrir",
+        "currentPopCount": 1,
+        "variantPopCount": 1,
+        "currentPopShare": 0.0208,
+        "variantPopShare": 0.0208,
+        "popShareDelta": 0.0,
+        "currentLast20Top": 2,
+        "variantLast20Top": 0
+      },
+      {
+        "frame": "Hector MkI",
+        "currentPopCount": 1,
+        "variantPopCount": 1,
+        "currentPopShare": 0.0208,
+        "variantPopShare": 0.0208,
+        "popShareDelta": 0.0,
+        "currentLast20Top": 1,
+        "variantLast20Top": 0
+      },
+      {
+        "frame": "Kamikiri",
+        "currentPopCount": 1,
+        "variantPopCount": 1,
+        "currentPopShare": 0.0208,
+        "variantPopShare": 0.0208,
+        "popShareDelta": 0.0,
+        "currentLast20Top": 1,
+        "variantLast20Top": 0
+      },
+      {
+        "frame": "VX4-Nautilus",
+        "currentPopCount": 1,
+        "variantPopCount": 1,
+        "currentPopShare": 0.0208,
+        "variantPopShare": 0.0208,
+        "popShareDelta": 0.0,
+        "currentLast20Top": 0,
+        "variantLast20Top": 0
+      }
+    ],
+    "cardGroupsTop4": [
+      {
+        "group": "Great Axe",
+        "currentTop4PerUnit": 3.5,
+        "variantTop4PerUnit": 0.0,
+        "delta": -3.5
+      },
+      {
+        "group": "Chain",
+        "currentTop4PerUnit": 0.0,
+        "variantTop4PerUnit": 2.125,
+        "delta": 2.125
+      },
+      {
+        "group": "Basic",
+        "currentTop4PerUnit": 1.438,
+        "variantTop4PerUnit": 3.312,
+        "delta": 1.874
+      },
+      {
+        "group": "Assault Rifle",
+        "currentTop4PerUnit": 1.688,
+        "variantTop4PerUnit": 0.0,
+        "delta": -1.688
+      },
+      {
+        "group": "Knife",
+        "currentTop4PerUnit": 0.5,
+        "variantTop4PerUnit": 2.0,
+        "delta": 1.5
+      },
+      {
+        "group": "Tactician",
+        "currentTop4PerUnit": 1.438,
+        "variantTop4PerUnit": 0.0,
+        "delta": -1.438
+      },
+      {
+        "group": "Booster",
+        "currentTop4PerUnit": 1.938,
+        "variantTop4PerUnit": 0.688,
+        "delta": -1.25
+      },
+      {
+        "group": "Greatsword",
+        "currentTop4PerUnit": 0.0,
+        "variantTop4PerUnit": 1.0,
+        "delta": 1.0
+      },
+      {
+        "group": "Mace",
+        "currentTop4PerUnit": 0.75,
+        "variantTop4PerUnit": 1.75,
+        "delta": 1.0
+      },
+      {
+        "group": "Missile Rack",
+        "currentTop4PerUnit": 0.938,
+        "variantTop4PerUnit": 0.0,
+        "delta": -0.938
+      },
+      {
+        "group": "Wunderkid",
+        "currentTop4PerUnit": 0.0,
+        "variantTop4PerUnit": 0.938,
+        "delta": 0.938
+      },
+      {
+        "group": "Axe",
+        "currentTop4PerUnit": 1.5,
+        "variantTop4PerUnit": 0.75,
+        "delta": -0.75
+      },
+      {
+        "group": "Kinetic Hammer",
+        "currentTop4PerUnit": 0.0,
+        "variantTop4PerUnit": 0.75,
+        "delta": 0.75
+      },
+      {
+        "group": "Spear",
+        "currentTop4PerUnit": 0.75,
+        "variantTop4PerUnit": 0.0,
+        "delta": -0.75
+      },
+      {
+        "group": "Railgun",
+        "currentTop4PerUnit": 1.688,
+        "variantTop4PerUnit": 1.0,
+        "delta": -0.688
+      },
+      {
+        "group": "Shield",
+        "currentTop4PerUnit": 0.688,
+        "variantTop4PerUnit": 0.0,
+        "delta": -0.688
+      },
+      {
+        "group": "Mystic",
+        "currentTop4PerUnit": 0.5,
+        "variantTop4PerUnit": 0.0,
+        "delta": -0.5
+      },
+      {
+        "group": "Frame",
+        "currentTop4PerUnit": 0.25,
+        "variantTop4PerUnit": 0.625,
+        "delta": 0.375
+      },
+      {
+        "group": "Specialist",
+        "currentTop4PerUnit": 0.125,
+        "variantTop4PerUnit": 0.5,
+        "delta": 0.375
+      },
+      {
+        "group": "Engineer",
+        "currentTop4PerUnit": 1.438,
+        "variantTop4PerUnit": 1.125,
+        "delta": -0.313
+      },
+      {
+        "group": "Cannon",
+        "currentTop4PerUnit": 0.25,
+        "variantTop4PerUnit": 0.0,
+        "delta": -0.25
+      },
+      {
+        "group": "Plasma Rifle",
+        "currentTop4PerUnit": 0.75,
+        "variantTop4PerUnit": 1.0,
+        "delta": 0.25
+      },
+      {
+        "group": "Sniper Rifle",
+        "currentTop4PerUnit": 1.25,
+        "variantTop4PerUnit": 1.0,
+        "delta": -0.25
+      },
+      {
+        "group": "Stun Bow",
+        "currentTop4PerUnit": 0.25,
+        "variantTop4PerUnit": 0.0,
+        "delta": -0.25
+      },
+      {
+        "group": "Swarm",
+        "currentTop4PerUnit": 0.25,
+        "variantTop4PerUnit": 0.0,
+        "delta": -0.25
+      },
+      {
+        "group": "Attack Dog",
+        "currentTop4PerUnit": 0.125,
+        "variantTop4PerUnit": 0.0,
+        "delta": -0.125
+      },
+      {
+        "group": "Stun Baton",
+        "currentTop4PerUnit": 0.25,
+        "variantTop4PerUnit": 0.25,
+        "delta": 0.0
+      }
+    ]
+  },
+  "outDir": "playtest/ai/ab_runs/rebalance_7ccb312_4v4",
+  "totalElapsedSeconds": 8385.06
+}

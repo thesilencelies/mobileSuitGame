@@ -313,9 +313,18 @@ def _build_battlefield(state: GameState, config: GameConfig) -> None:
 # --------------------------------------------------------------------------
 
 
-def _opening_hand(deck_name: str) -> list[str]:
+def _resolve_deck_dir(deck_name: str, deck_dir: Optional[Any]) -> Optional[Any]:
+    """Return `deck_dir` if `deck_name` exists there, else None (fall back to repo decks)."""
+    if deck_dir is None or cardlib.is_local_deck_name(deck_name) or cardlib.is_ga_deck_name(deck_name):
+        return None
+    from pathlib import Path
+    cand = cardlib.deck_path(deck_name, Path(deck_dir))
+    return Path(deck_dir) if cand.is_file() else None
+
+
+def _opening_hand(deck_name: str, deck_dir: Optional[Any] = None) -> list[str]:
     """Opening hand from the deck CSV (`is_opening_hand == 1`) or `local:<id>`."""
-    return cardlib.read_opening_hand(deck_name)
+    return cardlib.read_opening_hand(deck_name, deck_dir=_resolve_deck_dir(deck_name, deck_dir))
 
 
 def _seat_frame_ids(
@@ -341,6 +350,8 @@ def _build_frame(
     spec: Any,
     deck_name: str,
     catalogue: Mapping[str, Card],
+    *,
+    deck_dir: Optional[Any] = None,
 ) -> FrameState:
     rules = state.rules
     frame = FrameState(
@@ -356,7 +367,8 @@ def _build_frame(
     )
     frame.shields = spec.shield
 
-    deck = cardlib.load_deck(deck_name, catalogue)
+    eff_dir = _resolve_deck_dir(deck_name, deck_dir)
+    deck = cardlib.load_deck(deck_name, catalogue, deck_dir=eff_dir)
     uids: list[str] = []
     for card in deck:
         uid = state.next_uid()
@@ -365,7 +377,7 @@ def _build_frame(
     state.rng.shuffle(uids)
 
     # "choose your starting hand of 7, shuffle the deck then put those 7 on top"
-    wanted = _opening_hand(deck_name)
+    wanted = _opening_hand(deck_name, deck_dir=eff_dir)
     if wanted:
         chosen: list[str] = []
         pool = list(uids)
@@ -385,10 +397,12 @@ def new_game(config: GameConfig) -> GameState:
     if config.ruleset is not None:
         catalogue, frame_specs, rspec = rulesetlib.load_ruleset_data(config.ruleset)
         engine_rules = rspec.engine
+        deck_dir = rspec.deck_dir
     else:
         catalogue = cardlib.load_cards()
         frame_specs = cardlib.load_frames()
         engine_rules = rulesetlib.DEFAULT_RULESET.engine
+        deck_dir = None
     seed = config.seed if config.seed is not None else random.randrange(2 ** 31)
     state = GameState(
         game_id=uuid.UUID(int=random.Random(seed).getrandbits(128)).hex[:12],
@@ -414,7 +428,7 @@ def new_game(config: GameConfig) -> GameState:
             _seat_frame_ids(seat, specs), specs, chosen
         ):
             frame = _build_frame(
-                state, seat, frame_id, spec, deck_name, catalogue
+                state, seat, frame_id, spec, deck_name, catalogue, deck_dir=deck_dir
             )
             state.frames[frame.id] = frame
     _build_battlefield(state, config)

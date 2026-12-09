@@ -1232,8 +1232,13 @@ def _eval_match_worker(task: dict[str, Any]) -> dict[str, Any]:
                 if fr is None or fr.name not in pools:
                     refs.append(dref)
                     continue
-                entries = [k for k, _ in cardlib.read_deck_entries(cardlib.deck_path(dref))]
-                hand = cardlib.read_opening_hand(dref)
+                entries_dir = None
+                if rspec.deck_dir:
+                    cand_p = cardlib.deck_path(dref, Path(rspec.deck_dir))
+                    if cand_p.is_file():
+                        entries_dir = Path(rspec.deck_dir)
+                entries = [k for k, _ in cardlib.read_deck_entries(cardlib.deck_path(dref, entries_dir))]
+                hand = cardlib.read_opening_hand(dref, deck_dir=entries_dir)
                 all_ok = all(k in cat_cards for k in entries)
                 rep = validate_deck([cat_cards[k] for k in entries], fr) if all_ok else None
                 hand_err = validate_opening_hand(entries, hand, expected_size=oh_size)
