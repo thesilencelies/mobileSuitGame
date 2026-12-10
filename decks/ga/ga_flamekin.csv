@@ -1,22 +1,19 @@
 card,is_opening_hand
-Specialist_Combo strike,1
-Specialist_Rebound,0
-Cannon_Airburst,0
-Cannon_Cannon,0
-Cannon_Fullbore,1
-Cannon_Pummel,0
-Sword_Feint,0
-Sword_Lunge,0
-Sword_Parry,0
-Sword_Slice,0
-Spear_Impale,0
-Spear_Jab,0
-Spear_Sweep,1
-Spear_Thrust,0
+Tactician_Ennervate,0
+Tactician_Set the trap,0
+Axe_Chop,1
+Axe_Hook,1
+Axe_Split,0
+Axe_Throw,0
+Stun Baton_Overcharge,1
+Stun Baton_Shock,1
+Stun Baton_Strike,0
+Stun Baton_Zap,1
+Stun Baton_Overcharge,0
+Stun Baton_Shock,0
+Stun Baton_Strike,0
+Stun Baton_Zap,0
+Booster_Full speed ahead,0
 Booster_Explosive Exit,1
-Basic_Throw,1
-Basic_Dodge,1
-Basic_Block,1
-Basic_Dodge,0
-Basic_Throw,0
-Basic_Throw,0
+Basic_Sprint,1
+Basic_Kick,0

@@ -1,15 +1,15 @@
 card,is_opening_hand
-Tactician_Outfox,0
-Tactician_Fog of war,1
-Tactician_Set the trap,1
-Great Axe_Cleave,0
-Great Axe_Eviscerate,0
-Great Axe_Split,1
-Great Axe_Whirl,0
-Axe_Chop,1
-Axe_Hook,1
-Axe_Split,0
-Frame_Bio-regen,1
+Mystic_Ephemeral Images,1
+Mystic_Utter darkness,0
+Mystic_Doom,1
+Chainsaw_Disembowel,0
+Chainsaw_Grind,1
+Chainsaw_Rip,0
+Chainsaw_Tear,1
+Kinetic Hammer_Batter,0
+Kinetic Hammer_Heavy Swing,0
+Kinetic Hammer_Slam,0
+Kinetic Hammer_Strike,1
+Frame_Bio-regen,0
 Frame_Call of Nature,1
-Basic_Block,0
-Basic_Punch,0
+Basic_Block,1

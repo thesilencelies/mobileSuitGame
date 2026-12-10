@@ -22,6 +22,16 @@ parameter sets; that is how the defaults were tuned.
 
 from .agent import Agent
 from .baseline import BaiterAgent, CamperAgent, GreedyAgent, RandomAgent
+from .goal_agent import GoalOrientedAgent
+from .monte_carlo_agent import MonteCarloAgent
+from .monte_carlo_goal_agent import MonteCarloGoalAgent
+from .registry import (
+    DEFAULT_MODEL,
+    list_models,
+    make_agent,
+    model_ids,
+    resolve_model_id,
+)
 from .params import (
     DEFAULT_PRESET,
     FRAME_PARAM_NAMES,
@@ -61,6 +71,14 @@ from .policy import (
 
 __all__ = [
     "Agent",
+    "GoalOrientedAgent",
+    "MonteCarloAgent",
+    "MonteCarloGoalAgent",
+    "DEFAULT_MODEL",
+    "list_models",
+    "make_agent",
+    "model_ids",
+    "resolve_model_id",
     "RandomAgent",
     "GreedyAgent",
     "CamperAgent",

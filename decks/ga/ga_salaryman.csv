@@ -1,26 +1,26 @@
 card,is_opening_hand
-Tactician_Set the trap,0
-Tactician_Ennervate,0
-Tactician_Tactical broadcast,0
-Tactician_Displace,0
-Shield_Lock down,1
-Shield_Bash,1
-Shield_Full Guard,1
-Shield_Push on,1
-Halberd_Crush,0
-Halberd_Eviscerate,0
-Halberd_Sweep,0
-Halberd_Thrust,0
-Stun Bow_Arc shot,0
-Stun Bow_Straight shot,1
-Stun Bow_Low blow,1
-Stun Bow_Rapid fire,0
-Cannon_Airburst,0
-Cannon_Cannon,0
-Cannon_Fullbore,0
-Cannon_Pummel,0
-Stun Baton_Overcharge,0
-Stun Baton_Shock,1
-Stun Baton_Strike,0
-Stun Baton_Zap,0
-Booster_Explosive Exit,0
+Mystic_Teleport,0
+Mystic_Ephemeral Images,0
+Mystic_Encode the future,1
+Mystic_Psychic Storm,1
+Knife_Cut,1
+Knife_Lunge,0
+Knife_Slit,0
+Knife_Stab,0
+Mace_Batter,0
+Mace_Beat,0
+Mace_Break,1
+Mace_Crush,0
+Railgun_Hypervelocity Shot,0
+Railgun_Kinetic Barrage,0
+Railgun_Piercing Round,0
+Railgun_Snipe,1
+Kinetic Hammer_Batter,0
+Kinetic Hammer_Heavy Swing,0
+Kinetic Hammer_Slam,0
+Kinetic Hammer_Strike,0
+Sniper Rifle_Calibrated Hit,1
+Sniper Rifle_Headshot,1
+Sniper Rifle_Heartpiercer,0
+Sniper Rifle_Patience's Reward,0
+Booster_Accelerate,0

@@ -1,0 +1,1834 @@
+{
+  "schema": "netframe.meta-ai-round/1",
+  "round": 1,
+  "generations": 50,
+  "totalGames": 2096,
+  "elapsedSeconds": 536.95,
+  "savedPaths": {
+    "heuristic": "/home/stephen/mobileSuitGame/playtest/ai/model_params/heuristic.json",
+    "goal_oriented": "/home/stephen/mobileSuitGame/playtest/ai/model_params/goal_oriented.json",
+    "monte_carlo": "/home/stephen/mobileSuitGame/playtest/ai/model_params/monte_carlo.json",
+    "monte_carlo_goal": "/home/stephen/mobileSuitGame/playtest/ai/model_params/monte_carlo_goal.json"
+  },
+  "champions": {
+    "heuristic": {
+      "heuristicParams": {
+        "aggression": 0.7716,
+        "defense": 1.0,
+        "concentration": 0.8672,
+        "survival": 5.9299,
+        "focus_fire": 1.5111,
+        "lethality": 0.0,
+        "reach": 0.15,
+        "tempo": 0.9144,
+        "caution": 1.0,
+        "bait": 2.5,
+        "objective_weight": 2.8615,
+        "positioning": 1.0,
+        "approach": 0.8399,
+        "elevation": 1.8784,
+        "los_caution": 0.5196,
+        "standoff": 2.2989,
+        "contact": 0.4477,
+        "planning": 0.0,
+        "role_synergy": 0.3,
+        "retreat": 0.0,
+        "token_greed": 0.2,
+        "approach_falloff": 0.55,
+        "endgame": 0.4
+      },
+      "meta": {
+        "round": 1,
+        "generations": 50,
+        "fitness": 0.9346,
+        "baselineScore": 0.8048,
+        "otherScore": 0.8301,
+        "selfScore": 0.9659,
+        "vpMargin": 2.125
+      }
+    },
+    "goal_oriented": {
+      "activeGoals": [
+        "avoid_reload_and_dead_actions",
+        "conserve_block_economy",
+        "control_scoring_objectives",
+        "deny_enemy_los_and_exposure",
+        "escort_and_deliver_carriables",
+        "focus_fire_kill_conversion",
+        "prevent_one_shot_zone_death",
+        "balanced_deployment_lanes"
+      ],
+      "goalWeights": {
+        "avoid_reload_and_dead_actions": 2.7538,
+        "conserve_block_economy": 1.0824,
+        "control_scoring_objectives": 7.0772,
+        "deny_enemy_los_and_exposure": 1.2057,
+        "escort_and_deliver_carriables": 2.5564,
+        "focus_fire_kill_conversion": 2.3478,
+        "prevent_one_shot_zone_death": 1.9102,
+        "balanced_deployment_lanes": 1.45
+      },
+      "hyperparams": {
+        "prior_blend": 0.6874,
+        "temperature": 0.151,
+        "max_candidates": 12
+      },
+      "meta": {
+        "round": 1,
+        "generations": 50,
+        "fitness": 0.9089,
+        "baselineScore": 0.4964,
+        "otherScore": 0.9464,
+        "selfScore": 0.9179,
+        "vpMargin": -0.125
+      }
+    },
+    "monte_carlo": {
+      "activeFeatures": [
+        "alive_frames_diff",
+        "block_coverage_diff",
+        "carrier_progress_diff",
+        "control_obj_occupancy_diff",
+        "control_obj_proximity_diff",
+        "critical_zone_diff",
+        "elevation_advantage_diff",
+        "focus_convergence_diff",
+        "projected_obj_vp_diff",
+        "siege_token_hp_diff",
+        "total_armor_diff",
+        "vp_diff"
+      ],
+      "evalWeights": {
+        "alive_frames_diff": 1.8833,
+        "block_coverage_diff": 0.158,
+        "carrier_progress_diff": 1.1882,
+        "control_obj_occupancy_diff": 1.45,
+        "control_obj_proximity_diff": 0.5583,
+        "critical_zone_diff": 0.6203,
+        "elevation_advantage_diff": 0.107,
+        "focus_convergence_diff": 0.5253,
+        "projected_obj_vp_diff": 1.6371,
+        "siege_token_hp_diff": 0.6559,
+        "total_armor_diff": 0.3713,
+        "vp_diff": 2.0614
+      },
+      "hyperparams": {
+        "rollouts": 4,
+        "turns_ahead": 2,
+        "max_candidates": 6,
+        "prior_tiebreak": 0.4228,
+        "temperature": 0.08,
+        "eval_scale": 4.6246
+      },
+      "meta": {
+        "round": 1,
+        "generations": 50,
+        "fitness": 0.9383,
+        "baselineScore": 0.7112,
+        "otherScore": 0.9464,
+        "selfScore": 0.879,
+        "vpMargin": 2.0
+      }
+    },
+    "monte_carlo_goal": {
+      "activeGoals": [
+        "control_scoring_objectives",
+        "destroy_objective_tokens",
+        "escort_and_deliver_carriables",
+        "contest_and_deny_enemy_objectives",
+        "focus_fire_kill_conversion",
+        "exploit_stripped_zone_lethal",
+        "prevent_one_shot_zone_death",
+        "conserve_block_economy",
+        "deploy_action_economy",
+        "establish_drone_network",
+        "leverage_pilot_and_frame_synergy",
+        "avoid_reload_and_dead_actions"
+      ],
+      "goalWeights": {
+        "control_scoring_objectives": 3.722,
+        "destroy_objective_tokens": 3.305,
+        "escort_and_deliver_carriables": 3.087,
+        "contest_and_deny_enemy_objectives": 2.888,
+        "focus_fire_kill_conversion": 2.6,
+        "exploit_stripped_zone_lethal": 2.8,
+        "prevent_one_shot_zone_death": 2.4,
+        "conserve_block_economy": 2.074,
+        "deploy_action_economy": 2.053,
+        "establish_drone_network": 1.99,
+        "leverage_pilot_and_frame_synergy": 1.87,
+        "avoid_reload_and_dead_actions": 2.2
+      },
+      "hyperparams": {
+        "rollouts": 4,
+        "turns_ahead": 2,
+        "max_candidates": 6,
+        "prior_tiebreak": 0.25,
+        "temperature": 0.08,
+        "goal_scale": 8.0,
+        "vp_weight": 1.6
+      },
+      "meta": {
+        "round": 1,
+        "generations": 50,
+        "fitness": 0.0,
+        "baselineScore": 0.597,
+        "otherScore": 0.0,
+        "selfScore": 0.0,
+        "vpMargin": 0.375
+      }
+    }
+  },
+  "history": [
+    {
+      "gen": 1,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_init1",
+          "fitness": 0.8855,
+          "base": 0.83,
+          "other": 0.918,
+          "vp": 2.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_init1",
+          "fitness": 0.6952,
+          "base": 0.946,
+          "other": 0.082,
+          "vp": 2.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_init1",
+          "fitness": 0.9062,
+          "base": 0.918,
+          "other": 0.879,
+          "vp": 2.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_init3",
+          "fitness": 0.6255,
+          "base": 0.879,
+          "other": 0.034,
+          "vp": -0.33
+        }
+      }
+    },
+    {
+      "gen": 2,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_init1",
+          "fitness": 0.9206,
+          "base": 0.992,
+          "other": 0.879,
+          "vp": 4.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g1_3",
+          "fitness": 0.732,
+          "base": 0.966,
+          "other": 0.946,
+          "vp": 1.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_init3",
+          "fitness": 0.9125,
+          "base": 0.946,
+          "other": 0.966,
+          "vp": 4.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_init3",
+          "fitness": 0.8374,
+          "base": 0.966,
+          "other": 0.918,
+          "vp": 4.33
+        }
+      }
+    },
+    {
+      "gen": 3,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g2_2",
+          "fitness": 0.7706,
+          "base": 0.918,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_init2",
+          "fitness": 0.7877,
+          "base": 0.83,
+          "other": 0.879,
+          "vp": 2.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g2_3",
+          "fitness": 0.6819,
+          "base": 0.946,
+          "other": 0.121,
+          "vp": 1.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g2_3",
+          "fitness": 0.6702,
+          "base": 0.946,
+          "other": 0.082,
+          "vp": 1.0
+        }
+      }
+    },
+    {
+      "gen": 4,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g3_3",
+          "fitness": 0.9346,
+          "base": 0.987,
+          "other": 0.83,
+          "vp": 4.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g3_3",
+          "fitness": 0.4559,
+          "base": 0.17,
+          "other": 0.5,
+          "vp": 0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g3_3",
+          "fitness": 0.9383,
+          "base": 0.966,
+          "other": 0.946,
+          "vp": 3.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g3_3",
+          "fitness": 0.5105,
+          "base": 0.034,
+          "other": 0.918,
+          "vp": 0.0
+        }
+      }
+    },
+    {
+      "gen": 5,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g3_3",
+          "fitness": 0.8166,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g3_3",
+          "fitness": 0.5875,
+          "base": 0.879,
+          "other": 0.054,
+          "vp": 1.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g3_3",
+          "fitness": 0.8143,
+          "base": 0.83,
+          "other": 0.83,
+          "vp": 0.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g3_3",
+          "fitness": 0.7546,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 2.67
+        }
+      }
+    },
+    {
+      "gen": 6,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g1_3",
+          "fitness": 0.8132,
+          "base": 0.946,
+          "other": 0.987,
+          "vp": 4.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g5_2",
+          "fitness": 0.8493,
+          "base": 0.979,
+          "other": 0.946,
+          "vp": 3.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g4_2",
+          "fitness": 0.8905,
+          "base": 0.966,
+          "other": 0.966,
+          "vp": 3.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g3_3",
+          "fitness": 0.7166,
+          "base": 0.5,
+          "other": 0.879,
+          "vp": 1.0
+        }
+      }
+    },
+    {
+      "gen": 7,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g1_3",
+          "fitness": 0.4709,
+          "base": 0.121,
+          "other": 0.082,
+          "vp": -1.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g6_2",
+          "fitness": 0.8423,
+          "base": 0.83,
+          "other": 0.83,
+          "vp": 1.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g6_2",
+          "fitness": 0.8818,
+          "base": 0.918,
+          "other": 0.83,
+          "vp": 2.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g6_2",
+          "fitness": 0.8812,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 8,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g1_3",
+          "fitness": 0.6609,
+          "base": 0.5,
+          "other": 0.979,
+          "vp": 4.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g6_2",
+          "fitness": 0.8776,
+          "base": 0.879,
+          "other": 0.979,
+          "vp": 3.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g6_3",
+          "fitness": 0.7368,
+          "base": 0.946,
+          "other": 0.082,
+          "vp": 1.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g6_2",
+          "fitness": 0.6863,
+          "base": 0.17,
+          "other": 0.918,
+          "vp": 1.67
+        }
+      }
+    },
+    {
+      "gen": 9,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g8_3",
+          "fitness": 0.7996,
+          "base": 0.918,
+          "other": 0.5,
+          "vp": 2.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g8_2",
+          "fitness": 0.8521,
+          "base": 0.83,
+          "other": 0.83,
+          "vp": 1.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g6_3",
+          "fitness": 0.6055,
+          "base": 0.83,
+          "other": 0.121,
+          "vp": -0.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g8_3",
+          "fitness": 0.6339,
+          "base": 0.5,
+          "other": 0.946,
+          "vp": 1.33
+        }
+      }
+    },
+    {
+      "gen": 10,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g9_3",
+          "fitness": 0.7187,
+          "base": 0.918,
+          "other": 0.918,
+          "vp": 1.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g9_3",
+          "fitness": 0.7956,
+          "base": 0.946,
+          "other": 0.5,
+          "vp": 2.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g9_2",
+          "fitness": 0.8444,
+          "base": 0.987,
+          "other": 0.918,
+          "vp": 3.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g9_2",
+          "fitness": 0.9128,
+          "base": 0.987,
+          "other": 0.83,
+          "vp": 3.33
+        }
+      }
+    },
+    {
+      "gen": 11,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g9_2",
+          "fitness": 0.7369,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g10_2",
+          "fitness": 0.753,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g9_3",
+          "fitness": 0.7359,
+          "base": 0.83,
+          "other": 0.966,
+          "vp": 1.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g9_3",
+          "fitness": 0.8399,
+          "base": 0.946,
+          "other": 0.879,
+          "vp": 4.67
+        }
+      }
+    },
+    {
+      "gen": 12,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g9_3",
+          "fitness": 0.8431,
+          "base": 0.979,
+          "other": 0.879,
+          "vp": 3.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g10_2",
+          "fitness": 0.8288,
+          "base": 0.918,
+          "other": 0.83,
+          "vp": 1.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g11_2",
+          "fitness": 0.8103,
+          "base": 0.879,
+          "other": 0.966,
+          "vp": 2.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g11_3",
+          "fitness": 0.8233,
+          "base": 0.966,
+          "other": 0.879,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 13,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g9_3",
+          "fitness": 0.7274,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 0.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g12_2",
+          "fitness": 0.3939,
+          "base": 0.054,
+          "other": 0.5,
+          "vp": -0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g11_2",
+          "fitness": 0.4997,
+          "base": 0.17,
+          "other": 0.121,
+          "vp": -0.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g11_3",
+          "fitness": 0.4849,
+          "base": 0.082,
+          "other": 0.121,
+          "vp": -0.67
+        }
+      }
+    },
+    {
+      "gen": 14,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g12_2",
+          "fitness": 0.6729,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 1.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g13_2",
+          "fitness": 0.6057,
+          "base": 0.83,
+          "other": 0.082,
+          "vp": -0.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g13_2",
+          "fitness": 0.6018,
+          "base": 0.946,
+          "other": 0.17,
+          "vp": 1.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g11_3",
+          "fitness": 0.7407,
+          "base": 0.83,
+          "other": 0.918,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 15,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g14_3",
+          "fitness": 0.6392,
+          "base": 0.918,
+          "other": 0.021,
+          "vp": -0.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g14_3",
+          "fitness": 0.6192,
+          "base": 0.879,
+          "other": 0.054,
+          "vp": -0.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g13_3",
+          "fitness": 0.6093,
+          "base": 0.879,
+          "other": 0.082,
+          "vp": 2.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g14_2",
+          "fitness": 0.8044,
+          "base": 0.966,
+          "other": 0.5,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 16,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g12_2",
+          "fitness": 0.7233,
+          "base": 0.992,
+          "other": 0.979,
+          "vp": 4.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g15_3",
+          "fitness": 0.9089,
+          "base": 0.879,
+          "other": 0.946,
+          "vp": 3.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g15_2",
+          "fitness": 0.7433,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 1.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g11_3",
+          "fitness": 0.7029,
+          "base": 0.979,
+          "other": 0.946,
+          "vp": 1.67
+        }
+      }
+    },
+    {
+      "gen": 17,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g16_3",
+          "fitness": 0.9092,
+          "base": 0.979,
+          "other": 0.83,
+          "vp": 3.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g16_3",
+          "fitness": 0.6452,
+          "base": 0.918,
+          "other": 0.082,
+          "vp": 0.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g16_3",
+          "fitness": 0.7075,
+          "base": 0.966,
+          "other": 0.121,
+          "vp": 2.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g16_2",
+          "fitness": 0.7187,
+          "base": 0.5,
+          "other": 0.83,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 18,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g17_3",
+          "fitness": 0.6568,
+          "base": 0.879,
+          "other": 0.082,
+          "vp": 1.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g16_3",
+          "fitness": 0.7968,
+          "base": 0.879,
+          "other": 0.918,
+          "vp": 2.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g15_2",
+          "fitness": 0.6882,
+          "base": 0.918,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g16_3",
+          "fitness": 0.6845,
+          "base": 0.5,
+          "other": 0.83,
+          "vp": 1.0
+        }
+      }
+    },
+    {
+      "gen": 19,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g17_3",
+          "fitness": 0.8,
+          "base": 0.83,
+          "other": 0.946,
+          "vp": 2.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g18_2",
+          "fitness": 0.8738,
+          "base": 0.83,
+          "other": 0.879,
+          "vp": 2.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g18_2",
+          "fitness": 0.9299,
+          "base": 0.918,
+          "other": 0.918,
+          "vp": 3.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g18_2",
+          "fitness": 0.8301,
+          "base": 0.83,
+          "other": 0.83,
+          "vp": 1.0
+        }
+      }
+    },
+    {
+      "gen": 20,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g19_2",
+          "fitness": 0.8967,
+          "base": 0.879,
+          "other": 0.979,
+          "vp": 3.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g18_2",
+          "fitness": 0.7441,
+          "base": 0.918,
+          "other": 0.082,
+          "vp": 1.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g18_3",
+          "fitness": 0.8042,
+          "base": 0.83,
+          "other": 0.83,
+          "vp": 1.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g18_2",
+          "fitness": 0.7581,
+          "base": 0.879,
+          "other": 0.979,
+          "vp": 2.0
+        }
+      }
+    },
+    {
+      "gen": 21,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g19_3",
+          "fitness": 0.7741,
+          "base": 0.918,
+          "other": 0.946,
+          "vp": 4.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g18_2",
+          "fitness": 0.8515,
+          "base": 0.946,
+          "other": 0.879,
+          "vp": 2.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g18_3",
+          "fitness": 0.8718,
+          "base": 0.918,
+          "other": 0.918,
+          "vp": 2.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g20_2",
+          "fitness": 0.6792,
+          "base": 0.83,
+          "other": 0.918,
+          "vp": 0.67
+        }
+      }
+    },
+    {
+      "gen": 22,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g21_3",
+          "fitness": 0.6411,
+          "base": 0.879,
+          "other": 0.054,
+          "vp": 0.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g18_2",
+          "fitness": 0.6153,
+          "base": 0.021,
+          "other": 0.83,
+          "vp": -0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g21_2",
+          "fitness": 0.6935,
+          "base": 0.918,
+          "other": 0.17,
+          "vp": 1.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g18_3",
+          "fitness": 0.6025,
+          "base": 0.082,
+          "other": 0.979,
+          "vp": 2.67
+        }
+      }
+    },
+    {
+      "gen": 23,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g22_3",
+          "fitness": 0.5155,
+          "base": 0.082,
+          "other": 0.83,
+          "vp": 0.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g18_2",
+          "fitness": 0.539,
+          "base": 0.5,
+          "other": 0.121,
+          "vp": 0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g22_2",
+          "fitness": 0.8643,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 1.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g18_3",
+          "fitness": 0.5317,
+          "base": 0.082,
+          "other": 0.83,
+          "vp": -0.33
+        }
+      }
+    },
+    {
+      "gen": 24,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g23_3",
+          "fitness": 0.724,
+          "base": 0.918,
+          "other": 0.992,
+          "vp": 2.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g23_3",
+          "fitness": 0.7409,
+          "base": 0.918,
+          "other": 0.992,
+          "vp": 3.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g18_2",
+          "fitness": 0.758,
+          "base": 0.83,
+          "other": 0.987,
+          "vp": 3.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g23_3",
+          "fitness": 0.8146,
+          "base": 0.946,
+          "other": 0.879,
+          "vp": 2.0
+        }
+      }
+    },
+    {
+      "gen": 25,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g24_2",
+          "fitness": 0.7653,
+          "base": 0.879,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g24_2",
+          "fitness": 0.6496,
+          "base": 0.879,
+          "other": 0.082,
+          "vp": 0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g18_2",
+          "fitness": 0.8144,
+          "base": 0.83,
+          "other": 0.879,
+          "vp": 1.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g24_2",
+          "fitness": 0.7155,
+          "base": 0.5,
+          "other": 0.83,
+          "vp": 2.0
+        }
+      }
+    },
+    {
+      "gen": 26,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g25_2",
+          "fitness": 0.703,
+          "base": 0.946,
+          "other": 0.879,
+          "vp": 0.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g23_3",
+          "fitness": 0.4332,
+          "base": 0.054,
+          "other": 0.946,
+          "vp": 0.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g18_2",
+          "fitness": 0.7587,
+          "base": 0.5,
+          "other": 0.946,
+          "vp": 2.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g25_2",
+          "fitness": 0.7311,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 0.67
+        }
+      }
+    },
+    {
+      "gen": 27,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g25_2",
+          "fitness": 0.5668,
+          "base": 0.082,
+          "other": 0.83,
+          "vp": -0.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g23_3",
+          "fitness": 0.5116,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": -0.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g26_3",
+          "fitness": 0.6485,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 0.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g24_2",
+          "fitness": 0.6726,
+          "base": 0.5,
+          "other": 0.83,
+          "vp": 1.0
+        }
+      }
+    },
+    {
+      "gen": 28,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g27_3",
+          "fitness": 0.8146,
+          "base": 0.946,
+          "other": 0.879,
+          "vp": 2.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g23_3",
+          "fitness": 0.7546,
+          "base": 0.83,
+          "other": 0.918,
+          "vp": 2.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g26_3",
+          "fitness": 0.6623,
+          "base": 0.946,
+          "other": 0.121,
+          "vp": 1.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g27_2",
+          "fitness": 0.7682,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 29,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g28_2",
+          "fitness": 0.9264,
+          "base": 0.918,
+          "other": 0.946,
+          "vp": 3.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g23_3",
+          "fitness": 0.7393,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g28_2",
+          "fitness": 0.7009,
+          "base": 0.946,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g28_2",
+          "fitness": 0.8912,
+          "base": 0.966,
+          "other": 0.83,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 30,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g29_3",
+          "fitness": 0.687,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 0.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g28_3",
+          "fitness": 0.8243,
+          "base": 0.879,
+          "other": 0.879,
+          "vp": 2.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g28_2",
+          "fitness": 0.8636,
+          "base": 0.946,
+          "other": 0.946,
+          "vp": 4.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g24_2",
+          "fitness": 0.742,
+          "base": 0.879,
+          "other": 0.879,
+          "vp": 1.33
+        }
+      }
+    },
+    {
+      "gen": 31,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g28_2",
+          "fitness": 0.8226,
+          "base": 0.979,
+          "other": 0.918,
+          "vp": 3.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g28_3",
+          "fitness": 0.7303,
+          "base": 0.83,
+          "other": 0.879,
+          "vp": 0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g28_2",
+          "fitness": 0.7882,
+          "base": 0.83,
+          "other": 0.83,
+          "vp": 0.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g29_3",
+          "fitness": 0.8525,
+          "base": 0.966,
+          "other": 0.987,
+          "vp": 4.67
+        }
+      }
+    },
+    {
+      "gen": 32,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g29_3",
+          "fitness": 0.5837,
+          "base": 0.979,
+          "other": 0.121,
+          "vp": 0.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g29_3",
+          "fitness": 0.6145,
+          "base": 0.5,
+          "other": 0.83,
+          "vp": 0.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g27_2",
+          "fitness": 0.8688,
+          "base": 0.966,
+          "other": 0.879,
+          "vp": 4.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g31_3",
+          "fitness": 0.5126,
+          "base": 0.034,
+          "other": 0.966,
+          "vp": 0.33
+        }
+      }
+    },
+    {
+      "gen": 33,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g28_2",
+          "fitness": 0.7778,
+          "base": 0.879,
+          "other": 0.979,
+          "vp": 3.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g29_3",
+          "fitness": 0.7769,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 1.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g27_2",
+          "fitness": 0.7392,
+          "base": 0.83,
+          "other": 0.918,
+          "vp": 0.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g24_2",
+          "fitness": 0.4964,
+          "base": 0.054,
+          "other": 0.918,
+          "vp": 0.33
+        }
+      }
+    },
+    {
+      "gen": 34,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g33_2",
+          "fitness": 0.8784,
+          "base": 0.83,
+          "other": 0.918,
+          "vp": 2.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g28_3",
+          "fitness": 0.6366,
+          "base": 0.879,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g32_2",
+          "fitness": 0.8162,
+          "base": 0.879,
+          "other": 0.879,
+          "vp": 2.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g24_2",
+          "fitness": 0.6442,
+          "base": 0.966,
+          "other": 0.946,
+          "vp": 1.0
+        }
+      }
+    },
+    {
+      "gen": 35,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g34_2",
+          "fitness": 0.8772,
+          "base": 0.83,
+          "other": 0.946,
+          "vp": 2.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g29_3",
+          "fitness": 0.6273,
+          "base": 0.966,
+          "other": 0.054,
+          "vp": 0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g27_2",
+          "fitness": 0.758,
+          "base": 0.918,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g24_2",
+          "fitness": 0.6868,
+          "base": 0.879,
+          "other": 0.946,
+          "vp": 1.33
+        }
+      }
+    },
+    {
+      "gen": 36,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g35_2",
+          "fitness": 0.9231,
+          "base": 0.946,
+          "other": 0.966,
+          "vp": 3.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g34_3",
+          "fitness": 0.7549,
+          "base": 0.979,
+          "other": 0.997,
+          "vp": 7.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g35_2",
+          "fitness": 0.8552,
+          "base": 0.979,
+          "other": 0.966,
+          "vp": 3.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g35_2",
+          "fitness": 0.7547,
+          "base": 0.966,
+          "other": 0.966,
+          "vp": 2.67
+        }
+      }
+    },
+    {
+      "gen": 37,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g35_2",
+          "fitness": 0.668,
+          "base": 0.5,
+          "other": 0.918,
+          "vp": 0.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g36_2",
+          "fitness": 0.5452,
+          "base": 0.879,
+          "other": 0.082,
+          "vp": -0.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g35_2",
+          "fitness": 0.7934,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 1.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g36_2",
+          "fitness": 0.6962,
+          "base": 0.5,
+          "other": 0.879,
+          "vp": 1.0
+        }
+      }
+    },
+    {
+      "gen": 38,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g35_2",
+          "fitness": 0.8183,
+          "base": 0.879,
+          "other": 0.946,
+          "vp": 2.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g34_3",
+          "fitness": 0.5274,
+          "base": 0.946,
+          "other": 0.034,
+          "vp": -0.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g36_2",
+          "fitness": 0.8068,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 1.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g36_2",
+          "fitness": 0.8518,
+          "base": 0.979,
+          "other": 0.918,
+          "vp": 3.67
+        }
+      }
+    },
+    {
+      "gen": 39,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g35_2",
+          "fitness": 0.7022,
+          "base": 0.5,
+          "other": 0.966,
+          "vp": 1.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g38_3",
+          "fitness": 0.6038,
+          "base": 0.979,
+          "other": 0.5,
+          "vp": 0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g38_3",
+          "fitness": 0.905,
+          "base": 0.879,
+          "other": 0.966,
+          "vp": 3.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g38_2",
+          "fitness": 0.896,
+          "base": 0.918,
+          "other": 0.918,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 40,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g38_3",
+          "fitness": 0.7014,
+          "base": 0.966,
+          "other": 0.879,
+          "vp": 0.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g37_3",
+          "fitness": 0.5999,
+          "base": 0.5,
+          "other": 0.918,
+          "vp": 1.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g38_3",
+          "fitness": 0.7192,
+          "base": 0.83,
+          "other": 0.054,
+          "vp": 0.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g38_2",
+          "fitness": 0.8611,
+          "base": 0.83,
+          "other": 0.83,
+          "vp": 1.33
+        }
+      }
+    },
+    {
+      "gen": 41,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g40_2",
+          "fitness": 0.5947,
+          "base": 0.5,
+          "other": 0.5,
+          "vp": 0.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g37_3",
+          "fitness": 0.7108,
+          "base": 0.918,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g40_2",
+          "fitness": 0.6705,
+          "base": 0.879,
+          "other": 0.5,
+          "vp": 0.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g38_2",
+          "fitness": 0.8723,
+          "base": 0.83,
+          "other": 0.918,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 42,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g41_2",
+          "fitness": 0.925,
+          "base": 0.918,
+          "other": 0.918,
+          "vp": 3.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g41_3",
+          "fitness": 0.6962,
+          "base": 0.5,
+          "other": 0.879,
+          "vp": 1.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g41_2",
+          "fitness": 0.8667,
+          "base": 0.83,
+          "other": 0.879,
+          "vp": 2.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g41_3",
+          "fitness": 0.961,
+          "base": 0.946,
+          "other": 0.995,
+          "vp": 5.67
+        }
+      }
+    },
+    {
+      "gen": 43,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g42_2",
+          "fitness": 0.7653,
+          "base": 0.879,
+          "other": 0.5,
+          "vp": 1.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g41_3",
+          "fitness": 0.6998,
+          "base": 0.879,
+          "other": 0.879,
+          "vp": 1.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g41_2",
+          "fitness": 0.6365,
+          "base": 0.5,
+          "other": 0.17,
+          "vp": 1.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g42_3",
+          "fitness": 0.9173,
+          "base": 0.946,
+          "other": 0.946,
+          "vp": 3.0
+        }
+      }
+    },
+    {
+      "gen": 44,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g43_3",
+          "fitness": 0.8738,
+          "base": 0.83,
+          "other": 0.879,
+          "vp": 2.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g42_3",
+          "fitness": 0.6543,
+          "base": 0.83,
+          "other": 0.082,
+          "vp": 1.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g41_2",
+          "fitness": 0.5548,
+          "base": 0.013,
+          "other": 0.918,
+          "vp": -0.33
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g41_3",
+          "fitness": 0.6788,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 0.0
+        }
+      }
+    },
+    {
+      "gen": 45,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g43_3",
+          "fitness": 0.7584,
+          "base": 0.5,
+          "other": 0.879,
+          "vp": 1.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g42_3",
+          "fitness": 0.673,
+          "base": 0.879,
+          "other": 0.17,
+          "vp": 1.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g42_2",
+          "fitness": 0.5843,
+          "base": 0.879,
+          "other": 0.082,
+          "vp": 0.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g42_3",
+          "fitness": 0.7824,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 1.33
+        }
+      }
+    },
+    {
+      "gen": 46,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g45_3",
+          "fitness": 0.6958,
+          "base": 0.879,
+          "other": 0.17,
+          "vp": 3.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g44_2",
+          "fitness": 0.4808,
+          "base": 0.17,
+          "other": 0.83,
+          "vp": 0.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g42_2",
+          "fitness": 0.7047,
+          "base": 0.879,
+          "other": 0.83,
+          "vp": 1.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g42_3",
+          "fitness": 0.8566,
+          "base": 0.918,
+          "other": 0.879,
+          "vp": 2.33
+        }
+      }
+    },
+    {
+      "gen": 47,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g46_2",
+          "fitness": 0.6528,
+          "base": 0.83,
+          "other": 0.83,
+          "vp": 0.0
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g44_2",
+          "fitness": 0.6237,
+          "base": 0.918,
+          "other": 0.17,
+          "vp": 2.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g45_3",
+          "fitness": 0.6731,
+          "base": 0.918,
+          "other": 0.918,
+          "vp": 0.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g42_3",
+          "fitness": 0.5433,
+          "base": 0.5,
+          "other": 0.082,
+          "vp": -1.0
+        }
+      }
+    },
+    {
+      "gen": 48,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g47_2",
+          "fitness": 0.4743,
+          "base": 0.879,
+          "other": 0.121,
+          "vp": -0.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g47_2",
+          "fitness": 0.7531,
+          "base": 0.879,
+          "other": 0.5,
+          "vp": 1.0
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g45_3",
+          "fitness": 0.8234,
+          "base": 0.946,
+          "other": 0.83,
+          "vp": 2.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g42_3",
+          "fitness": 0.7554,
+          "base": 0.918,
+          "other": 0.83,
+          "vp": 1.67
+        }
+      }
+    },
+    {
+      "gen": 49,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g47_2",
+          "fitness": 0.6519,
+          "base": 0.83,
+          "other": 0.83,
+          "vp": 0.67
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g48_3",
+          "fitness": 0.5757,
+          "base": 0.966,
+          "other": 0.054,
+          "vp": 0.33
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g42_2",
+          "fitness": 0.6503,
+          "base": 0.966,
+          "other": 0.054,
+          "vp": 1.0
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g47_3",
+          "fitness": 0.5004,
+          "base": 0.946,
+          "other": 0.034,
+          "vp": -1.0
+        }
+      }
+    },
+    {
+      "gen": 50,
+      "categories": {
+        "heuristic": {
+          "bestId": "heuristic_r1_g48_3",
+          "fitness": 0.8072,
+          "base": 0.946,
+          "other": 0.83,
+          "vp": 3.33
+        },
+        "goal_oriented": {
+          "bestId": "goal_oriented_r1_g49_3",
+          "fitness": 0.5947,
+          "base": 0.5,
+          "other": 0.5,
+          "vp": 0.67
+        },
+        "monte_carlo": {
+          "bestId": "monte_carlo_r1_g49_3",
+          "fitness": 0.7311,
+          "base": 0.83,
+          "other": 0.5,
+          "vp": 0.67
+        },
+        "monte_carlo_goal": {
+          "bestId": "monte_carlo_goal_r1_g49_2",
+          "fitness": 0.6838,
+          "base": 0.918,
+          "other": 0.17,
+          "vp": 1.33
+        }
+      }
+    }
+  ]
+}

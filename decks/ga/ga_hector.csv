@@ -1,22 +1,22 @@
 card,is_opening_hand
-Tactician_Ennervate,0
-Tactician_Displace,0
+Tactician_Ennervate,1
+Tactician_Set the trap,1
 Tactician_Tactical broadcast,0
-Shield_Bash,0
-Shield_Full Guard,1
-Shield_Lock down,1
-Shield_Push on,0
-Axe_Chop,1
-Axe_Hook,0
-Axe_Split,1
-Axe_Throw,1
-Attack Dog_Max and Ceaser,0
-Attack Dog_Rex and Rover,0
-Booster_Full speed ahead,0
-Basic_Throw,0
-Basic_Dodge,1
-Basic_Dodge,0
-Basic_Throw,0
-Basic_Throw,0
-Basic_Sprint,1
+Railgun_Kinetic Barrage,1
+Railgun_Hypervelocity Shot,1
+Railgun_Piercing Round,0
+Cannon_Fullbore,0
+Cannon_Airburst,0
+Cannon_Cannon,0
+Cannon_Pummel,0
+Plasma Rifle_Charged Shot,0
+Plasma Rifle_Plasma Stream,1
+Plasma Rifle_Single Shot,0
+Plasma Rifle_Vent,1
+Great Axe_Cleave,0
+Great Axe_Eviscerate,1
+Great Axe_Split,0
+Great Axe_Whirl,0
+Booster_Boomerang,0
+Booster_Accelerate,0
 Basic_Dodge,0

@@ -1,0 +1,41 @@
+{
+  "activeGoals": [
+    "avoid_reload_and_dead_actions",
+    "conserve_block_economy",
+    "contest_and_deny_enemy_objectives",
+    "control_scoring_objectives",
+    "destroy_objective_tokens",
+    "escort_and_deliver_carriables",
+    "focus_fire_kill_conversion",
+    "maximize_effective_damage",
+    "prevent_one_shot_zone_death"
+  ],
+  "goalWeights": {
+    "avoid_reload_and_dead_actions": 1.6429,
+    "conserve_block_economy": 2.813,
+    "contest_and_deny_enemy_objectives": 1.9883,
+    "control_scoring_objectives": 5.4415,
+    "destroy_objective_tokens": 2.0136,
+    "escort_and_deliver_carriables": 2.988,
+    "focus_fire_kill_conversion": 2.447,
+    "maximize_effective_damage": 1.1857,
+    "prevent_one_shot_zone_death": 3.2921
+  },
+  "hyperparams": {
+    "max_candidates": 12,
+    "prior_blend": 1.1342,
+    "temperature": 0.1122
+  },
+  "meta": {
+    "baselineScore": 0.5548,
+    "fitness": 0.6385,
+    "generations": 350,
+    "otherScore": 0.5,
+    "round": 7,
+    "selfScore": 0.9179,
+    "vpMargin": 0.562
+  },
+  "model": "goal_oriented",
+  "schema": "netframe.ai-model-params/1",
+  "version": 9
+}

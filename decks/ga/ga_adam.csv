@@ -1,15 +1,15 @@
 card,is_opening_hand
-Mystic_Ephemeral Images,0
-Mystic_Psychic Storm,1
-Mystic_Doom,1
-Axe_Chop,1
-Axe_Hook,1
-Axe_Split,0
-Axe_Throw,1
-Stun Baton_Overcharge,0
-Stun Baton_Shock,0
-Stun Baton_Strike,0
-Stun Baton_Zap,0
-Frame_Call of Nature,1
-Frame_Bio-regen,0
-Basic_Kick,1
+Tactician_Set the trap,1
+Tactician_Fog of war,1
+Tactician_Outfox,0
+Halberd_Crush,1
+Halberd_Eviscerate,1
+Halberd_Sweep,0
+Halberd_Thrust,0
+Greatsword_Cleave,0
+Greatsword_Grand Sweep,0
+Greatsword_Parry,1
+Greatsword_Rising Cut,1
+Frame_Call of Nature,0
+Basic_Punch,1
+Basic_Dodge,0

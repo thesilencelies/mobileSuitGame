@@ -1,0 +1,207 @@
+{
+  "games": 23,
+  "replayedGames": 2,
+  "humanWins": 21,
+  "aiWins": 2,
+  "humanAvgVp": 7.26,
+  "aiAvgVp": 1.13,
+  "humanKills": 45,
+  "aiKills": 11,
+  "humanObjVp": 122,
+  "aiObjVp": 15,
+  "humanPilotCommitRate": 0.432,
+  "aiPilotCommitRate": 0.199,
+  "humanDroneCommitRate": 0.082,
+  "aiDroneCommitRate": 0.027,
+  "humanFrameCardRate": 0.056,
+  "aiFrameCardRate": 0.0,
+  "humanEconomyRate": 0.138,
+  "aiEconomyRate": 0.057,
+  "humanInitSplitRate": 0.25,
+  "aiInitSplitRate": 0.212,
+  "humanBlocksPerGame": 3.7,
+  "aiBlocksPerGame": 9.09,
+  "examplesByKind": {
+    "deploy": 9,
+    "move": 3
+  },
+  "topHumanDecks": [
+    [
+      "deck_collective_adam",
+      17
+    ],
+    [
+      "deck_revolution_flamekin",
+      7
+    ],
+    [
+      "deck_guild_salaryman",
+      7
+    ],
+    [
+      "deck_aegis_percival",
+      6
+    ],
+    [
+      "deck_ouwa_kamikiri",
+      6
+    ],
+    [
+      "deck_guild_nautilus",
+      6
+    ],
+    [
+      "deck_collective_fenrir",
+      5
+    ],
+    [
+      "deck_aegis_hector",
+      5
+    ]
+  ],
+  "winningHumanSquads": [
+    [
+      "deck_revolution_ripper",
+      "deck_collective_fenrir",
+      "deck_aegis_percival"
+    ],
+    [
+      "deck_ouwa_kuwagata",
+      "deck_ouwa_kamikiri",
+      "deck_revolution_flamekin"
+    ],
+    [
+      "deck_collective_adam",
+      "deck_church_hannael",
+      "deck_revolution_ripper"
+    ],
+    [
+      "deck_collective_adam",
+      "deck_revolution_flamekin",
+      "deck_guild_salaryman"
+    ],
+    [
+      "deck_revolution_flamekin",
+      "deck_collective_adam",
+      "deck_guild_salaryman"
+    ],
+    [
+      "deck_church_hannael",
+      "deck_collective_adam",
+      "deck_collective_fenrir"
+    ],
+    [
+      "deck_church_elemiah",
+      "deck_aegis_hector",
+      "deck_revolution_ripper"
+    ],
+    [
+      "deck_ouwa_kamikiri",
+      "deck_ouwa_kuwagata",
+      "deck_aegis_percival"
+    ]
+  ],
+  "categoryPreferenceLift": {
+    "drone": 2.181,
+    "economy": 1.755,
+    "frame": 3.0,
+    "init_split": 1.145,
+    "pilot": 1.94
+  },
+  "topHumanCards": [
+    [
+      "Attack Dog_Rex and Rover",
+      4.0
+    ],
+    [
+      "Wunderkid_Showboating",
+      4.0
+    ],
+    [
+      "Bruiser_Intimidate",
+      4.0
+    ],
+    [
+      "Attack Dog_Max and Ceaser",
+      4.0
+    ],
+    [
+      "Basic_Dodge",
+      4.0
+    ],
+    [
+      "Booster_Quick Step",
+      4.0
+    ],
+    [
+      "Mystic_Encode the future",
+      4.0
+    ],
+    [
+      "Mystic_Utter darkness",
+      4.0
+    ],
+    [
+      "Booster_Full speed ahead",
+      4.0
+    ],
+    [
+      "Specialist_Practiced Technique",
+      4.0
+    ],
+    [
+      "Stun Bow_Arc shot",
+      4.0
+    ],
+    [
+      "Booster_Jump",
+      4.0
+    ],
+    [
+      "Stun Bow_Rapid fire",
+      4.0
+    ],
+    [
+      "Stun Bow_Straight shot",
+      4.0
+    ],
+    [
+      "Specialist_Cage Fight",
+      4.0
+    ],
+    [
+      "Spear_Sweep",
+      4.0
+    ],
+    [
+      "Spear_Impale",
+      4.0
+    ],
+    [
+      "Spear_Jab",
+      4.0
+    ],
+    [
+      "Gun Tower_Gun Tower 1",
+      4.0
+    ],
+    [
+      "Frame_Call of Nature",
+      4.0
+    ]
+  ],
+  "goalPriorHints": {
+    "avoid_reload_and_dead_actions": 2.2,
+    "conserve_block_economy": 2.074,
+    "contest_and_deny_enemy_objectives": 2.888,
+    "control_scoring_objectives": 3.722,
+    "deploy_action_economy": 2.053,
+    "destroy_objective_tokens": 3.305,
+    "escort_and_deliver_carriables": 3.087,
+    "establish_drone_network": 1.99,
+    "exploit_stripped_zone_lethal": 2.8,
+    "focus_fire_kill_conversion": 2.6,
+    "leverage_pilot_and_frame_synergy": 1.87,
+    "prevent_one_shot_zone_death": 2.4
+  }
+}

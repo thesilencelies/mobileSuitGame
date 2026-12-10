@@ -59,8 +59,12 @@ from ..engine import (
 )
 from .agent import Agent
 from .baseline import BaiterAgent, CamperAgent, DuelistAgent, GreedyAgent, RandomAgent
+from .goal_agent import GoalOrientedAgent
+from .monte_carlo_agent import MonteCarloAgent
+from .monte_carlo_goal_agent import MonteCarloGoalAgent
 from .params import AIParams, PRESETS, params_from_dict, preset
 from .policy import FramePolicy, PolicyBundle, TeamPolicy
+from .registry import make_agent, model_ids
 
 #: The default matchup: one squad per faction pairing, three frames a side.
 DEFAULT_DECKS_A = ("deck_aegis_percival", "deck_aegis_hector", "deck_collective_adam")
@@ -148,7 +152,9 @@ class Side:
             "seed": seed,
             "name": self.label,
         }
-        if decks is not None and self.factory is Agent:
+        if decks is not None and self.factory in (
+            Agent, GoalOrientedAgent, MonteCarloAgent, MonteCarloGoalAgent, make_agent
+        ):
             kwargs["decks"] = list(decks)
         return self.factory(**kwargs)
 
@@ -187,10 +193,51 @@ def parse_side(spec: str) -> Side:
 
     base, _, rest = spec.partition(":")
     base = base or "standard"
+    model_factory_map = {
+        "heuristic": Agent,
+        "goal_oriented": GoalOrientedAgent,
+        "monte_carlo": MonteCarloAgent,
+        "monte_carlo_goal": MonteCarloGoalAgent,
+    }
+    if base in model_factory_map:
+        factory = model_factory_map[base]
+        preset_name = "standard"
+        model_hp: dict[str, Any] = {}
+        changes: dict[str, Any] = {}
+        use_frame_roles = True
+        if rest:
+            for chunk in rest.split(","):
+                chunk = chunk.strip()
+                if not chunk:
+                    continue
+                match = _OVERRIDE_RE.match(chunk)
+                if not match:
+                    raise SystemExit(f"cannot parse parameter override {chunk!r}")
+                key, val = match.group(1), float(match.group(2))
+                if key in ("use_frame_roles", "useFrameRoles"):
+                    use_frame_roles = bool(int(val))
+                elif key in (
+                    "rollouts", "turns_ahead", "max_candidates",
+                    "prior_tiebreak", "prior_blend", "goal_scale",
+                    "eval_scale", "vp_weight", "temperature",
+                ):
+                    model_hp[key] = int(val) if key in ("rollouts", "turns_ahead", "max_candidates") else val
+                else:
+                    changes[key] = val
+        resolved = params_from_dict({**preset(preset_name).to_dict(), **changes}) if changes else preset(preset_name)
+        payload: dict[str, Any] = {
+            **resolved.to_dict(),
+            "preset": preset_name,
+            "model": base,
+            "useFrameRoles": use_frame_roles,
+        }
+        if model_hp:
+            payload["modelConfig"] = {"hyperparams": model_hp}
+        return Side(spec, factory, payload)
     if base not in PRESETS:
         raise SystemExit(
-            f"unknown preset {base!r}; choose from {', '.join(sorted(PRESETS))}, "
-            "'random', 'greedy', 'camper', 'baiter', 'duelist' or '@policy.json'"
+            f"unknown preset or model {base!r}; choose from {', '.join(sorted(PRESETS))}, "
+            f"{', '.join(model_ids())}, 'random', 'greedy', 'camper', 'baiter', 'duelist' or '@policy.json'"
         )
     params = preset(base)
     use_frame_roles = True

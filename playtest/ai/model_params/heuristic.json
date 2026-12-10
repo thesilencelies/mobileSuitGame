@@ -1,0 +1,39 @@
+{
+  "heuristicParams": {
+    "aggression": 1.0,
+    "approach": 1.0,
+    "approach_falloff": 0.55,
+    "bait": 1.0,
+    "caution": 1.0,
+    "concentration": 0.6,
+    "contact": 0.0,
+    "defense": 1.0,
+    "elevation": 1.5,
+    "endgame": 1.0,
+    "focus_fire": 0.6,
+    "lethality": 0.0,
+    "los_caution": 0.3,
+    "objective_weight": 2.5,
+    "planning": 0.0,
+    "positioning": 1.0,
+    "reach": 0.15,
+    "retreat": 0.0,
+    "role_synergy": 1.0,
+    "standoff": 1.6,
+    "survival": 8.0,
+    "tempo": 1.0,
+    "token_greed": 1.0
+  },
+  "meta": {
+    "baselineScore": 0.6127,
+    "fitness": 0.0,
+    "generations": 450,
+    "otherScore": 0.0,
+    "round": 9,
+    "selfScore": 0.0,
+    "vpMargin": 0.438
+  },
+  "model": "heuristic",
+  "schema": "netframe.ai-model-params/1",
+  "version": 9
+}

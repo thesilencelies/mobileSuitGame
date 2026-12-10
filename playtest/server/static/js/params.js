@@ -12,29 +12,39 @@ export class ParamForm {
   /**
    * @param {HTMLElement} host        where the controls go
    * @param {HTMLElement} presetHost  where preset chips go (may be null)
+   * @param {object}      [opts]      optional { modelHost, modelDescEl }
    */
-  constructor(host, presetHost) {
+  constructor(host, presetHost, opts = {}) {
     this.host = host;
     this.presetHost = presetHost;
-    this.schema = { params: [], presets: {} };
+    this.modelHost = opts.modelHost || null;
+    this.modelDescEl = opts.modelDescEl || null;
+    this.schema = { params: [], presets: {}, models: [] };
     this.values = {};
     this.preset = null;
+    this.model = 'heuristic';
     this.onChange = () => {};
   }
 
   setSchema(schema) {
-    this.schema = schema || { params: [], presets: {} };
+    this.schema = schema || { params: [], presets: {}, models: [] };
     this.values = {};
     for (const p of this.schema.params || []) {
       if (p.default !== undefined && p.default !== null) this.values[p.name] = p.default;
     }
     this.preset = this.schema.defaultPreset || null;
+    this.model = this.schema.defaultModel || (this.schema.models && this.schema.models[0] ? this.schema.models[0].id : 'heuristic');
     this.render();
   }
 
   /** Hydrate form values from an existing `aiParams` object (e.g. live game). */
   setFromPayload(payload) {
     if (!payload || typeof payload !== 'object') return;
+    if (payload.model) {
+      this.model = String(payload.model);
+    } else if (payload.aiModel) {
+      this.model = String(payload.aiModel);
+    }
     const presetName = payload.preset && (this.schema.presets || {})[payload.preset] !== undefined
       ? payload.preset
       : null;
@@ -56,7 +66,14 @@ export class ParamForm {
   payload() {
     const out = { ...this.values };
     if (this.preset) out.preset = this.preset;
+    if (this.model) out.model = this.model;
     return out;
+  }
+
+  selectModel(modelId) {
+    this.model = String(modelId);
+    this.render();
+    this.onChange(this.payload());
   }
 
   applyPreset(name) {
@@ -71,6 +88,30 @@ export class ParamForm {
   }
 
   render() {
+    if (this.modelHost) {
+      this.modelHost.innerHTML = '';
+      const models = this.schema.models || [];
+      let activeSpec = null;
+      for (const m of models) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'preset';
+        chip.textContent = m.name || m.id;
+        chip.title = m.description || '';
+        if (m.id === this.model) {
+          chip.dataset.on = '1';
+          activeSpec = m;
+        }
+        chip.addEventListener('click', () => this.selectModel(m.id));
+        this.modelHost.appendChild(chip);
+      }
+      this.modelHost.hidden = models.length === 0;
+      if (this.modelDescEl) {
+        this.modelDescEl.textContent = activeSpec ? (activeSpec.description || '') : '';
+        this.modelDescEl.hidden = !activeSpec || !activeSpec.description;
+      }
+    }
+
     if (this.presetHost) {
       this.presetHost.innerHTML = '';
       const names = Object.keys(this.schema.presets || {});

@@ -1,0 +1,50 @@
+{
+  "activeFeatures": [
+    "alive_frames_diff",
+    "card_economy_diff",
+    "carrier_progress_diff",
+    "control_obj_occupancy_diff",
+    "control_obj_proximity_diff",
+    "melee_contact_diff",
+    "projected_obj_vp_diff",
+    "ranged_standoff_diff",
+    "siege_token_hp_diff",
+    "stripped_frames_diff",
+    "total_armor_diff",
+    "vp_diff"
+  ],
+  "evalWeights": {
+    "alive_frames_diff": 2.4694,
+    "card_economy_diff": 0.6063,
+    "carrier_progress_diff": 1.3806,
+    "control_obj_occupancy_diff": 1.5341,
+    "control_obj_proximity_diff": 0.7489,
+    "melee_contact_diff": 0.5074,
+    "projected_obj_vp_diff": 2.0769,
+    "ranged_standoff_diff": 0.2902,
+    "siege_token_hp_diff": 0.8305,
+    "stripped_frames_diff": 0.8778,
+    "total_armor_diff": 1.2236,
+    "vp_diff": 2.3639
+  },
+  "hyperparams": {
+    "eval_scale": 5.9306,
+    "max_candidates": 6,
+    "prior_tiebreak": 0.2947,
+    "rollouts": 4,
+    "temperature": 0.08,
+    "turns_ahead": 2
+  },
+  "meta": {
+    "baselineScore": 0.602,
+    "fitness": 0.7871,
+    "generations": 450,
+    "otherScore": 0.8301,
+    "round": 9,
+    "selfScore": 0.5,
+    "vpMargin": 0.688
+  },
+  "model": "monte_carlo",
+  "schema": "netframe.ai-model-params/1",
+  "version": 9
+}

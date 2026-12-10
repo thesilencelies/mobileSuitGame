@@ -143,6 +143,7 @@ class Router:
         r("POST", "/api/local-decks/import")(self._import_local_deck)
         r("DELETE", "/api/local-decks/(?P<deck_id>[^/]+)")(self._delete_local_deck)
         r("GET", "/api/ai/params")(lambda **kw: ai_bridge.param_schema())
+        r("GET", "/api/ai/models")(lambda **kw: ai_bridge.list_models())
         r("GET", "/api/ai/policies")(lambda **kw: ai_bridge.policy_schema())
         r("POST", "/api/ai/policies/learned")(self._save_learned_policies)
         r("DELETE", "/api/ai/policies/learned/(?P<key>.+)")(self._delete_learned_policy)

@@ -1,0 +1,135 @@
+{
+  "round": 8,
+  "elapsedSeconds": 21.97,
+  "modelsVsBaseline": {
+    "heuristic": {
+      "games": 12,
+      "scoreRate": 0.5833,
+      "vpMargin": 0.833,
+      "killsPerGame": 0.75,
+      "objVpPerGame": 2.5,
+      "survivorsPerGame": 2.33,
+      "dmgPerGame": 9.9,
+      "blocksPerGame": 5.92,
+      "noTargetPerGame": 4.0,
+      "pilotShare": 0.13,
+      "droneShare": 0.082,
+      "frameCardShare": 0.035,
+      "economyShare": 0.057,
+      "worstLosses": [
+        {
+          "seed": 785811,
+          "terrain": "strike",
+          "vp": "2-4",
+          "kills": 1,
+          "blocks": 7,
+          "no_target": 0
+        }
+      ]
+    },
+    "goal_oriented": {
+      "games": 12,
+      "scoreRate": 0.5833,
+      "vpMargin": 0.917,
+      "killsPerGame": 1.17,
+      "objVpPerGame": 2.42,
+      "survivorsPerGame": 2.0,
+      "dmgPerGame": 14.6,
+      "blocksPerGame": 5.08,
+      "noTargetPerGame": 2.08,
+      "pilotShare": 0.105,
+      "droneShare": 0.017,
+      "frameCardShare": 0.007,
+      "economyShare": 0.066,
+      "worstLosses": [
+        {
+          "seed": 785806,
+          "terrain": "assault",
+          "vp": "3-5",
+          "kills": 0,
+          "blocks": 9,
+          "no_target": 3
+        },
+        {
+          "seed": 785811,
+          "terrain": "strike",
+          "vp": "3-5",
+          "kills": 1,
+          "blocks": 10,
+          "no_target": 0
+        }
+      ]
+    },
+    "monte_carlo": {
+      "games": 12,
+      "scoreRate": 0.625,
+      "vpMargin": 0.833,
+      "killsPerGame": 1.25,
+      "objVpPerGame": 2.08,
+      "survivorsPerGame": 2.5,
+      "dmgPerGame": 16.7,
+      "blocksPerGame": 3.92,
+      "noTargetPerGame": 5.67,
+      "pilotShare": 0.097,
+      "droneShare": 0.05,
+      "frameCardShare": 0.009,
+      "economyShare": 0.053,
+      "worstLosses": [
+        {
+          "seed": 785806,
+          "terrain": "assault",
+          "vp": "2-6",
+          "kills": 1,
+          "blocks": 1,
+          "no_target": 4
+        },
+        {
+          "seed": 785811,
+          "terrain": "strike",
+          "vp": "2-4",
+          "kills": 1,
+          "blocks": 5,
+          "no_target": 0
+        }
+      ]
+    },
+    "monte_carlo_goal": {
+      "games": 12,
+      "scoreRate": 0.7917,
+      "vpMargin": 1.333,
+      "killsPerGame": 1.33,
+      "objVpPerGame": 2.33,
+      "survivorsPerGame": 2.67,
+      "dmgPerGame": 18.4,
+      "blocksPerGame": 4.67,
+      "noTargetPerGame": 4.33,
+      "pilotShare": 0.134,
+      "droneShare": 0.042,
+      "frameCardShare": 0.024,
+      "economyShare": 0.077,
+      "worstLosses": [
+        {
+          "seed": 785806,
+          "terrain": "assault",
+          "vp": "1-6",
+          "kills": 0,
+          "blocks": 9,
+          "no_target": 8
+        },
+        {
+          "seed": 785811,
+          "terrain": "strike",
+          "vp": "2-4",
+          "kills": 1,
+          "blocks": 6,
+          "no_target": 0
+        }
+      ]
+    }
+  },
+  "gaDecksVsShipped": {
+    "games": 12,
+    "gaDeckScoreRate": 0.5,
+    "gaDeckVpMargin": -0.167
+  }
+}

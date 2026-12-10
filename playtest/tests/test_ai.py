@@ -376,7 +376,10 @@ def test_ai_module_does_not_import_engine_internals():
     root = pathlib.Path(__file__).resolve().parents[1] / "ai"
     checked = 0
     for path in sorted(root.glob("*.py")):
-        if path.name in ("arena.py", "review.py", "card_impact.py", "ga.py", "ab_test.py"):
+        if path.name in (
+            "arena.py", "review.py", "card_impact.py", "ga.py", "ab_test.py",
+            "log_baseline.py", "meta_trainer.py",
+        ):
             continue
         tree = ast.parse(path.read_text())
         checked += 1

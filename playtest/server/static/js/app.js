@@ -463,7 +463,10 @@ function buildSetupScreen() {
     });
   }
 
-  app.setupForm = new ParamForm($('setup-params'), $('preset-row'));
+  app.setupForm = new ParamForm($('setup-params'), $('preset-row'), {
+    modelHost: $('setup-model-row'),
+    modelDescEl: $('setup-model-desc'),
+  });
   app.setupForm.setSchema(app.aiSchema);
   app.setupFramePolicies = new FramePolicyEditor($('setup-frame-policies'), {
     getTeamBase: () => (app.setupForm ? app.setupForm.payload() : {}),
@@ -791,7 +794,10 @@ function enterGame(view) {
     bindBoardTools();
   }
   if (!app.drawerForm) {
-    app.drawerForm = new ParamForm($('drawer-params'), $('drawer-preset-row'));
+    app.drawerForm = new ParamForm($('drawer-params'), $('drawer-preset-row'), {
+      modelHost: $('drawer-model-row'),
+      modelDescEl: $('drawer-model-desc'),
+    });
     app.drawerForm.setSchema(app.aiSchema);
     app.drawerFramePolicies = new FramePolicyEditor($('drawer-frame-policies'), {
       getTeamBase: () => (app.drawerForm ? app.drawerForm.payload() : {}),

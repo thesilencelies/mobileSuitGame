@@ -71,6 +71,9 @@
           <button class="btn ghost sm" id="import-learned-policies" type="button" title="Import learned per-frame or team policies JSON (e.g. from a GA run)">Import policies</button>
         </div>
       </div>
+      <h3 class="pick-head">AI model</h3>
+      <div class="preset-row" id="setup-model-row"></div>
+      <p class="hint" id="setup-model-desc"></p>
       <h3 class="pick-head">Team policy</h3>
       <div class="preset-row" id="preset-row"></div>
       <label class="toggle policy-toggle"><input type="checkbox" id="setup-use-roles" checked><span>Use per-frame roles &amp; team synergy <em class="hint">off = uniform policy across all frames</em></span></label>
@@ -255,6 +258,8 @@
     <section>
       <h3>AI policies</h3>
       <p class="hint" id="drawer-ai-note"></p>
+      <div class="preset-row" id="drawer-model-row"></div>
+      <p class="hint" id="drawer-model-desc"></p>
       <div class="preset-row" id="drawer-preset-row"></div>
       <label class="toggle policy-toggle"><input type="checkbox" id="drawer-use-roles" checked><span>Use per-frame roles &amp; team synergy</span></label>
       <div id="drawer-frame-policies-wrap">

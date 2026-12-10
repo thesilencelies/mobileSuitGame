@@ -635,11 +635,14 @@ def params_from_dict(payload: Mapping[str, Any] | None) -> AIParams:
 def params_schema() -> dict[str, Any]:
     """The whole payload for `GET /api/ai/params`, JSON-ready."""
     from .policy import policy_schema
+    from .registry import DEFAULT_MODEL, list_models
 
     return {
         "params": [dict(entry) for entry in PARAM_SCHEMA],
         "presets": {name: dict(values) for name, values in PRESETS.items()},
         "defaultPreset": DEFAULT_PRESET,
+        "models": list_models(),
+        "defaultModel": DEFAULT_MODEL,
         "defaults": AIParams().to_dict(),
         **policy_schema(),
     }

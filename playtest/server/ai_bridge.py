@@ -239,6 +239,8 @@ FALLBACK_SCHEMA: list[dict[str, Any]] = [
 
 _POLICY_PASSTHROUGH_KEYS = (
     "defaultPreset",
+    "defaultModel",
+    "models",
     "defaults",
     "roles",
     "deckBaselines",
@@ -315,6 +317,21 @@ def policy_schema() -> dict[str, Any]:
         "deckBaselines": {},
         "frameDefaultRoles": {},
         "learnedPolicies": {"team": {}, "frames": {}},
+    }
+
+
+def list_models() -> dict[str, Any]:
+    """`GET /api/ai/models` -- selectable AI model engines."""
+    mod = _import(f"{AI_MODULE}.registry")
+    fn = getattr(mod, "list_models", None) if mod is not None else None
+    default = getattr(mod, "DEFAULT_MODEL", "heuristic") if mod is not None else "heuristic"
+    if callable(fn):
+        return {"models": list(fn()), "defaultModel": str(default)}
+    return {
+        "models": [
+            {"id": "heuristic", "name": "Heuristic", "description": "Default heuristic AI."}
+        ],
+        "defaultModel": "heuristic",
     }
 
 

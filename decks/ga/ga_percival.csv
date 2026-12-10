@@ -1,22 +1,22 @@
 card,is_opening_hand
-Tactician_Outfox,0
-Tactician_Ennervate,0
-Tactician_Fog of war,0
-Attack Dog_Max and Ceaser,1
-Attack Dog_Rex and Rover,1
-Mace_Batter,0
-Mace_Beat,0
-Mace_Break,0
-Mace_Crush,1
-Stun Bow_Straight shot,0
-Stun Bow_Rapid fire,1
-Stun Bow_Low blow,0
-Stun Bow_Arc shot,0
-Railgun_Hypervelocity Shot,0
-Railgun_Kinetic Barrage,1
-Railgun_Piercing Round,0
-Railgun_Snipe,0
-Booster_Boomerang,1
+Engineer_Precision Tuning,0
+Engineer_Gravity Well,1
+Engineer_Sensory Overload,0
+Halberd_Crush,0
+Halberd_Eviscerate,0
+Halberd_Sweep,0
+Halberd_Thrust,1
+Halberd_Crush,0
+Halberd_Eviscerate,0
+Halberd_Sweep,0
+Halberd_Thrust,0
+Shield_Bash,1
+Shield_Full Guard,1
+Shield_Lock down,1
+Shield_Push on,1
+Shield_Bash,0
+Shield_Full Guard,1
+Shield_Lock down,0
+Shield_Push on,0
+Booster_Boomerang,0
 Booster_Jump,0
-Basic_Kick,1
-Basic_Kick,0

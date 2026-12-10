@@ -1,22 +1,22 @@
 card,is_opening_hand
-Specialist_Rebound,1
-Specialist_Snipers aim,0
-Specialist_Cage Fight,1
-Specialist_Master duelist,0
-Axe_Chop,0
-Axe_Hook,0
-Axe_Split,0
-Axe_Throw,0
-Stun Bow_Arc shot,0
-Stun Bow_Low blow,0
-Stun Bow_Rapid fire,1
-Stun Bow_Straight shot,0
-Plasma Rifle_Charged Shot,1
-Plasma Rifle_Plasma Stream,1
-Plasma Rifle_Single Shot,1
-Plasma Rifle_Vent,1
-Booster_Quick Step,0
-Frame_Shield,0
-Basic_Throw,0
-Basic_Throw,0
-Basic_Punch,0
+Bruiser_Suplex,0
+Bruiser_Lockdown,0
+Bruiser_Bind,0
+Bruiser_Net Strength,1
+Mace_Batter,1
+Mace_Beat,1
+Mace_Break,0
+Mace_Crush,0
+Kinetic Hammer_Batter,0
+Kinetic Hammer_Heavy Swing,0
+Kinetic Hammer_Slam,0
+Kinetic Hammer_Strike,1
+Spear_Impale,0
+Spear_Jab,0
+Spear_Sweep,0
+Spear_Thrust,0
+Booster_Jump,1
+Booster_Shoulder barge,0
+Basic_Block,0
+Basic_Throw,1
+Basic_Kick,1

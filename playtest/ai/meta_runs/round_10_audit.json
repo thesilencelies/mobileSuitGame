@@ -1,0 +1,175 @@
+{
+  "round": 10,
+  "elapsedSeconds": 36.3,
+  "modelsVsBaseline": {
+    "heuristic": {
+      "games": 24,
+      "scoreRate": 0.5208,
+      "vpMargin": -0.625,
+      "killsPerGame": 0.54,
+      "objVpPerGame": 2.08,
+      "survivorsPerGame": 2.21,
+      "dmgPerGame": 10.0,
+      "blocksPerGame": 5.83,
+      "noTargetPerGame": 3.88,
+      "pilotShare": 0.121,
+      "droneShare": 0.035,
+      "frameCardShare": 0.013,
+      "economyShare": 0.051,
+      "worstLosses": [
+        {
+          "seed": 1000006,
+          "terrain": "assault",
+          "vp": "1-8",
+          "kills": 0,
+          "blocks": 5,
+          "no_target": 8
+        },
+        {
+          "seed": 1000005,
+          "terrain": "siege",
+          "vp": "1-7",
+          "kills": 1,
+          "blocks": 15,
+          "no_target": 2
+        },
+        {
+          "seed": 1000022,
+          "terrain": "assault",
+          "vp": "0-6",
+          "kills": 0,
+          "blocks": 8,
+          "no_target": 5
+        }
+      ]
+    },
+    "goal_oriented": {
+      "games": 24,
+      "scoreRate": 0.6042,
+      "vpMargin": 0.583,
+      "killsPerGame": 1.21,
+      "objVpPerGame": 2.33,
+      "survivorsPerGame": 2.29,
+      "dmgPerGame": 17.2,
+      "blocksPerGame": 4.92,
+      "noTargetPerGame": 3.46,
+      "pilotShare": 0.104,
+      "droneShare": 0.022,
+      "frameCardShare": 0.013,
+      "economyShare": 0.057,
+      "worstLosses": [
+        {
+          "seed": 1000005,
+          "terrain": "siege",
+          "vp": "1-8",
+          "kills": 1,
+          "blocks": 11,
+          "no_target": 0
+        },
+        {
+          "seed": 1000013,
+          "terrain": "siege",
+          "vp": "2-6",
+          "kills": 2,
+          "blocks": 5,
+          "no_target": 3
+        },
+        {
+          "seed": 1000019,
+          "terrain": "strike",
+          "vp": "1-5",
+          "kills": 0,
+          "blocks": 9,
+          "no_target": 0
+        }
+      ]
+    },
+    "monte_carlo": {
+      "games": 24,
+      "scoreRate": 0.5,
+      "vpMargin": -0.083,
+      "killsPerGame": 1.08,
+      "objVpPerGame": 2.04,
+      "survivorsPerGame": 2.42,
+      "dmgPerGame": 17.2,
+      "blocksPerGame": 4.08,
+      "noTargetPerGame": 5.33,
+      "pilotShare": 0.099,
+      "droneShare": 0.043,
+      "frameCardShare": 0.011,
+      "economyShare": 0.041,
+      "worstLosses": [
+        {
+          "seed": 1000005,
+          "terrain": "siege",
+          "vp": "1-7",
+          "kills": 1,
+          "blocks": 11,
+          "no_target": 0
+        },
+        {
+          "seed": 1000008,
+          "terrain": "control",
+          "vp": "0-4",
+          "kills": 0,
+          "blocks": 1,
+          "no_target": 13
+        },
+        {
+          "seed": 1000016,
+          "terrain": "control",
+          "vp": "0-4",
+          "kills": 0,
+          "blocks": 2,
+          "no_target": 4
+        }
+      ]
+    },
+    "monte_carlo_goal": {
+      "games": 24,
+      "scoreRate": 0.5625,
+      "vpMargin": 0.583,
+      "killsPerGame": 1.33,
+      "objVpPerGame": 2.29,
+      "survivorsPerGame": 2.12,
+      "dmgPerGame": 16.8,
+      "blocksPerGame": 4.54,
+      "noTargetPerGame": 3.67,
+      "pilotShare": 0.12,
+      "droneShare": 0.05,
+      "frameCardShare": 0.015,
+      "economyShare": 0.066,
+      "worstLosses": [
+        {
+          "seed": 1000004,
+          "terrain": "control",
+          "vp": "0-5",
+          "kills": 0,
+          "blocks": 7,
+          "no_target": 5
+        },
+        {
+          "seed": 1000000,
+          "terrain": "control",
+          "vp": "1-5",
+          "kills": 1,
+          "blocks": 4,
+          "no_target": 3
+        },
+        {
+          "seed": 1000008,
+          "terrain": "control",
+          "vp": "0-3",
+          "kills": 0,
+          "blocks": 0,
+          "no_target": 7
+        }
+      ]
+    }
+  },
+  "gaDecksVsShipped": {
+    "games": 24,
+    "gaDeckScoreRate": 0.4375,
+    "gaDeckVpMargin": -1.375
+  }
+}
