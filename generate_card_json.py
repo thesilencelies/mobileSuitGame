@@ -44,7 +44,8 @@ The schema matches the TTS custom-object import format:
           "tags":        {"1": "Figurine", "2": "Frame", "3": "<Faction>"},
           "lua_script":  "",
           "face":        "<raw.githubusercontent URL of transparent mech art in pictures/foreground/>",
-          "back":        "<raw.githubusercontent URL of transparent mech art in pictures/foreground/>"
+          "back":        "<raw.githubusercontent URL of transparent mech art in pictures/foreground/>",
+          "color":       {"r": 0.0, "g": 0.0, "b": 0.0}
         }, ...
       }
     }
@@ -52,7 +53,7 @@ The schema matches the TTS custom-object import format:
 Sources:
     Weapon/Basic/Booster/Pilot/Drone actions.csv -> Card, Action, <the card type>
     Frames.csv                                   -> Card, Frame (and Figurine)
-    Terrain_square.csv                           -> Card, Terrain / Objective
+    Terrain_square.csv                           -> Card, Terrain, Land / Objective
     tts_assets/*.png                             -> Tile (tokens)
     Drone actions.csv (art in playtest/server/static/tokens/) -> Tile (drone tokens)
 
@@ -64,6 +65,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import colorsys
 import csv
 import json
 import os
@@ -712,7 +714,7 @@ def enumerate_cards() -> list[dict]:
         gm_notes = terrain_gm_notes(row)
         image_name = card_image_name(f"terrain/{_cell(row, 'Name')}.tex")
         is_obj = _int(row, "Defend Points") > 0 or _int(row, "Attack Points") > 0
-        tag_names = ["Card", "Terrain", "Objective"] if is_obj else ["Card", "Terrain"]
+        tag_names = ["Card", "Terrain", "Objective"] if is_obj else ["Card", "Terrain", "Land"]
         if _cell(row, "Name") == "Helpcard":
             tag_names.append("HELPCARD")
         tags = build_tags(*tag_names)
@@ -882,11 +884,49 @@ def enumerate_tiles() -> list[dict]:
     return tiles
 
 
+#: Faction figurine tint ranges in HSV: (hue_start_deg, hue_end_deg, saturation, value).
+#: Frames within the same faction are spread evenly across [hue_start_deg, hue_end_deg]
+#: so each faction keeps a distinct color identity while its frames remain distinguishable.
+FACTION_COLOR_RANGES: dict[str, tuple[float, float, float, float]] = {
+    "Ouwa":              (268.0, 290.0, 0.75, 0.76),  # purple
+    "Revolution":        (46.0,  60.0,  0.88, 0.95),  # yellow
+    "Guild":             (105.0, 150.0, 0.76, 0.66),  # green
+    "Collective":        (322.0, 346.0, 0.60, 0.96),  # pink
+    "Aegis":             (208.0, 230.0, 0.82, 0.50),  # dark blue
+    "Church of the Net": (190.0, 218.0, 0.14, 0.98),  # near white light blue
+}
+
+
+def figurine_color(faction: str, index_in_faction: int, count_in_faction: int) -> dict[str, float]:
+    """Return a TTS RGB color dict (0-1 floats) for a frame within its faction's hue range."""
+    spec = FACTION_COLOR_RANGES.get(faction)
+    if spec is None:
+        return {"r": 0.75, "g": 0.75, "b": 0.75}
+    h_start, h_end, sat, val = spec
+    if count_in_faction <= 1:
+        hue_deg = (h_start + h_end) / 2.0
+    else:
+        hue_deg = h_start + (h_end - h_start) * index_in_faction / (count_in_faction - 1)
+    r, g, b = colorsys.hsv_to_rgb(hue_deg / 360.0, sat, val)
+    return {"r": round(r, 3), "g": round(g, 3), "b": round(b, 3)}
+
+
 def enumerate_figurines() -> list[dict]:
     """Supply each frame's transparent mech artwork as the front and back of a Figurine."""
+    rows = read_rows(FRAMES_CSV)
+    faction_totals: dict[str, int] = {}
+    for row in rows:
+        faction = faction_tag(row)
+        faction_totals[faction] = faction_totals.get(faction, 0) + 1
+
+    faction_seen: dict[str, int] = {}
     figurines: list[dict] = []
-    for row in read_rows(FRAMES_CSV):
+    for row in rows:
         name = _cell(row, "Name")
+        faction = faction_tag(row)
+        idx = faction_seen.get(faction, 0)
+        faction_seen[faction] = idx + 1
+
         gm_notes = frame_gm_notes(row)
         mech_img = _cell(row, "CardImg")  # e.g. "foreground/aegis_percival.png"
         url = PICTURES_URL + quote(mech_img)
@@ -894,10 +934,11 @@ def enumerate_figurines() -> list[dict]:
             "name": name,
             "description": description_for(gm_notes, row, is_pilot=False),
             "gm_notes": gm_notes,
-            "tags": build_tags("Figurine", "Frame", faction_tag(row)),
+            "tags": build_tags("Figurine", "Frame", faction),
             "lua_script": "",
             "face": url,
             "back": url,
+            "color": figurine_color(faction, idx, faction_totals[faction]),
             "_local_image": PICTURES_DIR / mech_img,
         })
     return figurines

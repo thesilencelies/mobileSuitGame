@@ -5,10 +5,12 @@ generate_deck_json.py
 Generates json/decks.json: Tabletop Simulator metadata for each playable Frame's
 action deck from decks/.
 
-The schema matches:
+The schema matches (sorted by faction, then frame name):
 
     {
       "<Name of Frame>": {
+        "frame": "<Name of Frame>",
+        "faction": "<Faction>",
         "back": "<raw.githubusercontent URL of frame back in TTSImages/>",
         "cards": {
           "<Name of Card 1>": "true",
@@ -151,10 +153,13 @@ def generate_decks_data(card_map: dict[str, str], quiet: bool = False) -> dict[s
     with open(FRAMES_CSV, newline="", encoding="utf-8") as fh:
         frames = [row for row in csv.DictReader(fh) if _print_id_nonzero(row)]
 
+    frames.sort(key=lambda r: (_cell(r, "Faction").lower(), _cell(r, "Name").lower()))
+
     for row in frames:
         frame_name = _cell(row, "Name")
         if not frame_name:
             continue
+        faction = _cell(row, "Faction")
 
         card_img = _cell(row, "CardImg")
         prefix = Path(card_img).stem
@@ -195,6 +200,8 @@ def generate_decks_data(card_map: dict[str, str], quiet: bool = False) -> dict[s
                     cards_dict[disp_name] = "true" if in_hand else "false"
 
         decks_data[frame_name] = {
+            "frame": frame_name,
+            "faction": faction,
             "back": back_url,
             "cards": cards_dict,
         }

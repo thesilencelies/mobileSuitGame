@@ -1267,7 +1267,7 @@
     "80": {
       "name": "Basic Punch",
       "description": "",
-      "gm_notes": "6init\n0mv\natk:1M impact\nBlk:1M",
+      "gm_notes": "5init\n0mv\natk:1M impact\nBlk:1M",
       "tags": {
         "1": "Card",
         "2": "Action",
@@ -1283,7 +1283,7 @@
     "81": {
       "name": "Basic Kick",
       "description": "",
-      "gm_notes": "6init\n0mv\natk:1L impact\nBlk:1L",
+      "gm_notes": "4init\n0mv\natk:1L impact\nBlk:1L",
       "tags": {
         "1": "Card",
         "2": "Action",
@@ -2241,7 +2241,7 @@
     "141": {
       "name": "VX4-Nautilus",
       "description": "",
-      "gm_notes": "3mv\narmour:3H/4M/4L\nweapons:4\nboosters:2\ndeck:21\nfaction:Guild\nRanged attacks reduce movement by 2 less",
+      "gm_notes": "3mv\narmour:3H/4M/4L\nweapons:4\nboosters:3\ndeck:21\nfaction:Guild\nRanged attacks reduce movement by 2 less",
       "tags": {
         "1": "Card",
         "2": "Frame",
@@ -2256,7 +2256,7 @@
     "142": {
       "name": "Adam",
       "description": "",
-      "gm_notes": "5mv\narmour:4H/3M/3L\nweapons:2\nboosters:0\ndeck:14\nfaction:Collective\nActions get +1 initiative",
+      "gm_notes": "5mv\narmour:3H/3M/3L\nweapons:2\nboosters:0\ndeck:14\nfaction:Collective\nActions get +1 initiative",
       "tags": {
         "1": "Card",
         "2": "Frame",
@@ -2331,7 +2331,7 @@
     "147": {
       "name": "Flamekin",
       "description": "Deathstrike: when this frame would be destroyed it fights on until the end of the turn, after which it is removed from play",
-      "gm_notes": "4mv\narmour:2H/2M/2L\nweapons:3\nboosters:3\ndeck:21\nfaction:Revolution\nDeathstrike\nAt the start of each turn, repair 2",
+      "gm_notes": "4mv\narmour:2H/2M/2L\nweapons:3\nboosters:2\ndeck:18\nfaction:Revolution\nDeathstrike\nAt the start of each turn, repair 2",
       "tags": {
         "1": "Card",
         "2": "Frame",
@@ -2346,7 +2346,7 @@
     "148": {
       "name": "Fenrir",
       "description": "",
-      "gm_notes": "6mv\narmour:3H/4M/3L\nweapons:2\nboosters:0\ndeck:14\nfaction:Collective\nCan't use ranged weapons",
+      "gm_notes": "6mv\narmour:3H/3M/3L\nweapons:2\nboosters:0\ndeck:14\nfaction:Collective\nCan't use ranged weapons",
       "tags": {
         "1": "Card",
         "2": "Frame",
@@ -2361,7 +2361,7 @@
     "149": {
       "name": "Hector MkI",
       "description": "",
-      "gm_notes": "3mv\narmour:5H/4M/4L\nweapons:3\nboosters:2\ndeck:21\nfaction:Aegis\nThe first block each turn is not discarded",
+      "gm_notes": "3mv\narmour:5H/4M/4L\nweapons:4\nboosters:3\ndeck:21\nfaction:Aegis\nThe first block each turn is not discarded",
       "tags": {
         "1": "Card",
         "2": "Frame",
@@ -2410,7 +2410,8 @@
       "gm_notes": "{3:height_1}\n{6:height_1}\n{9:height_1}\n{12:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Construction.png",
@@ -2424,7 +2425,8 @@
       "gm_notes": "{4:height_1}\n{5:height_1}\n{7:height_1}\n{8:height_2}\n{9:height_2}\n{10:height_2}\n{11:height_2}\n{12:height_2}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Warehouse.png",
@@ -2453,7 +2455,8 @@
       "gm_notes": "{8:height_1}\n{9:height_1}\n{11:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Sports_Field.png",
@@ -2467,7 +2470,8 @@
       "gm_notes": "{1:height_2}\n{2:height_2}\n{3:height_2}\n{4:height_2}\n{5:height_1}\n{6:height_2}\n{7:height_2}\n{8:height_2}\n{9:height_2}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Box.png",
@@ -2496,7 +2500,8 @@
       "gm_notes": "{2:height_2}\n{3:height_2}\n{4:height_2}\n{5:height_3}\n{7:height_2}\n{8:height_2}\n{10:height_2}\n{11:height_2}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/High_Tower.png",
@@ -2510,7 +2515,8 @@
       "gm_notes": "{4:height_1}\n{7:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Park.png",
@@ -2539,7 +2545,8 @@
       "gm_notes": "{1:height_1}\n{2:height_1}\n{3:height_1}\n{4:height_1}\n{5:height_1}\n{6:height_2}\n{7:height_1}\n{8:height_1}\n{9:height_2}\n{11:height_1}\n{12:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Helipad.png",
@@ -2553,7 +2560,8 @@
       "gm_notes": "{1:height_1}\n{3:height_1}\n{4:height_1}\n{6:height_1}\n{7:height_1}\n{9:height_1}\n{10:height_1}\n{12:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Slum_road.png",
@@ -2567,7 +2575,8 @@
       "gm_notes": "{2:height_1}\n{4:height_1}\n{5:height_1}\n{7:height_1}\n{11:height_1}\n{12:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Suburb_L.png",
@@ -2581,7 +2590,8 @@
       "gm_notes": "{1:height_1}\n{4:height_1}\n{9:height_2}\n{11:height_2}\n{12:height_2}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Cross_Junction.png",
@@ -2610,7 +2620,8 @@
       "gm_notes": "{1:height_2}\n{2:height_2}\n{3:height_2}\n{10:height_1}\n{11:height_1}\n{12:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Split_Offices.png",
@@ -2624,7 +2635,8 @@
       "gm_notes": "",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Wastes.png",
@@ -2638,7 +2650,8 @@
       "gm_notes": "",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Waste_Camp.png",
@@ -2682,7 +2695,8 @@
       "gm_notes": "{4:height_1}\n{6:height_1}\n{8:height_1}\n{9:height_1}\n{10:height_1}\n{11:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/U_homes.png",
@@ -2696,7 +2710,8 @@
       "gm_notes": "{2:height_1}\n{11:height_2}\n{12:height_2}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/T_Tower.png",
@@ -2710,7 +2725,8 @@
       "gm_notes": "{1:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Crossings.png",
@@ -2724,7 +2740,8 @@
       "gm_notes": "",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/The_Pit.png",
@@ -2738,7 +2755,8 @@
       "gm_notes": "{1:height_1}\n{2:height_1}\n{3:height_1}\n{4:height_1}\n{6:height_1}\n{7:height_1}\n{9:height_1}\n{10:height_1}\n{11:height_1}\n{12:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Stadium.png",
@@ -2752,7 +2770,8 @@
       "gm_notes": "",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Zig-zag.png",
@@ -2766,7 +2785,8 @@
       "gm_notes": "{1:height_2}\n{2:height_2}\n{4:height_2}\n{7:height_2}\n{9:height_2}\n{12:height_2}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Two_pads.png",
@@ -2795,7 +2815,8 @@
       "gm_notes": "{1:height_3}\n{2:height_3}\n{4:height_2}\n{5:height_2}\n{7:height_3}\n{8:height_3}\n{11:height_2}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Twin_Peaks.png",
@@ -2824,7 +2845,8 @@
       "gm_notes": "{1:height_1}\nRail lines:\nAny frame that ends a turn on the rails takes energy low",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Railway.png",
@@ -2838,7 +2860,8 @@
       "gm_notes": "{1:height_1}\n{3:height_1}\n{4:height_1}\n{6:height_1}\n{7:height_1}\n{9:height_1}\n{10:height_1}\n{11:height_1}\n{12:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Steps.png",
@@ -2927,7 +2950,8 @@
       "gm_notes": "{1:height_1}\n{2:height_1}\n{3:height_1}\n{4:height_1}\n{5:height_1}\n{6:height_1}\n{7:height_1}\n{8:height_1}\n{9:height_1}\n{10:height_1}\n{11:height_1}\n{12:height_1}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Roof.png",
@@ -2941,7 +2965,8 @@
       "gm_notes": "",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Park_2.png",
@@ -2955,7 +2980,8 @@
       "gm_notes": "{1:height_2}\n{2:height_2}\n{3:height_2}\n{4:height_2}\n{5:height_2}\n{6:height_2}\n{7:height_2}\n{8:height_2}\n{9:height_2}\n{10:height_2}\n{11:height_2}\n{12:height_2}",
       "tags": {
         "1": "Card",
-        "2": "Terrain"
+        "2": "Terrain",
+        "3": "Land"
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/AllCardImages/Double_row.png",
@@ -3314,7 +3340,12 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_percival.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_percival.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_percival.png",
+      "color": {
+        "r": 0.09,
+        "g": 0.309,
+        "b": 0.5
+      }
     },
     "2": {
       "name": "Kuwagata",
@@ -3327,12 +3358,17 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kuwagata.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kuwagata.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kuwagata.png",
+      "color": {
+        "r": 0.456,
+        "g": 0.19,
+        "b": 0.76
+      }
     },
     "3": {
       "name": "VX4-Nautilus",
       "description": "",
-      "gm_notes": "3mv\narmour:3H/4M/4L\nweapons:4\nboosters:2\ndeck:21\nfaction:Guild\nRanged attacks reduce movement by 2 less",
+      "gm_notes": "3mv\narmour:3H/4M/4L\nweapons:4\nboosters:3\ndeck:21\nfaction:Guild\nRanged attacks reduce movement by 2 less",
       "tags": {
         "1": "Figurine",
         "2": "Frame",
@@ -3340,12 +3376,17 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_nautilus.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_nautilus.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_nautilus.png",
+      "color": {
+        "r": 0.284,
+        "g": 0.66,
+        "b": 0.158
+      }
     },
     "4": {
       "name": "Adam",
       "description": "",
-      "gm_notes": "5mv\narmour:4H/3M/3L\nweapons:2\nboosters:0\ndeck:14\nfaction:Collective\nActions get +1 initiative",
+      "gm_notes": "5mv\narmour:3H/3M/3L\nweapons:2\nboosters:0\ndeck:14\nfaction:Collective\nActions get +1 initiative",
       "tags": {
         "1": "Figurine",
         "2": "Frame",
@@ -3353,7 +3394,12 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_adam.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_adam.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_adam.png",
+      "color": {
+        "r": 0.96,
+        "g": 0.384,
+        "b": 0.749
+      }
     },
     "5": {
       "name": "RipperSmasher",
@@ -3366,7 +3412,12 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_ripper.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_ripper.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_ripper.png",
+      "color": {
+        "r": 0.95,
+        "g": 0.755,
+        "b": 0.114
+      }
     },
     "6": {
       "name": "Hannael",
@@ -3379,7 +3430,12 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_hannael.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_hannael.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_hannael.png",
+      "color": {
+        "r": 0.843,
+        "g": 0.957,
+        "b": 0.98
+      }
     },
     "7": {
       "name": "Elemiah",
@@ -3392,7 +3448,12 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_elemiah.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_elemiah.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_elemiah.png",
+      "color": {
+        "r": 0.843,
+        "g": 0.893,
+        "b": 0.98
+      }
     },
     "8": {
       "name": "J7R-Salaryman",
@@ -3405,12 +3466,17 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_salaryman.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_salaryman.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_salaryman.png",
+      "color": {
+        "r": 0.158,
+        "g": 0.66,
+        "b": 0.409
+      }
     },
     "9": {
       "name": "Flamekin",
       "description": "Deathstrike: when this frame would be destroyed it fights on until the end of the turn, after which it is removed from play",
-      "gm_notes": "4mv\narmour:2H/2M/2L\nweapons:3\nboosters:3\ndeck:21\nfaction:Revolution\nDeathstrike\nAt the start of each turn, repair 2",
+      "gm_notes": "4mv\narmour:2H/2M/2L\nweapons:3\nboosters:2\ndeck:18\nfaction:Revolution\nDeathstrike\nAt the start of each turn, repair 2",
       "tags": {
         "1": "Figurine",
         "2": "Frame",
@@ -3418,12 +3484,17 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_flamekin.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_flamekin.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_flamekin.png",
+      "color": {
+        "r": 0.95,
+        "g": 0.95,
+        "b": 0.114
+      }
     },
     "10": {
       "name": "Fenrir",
       "description": "",
-      "gm_notes": "6mv\narmour:3H/4M/3L\nweapons:2\nboosters:0\ndeck:14\nfaction:Collective\nCan't use ranged weapons",
+      "gm_notes": "6mv\narmour:3H/3M/3L\nweapons:2\nboosters:0\ndeck:14\nfaction:Collective\nCan't use ranged weapons",
       "tags": {
         "1": "Figurine",
         "2": "Frame",
@@ -3431,12 +3502,17 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_fenrir.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_fenrir.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_fenrir.png",
+      "color": {
+        "r": 0.96,
+        "g": 0.384,
+        "b": 0.518
+      }
     },
     "11": {
       "name": "Hector MkI",
       "description": "",
-      "gm_notes": "3mv\narmour:5H/4M/4L\nweapons:3\nboosters:2\ndeck:21\nfaction:Aegis\nThe first block each turn is not discarded",
+      "gm_notes": "3mv\narmour:5H/4M/4L\nweapons:4\nboosters:3\ndeck:21\nfaction:Aegis\nThe first block each turn is not discarded",
       "tags": {
         "1": "Figurine",
         "2": "Frame",
@@ -3444,7 +3520,12 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_hector.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_hector.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_hector.png",
+      "color": {
+        "r": 0.09,
+        "g": 0.158,
+        "b": 0.5
+      }
     },
     "12": {
       "name": "Kamikiri",
@@ -3457,7 +3538,12 @@
       },
       "lua_script": "",
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kamikiri.png",
-      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kamikiri.png"
+      "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kamikiri.png",
+      "color": {
+        "r": 0.665,
+        "g": 0.19,
+        "b": 0.76
+      }
     }
   }
 }

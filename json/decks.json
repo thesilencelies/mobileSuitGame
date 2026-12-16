@@ -1,5 +1,35 @@
 {
+  "Hector MkI": {
+    "frame": "Hector MkI",
+    "faction": "Aegis",
+    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/aegis_hector_back.png",
+    "cards": {
+      "Plasma Rifle Charged Shot": "false",
+      "Plasma Rifle Single Shot": "true",
+      "Plasma Rifle Plasma Stream": "false",
+      "Plasma Rifle Vent": "false",
+      "Axe Chop": "false",
+      "Axe Hook": "false",
+      "Axe Split": "false",
+      "Axe Throw": "false",
+      "Booster Full speed ahead": "true",
+      "Booster Jump": "false",
+      "Booster Accelerate": "false",
+      "Attack Dog Max and Ceaser": "true",
+      "Attack Dog Rex and Rover": "true",
+      "Wunderkid Showboating": "false",
+      "Wunderkid Portal": "true",
+      "Wunderkid Net Speed": "true",
+      "Wunderkid Hyper": "true",
+      "Halberd Crush": "false",
+      "Halberd Eviscerate": "false",
+      "Halberd Sweep": "false",
+      "Halberd Thrust": "false"
+    }
+  },
   "Percival MkIV": {
+    "frame": "Percival MkIV",
+    "faction": "Aegis",
     "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/aegis_percival_back.png",
     "cards": {
       "Shield Bash": "false",
@@ -25,126 +55,9 @@
       "Attack Dog Max and Ceaser": "false"
     }
   },
-  "Kuwagata": {
-    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/ouwa_kuwagata_back.png",
-    "cards": {
-      "Wunderkid Hyper": "true",
-      "Wunderkid Net Speed": "false",
-      "Wunderkid Parallel Action": "false",
-      "Wunderkid Ace Reflexes": "false",
-      "Sword Lunge": "true",
-      "Sword Feint": "true",
-      "Sword Slice": "false",
-      "Sword Parry": "false",
-      "Greatsword Cleave": "false",
-      "Greatsword Parry": "false",
-      "Greatsword Grand Sweep": "false",
-      "Greatsword Rising Cut": "false",
-      "Booster Full speed ahead": "true",
-      "Booster Quick Step": "true",
-      "Booster Accelerate": "false",
-      "Swarm Swarm": "true",
-      "Great Axe Eviscerate": "false",
-      "Great Axe Cleave": "false",
-      "Great Axe Split": "false",
-      "Great Axe Whirl": "false",
-      "Swarm Crawl": "true"
-    }
-  },
-  "VX4-Nautilus": {
-    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/guild_nautilus_back.png",
-    "cards": {
-      "Assault Rifle Burst Fire": "false",
-      "Assault Rifle Aimed Fire": "false",
-      "Assault Rifle From the hip": "false",
-      "Assault Rifle Covering Fire": "false",
-      "Railgun Hypervelocity Shot": "false",
-      "Railgun Piercing Round": "false",
-      "Railgun Snipe": "true",
-      "Railgun Kinetic Barrage": "false",
-      "Specialist Combo strike": "true",
-      "Specialist Snipers aim": "false",
-      "Specialist Rebound": "true",
-      "Specialist Practiced Technique": "true",
-      "Booster Full speed ahead": "true",
-      "Booster Boomerang": "true",
-      "Shield Full Guard": "false",
-      "Shield Push on": "false",
-      "Shield Lock down": "false"
-    }
-  },
-  "Adam": {
-    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/collective_adam_back.png",
-    "cards": {
-      "Spear Thrust": "true",
-      "Spear Jab": "true",
-      "Spear Impale": "false",
-      "Spear Sweep": "false",
-      "Frame Bio-regen": "false",
-      "Frame Call of Nature": "false",
-      "Stun Bow Rapid fire": "true",
-      "Stun Bow Arc shot": "true",
-      "Stun Bow Straight shot": "false",
-      "Stun Bow Low blow": "false",
-      "Specialist Combo strike": "true",
-      "Specialist Cage Fight": "true",
-      "Specialist Master duelist": "false",
-      "Specialist Practiced Technique": "true"
-    }
-  },
-  "RipperSmasher": {
-    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/revolution_ripper_back.png",
-    "cards": {
-      "Chainsaw Disembowel": "false",
-      "Chainsaw Rip": "false",
-      "Chainsaw Grind": "false",
-      "Chainsaw Tear": "false",
-      "Cannon Fullbore": "false",
-      "Cannon Airburst": "true",
-      "Cannon Cannon": "true",
-      "Cannon Pummel": "false",
-      "Bruiser Relentless Assault": "true",
-      "Bruiser Intimidate": "true",
-      "Bruiser Net Strength": "true",
-      "Bruiser Lockdown": "false",
-      "Great Axe Cleave": "false",
-      "Great Axe Split": "false",
-      "Great Axe Whirl": "false",
-      "Great Axe Eviscerate": "false",
-      "Booster Accelerate": "true",
-      "Booster Jump": "true",
-      "Basic Throw": "false",
-      "Basic Sprint": "false",
-      "Basic Dodge": "false"
-    }
-  },
-  "Hannael": {
-    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/church_hannael_back.png",
-    "cards": {
-      "Sniper Rifle Headshot": "true",
-      "Sniper Rifle Calibrated Hit": "true",
-      "Sniper Rifle Heartpiercer": "false",
-      "Sniper Rifle Patience's Reward": "false",
-      "Mystic Ephemeral Images": "true",
-      "Mystic Psychic Storm": "true",
-      "Mystic Utter darkness": "false",
-      "Mystic Doom": "false",
-      "Frame Shield": "true",
-      "Booster Evasive Maneuvers": "true",
-      "Booster Boomerang": "true",
-      "Booster Quick Step": "false",
-      "Stun Baton Overcharge": "false",
-      "Stun Baton Shock": "false",
-      "Stun Baton Strike": "false",
-      "Stun Baton Zap": "false",
-      "Axe Chop": "false",
-      "Axe Hook": "false",
-      "Axe Split": "false",
-      "Axe Throw": "false",
-      "Basic Sprint": "false"
-    }
-  },
   "Elemiah": {
+    "frame": "Elemiah",
+    "faction": "Church of the Net",
     "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/church_elemiah_back.png",
     "cards": {
       "Frame Shield": "true",
@@ -170,7 +83,79 @@
       "Basic Sprint": "false"
     }
   },
+  "Hannael": {
+    "frame": "Hannael",
+    "faction": "Church of the Net",
+    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/church_hannael_back.png",
+    "cards": {
+      "Sniper Rifle Headshot": "true",
+      "Sniper Rifle Calibrated Hit": "true",
+      "Sniper Rifle Heartpiercer": "false",
+      "Sniper Rifle Patience's Reward": "false",
+      "Mystic Ephemeral Images": "true",
+      "Mystic Psychic Storm": "true",
+      "Mystic Utter darkness": "false",
+      "Mystic Doom": "false",
+      "Frame Shield": "true",
+      "Booster Evasive Maneuvers": "true",
+      "Booster Boomerang": "true",
+      "Booster Quick Step": "false",
+      "Stun Baton Overcharge": "false",
+      "Stun Baton Shock": "false",
+      "Stun Baton Strike": "false",
+      "Stun Baton Zap": "false",
+      "Axe Chop": "false",
+      "Axe Hook": "false",
+      "Axe Split": "false",
+      "Axe Throw": "false",
+      "Basic Sprint": "false"
+    }
+  },
+  "Adam": {
+    "frame": "Adam",
+    "faction": "Collective",
+    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/collective_adam_back.png",
+    "cards": {
+      "Spear Thrust": "true",
+      "Spear Jab": "true",
+      "Spear Impale": "false",
+      "Spear Sweep": "false",
+      "Frame Bio-regen": "false",
+      "Frame Call of Nature": "false",
+      "Stun Bow Rapid fire": "true",
+      "Stun Bow Arc shot": "true",
+      "Stun Bow Straight shot": "false",
+      "Stun Bow Low blow": "false",
+      "Specialist Combo strike": "true",
+      "Specialist Cage Fight": "true",
+      "Specialist Master duelist": "false",
+      "Specialist Practiced Technique": "true"
+    }
+  },
+  "Fenrir": {
+    "frame": "Fenrir",
+    "faction": "Collective",
+    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/collective_fenrir_back.png",
+    "cards": {
+      "Frame Bio-regen": "true",
+      "Frame Call of Nature": "true",
+      "Wunderkid Hyper": "true",
+      "Wunderkid Parallel Action": "true",
+      "Wunderkid Portal": "true",
+      "Wunderkid Showboating": "false",
+      "Halberd Crush": "false",
+      "Halberd Eviscerate": "false",
+      "Halberd Thrust": "true",
+      "Halberd Sweep": "false",
+      "Chainsaw Disembowel": "false",
+      "Chainsaw Rip": "false",
+      "Chainsaw Grind": "true",
+      "Chainsaw Tear": "false"
+    }
+  },
   "J7R-Salaryman": {
+    "frame": "J7R-Salaryman",
+    "faction": "Guild",
     "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/guild_salaryman_back.png",
     "cards": {
       "Cannon Fullbore": "true",
@@ -199,77 +184,33 @@
       "Basic Sprint": "false"
     }
   },
-  "Flamekin": {
-    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/revolution_flamekin_back.png",
+  "VX4-Nautilus": {
+    "frame": "VX4-Nautilus",
+    "faction": "Guild",
+    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/guild_nautilus_back.png",
     "cards": {
-      "Mystic Ephemeral Images": "true",
-      "Mystic Teleport": "true",
-      "Mystic Utter darkness": "false",
-      "Mystic Encode the future": "true",
-      "Sword Lunge": "false",
-      "Sword Feint": "false",
-      "Sword Slice": "false",
-      "Sword Parry": "false",
-      "Kinetic Hammer Slam": "false",
-      "Kinetic Hammer Strike": "false",
-      "Kinetic Hammer Heavy Swing": "false",
-      "Kinetic Hammer Batter": "false",
+      "Assault Rifle Burst Fire": "false",
+      "Assault Rifle Aimed Fire": "false",
+      "Assault Rifle From the hip": "false",
+      "Assault Rifle Covering Fire": "false",
+      "Railgun Hypervelocity Shot": "false",
+      "Railgun Piercing Round": "false",
+      "Railgun Snipe": "true",
+      "Railgun Kinetic Barrage": "false",
+      "Specialist Combo strike": "true",
+      "Specialist Snipers aim": "false",
+      "Specialist Rebound": "true",
+      "Specialist Practiced Technique": "true",
       "Booster Full speed ahead": "true",
-      "Booster Quick Step": "false",
-      "Booster Evasive Maneuvers": "true",
-      "Chain Whip": "true",
-      "Chain Tangle": "true",
-      "Chain Throttle": "false",
-      "Chain Catch": "false",
-      "Basic Dodge": "false",
-      "Basic Sprint": "false"
-    }
-  },
-  "Fenrir": {
-    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/collective_fenrir_back.png",
-    "cards": {
-      "Frame Bio-regen": "true",
-      "Frame Call of Nature": "true",
-      "Wunderkid Hyper": "true",
-      "Wunderkid Parallel Action": "true",
-      "Wunderkid Portal": "true",
-      "Wunderkid Showboating": "false",
-      "Halberd Crush": "false",
-      "Halberd Eviscerate": "false",
-      "Halberd Thrust": "true",
-      "Halberd Sweep": "false",
-      "Chainsaw Disembowel": "false",
-      "Chainsaw Rip": "false",
-      "Chainsaw Grind": "true",
-      "Chainsaw Tear": "false"
-    }
-  },
-  "Hector MkI": {
-    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/aegis_hector_back.png",
-    "cards": {
-      "Tactician Tactical broadcast": "true",
-      "Tactician Fog of war": "true",
-      "Tactician Displace": "true",
-      "Tactician Outfox": "false",
-      "Plasma Rifle Charged Shot": "false",
-      "Plasma Rifle Single Shot": "false",
-      "Plasma Rifle Plasma Stream": "false",
-      "Plasma Rifle Vent": "false",
-      "Axe Chop": "false",
-      "Axe Hook": "false",
-      "Axe Split": "false",
-      "Axe Throw": "false",
-      "Sniper Rifle Headshot": "true",
-      "Sniper Rifle Calibrated Hit": "true",
-      "Sniper Rifle Heartpiercer": "false",
-      "Sniper Rifle Patience's Reward": "false",
-      "Booster Full speed ahead": "true",
-      "Booster Jump": "true",
-      "Basic Kick": "false",
-      "Basic Sprint": "false"
+      "Booster Boomerang": "true",
+      "Shield Full Guard": "false",
+      "Shield Push on": "false",
+      "Shield Lock down": "false"
     }
   },
   "Kamikiri": {
+    "frame": "Kamikiri",
+    "faction": "Ouwa",
     "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/ouwa_kamikiri_back.png",
     "cards": {
       "Bruiser Suplex": "true",
@@ -290,6 +231,87 @@
       "Spear Jab": "true",
       "Spear Impale": "false",
       "Spear Sweep": "false"
+    }
+  },
+  "Kuwagata": {
+    "frame": "Kuwagata",
+    "faction": "Ouwa",
+    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/ouwa_kuwagata_back.png",
+    "cards": {
+      "Wunderkid Hyper": "true",
+      "Wunderkid Net Speed": "false",
+      "Wunderkid Parallel Action": "false",
+      "Wunderkid Ace Reflexes": "false",
+      "Sword Lunge": "true",
+      "Sword Feint": "true",
+      "Sword Slice": "false",
+      "Sword Parry": "false",
+      "Greatsword Cleave": "false",
+      "Greatsword Parry": "false",
+      "Greatsword Grand Sweep": "false",
+      "Greatsword Rising Cut": "false",
+      "Booster Full speed ahead": "true",
+      "Booster Quick Step": "true",
+      "Booster Accelerate": "false",
+      "Swarm Swarm": "true",
+      "Great Axe Eviscerate": "false",
+      "Great Axe Cleave": "false",
+      "Great Axe Split": "false",
+      "Great Axe Whirl": "false",
+      "Swarm Crawl": "true"
+    }
+  },
+  "Flamekin": {
+    "frame": "Flamekin",
+    "faction": "Revolution",
+    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/revolution_flamekin_back.png",
+    "cards": {
+      "Mystic Ephemeral Images": "true",
+      "Mystic Teleport": "true",
+      "Mystic Utter darkness": "true",
+      "Mystic Encode the future": "true",
+      "Sword Lunge": "false",
+      "Sword Feint": "false",
+      "Sword Slice": "false",
+      "Sword Parry": "false",
+      "Kinetic Hammer Slam": "false",
+      "Kinetic Hammer Strike": "false",
+      "Kinetic Hammer Heavy Swing": "false",
+      "Kinetic Hammer Batter": "false",
+      "Booster Quick Step": "false",
+      "Booster Evasive Maneuvers": "true",
+      "Chain Whip": "true",
+      "Chain Tangle": "false",
+      "Chain Throttle": "false",
+      "Chain Catch": "true"
+    }
+  },
+  "RipperSmasher": {
+    "frame": "RipperSmasher",
+    "faction": "Revolution",
+    "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/TTSImages/revolution_ripper_back.png",
+    "cards": {
+      "Chainsaw Disembowel": "false",
+      "Chainsaw Rip": "false",
+      "Chainsaw Grind": "false",
+      "Chainsaw Tear": "false",
+      "Cannon Fullbore": "false",
+      "Cannon Airburst": "true",
+      "Cannon Cannon": "true",
+      "Cannon Pummel": "false",
+      "Bruiser Relentless Assault": "true",
+      "Bruiser Intimidate": "true",
+      "Bruiser Net Strength": "true",
+      "Bruiser Lockdown": "false",
+      "Great Axe Cleave": "false",
+      "Great Axe Split": "false",
+      "Great Axe Whirl": "false",
+      "Great Axe Eviscerate": "false",
+      "Booster Accelerate": "true",
+      "Booster Jump": "true",
+      "Basic Throw": "false",
+      "Basic Sprint": "false",
+      "Basic Dodge": "false"
     }
   }
 }
