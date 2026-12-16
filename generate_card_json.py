@@ -713,10 +713,11 @@ def enumerate_cards() -> list[dict]:
     for row in read_rows(TERRAIN_CSV):
         gm_notes = terrain_gm_notes(row)
         image_name = card_image_name(f"terrain/{_cell(row, 'Name')}.tex")
-        is_obj = _int(row, "Defend Points") > 0 or _int(row, "Attack Points") > 0
-        tag_names = ["Card", "Terrain", "Objective"] if is_obj else ["Card", "Terrain", "Land"]
         if _cell(row, "Name") == "Helpcard":
-            tag_names.append("HELPCARD")
+            tag_names = ["Card", "Terrain", "HELPCARD"]
+        else:
+            is_obj = _int(row, "Defend Points") > 0 or _int(row, "Attack Points") > 0
+            tag_names = ["Card", "Terrain", "Objective"] if is_obj else ["Card", "Terrain", "Land"]
         tags = build_tags(*tag_names)
         entries.append({
             "name": _cell(row, "Name"),
