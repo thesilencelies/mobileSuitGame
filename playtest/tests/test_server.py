@@ -1776,6 +1776,22 @@ def test_the_setup_screen_folds_the_ai_sliders_away() -> None:
     assert ".fold" in css, "and it is styled as a control, not a bare triangle"
 
 
+def test_effect_movement_sheet_offers_stay_put() -> None:
+    """Walk-style card effects (Call of Nature, Set the trap, Ace Reflexes)
+    offer a Stay put button whenever the engine includes a cost-0 tile, since
+    tapping the occupied tile selects the frame instead of moving onto it."""
+    from pathlib import Path
+
+    static = Path(images.__file__).resolve().parent / "static"
+    decisions_js = (static / "js" / "decisions.js").read_text(encoding="utf-8")
+    effect_tiles = decisions_js.split("function effectTiles(", 1)[1].split(
+        "\nfunction ", 1
+    )[0]
+    assert "o.cost === 0" in effect_tiles
+    assert "Stay put" in effect_tiles
+    assert "ctx.send(pending.kind" in effect_tiles
+
+
 # --------------------------------------------------------------------------
 # Frame standees
 # --------------------------------------------------------------------------

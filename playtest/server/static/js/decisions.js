@@ -926,10 +926,25 @@ function effectTiles(host, ctx, pending) {
   const placing = ctx.isPlacement(pending);
 
   if (!placing) {
+    const stay = tiles.find((o) => o.cost === 0);
     banner(host, 'Tap a green tile on the board', 'info');
     hint(host, `${tiles.length} place${tiles.length === 1 ? '' : 's'} to move `
       + 'to. Tap once to propose it, again to commit.');
-    boardButton(host, ctx);
+    const actions = document.createElement('div');
+    actions.className = 'sheet-actions';
+    if (stay) {
+      const btn = document.createElement('button');
+      btn.className = 'btn ghost';
+      btn.textContent = 'Stay put';
+      btn.addEventListener('click', () => ctx.send(pending.kind, { ...stay }));
+      actions.appendChild(btn);
+    }
+    const show = document.createElement('button');
+    show.className = 'btn primary';
+    show.textContent = 'Show me on the board';
+    show.addEventListener('click', () => { ctx.showView('board'); ctx.focusActive(); });
+    actions.appendChild(show);
+    host.appendChild(actions);
     return;
   }
 

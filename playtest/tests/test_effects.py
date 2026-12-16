@@ -1277,12 +1277,83 @@ def test_a_shove_asks_who_before_it_asks_where():
     where = answer(state, who, {"frame": far.id, "name": far.spec.name})
     assert where is not None and where.pick_kind == "move"
     assert all("x" in o and "y" in o and "cost" in o for o in where.options)
-    assert far.pos not in [Pos(o["x"], o["y"]) for o in where.options], (
-        "staying put is not a shove"
+    stay = next(
+        (o for o in where.options if Pos(o["x"], o["y"]) == far.pos), None
+    )
+    assert stay is not None and stay["cost"] == 0, (
+        "movement is 'up to N', so staying put is legal"
     )
     assert answer(state, where, {"x": 3, "y": 4}) is None
     assert far.pos == Pos(3, 4)
     assert near.pos == Pos(4, 4), "the frame that was not chosen did not move"
+
+
+def test_call_of_nature_allows_not_moving_the_target():
+    """Call of Nature moves an opposing frame *up to* N, so 0 steps is legal."""
+    state = make_state()
+    caster = add_frame(state, 0, "Fenrir", Pos(2, 2))
+    enemy = add_frame(state, 1, "Percival MkIV", Pos(4, 2))
+    log_before = len(state.log)
+
+    _uid, decision = play(state, caster, "Frame_Call of Nature")
+    assert decision is not None and decision.pick_kind == "move"
+    stay = next(
+        (o for o in decision.options if Pos(o["x"], o["y"]) == enemy.pos),
+        None,
+    )
+    assert stay is not None and stay["cost"] == 0, (
+        "staying put must be offered as a zero-cost move"
+    )
+
+    assert answer(state, decision, stay) is None
+    assert enemy.pos == Pos(4, 2), "target did not move"
+    assert not enemy.moved_this_turn, "staying put must not count as moving"
+    assert not any("is moved to" in entry["text"] for entry in state.log[log_before:])
+
+
+def test_call_of_nature_stay_put_on_ephemeral_image_does_not_leak():
+    """Declining to move a decoy vs the real image writes the same public log."""
+    def run(pick_fake: bool) -> list[str]:
+        state = make_state(width=12, height=12)
+        state.phase = "action"
+        caster = add_frame(state, 0, "Fenrir", Pos(2, 4))
+        mystic = add_frame(state, 1, "Hannael", Pos(5, 4))
+        play(state, mystic, effects.EPHEMERAL)
+        real, fakes = _images(state, mystic)
+        chosen_token = fakes[0] if pick_fake else real
+
+        _uid, who = play(state, caster, "Frame_Call of Nature")
+        assert who is not None
+        picked = next(o for o in who.options if o.get("token") == chosen_token.id)
+        where = answer(state, who, picked)
+        assert where is not None and where.pick_kind == "move"
+        stay = next(
+            o for o in where.options if Pos(o["x"], o["y"]) == chosen_token.pos
+        )
+        assert stay["cost"] == 0
+        mark = len(state.log)
+        assert answer(state, where, stay) is None
+        return [entry["text"] for entry in state.log[mark:]]
+
+    assert run(pick_fake=False) == run(pick_fake=True) == []
+
+
+def test_set_the_trap_allows_staying_put_and_still_reveals():
+    """Leaving the ally in place still reveals enemies around it."""
+    state = make_state()
+    tac = add_frame(state, 0, "Hector MkI", Pos(2, 2))
+    ally = add_frame(state, 0, "Percival MkIV", Pos(4, 4))
+    enemy = add_frame(state, 1, "Fenrir", Pos(5, 4))
+
+    _uid, decision = play(state, tac, effects.SET_THE_TRAP)
+    assert decision is not None and decision.pick_kind == "move"
+    stay = next(o for o in decision.options if Pos(o["x"], o["y"]) == ally.pos)
+    assert stay["cost"] == 0
+
+    assert answer(state, decision, stay) is None
+    assert ally.pos == Pos(4, 4)
+    assert not ally.moved_this_turn
+    assert enemy.statuses["revealed"] > 0
 
 
 def test_outfox_reveals_and_dazes_a_frame_in_range():
@@ -1326,6 +1397,7 @@ def test_displace_reaches_from_text():
     tiles = {Pos(o["x"], o["y"]) for o in where.options}
     assert Pos(10 - thrown, 10) in tiles, f"{thrown} from the Tactician, wall or no wall"
     assert Pos(10 - thrown - 1, 10) not in tiles, "and no further"
+    assert enemy.pos not in tiles, "Displace moves to a *new* position"
     assert out_of_reach.pos not in tiles, "nor onto another frame"
 
     assert answer(state, where, {"x": 10 - thrown, "y": 10}) is None

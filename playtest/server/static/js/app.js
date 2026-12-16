@@ -1641,7 +1641,7 @@ function togglePlace(x, y) {
 }
 
 /** What to call putting something on a tile, from the decision's own prompt. */
-function placeLabel(pending, x, y) {
+function placeLabel(pending, x, y, option) {
   const prompt = String((pending && pending.prompt) || '');
   // The bit before the colon is the card's own name for what it is doing.
   // Without one, do not paste a whole sentence in front of a coordinate.
@@ -1649,7 +1649,9 @@ function placeLabel(pending, x, y) {
   const what = head.length <= 22 ? head : '';
   // A move says where, and the sheet's own title and prompt already say who
   // and why -- "Set the trap to (13, 11)" reads like nonsense.
-  if (!isPlacement(pending)) return `Move to (${x}, ${y})`;
+  if (!isPlacement(pending)) {
+    return option && option.cost === 0 ? 'Stay put' : `Move to (${x}, ${y})`;
+  }
   return `${what || 'Place'} at (${x}, ${y})`;
 }
 
@@ -1887,7 +1889,7 @@ function onTapTile(x, y) {
       // first, and commit the lot with one button.
       if (placing && max > 1) { togglePlace(x, y); return; }
       tapToConfirm(pending.kind, { ...option }, {
-        label: placeLabel(pending, x, y),
+        label: placeLabel(pending, x, y, option),
         detail: pending.prompt || 'card effect',
       });
       return;

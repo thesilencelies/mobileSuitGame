@@ -788,15 +788,21 @@ def _effect_call_of_nature(state: GameState, frame: FrameState, uid: str):
 
 def _shove_victims(
     state: GameState, frame: FrameState, reach: int, steps: int, *,
-    side: str, origin: Optional[Pos] = None,
+    side: str, origin: Optional[Pos] = None, after: str = "",
 ) -> list[FrameState]:
     """Frames "move a frame within N up to M" could actually move."""
     if state.board is None or frame.pos is None:
         return []
+    # A walk-shove always offers staying put (`cost == 0`), so a boxed-in
+    # frame still has one option. When the card has no follow-up effect
+    # (Call of Nature) a frame that cannot leave its tile is no choice at
+    # all; when it does (Set the trap) revealing around a pinned ally still
+    # matters.
+    min_tiles = 1 if (origin is not None or after) else 2
     return [
         other for other in fx.frames_within(state, frame, reach, side=side)
         if other.pos is not None
-        and _shove_tiles(state, other, steps, origin=origin)
+        and len(_shove_tiles(state, other, steps, origin=origin)) >= min_tiles
     ]
 
 
@@ -812,8 +818,10 @@ def _shove_tiles(
     """Where a moved frame can end up, with the steps it costs to get there.
 
     Two kinds of card move a frame that is not their own. Most of them *walk*
-    it -- "move an allied frame within 5 2 space" -- so the destination is
-    whatever the frame could reach on its own legs, and `cost` is that walk.
+    it -- "move an allied frame within 5 2 space", "Select an opposing frame
+    within 6: move them 2" -- so the destination is whatever the frame could
+    reach on its own legs (including 0 steps / staying put, since movement is
+    always "up to N"), and `cost` is that walk.
     `origin` switches to the other kind: Displace and Suplex *place* the frame
     rather than walking it, anywhere free within `steps` of the tile named --
     which is the caster's, not the target's -- so the wall between them is no
@@ -840,12 +848,9 @@ def _shove_tiles(
             ]
         return [{"x": p.x, "y": p.y} for p in tiles if p != here]
     walker = target if here == target.pos else _StandsAt(target, here)
-    return [
-        option for option in state.walk_options(
-            walker, steps, flying="flying" in target.spec.keywords
-        )
-        if Pos(option["x"], option["y"]) != here
-    ]
+    return state.walk_options(
+        walker, steps, flying="flying" in target.spec.keywords
+    )
 
 
 @dataclass
@@ -901,7 +906,9 @@ def _shove_step(
     far side of the caster (Suplex's throw).
     """
     origin = frame.pos if place else None
-    victims = _shove_victims(state, frame, reach, steps, side=side, origin=origin)
+    victims = _shove_victims(
+        state, frame, reach, steps, side=side, origin=origin, after=after
+    )
     if not victims:
         return None
     # Counted in *options*, not victims: a frame behind Ephemeral Images is
@@ -947,7 +954,8 @@ def _shove_destination(
         away_from=at if (place and away) else None,
         at=at,
     )
-    if not tiles:
+    min_tiles = 1 if (place or after) else 2
+    if len(tiles) < min_tiles:
         return None
     what = "an image" if _is_fake(state, via) else target.id
     return _ask(
@@ -1014,6 +1022,8 @@ def _choice_shove_to(
 
         token = state.tokens[via]
         before = token.pos
+        if dest == before:
+            return
         token.pos = dest
         # Word for word what the real one gets (`move_note`), so a shove that
         # happened to catch the frame does not read differently from one that
