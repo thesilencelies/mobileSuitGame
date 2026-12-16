@@ -885,30 +885,33 @@ def enumerate_tiles() -> list[dict]:
     return tiles
 
 
-#: Faction figurine tint ranges in HSV: (hue_start_deg, hue_end_deg, saturation, value).
-#: Frames within the same faction are spread evenly across [hue_start_deg, hue_end_deg]
-#: so each faction keeps a distinct color identity while its frames remain distinguishable.
-FACTION_COLOR_RANGES: dict[str, tuple[float, float, float, float]] = {
-    "Ouwa":              (268.0, 290.0, 0.75, 0.76),  # purple
-    "Revolution":        (46.0,  60.0,  0.88, 0.95),  # yellow
-    "Guild":             (105.0, 150.0, 0.76, 0.66),  # green
-    "Collective":        (322.0, 346.0, 0.60, 0.96),  # pink
-    "Aegis":             (208.0, 230.0, 0.82, 0.50),  # dark blue
-    "Church of the Net": (190.0, 218.0, 0.14, 0.98),  # near white light blue
+#: Faction figurine tint ranges in HSL:
+#:   (hue_start_deg, hue_end_deg, saturation, light_start, light_end).
+#: Frames within a faction stay tight around the faction's core hue and differ
+#: primarily in lightness so every frame reads clearly as its faction's color.
+FACTION_COLOR_RANGES: dict[str, tuple[float, float, float, float, float]] = {
+    "Ouwa":              (274.0, 280.0, 0.72, 0.34, 0.56),  # purple
+    "Revolution":        (48.0,  52.0,  0.92, 0.45, 0.68),  # yellow
+    "Guild":             (128.0, 134.0, 0.65, 0.28, 0.46),  # green
+    "Collective":        (356.0, 359.0, 0.82, 0.35, 0.56),  # red
+    "Aegis":             (220.0, 226.0, 0.78, 0.28, 0.46),  # solid blue
+    "Church of the Net": (205.0, 211.0, 0.58, 0.82, 0.93),  # near-white light blue
 }
 
 
 def figurine_color(faction: str, index_in_faction: int, count_in_faction: int) -> dict[str, float]:
-    """Return a TTS RGB color dict (0-1 floats) for a frame within its faction's hue range."""
+    """Return a TTS RGB color dict (0-1 floats) for a frame within its faction's color range."""
     spec = FACTION_COLOR_RANGES.get(faction)
     if spec is None:
         return {"r": 0.75, "g": 0.75, "b": 0.75}
-    h_start, h_end, sat, val = spec
-    if count_in_faction <= 1:
-        hue_deg = (h_start + h_end) / 2.0
-    else:
-        hue_deg = h_start + (h_end - h_start) * index_in_faction / (count_in_faction - 1)
-    r, g, b = colorsys.hsv_to_rgb(hue_deg / 360.0, sat, val)
+    h_start, h_end, sat, l_start, l_end = spec
+    dh = (h_end - h_start) % 360.0
+    if dh > 180.0:
+        dh -= 360.0
+    t = 0.5 if count_in_faction <= 1 else index_in_faction / (count_in_faction - 1)
+    hue_deg = (h_start + dh * t) % 360.0
+    lightness = l_start + (l_end - l_start) * t
+    r, g, b = colorsys.hls_to_rgb(hue_deg / 360.0, lightness, sat)
     return {"r": round(r, 3), "g": round(g, 3), "b": round(b, 3)}
 
 

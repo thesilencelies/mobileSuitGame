@@ -3341,9 +3341,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_percival.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_percival.png",
       "color": {
-        "r": 0.09,
-        "g": 0.309,
-        "b": 0.5
+        "r": 0.062,
+        "g": 0.207,
+        "b": 0.498
       }
     },
     "2": {
@@ -3359,9 +3359,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kuwagata.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kuwagata.png",
       "color": {
-        "r": 0.456,
-        "g": 0.19,
-        "b": 0.76
+        "r": 0.373,
+        "g": 0.095,
+        "b": 0.585
       }
     },
     "3": {
@@ -3377,9 +3377,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_nautilus.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_nautilus.png",
       "color": {
-        "r": 0.284,
-        "g": 0.66,
-        "b": 0.158
+        "r": 0.098,
+        "g": 0.462,
+        "b": 0.147
       }
     },
     "4": {
@@ -3395,9 +3395,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_adam.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_adam.png",
       "color": {
-        "r": 0.96,
-        "g": 0.384,
-        "b": 0.749
+        "r": 0.637,
+        "g": 0.063,
+        "b": 0.101
       }
     },
     "5": {
@@ -3413,9 +3413,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_ripper.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_ripper.png",
       "color": {
-        "r": 0.95,
-        "g": 0.755,
-        "b": 0.114
+        "r": 0.864,
+        "g": 0.698,
+        "b": 0.036
       }
     },
     "6": {
@@ -3431,9 +3431,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_hannael.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_hannael.png",
       "color": {
-        "r": 0.843,
-        "g": 0.957,
-        "b": 0.98
+        "r": 0.716,
+        "g": 0.837,
+        "b": 0.924
       }
     },
     "7": {
@@ -3449,9 +3449,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_elemiah.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/church_elemiah.png",
       "color": {
-        "r": 0.843,
-        "g": 0.893,
-        "b": 0.98
+        "r": 0.889,
+        "g": 0.929,
+        "b": 0.971
       }
     },
     "8": {
@@ -3467,9 +3467,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_salaryman.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/guild_salaryman.png",
       "color": {
-        "r": 0.158,
-        "g": 0.66,
-        "b": 0.409
+        "r": 0.161,
+        "g": 0.759,
+        "b": 0.301
       }
     },
     "9": {
@@ -3485,9 +3485,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_flamekin.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/revolution_flamekin.png",
       "color": {
-        "r": 0.95,
-        "g": 0.95,
-        "b": 0.114
+        "r": 0.974,
+        "g": 0.896,
+        "b": 0.386
       }
     },
     "10": {
@@ -3503,9 +3503,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_fenrir.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/collective_fenrir.png",
       "color": {
-        "r": 0.96,
-        "g": 0.384,
-        "b": 0.518
+        "r": 0.921,
+        "g": 0.199,
+        "b": 0.211
       }
     },
     "11": {
@@ -3521,9 +3521,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_hector.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/aegis_hector.png",
       "color": {
-        "r": 0.09,
-        "g": 0.158,
-        "b": 0.5
+        "r": 0.101,
+        "g": 0.269,
+        "b": 0.819
       }
     },
     "12": {
@@ -3539,9 +3539,9 @@
       "face": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kamikiri.png",
       "back": "https://raw.githubusercontent.com/thesilencelies/mobileSuitGame/refs/heads/master/pictures/foreground/ouwa_kamikiri.png",
       "color": {
-        "r": 0.665,
-        "g": 0.19,
-        "b": 0.76
+        "r": 0.666,
+        "g": 0.243,
+        "b": 0.877
       }
     }
   }
