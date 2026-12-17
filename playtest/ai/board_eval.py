@@ -186,17 +186,22 @@ def extract_board_features(
             for tok in obj_tokens:
                 if tok.max_hp > 0:
                     hp_frac = max(0.0, min(1.0, tok.hp / float(tok.max_hp)))
-                    # Owner defends token; attacker wants it damaged/destroyed.
-                    if obj.owner == seat:
+                    # Creator/owner defends token; the other side wants it destroyed.
+                    # (Riverside/Car Park tokens belong to the enemy, so the
+                    # objective's owner is the side hunting them.)
+                    tok_defended_by_me = (
+                        (tok.owner == seat) if tok.owner is not None else (obj.owner == seat)
+                    )
+                    if tok_defended_by_me:
                         siege_score += val_me * 0.35 * hp_frac
                     else:
                         siege_score += val_me * 0.45 * (1.0 - hp_frac)
                     if tok.pos is not None:
-                        if obj.owner != seat and mine:
+                        if not tok_defended_by_me and mine:
                             d_me = min((snap.distance(f.pos, tok.pos) for f in mine if f.pos is not None), default=99)
                             if d_me < 99:
                                 prox_my += (val_me * 0.25) / (1.0 + 0.45 * d_me)
-                        elif obj.owner == seat and enemies:
+                        elif tok_defended_by_me and enemies:
                             d_op = min((snap.distance(f.pos, tok.pos) for f in enemies if f.pos is not None), default=99)
                             if d_op < 99:
                                 prox_opp += (val_opp * 0.25) / (1.0 + 0.45 * d_op)

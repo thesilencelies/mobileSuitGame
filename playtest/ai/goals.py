@@ -253,11 +253,19 @@ def _g_control_align(snap: Snapshot, seat: int, cmd: Command, next_snap: Optiona
     return delta
 
 
+def _is_hostile_obj_token(obj: ObjectiveView, tok, seat: int) -> bool:
+    """True if `seat` wants to destroy `tok` to score `obj` (handles Riverside/Car Park)."""
+    if tok.owner is not None:
+        return tok.owner != seat
+    return obj.owner != seat
+
+
 # 2. Destroy objective tokens (CORE)
 def _g_siege_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
     targets = [
-        t for o in snap.objectives if not o.settled and o.owner != seat
-        for t in snap.tokens_for(o) if t.alive and t.max_hp > 0
+        t for o in snap.objectives if not o.settled
+        for t in snap.tokens_for(o)
+        if t.alive and t.max_hp > 0 and _is_hostile_obj_token(o, t, seat)
     ]
     return 1.0 if targets else 0.0
 
@@ -266,15 +274,14 @@ def _g_siege_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
     score = 0.0
     mine = [f for f in snap.frames.values() if f.seat == seat and f.alive and f.pos is not None]
     for o in snap.objectives:
-        if o.owner == seat:
-            continue
         vm = float(o.value_for(seat))
+        otoks = [t for t in snap.tokens_for(o) if t.max_hp > 0 and _is_hostile_obj_token(o, t, seat)]
+        if not otoks:
+            continue
         if o.settled and o.scorer == seat:
             score += vm
             continue
-        for t in snap.tokens_for(o):
-            if t.max_hp <= 0:
-                continue
+        for t in otoks:
             if not t.alive:
                 score += vm * 0.6
             else:
@@ -289,11 +296,19 @@ def _g_siege_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
 def _g_siege_align(snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue) -> float:
     delta = _state_delta(_g_siege_progress, snap, next_snap, seat, cat)
     if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "token":
+        # Feint deals zero damage to tokens -- never reward feinting a siege token!
+        resolving_key = (snap.resolving or {}).get("key") if isinstance(snap.resolving, dict) else None
+        if not resolving_key and isinstance(snap.pending, dict):
+            resolving_key = snap.pending.get("card") or snap.pending.get("cardKey")
+        if resolving_key:
+            rcard = cat.get(str(resolving_key))
+            if rcard is not None and rcard.feint:
+                return delta
         tid = str((cmd.payload or {}).get("id", ""))
         for t in snap.tokens:
             if t.id == tid and t.alive:
                 obj = snap.objective_for_token(t)
-                if obj is not None and obj.owner != seat:
+                if obj is not None and _is_hostile_obj_token(obj, t, seat):
                     return delta + 1.4 * float(obj.value_for(seat))
     return delta
 

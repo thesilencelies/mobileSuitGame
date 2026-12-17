@@ -139,3 +139,90 @@ def test_goal_registry_and_board_eval_keep_essentials():
     ev = BoardEvaluator(active_features=["elevation_advantage_diff"])
     assert ESSENTIAL_FEATURES.issubset(set(ev.active_features))
     assert len(ALL_FEATURE_NAMES) >= 24
+
+
+@pytest.mark.parametrize("model_id", ["goal_oriented", "monte_carlo", "monte_carlo_goal"])
+def test_advanced_models_never_feint_tokens_and_pivot_around_super_blocks(cat_json, model_id):
+    """All advanced models share the Feint-vs-token and super-block-pivoting fixes."""
+    from playtest.tests.test_ai import _flat_view
+
+    # 1. Feint target choice: pick enemy frame with blocker, never the gang token.
+    feint_key = next(
+        k for k, v in cat_json.items()
+        if "feint" in (v.get("keywords") or ()) and not any((v.get("ranges") or {}).values())
+    )
+    view = _flat_view(cat_json, next(iter(cat_json)))
+    view["frames"][0]["committed"] = [
+        {"uid": "f0", "key": feint_key, "resolved": False, "faceDown": False}
+    ]
+    view["frames"][1]["committed"] = [
+        {"uid": "b_blk", "key": "Basic_Block", "resolved": True, "faceDown": False}
+    ]
+    view["board"]["objectives"] = [
+        {
+            "name": "Riverside", "owner": 0, "defend": 2, "attack": 1,
+            "tiles": [], "status": "", "scorer": None, "settled": False,
+            "cardTiles": [], "carrier": None, "tally": {},
+        }
+    ]
+    view["tokens"] = [
+        {
+            "id": "t_gang", "kind": "gang", "pos": {"x": 5, "y": 4},
+            "hp": 1, "maxHp": 1, "alive": True, "carrier": None, "owner": 1, "moves": True,
+        }
+    ]
+    zones = {z: int(d) for z, d in (cat_json[feint_key].get("attacks") or {}).items() if int(d or 0) > 0}
+    view["pending"] = {
+        "kind": "attack_target", "seat": 0, "frameId": "a0",
+        "card": feint_key,
+        "prompt": f"Choose target for {feint_key}",
+        "options": [
+            {"kind": "token", "id": "t_gang", "zones": zones},
+            {"kind": "frame", "id": "b0", "zones": zones},
+        ],
+    }
+    ag = make_agent(
+        0, cat_json,
+        {
+            "model": model_id, "think_ms": 0, "temperature": 0.0, "move_temperature": 0.0,
+            "modelConfig": {"hyperparams": {"rollouts": 2, "turns_ahead": 1, "temperature": 0.0}},
+        },
+        seed=3,
+    )
+    cmd = ag.act(view)
+    assert cmd is not None and cmd.kind == "attack_target"
+    assert cmd.payload["kind"] == "frame" and cmd.payload["id"] == "b0", (
+        f"{model_id} feinted a token instead of stripping an enemy frame: {cmd.payload}"
+    )
+
+    # 2. Pivot away from face-up Shield_Full Guard super block to open enemy b1.
+    view2 = _flat_view(cat_json, next(iter(cat_json)))
+    b1 = json.loads(json.dumps(view2["frames"][1]))
+    b1["id"] = "b1"
+    b1["pos"] = {"x": 5, "y": 4}
+    b1["onField"] = []
+    b1["committed"] = []
+    view2["frames"].append(b1)
+    view2["frames"][1]["damage"] = {"High": 4, "Mid": 0, "Low": 0}
+    view2["frames"][1]["lastHit"] = {"High": True, "Mid": False, "Low": False}
+    view2["frames"][1]["onField"] = [
+        {"uid": "fg1", "key": "Shield_Full Guard", "resolved": True, "faceDown": False}
+    ]
+    view2["frames"][1]["committed"] = []
+    view2["frames"][0]["committed"] = [
+        {"uid": "hc1", "key": "Halberd_Crush", "resolved": False, "faceDown": False}
+    ]
+    view2["pending"] = {
+        "kind": "attack_target", "seat": 0, "frameId": "a0",
+        "card": "Halberd_Crush",
+        "prompt": "Choose target for Halberd_Crush",
+        "options": [
+            {"kind": "frame", "id": "b0", "zones": {"High": 3}},
+            {"kind": "frame", "id": "b1", "zones": {"High": 3}},
+        ],
+    }
+    cmd2 = ag.act(view2)
+    assert cmd2 is not None and cmd2.kind == "attack_target"
+    assert cmd2.payload["id"] == "b1", (
+        f"{model_id} attacked into Shield_Full Guard super block instead of pivoting to b1: {cmd2.payload}"
+    )

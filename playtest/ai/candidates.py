@@ -130,9 +130,12 @@ def _commit_candidates(
         rng = max(1, c.max_range) + S.effective_movement_budget(frame, c)
         if frame.name in S.RANGE_BONUS_FRAMES and c.is_ranged:
             rng += S.RANGE_BONUS_FRAMES[frame.name]
-        can_hit = (not c.is_attack) or (min_tgt <= rng)
+        # Feint deals zero damage to tokens, so only enemy frames count as targets.
+        card_min_tgt = min_e if c.feint else min_tgt
+        can_hit = (not c.is_attack) or (card_min_tgt <= rng)
         opp_mult = 1.0 if can_hit else min(params.reach, 0.12)
-        sc = u + params.aggression * atk * opp_mult + params.defense * blk * 0.7 * (0.4 + 0.6 * pressure)
+        eff_atk = (S.FORCE_WEIGHT * atk) if c.feint else (params.aggression * atk)
+        sc = u + eff_atk * opp_mult + params.defense * blk * 0.7 * (0.4 + 0.6 * pressure)
         if c.is_attack and not can_hit:
             sc -= 1.4  # sharply penalize committing an attack that has no reachable target
         if c.group in reloading and c.is_attack:
@@ -168,7 +171,7 @@ def _commit_candidates(
         # Pair movement assisting a slower attack
         tot_mov = sum(S.effective_movement_budget(frame, c) for c in combo_cards)
         for c in combo_cards:
-            if c.is_attack and c.group not in reloading:
+            if c.is_attack and not c.feint and c.group not in reloading:
                 rng = max(1, c.max_range)
                 if frame.name in S.RANGE_BONUS_FRAMES and c.is_ranged:
                     rng += S.RANGE_BONUS_FRAMES[frame.name]
@@ -180,6 +183,17 @@ def _commit_candidates(
                         prior += FOCUS_COMMIT_BONUS * 0.4
                         if plan and plan.zone and c.attacks.get(plan.zone, 0) > 0:
                             prior += FOCUS_ZONE_BONUS * 0.4
+        # Reward fast-feint + slower-heavy-hitter pairing when an enemy is reachable.
+        if any(c.feint for c in combo_cards) and any(
+            c.is_attack and not c.feint and c.group not in reloading for c in combo_cards
+        ):
+            fast_feint = max((c.init for c in combo_cards if c.feint), default=0)
+            slow_hit = min(
+                (c.init for c in combo_cards if c.is_attack and not c.feint and c.group not in reloading),
+                default=99,
+            )
+            if fast_feint > slow_hit and min_e <= 2 + tot_mov:
+                prior += 0.55
         cmd = Command("commit_actions", seat, {"uids": [uids[i] for i in combo]})
         best_by_key[sem_key] = Candidate(cmd, prior, sem_key)
 
@@ -205,17 +219,21 @@ def _move_candidates(
     params = base.params_for(frame, snap)
     primary = base._resolving_card(snap, frame)
     primary_uid = base._resolving_uid(frame, primary)
+    attack_done = base._primary_attack_done(snap, frame, primary)
     others = [
         c for c in (
             base.card(ref.key)
             for ref in frame.committed
-            if ref.key and ref.uid != primary_uid
+            if ref.key and ref.uid != primary_uid and not ref.resolved
         ) if c is not None
     ]
     tiles = [Pos(int(o["x"]), int(o["y"])) for o in options]
     cap = max(max_candidates * 2, min(base.move_candidates, 24))
     if len(tiles) > cap:
-        tiles = base._prerank(snap, frame, tiles, primary, others, params)[:cap]
+        tiles = base._prerank(
+            snap, frame, tiles, (None if attack_done else primary), others, params,
+            limit=cap,
+        )
 
     focus_id, focus_weight = base._focus_weight(base.team_plan(snap), FOCUS_MOVE_WEIGHT, frame)
     plan = base.objective_plan(snap)
@@ -224,7 +242,8 @@ def _move_candidates(
     for tile in tiles:
         val = S.position_value(
             snap, frame, tile, prof, params,
-            cards=others, primary=primary, los_cache=base._los,
+            cards=others, primary=primary, primary_attack_done=attack_done,
+            los_cache=base._los,
             focus_id=focus_id, focus_weight=focus_weight,
             plan=plan,
         )

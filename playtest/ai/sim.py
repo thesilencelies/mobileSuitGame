@@ -191,6 +191,7 @@ class TacticalSimState:
         over: bool,
         pending: Optional[Mapping[str, Any]],
         faction_pools: dict[str, list[CardInfo]],
+        resolving: Optional[Mapping[str, Any]] = None,
     ) -> None:
         self.board = board
         self.catalogue = catalogue
@@ -204,6 +205,7 @@ class TacticalSimState:
         self.over = over
         self.pending = pending
         self._faction_pools = faction_pools
+        self.resolving = resolving
         self._next_uid = 9000
 
     @classmethod
@@ -305,6 +307,7 @@ class TacticalSimState:
                 moves=t.moves,
                 frame=t.frame,
                 real=t.real,
+                damage_reduction=t.damage_reduction,
             )
             for t in snap.tokens
         ]
@@ -325,6 +328,7 @@ class TacticalSimState:
             over=bool(snap.over),
             pending=snap.pending,
             faction_pools=faction_pools,
+            resolving=snap.resolving,
         )
 
     def clone(self) -> "TacticalSimState":
@@ -362,6 +366,7 @@ class TacticalSimState:
                     moves=t.moves,
                     frame=t.frame,
                     real=t.real,
+                    damage_reduction=t.damage_reduction,
                 )
                 for t in self.tokens
             ],
@@ -372,6 +377,7 @@ class TacticalSimState:
             over=self.over,
             pending=self.pending,
             faction_pools=self._faction_pools,
+            resolving=self.resolving,
         )
 
     def to_snapshot(self, seat: int) -> SimSnapshot:
@@ -456,77 +462,193 @@ class TacticalSimState:
             if victim.remaining(zone) <= 0:
                 victim.last_hit[zone] = True
 
+    def _token_enemy_objective(
+        self, seat: int, tok: TokenView
+    ) -> tuple[bool, Optional[ObjectiveView]]:
+        """Return `(is_enemy_target, matching_unsettled_objective)` for `tok`."""
+        if not tok.alive or tok.pos is None or tok.max_hp <= 0:
+            return False, None
+        if tok.kind == "drone":
+            return (tok.owner is None or tok.owner != seat), None
+        wanted_obj = _TOKEN_OBJECTIVE.get(tok.kind)
+        obj = next(
+            (o for o in self.objectives if not o.settled and o.name == wanted_obj),
+            None,
+        )
+        if obj is None:
+            return False, None
+        if tok.owner is not None:
+            if tok.owner == seat:
+                return False, None
+        elif obj.owner == seat:
+            return False, None
+        return True, obj
+
+    def _sim_landing_zones(
+        self,
+        attacker: SimFrame,
+        card: CardInfo,
+        from_pos: Pos,
+        victim: SimFrame,
+    ) -> dict[str, int]:
+        """Exact post-range, post-elevation-shift zones for `card` from `from_pos`."""
+        if victim.pos is None:
+            return {}
+        d = self._dist(from_pos, victim.pos)
+        if card.is_ranged:
+            if attacker.name in S.NO_RANGED_FRAMES or d <= 1:
+                return {}
+            bonus = S.RANGE_BONUS_FRAMES.get(attacker.name, 0)
+            zones = S.zones_in_range(card, d, bonus)
+            if not zones:
+                return {}
+            if not self._has_los(from_pos, victim.pos, flying_target=(victim.name == "Hannael")):
+                return {}
+            return zones
+        if d != 1:
+            return {}
+        raw = {z: int(v) for z, v in card.attacks.items() if int(v or 0) > 0}
+        if not raw:
+            return {}
+        elev_diff = self._elev(from_pos) - self._elev(victim.pos)
+        return S.elevation_shift(raw, elev_diff)
+
+    def _sim_attack_preview_score(
+        self,
+        attacker: SimFrame,
+        card: CardInfo,
+        from_pos: Pos,
+        victim: SimFrame,
+        carrier_ids: set[str],
+    ) -> float:
+        """Fast rollout-time tactical value of attacking `victim` from `from_pos`."""
+        hits = self._sim_landing_zones(attacker, card, from_pos, victim)
+        if not hits:
+            return 0.0
+        pool = [
+            (ref, self.catalogue.get(ref.key))
+            for ref in (victim.committed + victim.on_field)
+            if ref.key and not (card.close_quarters and ref.resolved)
+        ]
+        pool = [(ref, bc) for ref, bc in pool if bc is not None]
+
+        # Known super-block check: non-Guard-Break into a super block is 0 value!
+        if not card.guard_break:
+            if any(bc.blocks.get(z, 0) >= 2 for _, bc in pool for z in hits):
+                return 0.0
+            normal_hit = [
+                (ref, bc) for ref, bc in pool
+                if any(bc.blocks.get(z, 0) > 0 for z in hits)
+            ]
+            if normal_hit:
+                # Hitting a super-block card in its non-super zone discards it!
+                breaks_super = all(bool(bc.super_block_zones) for _, bc in normal_hit)
+                return 2.2 if breaks_super else (0.7 if card.feint else 0.5)
+            if card.feint:
+                return 0.0
+            open_hits = hits
+        else:
+            super_blocked: set[str] = set()
+            for _, bc in pool:
+                if any(bc.blocks.get(z, 0) >= 2 for z in hits):
+                    for z in hits:
+                        if bc.blocks.get(z, 0) > 0:
+                            super_blocked.add(z)
+            open_hits = {z: d for z, d in hits.items() if z not in super_blocked}
+            if not open_hits:
+                return 0.0
+            # Filter zones covered by known normal blockers
+            normal_blocked: set[str] = set()
+            broke_super = False
+            for _, bc in pool:
+                if any(bc.blocks.get(z, 0) >= 2 for z in hits):
+                    continue
+                cov = [z for z in open_hits if bc.blocks.get(z, 0) > 0]
+                if cov:
+                    if bc.super_block_zones:
+                        broke_super = True
+                    normal_blocked.update(cov)
+            open_hits = {z: d for z, d in open_hits.items() if z not in normal_blocked}
+            if not open_hits:
+                return 2.2 if broke_super else 0.6
+
+        if card.feint:
+            return 0.0
+        sc = float(sum(open_hits.values()))
+        for z, dmg in open_hits.items():
+            rem = victim.remaining(z)
+            if victim.is_stripped(z):
+                sc += 6.5
+            elif dmg >= rem:
+                sc += 2.2
+            else:
+                arm = max(1, int(victim.armour.get(z, 0) or rem or 1))
+                sc += 0.6 * dmg * (max(0, arm - rem) / float(arm))
+        if victim.id in carrier_ids:
+            sc += 3.0
+        return sc
+
     def _resolve_attack_on_frame(
         self,
         attacker: SimFrame,
         card: CardInfo,
         victim: SimFrame,
     ) -> None:
-        if not attacker.alive or not victim.alive:
+        if not attacker.alive or not victim.alive or attacker.pos is None or victim.pos is None:
             return
-        # Elevation melee zone shift
-        elev_diff = 0
-        if card.is_melee and attacker.pos is not None and victim.pos is not None:
-            elev_diff = self._elev(attacker.pos) - self._elev(victim.pos)
-
-        zones_order = ("High", "Mid", "Low")
-        hits: dict[str, int] = {}
-        for z in ZONES:
-            dmg = int(card.attacks.get(z, 0) or 0)
-            if dmg <= 0:
-                continue
-            target_z = z
-            if elev_diff > 0:
-                idx = max(0, zones_order.index(z) - 1)
-                target_z = zones_order[idx]
-            elif elev_diff < 0:
-                idx = min(2, zones_order.index(z) + 1)
-                target_z = zones_order[idx]
-            hits[target_z] = hits.get(target_z, 0) + dmg
-
+        hits = self._sim_landing_zones(attacker, card, attacker.pos, victim)
         if not hits:
             return
 
-        # Compulsory blocking: check if victim holds a card covering any hit zone
-        # (unless attacker has feint and victim only holds normal blocks).
+        # Compulsory blocking: loop while any attacked zone remains open and
+        # an unused eligible blocker covers it (exact Guard Break & normal rules).
         block_pool = victim.committed + victim.on_field
         blocked_zones: set[str] = set()
-        if block_pool:
-            # Pick cheapest blocker that blocks a hit zone (prefer already-resolved)
-            best_blk: Optional[tuple[float, int, CardRef, CardInfo]] = None
+        open_zones: set[str] = set(hits.keys())
+        used_uids: set[str] = set()
+        while open_zones and block_pool:
+            best_blk: Optional[tuple[float, int, CardRef, CardInfo, list[str]]] = None
             for idx_b, ref in enumerate(block_pool):
-                if not ref.key:
+                if ref.uid in used_uids or not ref.key:
+                    continue
+                if card.close_quarters and ref.resolved:
                     continue
                 bc = self.catalogue.get(ref.key)
                 if bc is None:
                     continue
-                cov = [z for z in hits if bc.blocks.get(z, 0) > 0]
+                cov = [z for z in open_zones if bc.blocks.get(z, 0) > 0]
                 if not cov:
                     continue
-                if card.feint and all(bc.blocks.get(z, 0) < 2 for z in cov):
-                    continue
-                # Prefer already-resolved, low-attack blockers; penalize losing lethal blocks
-                cost = (0.0 if ref.resolved else 2.0 + 0.4 * sum(bc.attacks.values()))
-                cost -= 1.2 * len(cov)
-                if best_blk is None or cost < best_blk[0]:
-                    best_blk = (cost, idx_b, ref, bc)
-            if best_blk is not None:
-                _, _, ref, bc = best_blk
-                if card.guard_break:
-                    for z in hits:
-                        if bc.blocks.get(z, 0) > 0:
-                            blocked_zones.add(z)
+                is_super = any(bc.blocks.get(z, 0) >= 2 for z in cov)
+                if is_super:
+                    cost = -4.0 - 1.2 * len(cov)
                 else:
-                    # Normal attack: one matching block stops the entire attack!
-                    blocked_zones.update(hits.keys())
-                # Spend blocker (super block keeps on field; normal discards)
-                is_super = any(bc.blocks.get(z, 0) >= 2 for z in hits if z in blocked_zones)
-                if not is_super:
-                    if ref in victim.committed:
-                        victim.committed.remove(ref)
-                    elif ref in victim.on_field:
-                        victim.on_field.remove(ref)
-                    victim.discard_count += 1
+                    cost = (0.0 if ref.resolved else 2.0 + 0.4 * sum(bc.attacks.values()))
+                    cost -= 1.2 * len(cov)
+                if best_blk is None or cost < best_blk[0]:
+                    best_blk = (cost, idx_b, ref, bc, cov)
+            if best_blk is None:
+                break
+            _, _, ref, bc, cov = best_blk
+            used_uids.add(ref.uid)
+            # Engine rule: super block is kept iff at least one matched zone has >= 2.
+            is_super = any(bc.blocks.get(z, 0) >= 2 for z in cov)
+            if card.guard_break:
+                blocked_zones.update(cov)
+                open_zones.difference_update(cov)
+            else:
+                blocked_zones.update(hits.keys())
+                open_zones.clear()
+            if not is_super:
+                if ref in victim.committed:
+                    victim.committed.remove(ref)
+                elif ref in victim.on_field:
+                    victim.on_field.remove(ref)
+                victim.discard_count += 1
+
+        # Feint forces compulsory blocking (above) and deals zero damage.
+        if card.feint:
+            return
 
         for z, dmg in hits.items():
             if z in blocked_zones:
@@ -619,19 +741,16 @@ class TacticalSimState:
         for o in self.objectives:
             if o.settled:
                 continue
-            # Siege / destroyable enemy tokens take priority for attackers
-            if o.owner != frame.seat:
-                siege_toks = [
-                    t for t in self.tokens
-                    if t.alive and t.pos is not None and t.max_hp > 0
-                    and _TOKEN_OBJECTIVE.get(t.kind) == o.name
-                ]
-                for tok in siege_toks:
-                    d = self._dist(frame.pos, tok.pos)
-                    sc = (float(o.value_for(frame.seat)) * 1.35) / (1.0 + 0.35 * d)
-                    if sc > best_obj_score:
-                        best_obj_score = sc
-                        best_obj_tile = tok.pos
+            # Siege / destroyable enemy tokens take priority for non-feint attackers
+            if not card.feint:
+                for tok in self.tokens:
+                    is_tgt, tok_obj = self._token_enemy_objective(frame.seat, tok)
+                    if is_tgt and tok_obj is o and tok.pos is not None:
+                        d = self._dist(frame.pos, tok.pos)
+                        sc = (float(o.value_for(frame.seat)) * 1.35) / (1.0 + 0.35 * d)
+                        if sc > best_obj_score:
+                            best_obj_score = sc
+                            best_obj_tile = tok.pos
             tiles = o.tiles or o.card_tiles
             if not tiles:
                 continue
@@ -642,8 +761,38 @@ class TacticalSimState:
                 best_obj_score = sc
                 best_obj_tile = nearest
 
-        # 3. Check enemy target if card is an attack
+        # 3. Check enemy target if card is an attack (including elevation-aware
+        #    adjacent tile selection for melee so rollouts model elevation shifts
+        #    and super-block avoidance).
         if card.is_attack and enemies:
+            carrier_ids = {o.carrier for o in self.objectives if not o.settled and o.carrier} | {
+                t.carrier for t in self.tokens if t.alive and t.carrier
+            }
+            if card.is_melee and self.board is not None:
+                budget = max(0, frame.movement + card.movement)
+                occ = self._occupied(exclude=frame.id)
+                best_adj: Optional[tuple[float, Pos]] = None
+                for e in enemies:
+                    if e.pos is None or self._dist(frame.pos, e.pos) > budget + 1:
+                        continue
+                    for dx in (-1, 0, 1):
+                        for dy in (-1, 0, 1):
+                            if dx == 0 and dy == 0:
+                                continue
+                            cand = Pos(e.pos.x + dx, e.pos.y + dy)
+                            if not (0 <= cand.x < self.board.width and 0 <= cand.y < self.board.height):
+                                continue
+                            if cand in occ:
+                                continue
+                            if self.board.tile(cand).impassable:
+                                continue
+                            if self._dist(frame.pos, cand) > budget:
+                                continue
+                            sc = self._sim_attack_preview_score(frame, card, cand, e, carrier_ids)
+                            if sc > 0.0 and (best_adj is None or sc > best_adj[0]):
+                                best_adj = (sc, cand)
+                if best_adj is not None:
+                    return best_adj[1]
             weakest = min(
                 enemies,
                 key=lambda e: (
@@ -703,24 +852,32 @@ class TacticalSimState:
 
         # Attack resolution
         if card.is_attack and frame.pos is not None:
-            rng = max(1, card.max_range)
-            if frame.name in S.RANGE_BONUS_FRAMES and card.is_ranged:
-                rng += S.RANGE_BONUS_FRAMES[frame.name]
+            bonus = S.RANGE_BONUS_FRAMES.get(frame.name, 0) if card.is_ranged else 0
 
-            # Check enemy objective tokens in range
-            best_tok: Optional[tuple[float, TokenView]] = None
-            for t in self.tokens:
-                if not t.alive or t.pos is None or t.max_hp <= 0 or t.owner == frame.seat:
-                    continue
-                d = self._dist(frame.pos, t.pos)
-                if d <= rng and self._has_los(frame.pos, t.pos):
-                    wanted_obj = _TOKEN_OBJECTIVE.get(t.kind)
-                    obj = next((o for o in self.objectives if not o.settled and o.name == wanted_obj and o.owner != frame.seat), None)
+            # Check enemy objective/drone tokens in range (NEVER with a Feint!)
+            best_tok: Optional[tuple[float, TokenView, int]] = None
+            if not card.feint:
+                for t in self.tokens:
+                    is_tgt, obj = self._token_enemy_objective(frame.seat, t)
+                    if not is_tgt or t.pos is None:
+                        continue
+                    d = self._dist(frame.pos, t.pos)
+                    if card.is_ranged:
+                        if frame.name in S.NO_RANGED_FRAMES or d <= 1:
+                            continue
+                        if not self._has_los(frame.pos, t.pos):
+                            continue
+                    elif d != 1:
+                        continue
+                    zones = S.zones_in_range(card, d, bonus)
+                    dmg = sum(max(0, v - t.damage_reduction) for v in zones.values())
+                    if dmg <= 0:
+                        continue
                     sc = (4.5 + 0.8 * obj.value_for(frame.seat)) if obj is not None else 1.5
                     if best_tok is None or sc > best_tok[0]:
-                        best_tok = (sc, t)
+                        best_tok = (sc, t, dmg)
 
-            # Check enemy frames in range (prioritize carriers & stripped frames!)
+            # Check enemy frames in range (using exact elevation shift & super-block awareness!)
             carrier_ids = {o.carrier for o in self.objectives if not o.settled and o.carrier} | {
                 t.carrier for t in self.tokens if t.alive and t.carrier
             }
@@ -728,27 +885,25 @@ class TacticalSimState:
             for e in self.frames.values():
                 if e.seat == frame.seat or not e.alive or e.pos is None:
                     continue
-                d = self._dist(frame.pos, e.pos)
-                if d <= rng and self._has_los(frame.pos, e.pos, flying_target=(e.name == "Hannael")):
-                    sc = 5.5 if any(e.is_stripped(z) for z in ZONES) else (3.0 - 0.25 * min(e.remaining(z) for z in ZONES))
-                    sc += 0.6 * max(0, 2 - len(e.committed + e.on_field))
-                    if e.id in carrier_ids:
-                        sc += 3.5
-                    if best_enemy is None or sc > best_enemy[0]:
-                        best_enemy = (sc, e)
+                sc = self._sim_attack_preview_score(frame, card, frame.pos, e, carrier_ids)
+                if sc > 0.0 and (best_enemy is None or sc > best_enemy[0]):
+                    best_enemy = (sc, e)
 
             if best_enemy is not None and (best_tok is None or best_enemy[0] >= best_tok[0]):
                 self._resolve_attack_on_frame(frame, card, best_enemy[1])
             elif best_tok is not None:
-                tok = best_tok[1]
-                dmg = max(card.attacks.values(), default=1)
+                tok, dmg = best_tok[1], best_tok[2]
                 tok.hp = max(0, tok.hp - dmg)
                 if tok.hp <= 0:
                     tok.alive = False
+                    _, obj = self._token_enemy_objective(frame.seat, tok)
                     wanted_obj = _TOKEN_OBJECTIVE.get(tok.kind)
                     for o in self.objectives:
-                        if not o.settled and o.owner != frame.seat and o.name == wanted_obj:
-                            otoks = [x for x in self.tokens if x.kind == tok.kind]
+                        if not o.settled and o.name == wanted_obj:
+                            otoks = [
+                                x for x in self.tokens
+                                if x.kind == tok.kind and (x.owner is None or x.owner != frame.seat)
+                            ]
                             if otoks and all(not x.alive for x in otoks):
                                 o.settled = True
                                 o.scorer = frame.seat
@@ -840,7 +995,16 @@ class TacticalSimState:
                     resolving_ref.resolved = True
                     resolving_ref.face_down = False
                     card = self.catalogue.get(resolving_ref.key) if resolving_ref.key else None
-                    if card is not None:
+                    # If the resolving readout tells us the attack step already ran
+                    # before this move (`attack` not in remaining steps), don't fire
+                    # a duplicate phantom attack after moving.
+                    attack_already_done = (
+                        isinstance(self.resolving, Mapping)
+                        and str(self.resolving.get("frameId")) == fr.id
+                        and "steps" in self.resolving
+                        and "attack" not in (self.resolving.get("steps") or ())
+                    )
+                    if card is not None and not (attack_already_done and card.is_attack):
                         self._resolve_card_effect_after_move(fr, card)
             return
 
@@ -872,10 +1036,20 @@ class TacticalSimState:
                 elif tkind == "token":
                     for t in self.tokens:
                         if t.id == tid and t.alive:
-                            dmg = max(card.attacks.values(), default=1)
-                            t.hp = max(0, t.hp - dmg)
-                            if t.hp <= 0:
+                            if t.kind == "image":
                                 t.alive = False
+                                break
+                            if card.feint:
+                                # Feint deals zero damage to non-image tokens!
+                                break
+                            bonus = S.RANGE_BONUS_FRAMES.get(fr.name, 0) if card.is_ranged else 0
+                            d = self._dist(fr.pos, t.pos) if (fr.pos and t.pos) else 1
+                            zones = S.zones_in_range(card, d, bonus)
+                            dmg = sum(max(0, v - t.damage_reduction) for v in zones.values())
+                            if dmg > 0:
+                                t.hp = max(0, t.hp - dmg)
+                                if t.hp <= 0:
+                                    t.alive = False
                             break
             return
 
@@ -884,15 +1058,34 @@ class TacticalSimState:
             fr = self.frames.get(fid)
             uid = str(payload.get("uid", ""))
             if fr is not None and uid:
+                opt_zones: list[str] = []
+                for opt in (pending.get("options") or ()):
+                    if isinstance(opt, Mapping) and str(opt.get("uid", "")) == uid:
+                        opt_zones = [str(z) for z in (opt.get("zones") or ())]
+                        break
                 for ref in list(fr.committed):
                     if ref.uid == uid:
-                        fr.committed.remove(ref)
-                        fr.discard_count += 1
+                        bc = self.catalogue.get(ref.key) if ref.key else None
+                        is_super = bool(
+                            bc is not None
+                            and any(bc.blocks.get(z, 0) >= 2 for z in (opt_zones or ZONES))
+                        )
+                        ref.face_down = False
+                        if not is_super:
+                            fr.committed.remove(ref)
+                            fr.discard_count += 1
                         return
                 for ref in list(fr.on_field):
                     if ref.uid == uid:
-                        fr.on_field.remove(ref)
-                        fr.discard_count += 1
+                        bc = self.catalogue.get(ref.key) if ref.key else None
+                        is_super = bool(
+                            bc is not None
+                            and any(bc.blocks.get(z, 0) >= 2 for z in (opt_zones or ZONES))
+                        )
+                        ref.face_down = False
+                        if not is_super:
+                            fr.on_field.remove(ref)
+                            fr.discard_count += 1
                         return
             return
 

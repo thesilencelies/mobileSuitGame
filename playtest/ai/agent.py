@@ -167,6 +167,10 @@ class Agent:
         self._plan: Optional[TeamPlan] = None
         #: The squad's objective assignment for the current turn.
         self._objectives: Optional[S.ObjectivePlan] = None
+        #: Remembered (turn, frame_id, card_key) -> whether attack comes AFTER movement,
+        #: so post-attack movement knows the primary attack already resolved even
+        #: when `snap.resolving` is absent (e.g. headless arena views).
+        self._attack_after_move: dict[tuple[int, str, str], bool] = {}
         #: Decision counters, for the arena's diagnostics.
         self.stats: dict[str, int] = {}
 
@@ -610,7 +614,13 @@ class Agent:
 
             # Card exhaustion: a frame that has already spent its cards
             # blocking is close to defenceless, which is exactly when to pile on.
-            spent = max(0, ACTIONS_PER_TURN - len(enemy.committed + enemy.on_field))
+            # Don't treat a frame behind a reusable face-up super block as exhausted.
+            has_live_super = any(
+                (self.card(ref.key) is not None and bool(self.card(ref.key).super_block_zones))
+                for ref in (enemy.committed + enemy.on_field)
+                if ref.key
+            )
+            spent = 0 if has_live_super else max(0, ACTIONS_PER_TURN - len(enemy.committed + enemy.on_field))
             softness += FOCUS_EXHAUSTION * spent
 
             # Initiative sequencing: a cheap fast attack strips the guard so the
@@ -1110,10 +1120,25 @@ class Agent:
                     if not self._can_threaten(snap, frame, card, focus_frame):
                         continue
                     bonus = focus_commit
-                    if plan is not None and plan.zone and card.attacks.get(plan.zone, 0) > 0:
-                        # Armour is per zone, so the kill comes through the
-                        # soft one: concentrate there once the guard is gone.
-                        bonus += focus_zone
+                    if plan is not None and plan.zone:
+                        hits_soft = card.attacks.get(plan.zone, 0) > 0
+                        if not hits_soft and not card.is_ranged and snap.board is not None and focus_frame.pos is not None:
+                            # Check whether a reachable adjacent tile shifts this
+                            # melee attack onto the focus target's soft zone!
+                            target_e = snap.elevation(focus_frame.pos)
+                            for tile in reach(budgets[i], climb_frees[i]):
+                                if snap.distance(tile, focus_frame.pos) == 1:
+                                    shifted = S.elevation_shift(
+                                        {z: d for z, d in card.attacks.items() if d > 0},
+                                        snap.elevation(tile) - target_e,
+                                    )
+                                    if shifted.get(plan.zone, 0) > 0:
+                                        hits_soft = True
+                                        break
+                        if hits_soft:
+                            # Armour is per zone, so the kill comes through the
+                            # soft one: concentrate there once the guard is gone.
+                            bonus += focus_zone
                     focus_bonus[i] = bonus
                     board_value[i] += bonus
 
@@ -1337,9 +1362,11 @@ class Agent:
     ) -> list[Pos]:
         """The reachable tiles worth testing this card's attack from."""
         enemies = [e for e in snap.enemies() if e.pos is not None]
-        targets = [e.pos for e in enemies] + [
-            t.pos for t in snap.tokens if t.alive and t.max_hp > 0 and t.pos is not None
-        ]
+        targets = [e.pos for e in enemies]
+        if not card.feint:
+            targets += [
+                t.pos for t in snap.tokens if t.alive and t.max_hp > 0 and t.pos is not None
+            ]
         if not targets or not reach:
             return []
         if card.is_ranged:
@@ -1395,7 +1422,8 @@ class Agent:
                             ),
                         )
                 # Already in the best spot? Then shoot first and reposition after --
-                # the move can break line of sight or grab an objective for free.
+                # the move can break line of sight, grab an objective, or step onto
+                # the elevation needed for our next card.
                 move_first = elsewhere > here + 1e-9
 
         def rank(order: Sequence[str]) -> tuple:
@@ -1408,7 +1436,32 @@ class Agent:
             return (0 if moves_first == move_first else 1, effect_first)
 
         best = min(options, key=lambda o: rank(list(o.get("order") or ())))
-        return Command("resolve_order", self.seat, {"order": list(best["order"])})
+        chosen_order = list(best["order"])
+        if (
+            frame is not None
+            and card is not None
+            and "movement" in chosen_order
+            and "attack" in chosen_order
+        ):
+            self._attack_after_move[(snap.turn, frame.id, card.key)] = (
+                chosen_order.index("movement") < chosen_order.index("attack")
+            )
+        return Command("resolve_order", self.seat, {"order": chosen_order})
+
+    def _primary_attack_done(
+        self,
+        snap: Snapshot,
+        frame: Optional[FrameView],
+        primary: Optional[CardInfo],
+    ) -> bool:
+        """True if `primary` is an attack card whose attack step already ran before this move."""
+        if frame is None or primary is None or not primary.is_attack:
+            return False
+        told = snap.resolving
+        if told is not None and str(told.get("frameId")) == frame.id and "steps" in told:
+            return "attack" not in (told.get("steps") or ())
+        recorded = self._attack_after_move.get((snap.turn, frame.id, primary.key))
+        return recorded is False
 
     def _resolving_card(
         self, snap: Snapshot, frame: Optional[FrameView]
@@ -1482,17 +1535,20 @@ class Agent:
         params = self.params_for(frame, snap)
         primary = self._resolving_card(snap, frame)
         primary_uid = self._resolving_uid(frame, primary)
+        attack_done = self._primary_attack_done(snap, frame, primary)
         others = [
             c for c in (
                 self.card(ref.key)
                 for ref in frame.committed
-                if ref.key and ref.uid != primary_uid
+                if ref.key and ref.uid != primary_uid and not ref.resolved
             ) if c is not None
         ]
 
         tiles = [Pos(int(o["x"]), int(o["y"])) for o in options]
         if len(tiles) > self.move_candidates:
-            tiles = self._prerank(snap, frame, tiles, primary, others, params)
+            tiles = self._prerank(
+                snap, frame, tiles, (None if attack_done else primary), others, params
+            )
 
         focus_id, focus_weight = self._focus_weight(
             self.team_plan(snap), FOCUS_MOVE_WEIGHT, frame
@@ -1502,7 +1558,8 @@ class Agent:
             values.append(
                 S.position_value(
                     snap, frame, tile, prof, params,
-                    cards=others, primary=primary, los_cache=self._los,
+                    cards=others, primary=primary, primary_attack_done=attack_done,
+                    los_cache=self._los,
                     focus_id=focus_id, focus_weight=focus_weight,
                     plan=self.objective_plan(snap),
                 )
@@ -1534,8 +1591,11 @@ class Agent:
         primary: Optional[CardInfo],
         others: Sequence[CardInfo],
         params: AIParams,
+        *,
+        limit: Optional[int] = None,
     ) -> list[Pos]:
         """Cheaply shortlist destinations before the expensive LoS scoring."""
+        cap = max(MIN_CANDIDATES, int(limit)) if limit is not None else self.move_candidates
         attackers = [c for c in list(others) + ([primary] if primary else []) if c and c.is_attack]
         ideal = 1.0
         if attackers and all(c.is_ranged for c in attackers):
@@ -1569,7 +1629,33 @@ class Agent:
         sign = 1 if frame.seat == self.seat else -1
         shortlist = sorted(
             tiles, key=lambda p: (sign * key(p), p.y, p.x)
-        )[: self.move_candidates]
+        )[: cap]
+        # For melee attackers, protect at least one adjacent tile per
+        # (enemy, elevation) pair so flat `terrain_value` never prunes a lower-
+        # elevation tile that shifts a melee attack onto a stripped zone or
+        # around a super block.
+        if (
+            frame.seat == self.seat
+            and not escaping
+            and enemies
+            and any(not c.is_ranged for c in attackers)
+        ):
+            elev_reps: dict[tuple[Pos, int], Pos] = {}
+            for p in tiles:
+                for epos in enemies:
+                    if snap.distance(p, epos) == 1:
+                        ek = (epos, snap.elevation(p))
+                        prev = elev_reps.get(ek)
+                        if prev is None or key(p) < key(prev):
+                            elev_reps[ek] = p
+            protected_adj = [p for p in elev_reps.values() if p not in shortlist]
+            if protected_adj:
+                # Replace the tail of shortlist if needed so protected elevation
+                # tiles survive even tight caller caps (e.g. MC's `cap`).
+                keep_base = max(MIN_CANDIDATES, cap - len(protected_adj))
+                shortlist = shortlist[:keep_base] + [
+                    p for p in protected_adj if p not in shortlist[:keep_base]
+                ]
         # Even when a stripped frame is resolving an attack card (e.g.
         # Explosive Exit), keep a few top retreat tiles in the shortlist so
         # position_value can compare fleeing against pressing the fight.
@@ -1580,7 +1666,7 @@ class Agent:
             and not escaping
             and enemies
         ):
-            retreat_k = max(4, self.move_candidates // 4)
+            retreat_k = max(4, cap // 4)
             retreat = sorted(
                 tiles,
                 key=lambda p: (

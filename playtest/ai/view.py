@@ -336,6 +336,8 @@ class TokenView:
     frame: Optional[str] = None
     #: Set only on our own images: the one the frame is actually standing on.
     real: bool = False
+    #: Per-zone damage reduction (e.g. The Tower reduces each zone by 1).
+    damage_reduction: int = 0
 
 
 class Snapshot:
@@ -393,6 +395,10 @@ class Snapshot:
                 moves=bool(t.get("moves")),
                 frame=(str(t["frame"]) if t.get("frame") else None),
                 real=bool(t.get("real")),
+                damage_reduction=int(
+                    t["damageReduction"] if "damageReduction" in t
+                    else (1 if str(t.get("kind", "")) == "tower" else 0)
+                ),
             )
             for t in (view.get("tokens") or ())
         ]

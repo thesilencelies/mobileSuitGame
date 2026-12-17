@@ -37,6 +37,7 @@ from .view import (
     NO_RANGED_FRAMES,
     RANGE_BONUS_FRAMES,
     CardInfo,
+    CardRef,
     FrameView,
     ObjectiveView,
     Snapshot,
@@ -48,6 +49,20 @@ from .view import (
 
 #: Tempo value of an attack the opponent blocks, relative to one that lands.
 FORCE_WEIGHT = 0.35
+
+#: Value of breaking a face-up super-block card by attacking its non-super
+#: zone (e.g. hitting Mid into Shield_Full Guard or Shield_Push on so it is
+#: discarded instead of kept).
+SUPER_BREAK_VALUE = 1.8
+
+#: Extra tempo value of forcing a known face-up unresolved card to discard,
+#: cancelling its own action for the turn.
+UNRESOLVED_STRIP_BONUS = 0.75
+
+#: Continuous per-zone wear-down weight: rewards concentrating hits onto an
+#: already-damaged or thinner zone (e.g. via melee elevation shift) even when
+#: `params.lethality` is 0.
+ZONE_WEAR_WEIGHT = 0.45
 
 #: Value of destroying an enemy frame, in "damage marks". One VP plus the loss
 #: of everything that frame would have done for the rest of the game.
@@ -808,6 +823,76 @@ def _blocks_any(key: str, zones: Sequence[str]) -> bool:
     return any(card.blocks.get(z, 0) > 0 for z in zones)
 
 
+def _known_blocker_cards(
+    target: FrameView,
+    card: CardInfo,
+) -> tuple[list[tuple[CardRef, CardInfo]], int]:
+    """Return `(face_up_blockers, hidden_count)` on `target` eligible against `card`."""
+    known_cards: list[tuple[CardRef, CardInfo]] = []
+    hidden = 0
+    for ref in target.committed + target.on_field:
+        if ref.key is None:
+            hidden += 1
+            continue
+        if card.close_quarters and ref.resolved:
+            continue                       # Close Quarters ignores spent cards
+        bc = _CATALOGUE.get(ref.key)
+        if bc is not None:
+            known_cards.append((ref, bc))
+    return known_cards, hidden
+
+
+def _hidden_block_prob(
+    hidden: int,
+    zones: Sequence[str],
+    prof: Profile,
+    expected_block: Optional[Mapping[str, float]] = None,
+) -> float:
+    """Probability that at least one hidden face-down card covers any zone in `zones`."""
+    if hidden <= 0 or not zones:
+        return 0.0
+    if expected_block is not None:
+        coverage = min(
+            1.0,
+            max(expected_block.get(z, prof.block_freq.get(z, 0.0)) for z in zones),
+        )
+    else:
+        coverage = min(1.0, max(prof.block_freq.get(z, 0.0) for z in zones))
+    return min(MAX_BLOCK_PROB, 1.0 - (1.0 - coverage) ** hidden)
+
+
+def _strip_card_value(ref: CardRef, bc: CardInfo, total_dmg: int) -> float:
+    """Tempo worth of forcing `target` to discard known normal blocker `(ref, bc)`.
+
+    Breaking a face-up super-block card by hitting its non-super zone (e.g.
+    hitting Mid into Shield_Full Guard or Shield_Push on) removes a reusable
+    wall; forcing an unresolved attack card cancels its action as well.
+    """
+    val = FORCE_WEIGHT * max(1.0, min(float(total_dmg), 2.5))
+    if bc.super_block_zones:
+        val += SUPER_BREAK_VALUE
+    if not ref.resolved:
+        val += UNRESOLVED_STRIP_BONUS + 0.30 * sum(bc.attacks.values())
+    return val
+
+
+def has_known_super_block(
+    target: FrameView,
+    zones: Iterable[str],
+    card: CardInfo,
+) -> bool:
+    """True when `target` has a face-up card that super-blocks at least one zone in `zones`."""
+    zlist = list(zones)
+    if not zlist:
+        return False
+    known_cards, _ = _known_blocker_cards(target, card)
+    return any(
+        bc.blocks.get(z, 0) >= 2
+        for _, bc in known_cards
+        for z in zlist
+    )
+
+
 def attack_value(
     snap: Snapshot,
     attacker: FrameView,
@@ -846,74 +931,165 @@ def zone_attack_value(
     Split out from `attack_value` because at the `attack_target` decision the
     engine has already told us the exact post-range, post-elevation-shift
     zones, and its arithmetic is the one that counts.
+
+    Models known face-up blockers accurately:
+    - A face-up super block covering an attacked zone stops it for **free**
+      (zero damage, zero cards discarded) so the AI pivots targets, changes
+      elevation to shift zones, or uses Guard Break on other zones.
+    - Attacking a super-block card *only* in its non-super zone(s) discards
+      that wall (`SUPER_BREAK_VALUE`), rewarding deliberate zone targeting.
+    - Known normal blockers stop 100% of damage on their zones (never leaking
+      phantom kill value through `1 - MAX_BLOCK_PROB`) while still crediting
+      the tempo of discarding the blocker.
     """
     if not zones:
         return 0.0
     total = sum(zones.values())
     if dud or total <= 0:
         return 0.0
+
+    known_cards, hidden = _known_blocker_cards(target, card)
+    hector_discount = 0.55 if target.name == "Hector MkI" else 1.0
+
     if card.feint:
         # A feint deals nothing but still forces a block -- pure tempo.
-        blocked = block_probability(target, zones.keys(), card, prof, expected_block=expected_block, actor=actor)
+        # Against a known super block it is kept for free (0 value).
+        # Against a known normal block (especially a super-block card hit in
+        # its non-super zone!) it discards that card.
+        if any(
+            bc.blocks.get(z, 0) >= 2
+            for _, bc in known_cards
+            for z in zones
+        ):
+            return 0.0
+        normal_hit = [
+            (ref, bc) for ref, bc in known_cards
+            if any(bc.blocks.get(z, 0) > 0 for z in zones)
+        ]
+        if normal_hit:
+            return hector_discount * min(
+                _strip_card_value(ref, bc, total) for ref, bc in normal_hit
+            )
+        blocked = _hidden_block_prob(hidden, list(zones.keys()), prof, expected_block)
         return FORCE_WEIGHT * total * blocked
 
+    land_prob: dict[str, float] = {}
+    landed = 0.0
+    forced = 0.0
+
     if card.guard_break:
-        # Guard Break is a zone-by-zone question: each zone is stopped or not
-        # on its own, so what lands is exactly the zones nothing they hold
-        # covers. It is *not* a card-by-card question -- one blocking card
-        # covers every attacked zone it has a block in, so a single wide
-        # blocker turns the whole attack aside, and the defender's capacity is
-        # not consumed a zone at a time. That second half is what `score_hand`
-        # used to get wrong.
-        #
-        # Guard Break's remaining edge is attrition: every zone they have to
-        # answer can cost another card, so blocked damage earns tempo per zone
-        # rather than once for the whole attack.
-        landed = 0.0
-        forced = 0.0
-        for zone, damage in zones.items():
-            blocked = block_probability(target, [zone], card, prof, expected_block=expected_block, actor=actor)
-            landed += damage * (1 - blocked)
-            forced += FORCE_WEIGHT * damage * blocked
+        # Guard Break is resolved zone by zone, but a single blocking card
+        # covers *every* attacked zone it blocks, and is kept if ANY matched
+        # zone is a super block (`blocks >= 2`).
+        super_blocked: set[str] = set()
+        for _, bc in known_cards:
+            if any(bc.blocks.get(z, 0) >= 2 for z in zones):
+                for z in zones:
+                    if bc.blocks.get(z, 0) > 0:
+                        super_blocked.add(z)
+        for z in super_blocked:
+            land_prob[z] = 0.0
+
+        open_zones = [z for z in zones if z not in super_blocked]
+        # Known normal blockers (including super-block cards whose super zone
+        # was NOT attacked -- discarding them!). Defender picks cheapest/widest.
+        used_uids: set[str] = set()
+        while open_zones:
+            candidates = [
+                (ref, bc, [z for z in open_zones if bc.blocks.get(z, 0) > 0])
+                for ref, bc in known_cards
+                if ref.uid not in used_uids
+                and not any(bc.blocks.get(z, 0) >= 2 for z in zones)
+            ]
+            candidates = [c for c in candidates if c[2]]
+            if not candidates:
+                break
+            # Defender prefers covering the most open zones with the cheapest card.
+            ref, bc, cov = min(
+                candidates,
+                key=lambda item: (
+                    0 if item[0].resolved else 1,
+                    -len(item[2]),
+                    sum(item[1].attacks.values()),
+                ),
+            )
+            used_uids.add(ref.uid)
+            cov_dmg = sum(zones[z] for z in cov)
+            forced += hector_discount * _strip_card_value(ref, bc, cov_dmg)
+            for z in cov:
+                land_prob[z] = 0.0
+            open_zones = [z for z in open_zones if z not in cov]
+
+        for z in open_zones:
+            b_z = _hidden_block_prob(hidden, [z], prof, expected_block)
+            p_land = 1.0 - b_z
+            land_prob[z] = p_land
+            landed += zones[z] * p_land
+            forced += FORCE_WEIGHT * zones[z] * b_z
     else:
-        blocked = block_probability(target, zones.keys(), card, prof, expected_block=expected_block, actor=actor)
-        landed = total * (1 - blocked)
+        # Non-Guard-Break: one matching zone stops the entire attack.
+        if any(
+            bc.blocks.get(z, 0) >= 2
+            for _, bc in known_cards
+            for z in zones
+        ):
+            # Stopped for free by a known face-up super block: 0 damage, 0 strip.
+            return 0.0
+        normal_hit = [
+            (ref, bc) for ref, bc in known_cards
+            if any(bc.blocks.get(z, 0) > 0 for z in zones)
+        ]
+        if normal_hit:
+            # Stopped 100% by a known normal blocker (0% landed), but forces
+            # the defender to discard their cheapest matching blocker.
+            return hector_discount * min(
+                _strip_card_value(ref, bc, total) for ref, bc in normal_hit
+            )
+        blocked = _hidden_block_prob(hidden, list(zones.keys()), prof, expected_block)
+        p_land = 1.0 - blocked
+        for z in zones:
+            land_prob[z] = p_land
+        landed = total * p_land
         forced = FORCE_WEIGHT * total * blocked
 
     value = params.aggression * landed + forced
 
-    # Only kills and objectives are victory points: damage that never converts
-    # scores nothing at all. `lethality` is how much of an attack's worth
-    # comes from *finishing* a zone rather than from marking it, so a hit that
-    # takes off most of what is left counts for more than the same hit into
-    # fresh armour. At 0 this is the flat reading the scorer started with.
-    if params.lethality > 0 and total > 0:
-        finishing = 0.0
-        for zone, damage in zones.items():
-            remaining = target.remaining(zone)
-            if remaining > 0:
-                finishing += damage * min(1.0, damage / remaining)
-            elif target.last_hit.get(zone) or remaining <= 0:
-                finishing += damage * 2.0
-        value += (
-            params.aggression * params.lethality * finishing * (landed / total)
-        )
-
-    # Killing blows and last hits.
+    # Per-zone wear-down, last hits, and killing blows.
     # Under the destruction rule:
     # - If a zone is already stripped of all armour, any hit is a Killing Blow.
     # - If a zone still has armour, taking all remaining armour puts it at Last Hit.
+    # - Armour is tracked per zone, so concentrating hits onto an already-damaged
+    #   or thinner zone (e.g. via melee elevation shift) converts into kills far
+    #   faster than spreading damage across all three zones.
     for zone, damage in zones.items():
         if damage <= 0:
             continue
+        p_land = land_prob.get(zone, 0.0)
+        if p_land <= 0.0:
+            continue
         remaining = target.remaining(zone)
-        share = landed / total if total else 0.0
+        max_arm = max(1, int(target.armour.get(zone, 0) or remaining or 1))
         if target.last_hit.get(zone) or remaining <= 0:
-            value += KILL_VALUE * params.aggression * share
-        elif damage >= remaining:
-            value += LAST_HIT_VALUE * share
-        elif damage >= remaining - 1:
-            value += (LAST_HIT_VALUE * 0.5) * share
+            value += KILL_VALUE * params.aggression * p_land
+            if params.lethality > 0:
+                value += params.aggression * params.lethality * damage * 2.0 * p_land
+        else:
+            if damage >= remaining:
+                value += LAST_HIT_VALUE * p_land
+            elif damage >= remaining - 1:
+                value += (LAST_HIT_VALUE * 0.5) * p_land
+            already_damaged = max(0, max_arm - remaining)
+            wear_frac = already_damaged / float(max_arm)
+            progress_frac = min(1.0, damage / float(remaining))
+            value += params.aggression * (
+                ZONE_WEAR_WEIGHT * damage * wear_frac
+                + 0.25 * damage * progress_frac
+            ) * p_land
+            if params.lethality > 0:
+                value += (
+                    params.aggression * params.lethality
+                    * damage * progress_frac * p_land
+                )
 
     # Focus fire: finish what is already hurt.
     hurt = 1.0 - (target.total_remaining / max(1, sum(target.armour.values())))
@@ -980,11 +1156,16 @@ def token_value(
     params: AIParams,
 ) -> float:
     """Worth of shooting an objective token (reactors, the Tower)."""
+    if card.feint:
+        # Feint deals zero damage, so attacking a destroyable token does nothing.
+        # (Ephemeral Images are scored by `image_value`, not `token_value`.)
+        return 0.0
     if token.pos is None or not token.alive or token.max_hp <= 0:
         return 0.0
     distance = snap.distance(from_pos, token.pos)
     zones = zones_in_range(card, distance, range_bonus(attacker, card))
-    damage = sum(zones.values())
+    red = int(getattr(token, "damage_reduction", 0) or 0)
+    damage = sum(max(0, d - red) for d in zones.values())
     if damage <= 0:
         return 0.0
     if token.kind == "drone":
@@ -1218,10 +1399,11 @@ def score_hand(
 
     for i, card in enumerate(cards):
         t = rel_init(card, prof)
-        if card.is_attack and not card.feint and i not in dud:
+        if card.is_attack and i not in dud:
             attackers.append((i, card, t))
-            for zone in card.attack_zones:
-                hitters[zone] += 1
+            if not card.feint:
+                for zone in card.attack_zones:
+                    hitters[zone] += 1
         # A card that is going to be spent reloading has no action left to
         # forfeit, so blocking with it is completely free.
         avail = 1.0 if (not card.is_attack or i in dud) else t
@@ -1255,7 +1437,19 @@ def score_hand(
         surv = (0.35 + 0.65 * t) if under_alpha else 1.0
         cqm = 0.5 if card.close_quarters else 1.0
         zones = [(z, card.attacks[z]) for z in card.attack_zones]
-        if card.guard_break:
+        if card.feint:
+            # Feint deals zero damage, but still forces a compulsory block at
+            # its initiative -- stripping a blocker before slower follow-ups.
+            zb = max(zones, key=lambda za: budget[za[0]])[0]
+            blocked = min(1.0, max(0.0, budget[zb] * cqm))
+            if blocked > 0.0 and forced[zb] < 1:
+                offense += (
+                    FORCE_WEIGHT * sum(d for _, d in zones) * blocked * t * opp
+                )
+                forced[zb] += 1
+            if opp > 0.0:
+                budget[zb] = max(0.0, budget[zb] - opp)
+        elif card.guard_break:
             # Each zone is answered on its own, so every zone is checked
             # against the budget -- but one blocking card covers every zone it
             # has a block in, so answering a Guard Break does *not* cost the
@@ -2069,6 +2263,7 @@ def position_value(
     *,
     cards: Sequence[CardInfo] = (),
     primary: Optional[CardInfo] = None,
+    primary_attack_done: bool = False,
     los_cache: Optional[dict] = None,
     focus_id: Optional[str] = None,
     focus_weight: float = 0.0,
@@ -2077,11 +2272,11 @@ def position_value(
     """What it is worth for `frame` to be standing on `pos`.
 
     `primary` is the card resolving right now (its attack counts at full
-    weight); `cards` are the frame's other committed actions, whose attacks
-    count at a discount because they have not happened yet. `focus_id` is the
-    squad's agreed target for the turn, scaled up by `focus_weight` -- the
-    author's point that committing to one target is what makes movement
-    planning tractable, because every frame then knows where it is heading.
+    weight unless `primary_attack_done` is True, i.e. we already attacked and
+    are now doing post-attack repositioning); `cards` are the frame's other
+    committed actions, whose attacks count at a discount while `primary` still
+    has an attack pending, or at full weight once `primary`'s attack is done
+    so post-attack movement can set up elevation/range for the next card.
     """
     value = 0.0
     # Only engage active escape mode when the frame is stripped, is currently
@@ -2096,14 +2291,16 @@ def position_value(
     ):
         cur_safe = escape_tile_safety(snap, frame, frame.pos, prof, los_cache)
         escaping = cur_safe < 0.65
-    if primary is not None and primary.is_attack:
+    active_primary = primary if (primary is not None and not primary_attack_done) else None
+    if active_primary is not None and active_primary.is_attack:
         value += params.positioning * _best_attack_from(
-            snap, frame, primary, pos, prof, params, los_cache,
+            snap, frame, active_primary, pos, prof, params, los_cache,
             focus_id=focus_id, focus_weight=focus_weight,
         )
         value += params.contact * can_strike_from(
-            snap, frame, primary, pos, los_cache, focus_id=focus_id
+            snap, frame, active_primary, pos, los_cache, focus_id=focus_id
         )
+    other_weight = 1.0 if primary_attack_done else 0.7
     for card in cards:
         if card.is_attack and card is not primary:
             # When a stripped frame is executing a high-init Booster escape
@@ -2111,11 +2308,11 @@ def position_value(
             # into melee contact to die before that card resolves.
             if escaping and not card.is_ranged:
                 continue
-            value += 0.7 * params.positioning * _best_attack_from(
+            value += other_weight * params.positioning * _best_attack_from(
                 snap, frame, card, pos, prof, params, los_cache,
                 focus_id=focus_id, focus_weight=focus_weight,
             )
-            value += 0.7 * params.contact * can_strike_from(
+            value += other_weight * params.contact * can_strike_from(
                 snap, frame, card, pos, los_cache, focus_id=focus_id
             )
     value += objective_value(snap, frame, pos, params, plan)
@@ -2130,7 +2327,7 @@ def position_value(
         # uncontested objective over an empty corner tile.
         value += params.caution * 1.6 * safe
     else:
-        value += _standoff_value(snap, frame, pos, cards, primary, prof, params)
+        value += _standoff_value(snap, frame, pos, cards, active_primary, prof, params)
     return value
 
 
@@ -2322,24 +2519,25 @@ def _best_attack_from(
                 expected_block=exp_blk, actor=frame,
             )
             best = max(best, weight * approach * potential * falloff ** gap)
-    for token in snap.tokens:
-        if not token.alive or token.max_hp <= 0 or token.pos is None:
-            continue
-        distance = snap.distance(pos, token.pos)
-        in_range = (
-            (1 < distance <= card.max_range + range_bonus(frame, card))
-            if card.is_ranged else distance == 1
-        )
-        if in_range:
-            best = max(best, token_value(snap, frame, card, pos, token, params))
-        elif approach > 0:
-            gap = reach_gap(snap, frame, card, pos, token.pos)
-            if gap > 0:
-                potential = token_value(
-                    snap, frame, card,
-                    _step_toward(pos, token.pos, gap), token, params,
-                )
-                best = max(best, approach * potential * falloff ** gap)
+    if not card.feint:
+        for token in snap.tokens:
+            if not token.alive or token.max_hp <= 0 or token.pos is None:
+                continue
+            distance = snap.distance(pos, token.pos)
+            in_range = (
+                (1 < distance <= card.max_range + range_bonus(frame, card))
+                if card.is_ranged else distance == 1
+            )
+            if in_range:
+                best = max(best, token_value(snap, frame, card, pos, token, params))
+            elif approach > 0:
+                gap = reach_gap(snap, frame, card, pos, token.pos)
+                if gap > 0:
+                    potential = token_value(
+                        snap, frame, card,
+                        _step_toward(pos, token.pos, gap), token, params,
+                    )
+                    best = max(best, approach * potential * falloff ** gap)
     return best
 
 

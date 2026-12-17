@@ -250,6 +250,8 @@ def _token_json(state: GameState, token, seat: Team) -> dict[str, Any]:
     }
     if token.owner is not None:
         out["owner"] = token.owner
+    if token.damage_reduction:
+        out["damageReduction"] = token.damage_reduction
     from . import effects
 
     # An area this token projects, so the client can draw it. A gravity well

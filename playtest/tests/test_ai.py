@@ -2725,3 +2725,334 @@ def test_ai_escapes_jeopardy_with_high_init_booster_onto_uncontested_objective(c
     assert "Booster_Full speed ahead" in no_blk_chosen, (
         f"Expected unblocked stripped frame to commit Full speed ahead to escape, got {no_blk_chosen}"
     )
+
+
+# --------------------------------------------------------------------------
+# Feint vs tokens, super-block pivoting/breaking, and elevation tactics
+# --------------------------------------------------------------------------
+
+
+def test_feint_scores_zero_against_destroyable_tokens(cat, catalogue):
+    """Feint attacks deal zero damage, so shooting objective/drone tokens does nothing."""
+    from playtest.ai.view import Pos, TokenView
+
+    feints = [c for c in cat.cards.values() if c.feint and c.is_attack]
+    assert feints, "expected at least one Feint attack in the catalogue"
+    params = AIParams()
+
+    view = _flat_view(catalogue, next(iter(cat.cards)))
+    view["board"]["objectives"] = [
+        {
+            "name": "Riverside", "owner": 0, "defend": 2, "attack": 1,
+            "tiles": [], "status": "", "scorer": None, "settled": False,
+            "cardTiles": [], "carrier": None, "tally": {},
+        },
+        {
+            "name": "The Tower", "owner": 1, "defend": 2, "attack": 1,
+            "tiles": [[5, 6]], "status": "", "scorer": None, "settled": False,
+            "cardTiles": [[5, 6]], "carrier": None, "tally": {},
+        },
+    ]
+    view["tokens"] = [
+        {
+            "id": "t_gang", "kind": "gang", "pos": {"x": 5, "y": 4},
+            "hp": 1, "maxHp": 1, "alive": True, "carrier": None,
+            "owner": 1, "moves": True,
+        },
+        {
+            "id": "t_tower", "kind": "tower", "pos": {"x": 5, "y": 6},
+            "hp": 4, "maxHp": 4, "alive": True, "carrier": None,
+            "owner": 1, "moves": False, "damageReduction": 1,
+        },
+        {
+            "id": "t_drone", "kind": "drone", "pos": {"x": 4, "y": 5},
+            "hp": 1, "maxHp": 1, "alive": True, "carrier": None,
+            "owner": 1, "moves": True,
+        },
+    ]
+    snap = Snapshot(view)
+    attacker = snap.frames["a0"]
+    for feint in feints:
+        from_pos = Pos(5, 2) if feint.is_ranged else Pos(5, 5)
+        for tok in snap.tokens:
+            assert S.token_value(snap, attacker, feint, from_pos, tok, params) == 0.0, (
+                f"{feint.key} must score 0.0 against {tok.kind}"
+            )
+
+    # Non-feint 1-damage attack against the Tower (damage_reduction=1) also deals 0.
+    poke = _mk("ZZTest_Poke", {"High": 1}, {})
+    tower = next(t for t in snap.tokens if t.kind == "tower")
+    heavy = _mk("ZZTest_Heavy", {"High": 3}, {})
+    assert S.token_value(snap, attacker, poke, Pos(5, 5), tower, params) == 0.0
+    assert S.token_value(snap, attacker, heavy, Pos(5, 5), tower, params) > 0.0
+
+
+def test_agent_with_feint_prefers_frame_over_token(cat, catalogue):
+    """When resolving a Feint with both an enemy frame and a gang in reach, never feint the gang."""
+    feint = next(c for c in cat.cards.values() if c.feint and c.is_melee)
+    view = _flat_view(catalogue, next(iter(cat.cards)))
+    view["frames"][0]["committed"] = [
+        {"uid": "f0", "key": feint.key, "resolved": False, "faceDown": False},
+    ]
+    view["frames"][1]["committed"] = [
+        {"uid": "e0", "key": None, "resolved": False, "faceDown": True},
+    ]
+    view["board"]["objectives"] = [
+        {
+            "name": "Riverside", "owner": 0, "defend": 2, "attack": 1,
+            "tiles": [], "status": "", "scorer": None, "settled": False,
+            "cardTiles": [], "carrier": None, "tally": {},
+        }
+    ]
+    view["tokens"] = [
+        {
+            "id": "t_gang", "kind": "gang", "pos": {"x": 5, "y": 4},
+            "hp": 1, "maxHp": 1, "alive": True, "carrier": None,
+            "owner": 1, "moves": True,
+        }
+    ]
+    zones = {z: d for z, d in feint.attacks.items() if d > 0}
+    view["pending"] = {
+        "kind": "attack_target", "seat": 0, "frameId": "a0",
+        "prompt": f"Choose target for {feint.key}",
+        "options": [
+            {"kind": "token", "id": "t_gang", "zones": zones},
+            {"kind": "frame", "id": "b0", "zones": zones},
+        ],
+    }
+    agent = Agent(0, catalogue, params=AIParams().replace(temperature=0.0), seed=1)
+    cmd = agent.act(view)
+    assert cmd is not None and cmd.kind == "attack_target"
+    assert cmd.payload["kind"] == "frame" and cmd.payload["id"] == "b0"
+
+
+def test_super_block_stops_attack_for_free_and_weak_zone_breaks_it(cat, catalogue):
+    """Known super block -> 0.0 value; hitting its non-super zone breaks it; Guard Break punches past."""
+    full_guard = _mk("ZZTest_FullGuard", {}, {"High": 2, "Mid": 1, "Low": 1})
+    bash = _mk("ZZTest_Bash", {}, {"Mid": 2})
+    S.set_catalogue({full_guard.key: full_guard, bash.key: bash})
+
+    high_atk = _mk("ZZTest_HighHit", {"High": 3}, {})
+    mid_atk = _mk("ZZTest_MidHit", {"Mid": 2}, {})
+    gb_atk = _mk("ZZTest_GB", {"Mid": 2, "Low": 2}, {}, keywords=frozenset({"guardbreak"}))
+    prof = S.profile(list(cat.cards.values())[:60])
+    params = AIParams()
+
+    # Target stripped on High, but holding face-up Full Guard (High=2 super block).
+    view = _flat_view(catalogue, next(iter(cat.cards)))
+    view["frames"][1]["damage"] = {"High": 4, "Mid": 0, "Low": 0}
+    view["frames"][1]["lastHit"] = {"High": True, "Mid": False, "Low": False}
+    view["frames"][1]["onField"] = [
+        {"uid": "fg1", "key": full_guard.key, "resolved": True, "faceDown": False}
+    ]
+    view["frames"][1]["committed"] = []
+    target_fg = Snapshot(view).frames["b0"]
+
+    # Attacking High hits the super block -> 0 damage, 0 cards discarded -> 0.0!
+    assert S.zone_attack_value(high_atk, {"High": 3}, target_fg, prof, params) == 0.0
+    # Attacking ONLY Mid hits Full Guard's non-super zone (1) -> discards Full Guard!
+    assert S.zone_attack_value(mid_atk, {"Mid": 2}, target_fg, prof, params) >= S.SUPER_BREAK_VALUE
+
+    # Target holding face-up Shield_Bash (Mid=2 super block), stripped on Low:
+    view2 = _flat_view(catalogue, next(iter(cat.cards)))
+    view2["frames"][1]["damage"] = {"High": 0, "Mid": 0, "Low": 4}
+    view2["frames"][1]["lastHit"] = {"High": False, "Mid": False, "Low": True}
+    view2["frames"][1]["onField"] = [
+        {"uid": "sb1", "key": bash.key, "resolved": True, "faceDown": False}
+    ]
+    view2["frames"][1]["committed"] = []
+    target_bash = Snapshot(view2).frames["b0"]
+
+    # Non-GB hitting Mid+Low is stopped for free by Mid=2 super block -> 0.0.
+    plain_ml = _mk("ZZTest_PlainML", {"Mid": 2, "Low": 2}, {})
+    assert S.zone_attack_value(plain_ml, {"Mid": 2, "Low": 2}, target_bash, prof, params) == 0.0
+    # Guard Break hitting Mid+Low gets full kill credit on unblocked Low!
+    gb_val = S.zone_attack_value(gb_atk, {"Mid": 2, "Low": 2}, target_bash, prof, params)
+    assert gb_val >= S.KILL_VALUE, f"Expected Guard Break to credit unblocked Low kill, got {gb_val}"
+
+
+def test_agent_pivots_away_from_super_blocked_target(cat, catalogue):
+    """When Target A has a face-up super block stopping our attack, pivot to Target B."""
+    full_guard = _mk("ZZTest_FG", {}, {"High": 2, "Mid": 1, "Low": 1})
+    view = _flat_view(catalogue, next(iter(cat.cards)))
+    # Add a second enemy b1 adjacent to a0 at (5, 4) with no super block.
+    b1 = json.loads(json.dumps(view["frames"][1]))
+    b1["id"] = "b1"
+    b1["pos"] = {"x": 5, "y": 4}
+    b1["onField"] = []
+    b1["committed"] = []
+    view["frames"].append(b1)
+    # b0 is stripped in High (would look juicy!) BUT has Shield_Full Guard face-up!
+    view["frames"][1]["damage"] = {"High": 4, "Mid": 0, "Low": 0}
+    view["frames"][1]["lastHit"] = {"High": True, "Mid": False, "Low": False}
+    view["frames"][1]["onField"] = [
+        {"uid": "fg1", "key": "Shield_Full Guard", "resolved": True, "faceDown": False}
+    ]
+    view["frames"][1]["committed"] = []
+    # a0 is resolving Halberd_Crush (High=3, non-Guard-Break)
+    view["frames"][0]["committed"] = [
+        {"uid": "a_c0", "key": "Halberd_Crush", "resolved": False, "faceDown": False}
+    ]
+    view["pending"] = {
+        "kind": "attack_target", "seat": 0, "frameId": "a0",
+        "prompt": "Choose target for Halberd_Crush",
+        "options": [
+            {"kind": "frame", "id": "b0", "zones": {"High": 3}},
+            {"kind": "frame", "id": "b1", "zones": {"High": 3}},
+        ],
+    }
+    agent = Agent(0, catalogue, params=AIParams().replace(temperature=0.0), seed=1)
+    cmd = agent.act(view)
+    assert cmd is not None and cmd.kind == "attack_target"
+    assert cmd.payload["id"] == "b1", (
+        f"Expected AI to pivot from super-blocked b0 to open b1, got {cmd.payload}"
+    )
+
+
+def test_agent_uses_elevation_drop_to_shift_into_stripped_zone_and_dodge_super_block(catalogue):
+    """Melee frame steps DOWN onto a lower tile to shift High->Mid onto a stripped zone or dodge/break a super block."""
+    # Board: enemy b0 stands at (5, 5) on elev 1.
+    # Adjacent (5, 4) is elev 1 (delta=0); adjacent (4, 5) is elev 0 (delta=-1).
+    view = _flat_view(catalogue, next(iter(catalogue)))
+    for t in view["board"]["tiles"]:
+        t["elev"] = 1 if (t["x"], t["y"]) in ((5, 5), (5, 4)) else 0
+    view["frames"][0]["pos"] = {"x": 4, "y": 4}
+    view["frames"][0]["elev"] = 0
+    view["frames"][1]["pos"] = {"x": 5, "y": 5}
+    view["frames"][1]["elev"] = 1
+    view["frames"][1]["onField"] = []
+    view["frames"][1]["committed"] = []
+
+    # Scenario 1: b0's Mid is stripped, High is full. a0 resolves Halberd_Crush (High=3).
+    # Stepping to (4, 5) (elev 0 -> delta=-1) shifts High->Mid for an instant KILL!
+    view["frames"][1]["damage"] = {"High": 0, "Mid": 4, "Low": 0}
+    view["frames"][1]["lastHit"] = {"High": False, "Mid": True, "Low": False}
+    view["frames"][0]["committed"] = [
+        {"uid": "hc1", "key": "Halberd_Crush", "resolved": False, "faceDown": False}
+    ]
+    view["pending"] = {
+        "kind": "move", "seat": 0, "frameId": "a0",
+        "prompt": "Move a0",
+        "options": [{"x": 5, "y": 4}, {"x": 4, "y": 5}, {"x": 4, "y": 4}],
+    }
+    agent = Agent(0, catalogue, params=AIParams().replace(move_temperature=0.0), seed=1)
+    cmd = agent.act(view)
+    assert cmd is not None and cmd.kind == "move"
+    assert (cmd.payload["x"], cmd.payload["y"]) == (4, 5), (
+        f"Expected step down to (4, 5) to shift High->Mid for kill, got {cmd.payload}"
+    )
+
+    # Scenario 2: b0 is undamaged, holding face-up Shield_Full Guard (High=2, Mid=1, Low=1).
+    # From (5, 4) (elev 1, delta=0): High=3 hits super block (0 value).
+    # From (4, 5) (elev 0, delta=-1): High=3 shifts to Mid=3 -> DISCARDS Full Guard!
+    view2 = json.loads(json.dumps(view))
+    view2["frames"][1]["damage"] = {"High": 0, "Mid": 0, "Low": 0}
+    view2["frames"][1]["lastHit"] = {"High": False, "Mid": False, "Low": False}
+    view2["frames"][1]["onField"] = [
+        {"uid": "fg1", "key": "Shield_Full Guard", "resolved": True, "faceDown": False}
+    ]
+    cmd2 = agent.act(view2)
+    assert cmd2 is not None and cmd2.kind == "move"
+    assert (cmd2.payload["x"], cmd2.payload["y"]) == (4, 5), (
+        f"Expected step down to (4, 5) to shift High->Mid and break Shield_Full Guard, got {cmd2.payload}"
+    )
+
+
+def test_post_attack_move_positions_for_next_card_elevation(catalogue):
+    """After attacking first (`attack -> movement`), reposition for the NEXT card's elevation shift."""
+    view = _flat_view(catalogue, next(iter(catalogue)))
+    for t in view["board"]["tiles"]:
+        t["elev"] = 1 if (t["x"], t["y"]) in ((5, 5), (5, 4)) else 0
+    view["frames"][0]["pos"] = {"x": 5, "y": 4}
+    view["frames"][0]["elev"] = 1
+    view["frames"][1]["pos"] = {"x": 5, "y": 5}
+    view["frames"][1]["elev"] = 1
+    view["frames"][1]["damage"] = {"High": 0, "Mid": 4, "Low": 0}
+    view["frames"][1]["lastHit"] = {"High": False, "Mid": True, "Low": False}
+    view["frames"][1]["onField"] = []
+    view["frames"][1]["committed"] = []
+    # Card 1 (Chainsaw_Disembowel, Mid=4) ALREADY attacked from elev 1 and is now moving.
+    # Card 2 (Chainsaw_Rip, High=4) is still unresolved -> needs elev 0 (4, 5) to shift High->Mid!
+    view["frames"][0]["committed"] = [
+        {"uid": "cd1", "key": "Chainsaw_Disembowel", "resolved": False, "faceDown": False},
+        {"uid": "cr1", "key": "Chainsaw_Rip", "resolved": False, "faceDown": True},
+    ]
+    view["resolving"] = {
+        "frameId": "a0", "uid": "cd1", "key": "Chainsaw_Disembowel",
+        "steps": ["movement"], "step": "movement",
+    }
+    view["pending"] = {
+        "kind": "move", "seat": 0, "frameId": "a0",
+        "prompt": "Move after attack",
+        "options": [{"x": 5, "y": 4}, {"x": 4, "y": 5}],
+    }
+    agent = Agent(0, catalogue, params=AIParams().replace(move_temperature=0.0), seed=1)
+    cmd = agent.act(view)
+    assert cmd is not None and cmd.kind == "move"
+    assert (cmd.payload["x"], cmd.payload["y"]) == (4, 5), (
+        f"Expected post-attack move to step down to (4, 5) to set up Chainsaw_Rip High->Mid kill, got {cmd.payload}"
+    )
+
+
+def test_sim_models_feint_elevation_drop_and_super_block_retention(cat, catalogue):
+    """TacticalSimState matches real combat rules for Feint, elevation drop, and super blocks."""
+    import random
+    from playtest.ai.sim import TacticalSimState
+    from playtest.engine.types import Command
+
+    # 1. Feint deals 0 damage to tokens and 0 damage to frames (while discarding normal blocks).
+    feint = next(c for c in cat.cards.values() if c.feint and c.is_melee)
+    view = _flat_view(catalogue, next(iter(catalogue)))
+    view["frames"][0]["committed"] = [
+        {"uid": "f0", "key": feint.key, "resolved": False, "faceDown": False}
+    ]
+    view["frames"][1]["committed"] = [
+        {"uid": "b_norm", "key": "Basic_Block", "resolved": True, "faceDown": False}
+    ]
+    view["tokens"] = [
+        {
+            "id": "t_gang", "kind": "gang", "pos": {"x": 5, "y": 4},
+            "hp": 1, "maxHp": 1, "alive": True, "carrier": None, "owner": 1, "moves": True,
+        }
+    ]
+    snap = Snapshot(view)
+    sim = TacticalSimState.from_snapshot(snap, cat, random.Random(1), determinize=False)
+    sim.pending = {"kind": "attack_target", "frameId": "a0", "card": feint.key}
+    sim.apply_command(0, Command("attack_target", 0, {"kind": "token", "id": "t_gang"}))
+    assert sim.tokens[0].alive and sim.tokens[0].hp == 1, "Feint must deal 0 damage to tokens in sim"
+
+    sim2 = TacticalSimState.from_snapshot(snap, cat, random.Random(1), determinize=False)
+    sim2.pending = {"kind": "attack_target", "frameId": "a0", "card": feint.key}
+    sim2.apply_command(0, Command("attack_target", 0, {"kind": "frame", "id": "b0"}))
+    assert sum(sim2.frames["b0"].damage.values()) == 0, "Feint must deal 0 damage to frames in sim"
+    assert len(sim2.frames["b0"].committed) == 0, "Feint must force normal blocker discard in sim"
+
+    # 2. Elevation shift drops out-of-range zones instead of clamping (High at delta=+1 whiffs!).
+    view_e = _flat_view(catalogue, next(iter(catalogue)))
+    for t in view_e["board"]["tiles"]:
+        t["elev"] = 1 if (t["x"], t["y"]) == (5, 5) else 0
+    view_e["frames"][0]["pos"] = {"x": 5, "y": 5}
+    view_e["frames"][0]["elev"] = 1
+    view_e["frames"][1]["pos"] = {"x": 5, "y": 4}
+    view_e["frames"][1]["elev"] = 0
+    view_e["frames"][0]["committed"] = [
+        {"uid": "hc", "key": "Halberd_Crush", "resolved": False, "faceDown": False}
+    ]
+    view_e["frames"][1]["committed"] = []
+    view_e["frames"][1]["onField"] = []
+    sim_e = TacticalSimState.from_snapshot(Snapshot(view_e), cat, random.Random(1), determinize=False)
+    sim_e._resolve_attack_on_frame(sim_e.frames["a0"], cat["Halberd_Crush"], sim_e.frames["b0"])
+    assert sum(sim_e.frames["b0"].damage.values()) == 0, "High attack from higher ground must whiff in sim"
+
+    # 3. Super block is kept on `choose_block` in sim.
+    view_sb = _flat_view(catalogue, next(iter(catalogue)))
+    view_sb["frames"][0]["committed"] = [
+        {"uid": "fg1", "key": "Shield_Full Guard", "resolved": True, "faceDown": False}
+    ]
+    sim_sb = TacticalSimState.from_snapshot(Snapshot(view_sb), cat, random.Random(1), determinize=False)
+    sim_sb.pending = {
+        "kind": "choose_block", "frameId": "a0",
+        "options": [{"uid": "fg1", "key": "Shield_Full Guard", "zones": ["High"]}],
+    }
+    sim_sb.apply_command(0, Command("choose_block", 0, {"uid": "fg1"}))
+    assert len(sim_sb.frames["a0"].committed) == 1, "Super block must be kept in sim choose_block"
