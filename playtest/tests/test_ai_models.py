@@ -240,7 +240,8 @@ def test_human_log_partial_replay_and_failure_analysis():
     cps = load_partial_replay_checkpoints(target_turns=(2,), max_checkpoints=4)
     assert len(cps) >= 2
     exact = [c for c in cps if c.exact]
-    assert len(exact) >= 2, "Historical GA deck snapshots should keep Dec 2026 logs 100% exact"
+    assert len(exact) >= 2, "Embedded deckDefinitions in saved logs should keep Dec 2026 logs 100% exact"
+    assert exact[0].deck_definitions, "Partial replay checkpoints must carry embedded deckDefinitions"
     st = reconstruct_checkpoint_state(exact[0])
     assert not is_over(st)
     assert int(st.turn) == 2

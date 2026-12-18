@@ -47,7 +47,213 @@
   ],
   "seed": null,
   "framesPerSide": 3,
-  "terrainDecks": {}
+  "terrainDecks": {},
+  "deckDefinitions": {
+   "deck_ouwa_kuwagata": {
+    "cards": [
+     "Wunderkid_Hyper",
+     "Wunderkid_Net Speed",
+     "Wunderkid_Parallel Action",
+     "Wunderkid_Ace Reflexes",
+     "Sword_Lunge",
+     "Sword_Feint",
+     "Sword_Slice",
+     "Sword_Parry",
+     "Greatsword_Cleave",
+     "Greatsword_Parry",
+     "Greatsword_Grand Sweep",
+     "Greatsword_Rising Cut",
+     "Booster_Full speed ahead",
+     "Booster_Quick Step",
+     "Booster_Accelerate",
+     "Swarm_Swarm",
+     "Great Axe_Eviscerate",
+     "Great Axe_Cleave",
+     "Great Axe_Split",
+     "Great Axe_Whirl",
+     "Swarm_Crawl"
+    ],
+    "openingHand": [
+     "Wunderkid_Hyper",
+     "Sword_Lunge",
+     "Sword_Feint",
+     "Booster_Full speed ahead",
+     "Booster_Quick Step",
+     "Swarm_Swarm",
+     "Swarm_Crawl"
+    ],
+    "frame": "Kuwagata"
+   },
+   "deck_ouwa_kamikiri": {
+    "cards": [
+     "Bruiser_Suplex",
+     "Bruiser_Intimidate",
+     "Bruiser_Net Strength",
+     "Bruiser_Bind",
+     "Stun Baton_Overcharge",
+     "Stun Baton_Shock",
+     "Stun Baton_Zap",
+     "Swarm_Swarm",
+     "Halberd_Crush",
+     "Halberd_Eviscerate",
+     "Halberd_Thrust",
+     "Halberd_Sweep",
+     "Booster_Quick Step",
+     "Booster_Accelerate",
+     "Spear_Thrust",
+     "Spear_Jab",
+     "Spear_Impale",
+     "Spear_Sweep"
+    ],
+    "openingHand": [
+     "Bruiser_Suplex",
+     "Bruiser_Net Strength",
+     "Swarm_Swarm",
+     "Halberd_Thrust",
+     "Booster_Quick Step",
+     "Booster_Accelerate",
+     "Spear_Jab"
+    ],
+    "frame": "Kamikiri"
+   },
+   "deck_revolution_flamekin": {
+    "cards": [
+     "Mystic_Ephemeral Images",
+     "Mystic_Teleport",
+     "Mystic_Utter darkness",
+     "Mystic_Encode the future",
+     "Sword_Lunge",
+     "Sword_Feint",
+     "Sword_Slice",
+     "Sword_Parry",
+     "Kinetic Hammer_Slam",
+     "Kinetic Hammer_Strike",
+     "Kinetic Hammer_Heavy Swing",
+     "Kinetic Hammer_Batter",
+     "Booster_Quick Step",
+     "Booster_Evasive Maneuvers",
+     "Chain_Whip",
+     "Chain_Tangle",
+     "Chain_Throttle",
+     "Chain_Catch"
+    ],
+    "openingHand": [
+     "Mystic_Ephemeral Images",
+     "Mystic_Teleport",
+     "Mystic_Utter darkness",
+     "Mystic_Encode the future",
+     "Booster_Evasive Maneuvers",
+     "Chain_Whip",
+     "Chain_Catch"
+    ],
+    "frame": "Flamekin"
+   },
+   "deck_revolution_ripper": {
+    "cards": [
+     "Chainsaw_Disembowel",
+     "Chainsaw_Rip",
+     "Chainsaw_Grind",
+     "Chainsaw_Tear",
+     "Cannon_Fullbore",
+     "Cannon_Airburst",
+     "Cannon_Cannon",
+     "Cannon_Pummel",
+     "Bruiser_Relentless Assault",
+     "Bruiser_Intimidate",
+     "Bruiser_Net Strength",
+     "Bruiser_Lockdown",
+     "Great Axe_Cleave",
+     "Great Axe_Split",
+     "Great Axe_Whirl",
+     "Great Axe_Eviscerate",
+     "Booster_Accelerate",
+     "Booster_Jump",
+     "Basic_Throw",
+     "Basic_Sprint",
+     "Basic_Dodge"
+    ],
+    "openingHand": [
+     "Cannon_Airburst",
+     "Cannon_Cannon",
+     "Bruiser_Relentless Assault",
+     "Bruiser_Intimidate",
+     "Bruiser_Net Strength",
+     "Booster_Accelerate",
+     "Booster_Jump"
+    ],
+    "frame": "RipperSmasher"
+   },
+   "deck_church_hannael": {
+    "cards": [
+     "Sniper Rifle_Headshot",
+     "Sniper Rifle_Calibrated Hit",
+     "Sniper Rifle_Heartpiercer",
+     "Sniper Rifle_Patience's Reward",
+     "Mystic_Ephemeral Images",
+     "Mystic_Psychic Storm",
+     "Mystic_Utter darkness",
+     "Mystic_Doom",
+     "Frame_Shield",
+     "Booster_Evasive Maneuvers",
+     "Booster_Boomerang",
+     "Booster_Quick Step",
+     "Stun Baton_Overcharge",
+     "Stun Baton_Shock",
+     "Stun Baton_Strike",
+     "Stun Baton_Zap",
+     "Axe_Chop",
+     "Axe_Hook",
+     "Axe_Split",
+     "Axe_Throw",
+     "Basic_Sprint"
+    ],
+    "openingHand": [
+     "Sniper Rifle_Headshot",
+     "Sniper Rifle_Calibrated Hit",
+     "Mystic_Ephemeral Images",
+     "Mystic_Psychic Storm",
+     "Frame_Shield",
+     "Booster_Evasive Maneuvers",
+     "Booster_Boomerang"
+    ],
+    "frame": "Hannael"
+   },
+   "deck_aegis_hector": {
+    "cards": [
+     "Plasma Rifle_Charged Shot",
+     "Plasma Rifle_Single Shot",
+     "Plasma Rifle_Plasma Stream",
+     "Plasma Rifle_Vent",
+     "Axe_Chop",
+     "Axe_Hook",
+     "Axe_Split",
+     "Axe_Throw",
+     "Booster_Full speed ahead",
+     "Booster_Jump",
+     "Booster_Accelerate",
+     "Attack Dog_Max and Ceaser",
+     "Attack Dog_Rex and Rover",
+     "Wunderkid_Showboating",
+     "Wunderkid_Portal",
+     "Wunderkid_Net Speed",
+     "Wunderkid_Hyper",
+     "Halberd_Crush",
+     "Halberd_Eviscerate",
+     "Halberd_Sweep",
+     "Halberd_Thrust"
+    ],
+    "openingHand": [
+     "Plasma Rifle_Single Shot",
+     "Booster_Full speed ahead",
+     "Attack Dog_Max and Ceaser",
+     "Attack Dog_Rex and Rover",
+     "Wunderkid_Portal",
+     "Wunderkid_Net Speed",
+     "Wunderkid_Hyper"
+    ],
+    "frame": "Hector MkI"
+   }
+  }
  },
  "frames": [
   {

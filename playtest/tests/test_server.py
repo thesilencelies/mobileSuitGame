@@ -447,6 +447,56 @@ def test_export_records_the_seed_a_seedless_game_actually_used(
     assert state is not None
 
 
+def test_export_embeds_self_contained_deck_definitions(client: Client) -> None:
+    """Exported logs carry exact deck lists so deck drift never breaks replay."""
+    from playtest.ai import review
+    from playtest.engine import scores
+
+    game_id, view = start(client, seed=19)
+
+    # Mid-game export redacts AI-only decks while still recording human decks.
+    mid = client.get(f"/api/game/{game_id}/export").json()
+    assert mid["over"] is False
+    mid_defs = mid["config"].get("deckDefinitions") or {}
+    human_decks = set(mid["config"]["playerDecks"])
+    ai_only_decks = set(mid["config"]["aiDecks"]) - human_decks
+    assert human_decks <= set(mid_defs)
+    assert not (ai_only_decks & set(mid_defs)), "mid-game export must not leak AI decks"
+
+    # Finish the game and check full embedded deckDefinitions.
+    rng = random.Random(19)
+    for _ in range(600):
+        if view["over"]:
+            break
+        kind, payload = auto_payload(view["pending"], rng)
+        view = send(client, game_id, kind, payload)
+    assert view["over"] is True
+
+    doc = client.get(f"/api/game/{game_id}/export").json()
+    defs = doc["config"].get("deckDefinitions") or {}
+    all_decks = set(doc["config"]["playerDecks"]) | set(doc["config"]["aiDecks"])
+    assert all_decks <= set(defs)
+    for dname in all_decks:
+        entry = defs[dname]
+        assert entry.get("frame")
+        assert isinstance(entry.get("cards"), list) and len(entry["cards"]) > 0
+        assert isinstance(entry.get("openingHand"), list)
+
+    # Simulate deck files moving or disappearing on disk by renaming every deck
+    # reference to a nonexistent synthetic name keyed in deckDefinitions: replay
+    # must still reproduce the exact game with zero problems.
+    drifted = json.loads(json.dumps(doc))
+    remap = {name: f"ga:deleted_snapshot_{i}" for i, name in enumerate(sorted(all_decks))}
+    drifted["config"]["playerDecks"] = [remap[n] for n in doc["config"]["playerDecks"]]
+    drifted["config"]["aiDecks"] = [remap[n] for n in doc["config"]["aiDecks"]]
+    drifted["config"]["deckDefinitions"] = {remap[k]: v for k, v in defs.items()}
+
+    state, problems = review.replay(drifted)
+    assert problems == [], f"embedded deckDefinitions must prevent drift: {problems}"
+    assert state is not None
+    assert {str(k): int(v) for k, v in scores(state).items()} == doc["scores"]
+
+
 def test_export_records_what_it_was_played_on(client: Client) -> None:
     """A log outlives the balance pass that follows it, so it says which one."""
     game_id, view = start(client)

@@ -352,6 +352,7 @@ def _build_frame(
     catalogue: Mapping[str, Card],
     *,
     deck_dir: Optional[Any] = None,
+    deck_definition: Optional[Mapping[str, Any]] = None,
 ) -> FrameState:
     rules = state.rules
     frame = FrameState(
@@ -367,8 +368,24 @@ def _build_frame(
     )
     frame.shields = spec.shield
 
-    eff_dir = _resolve_deck_dir(deck_name, deck_dir)
-    deck = cardlib.load_deck(deck_name, catalogue, deck_dir=eff_dir)
+    if deck_definition is not None and deck_definition.get("cards") is not None:
+        raw_keys = [str(k) for k in (deck_definition.get("cards") or ())]
+        deck: list[Card] = []
+        missing: list[str] = []
+        for key in raw_keys:
+            card = catalogue.get(key)
+            if card is None:
+                missing.append(key)
+            else:
+                deck.append(card)
+        if missing:
+            raise ValueError(f"{deck_name}: unknown cards {missing}")
+        wanted = [str(k) for k in (deck_definition.get("openingHand") or ())]
+    else:
+        eff_dir = _resolve_deck_dir(deck_name, deck_dir)
+        deck = cardlib.load_deck(deck_name, catalogue, deck_dir=eff_dir)
+        wanted = _opening_hand(deck_name, deck_dir=eff_dir)
+
     uids: list[str] = []
     for card in deck:
         uid = state.next_uid()
@@ -377,7 +394,6 @@ def _build_frame(
     state.rng.shuffle(uids)
 
     # "choose your starting hand of 7, shuffle the deck then put those 7 on top"
-    wanted = _opening_hand(deck_name, deck_dir=eff_dir)
     if wanted:
         chosen: list[str] = []
         pool = list(uids)
@@ -390,6 +406,24 @@ def _build_frame(
         uids = chosen + pool
     frame.deck = uids
     return frame
+
+
+def _frame_for_deck_with_defs(
+    deck_name: str,
+    frame_specs: Mapping[str, Any],
+    deck_defs: Mapping[str, Mapping[str, Any]],
+) -> Any:
+    defn = deck_defs.get(deck_name)
+    if defn is not None:
+        fname = str(defn.get("frame") or "").strip()
+        if fname:
+            if fname in frame_specs:
+                return frame_specs[fname]
+            norm = "".join(ch for ch in fname.lower() if ch.isalnum())
+            for spec in frame_specs.values():
+                if "".join(ch for ch in spec.name.lower() if ch.isalnum()) == norm:
+                    return spec
+    return cardlib.frame_for_deck(deck_name, frame_specs)
 
 
 def new_game(config: GameConfig) -> GameState:
@@ -416,11 +450,12 @@ def new_game(config: GameConfig) -> GameState:
         rules=engine_rules,
     )
     state.kills = {seat: 0 for seat in state.seats}
+    deck_defs = dict(config.deck_definitions or {})
     for seat, decks in ((0, config.player_decks), (1, config.ai_decks)):
         chosen = list(decks[: config.frames_per_side])
         specs = []
         for deck_name in chosen:
-            spec = cardlib.frame_for_deck(deck_name, frame_specs)
+            spec = _frame_for_deck_with_defs(deck_name, frame_specs, deck_defs)
             if spec is None:
                 raise ValueError(f"cannot tell which frame {deck_name!r} belongs to")
             specs.append(spec)
@@ -428,7 +463,14 @@ def new_game(config: GameConfig) -> GameState:
             _seat_frame_ids(seat, specs), specs, chosen
         ):
             frame = _build_frame(
-                state, seat, frame_id, spec, deck_name, catalogue, deck_dir=deck_dir
+                state,
+                seat,
+                frame_id,
+                spec,
+                deck_name,
+                catalogue,
+                deck_dir=deck_dir,
+                deck_definition=deck_defs.get(deck_name),
             )
             state.frames[frame.id] = frame
     _build_battlefield(state, config)

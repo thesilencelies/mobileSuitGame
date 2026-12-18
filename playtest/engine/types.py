@@ -375,3 +375,8 @@ class GameConfig:
     terrain_decks: Optional[Mapping[Team, str]] = None
     #: Optional `RulesetSpec`, JSON path, or override dict for ruleset A/B testing.
     ruleset: Optional[object] = None
+    #: Optional inline deck snapshots keyed by deck name (`name -> {"frame": str,
+    #: "cards": [key, ...], "openingHand": [key, ...]}`). When present, `new_game`
+    #: uses these exact lists instead of reading deck CSVs from disk so exported
+    #: game logs replay identically even after deck files evolve.
+    deck_definitions: Optional[Mapping[str, Mapping[str, object]]] = None

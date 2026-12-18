@@ -692,6 +692,31 @@ def load_deck(
     return deck
 
 
+def snapshot_deck(
+    name: str,
+    catalogue: Mapping[str, Card],
+    frames: Mapping[str, FrameSpec],
+    deck_dir: Optional[Path] = None,
+    local_dir: Optional[Path] = None,
+) -> dict[str, object]:
+    """Capture an immutable, self-contained deck definition for log export/replay.
+
+    Preserves the exact card order and opening-hand order so replaying with
+    `GameConfig.deck_definitions` reproduces identical card UIDs and RNG shuffles
+    even if the underlying CSV, GA deck, or local deck later changes or is deleted.
+    """
+    deck = load_deck(name, catalogue, deck_dir=deck_dir, local_dir=local_dir)
+    hand = read_opening_hand(name, deck_dir=deck_dir, local_dir=local_dir)
+    spec = frame_for_deck(name, frames, local_dir=local_dir)
+    out: dict[str, object] = {
+        "cards": [card.key for card in deck],
+        "openingHand": list(hand),
+    }
+    if spec is not None:
+        out["frame"] = spec.name
+    return out
+
+
 #: Deck files under `decks/` that are not frame decks. Terrain and objective
 #: decks are the battlefield's, loaded by `setup.py`, not by `load_deck`.
 NON_FRAME_DECK_PREFIXES = ("deck_terrain", "deck_objective")

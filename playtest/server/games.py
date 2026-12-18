@@ -30,7 +30,7 @@ from ..engine import (
     view_for,
     watching,
 )
-from ..engine.cards import card_fingerprint, frame_fingerprint
+from ..engine.cards import card_fingerprint, frame_fingerprint, load_frames, snapshot_deck
 from . import ai_bridge, build, readouts
 
 #: The shape of the rules the engine implements, bumped when a change would
@@ -99,6 +99,10 @@ class Session:
     #: which is the point: a player who has just beaten the AI can export it
     #: and it can be played back and studied. See `Session.export`.
     transcript: list[dict[str, Any]] = field(default_factory=list)
+    #: Exact immutable deck definitions captured when the game started
+    #: (`deck_ref -> {"frame": ..., "cards": [...], "openingHand": [...]}`)
+    #: so exported logs are self-contained and immune to future deck drift.
+    deck_definitions: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def view(self, *, with_replay: bool = True) -> dict[str, Any]:
         """The human seat's redacted view, with the server's game id on it."""
@@ -365,6 +369,22 @@ class Session:
             self.state.seed if self.state.seed is not None else config.get("seed")
         )
         config["requestedSeed"] = self.config.get("seed")
+        if self.deck_definitions:
+            if over:
+                config["deckDefinitions"] = {
+                    k: dict(v) for k, v in self.deck_definitions.items()
+                }
+            else:
+                # Mid-game redaction: include only the human seat's own decks
+                # so an in-progress export cannot leak the AI's deck list or
+                # opening hand.
+                human_deck_key = "playerDecks" if self.human_seat == 0 else "aiDecks"
+                allowed = set(config.get(human_deck_key) or ())
+                config["deckDefinitions"] = {
+                    k: dict(v)
+                    for k, v in self.deck_definitions.items()
+                    if k in allowed
+                }
         return {
             "schema": "netframe.game-export/1",
             "gameId": self.id,
@@ -510,6 +530,16 @@ class Registry:
             terrain_decks=dict(terrain_decks or {}) or None,
         )
         state = new_game(config)
+        frame_specs = load_frames()
+        deck_definitions: dict[str, dict[str, Any]] = {}
+        for deck_name in list(player_decks) + list(ai_decks):
+            if deck_name not in deck_definitions:
+                try:
+                    deck_definitions[deck_name] = snapshot_deck(
+                        deck_name, state.catalogue, frame_specs
+                    )
+                except Exception:
+                    pass
         ai_seat = 1 - human_seat
         seat_decks = list(ai_decks) if ai_seat == 1 else list(player_decks)
         agent = ai_bridge.make_agent(
@@ -530,6 +560,7 @@ class Registry:
             },
             agent=agent,
             ai_source=getattr(agent, "source", "fallback"),
+            deck_definitions=deck_definitions,
         )
         with self._lock:
             self._games[session.id] = session

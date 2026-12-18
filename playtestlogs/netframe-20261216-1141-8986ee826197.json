@@ -169,7 +169,212 @@
   "seed": 1495892531,
   "framesPerSide": 3,
   "terrainDecks": {},
-  "requestedSeed": null
+  "requestedSeed": null,
+  "deckDefinitions": {
+   "deck_aegis_hector": {
+    "cards": [
+     "Plasma Rifle_Charged Shot",
+     "Plasma Rifle_Single Shot",
+     "Plasma Rifle_Plasma Stream",
+     "Plasma Rifle_Vent",
+     "Axe_Chop",
+     "Axe_Hook",
+     "Axe_Split",
+     "Axe_Throw",
+     "Booster_Full speed ahead",
+     "Booster_Jump",
+     "Booster_Accelerate",
+     "Attack Dog_Max and Ceaser",
+     "Attack Dog_Rex and Rover",
+     "Wunderkid_Showboating",
+     "Wunderkid_Portal",
+     "Wunderkid_Net Speed",
+     "Wunderkid_Hyper",
+     "Halberd_Crush",
+     "Halberd_Eviscerate",
+     "Halberd_Sweep",
+     "Halberd_Thrust"
+    ],
+    "openingHand": [
+     "Plasma Rifle_Single Shot",
+     "Booster_Full speed ahead",
+     "Attack Dog_Max and Ceaser",
+     "Attack Dog_Rex and Rover",
+     "Wunderkid_Portal",
+     "Wunderkid_Net Speed",
+     "Wunderkid_Hyper"
+    ],
+    "frame": "Hector MkI"
+   },
+   "deck_guild_nautilus": {
+    "cards": [
+     "Assault Rifle_Burst Fire",
+     "Assault Rifle_Aimed Fire",
+     "Assault Rifle_From the hip",
+     "Assault Rifle_Covering Fire",
+     "Railgun_Hypervelocity Shot",
+     "Railgun_Piercing Round",
+     "Railgun_Snipe",
+     "Railgun_Kinetic Barrage",
+     "Railgun_Hypervelocity Shot",
+     "Railgun_Piercing Round",
+     "Railgun_Snipe",
+     "Railgun_Kinetic Barrage",
+     "Specialist_Combo strike",
+     "Specialist_Snipers aim",
+     "Specialist_Rebound",
+     "Specialist_Practiced Technique",
+     "Booster_Full speed ahead",
+     "Booster_Boomerang",
+     "Shield_Full Guard",
+     "Shield_Push on",
+     "Shield_Lock down"
+    ],
+    "openingHand": [
+     "Railgun_Snipe",
+     "Railgun_Snipe",
+     "Specialist_Combo strike",
+     "Specialist_Rebound",
+     "Specialist_Practiced Technique",
+     "Booster_Full speed ahead",
+     "Booster_Boomerang"
+    ],
+    "frame": "VX4-Nautilus"
+   },
+   "deck_revolution_ripper": {
+    "cards": [
+     "Chainsaw_Disembowel",
+     "Chainsaw_Rip",
+     "Chainsaw_Grind",
+     "Chainsaw_Tear",
+     "Cannon_Fullbore",
+     "Cannon_Airburst",
+     "Cannon_Cannon",
+     "Cannon_Pummel",
+     "Bruiser_Relentless Assault",
+     "Bruiser_Intimidate",
+     "Bruiser_Net Strength",
+     "Bruiser_Lockdown",
+     "Great Axe_Cleave",
+     "Great Axe_Split",
+     "Great Axe_Whirl",
+     "Great Axe_Eviscerate",
+     "Booster_Accelerate",
+     "Booster_Jump",
+     "Basic_Throw",
+     "Basic_Sprint",
+     "Basic_Dodge"
+    ],
+    "openingHand": [
+     "Cannon_Airburst",
+     "Cannon_Cannon",
+     "Bruiser_Relentless Assault",
+     "Bruiser_Intimidate",
+     "Bruiser_Net Strength",
+     "Booster_Accelerate",
+     "Booster_Jump"
+    ],
+    "frame": "RipperSmasher"
+   },
+   "ga:ga_percival": {
+    "cards": [
+     "Engineer_Precision Tuning",
+     "Engineer_Gravity Well",
+     "Engineer_Sensory Overload",
+     "Halberd_Crush",
+     "Halberd_Eviscerate",
+     "Halberd_Sweep",
+     "Halberd_Thrust",
+     "Halberd_Crush",
+     "Halberd_Eviscerate",
+     "Halberd_Sweep",
+     "Halberd_Thrust",
+     "Shield_Bash",
+     "Shield_Full Guard",
+     "Shield_Lock down",
+     "Shield_Push on",
+     "Shield_Bash",
+     "Shield_Full Guard",
+     "Shield_Lock down",
+     "Shield_Push on",
+     "Booster_Boomerang",
+     "Booster_Jump"
+    ],
+    "openingHand": [
+     "Engineer_Gravity Well",
+     "Halberd_Thrust",
+     "Shield_Bash",
+     "Shield_Full Guard",
+     "Shield_Lock down",
+     "Shield_Push on",
+     "Shield_Full Guard"
+    ],
+    "frame": "Percival MkIV"
+   },
+   "ga:ga_kuwagata": {
+    "cards": [
+     "Bruiser_Lockdown",
+     "Bruiser_Bind",
+     "Bruiser_Suplex",
+     "Bruiser_Intimidate",
+     "Swarm_Crawl",
+     "Swarm_Swarm",
+     "Stun Baton_Overcharge",
+     "Stun Baton_Shock",
+     "Stun Baton_Strike",
+     "Stun Baton_Zap",
+     "Stun Bow_Arc shot",
+     "Stun Bow_Low blow",
+     "Stun Bow_Rapid fire",
+     "Stun Bow_Straight shot",
+     "Assault Rifle_Aimed Fire",
+     "Assault Rifle_Burst Fire",
+     "Assault Rifle_Covering Fire",
+     "Assault Rifle_From the hip",
+     "Booster_Accelerate",
+     "Booster_Explosive Exit",
+     "Basic_Sprint"
+    ],
+    "openingHand": [
+     "Swarm_Swarm",
+     "Stun Baton_Overcharge",
+     "Stun Baton_Shock",
+     "Stun Baton_Strike",
+     "Stun Bow_Arc shot",
+     "Stun Bow_Rapid fire",
+     "Booster_Explosive Exit"
+    ],
+    "frame": "Kuwagata"
+   },
+   "ga:ga_adam": {
+    "cards": [
+     "Tactician_Set the trap",
+     "Tactician_Fog of war",
+     "Tactician_Outfox",
+     "Halberd_Crush",
+     "Halberd_Eviscerate",
+     "Halberd_Sweep",
+     "Halberd_Thrust",
+     "Greatsword_Cleave",
+     "Greatsword_Grand Sweep",
+     "Greatsword_Parry",
+     "Greatsword_Rising Cut",
+     "Frame_Call of Nature",
+     "Basic_Punch",
+     "Basic_Dodge"
+    ],
+    "openingHand": [
+     "Tactician_Set the trap",
+     "Tactician_Fog of war",
+     "Halberd_Crush",
+     "Halberd_Eviscerate",
+     "Greatsword_Parry",
+     "Greatsword_Rising Cut",
+     "Basic_Punch"
+    ],
+    "frame": "Adam"
+   }
+  }
  },
  "frames": [
   {

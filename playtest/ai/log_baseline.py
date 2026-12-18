@@ -42,28 +42,6 @@ from ..engine import (
 from . import review
 
 DEFAULT_LOGS_DIR = Path(__file__).resolve().parents[2] / "playtestlogs"
-LOG_REPLAY_DECKS_DIR = Path(__file__).resolve().parent / "log_replay_decks"
-
-
-def _resolve_log_decks(decks: Sequence[str], commit: str) -> list[str]:
-    """Resolve historical `ga:*` deck references to frozen snapshots when available.
-
-    Live `decks/ga/ga_*.csv` files evolve during meta-training; freezing the
-    exact GA deck CSVs from a human playtest log's commit keeps step-for-step
-    replay and partial-replay checkpoints 100% deterministic across rounds.
-    """
-    out: list[str] = []
-    snap_dir = LOG_REPLAY_DECKS_DIR / commit if commit else None
-    for d in decks:
-        s = str(d)
-        if snap_dir is not None and snap_dir.is_dir() and s.startswith("ga:"):
-            stem = s[len("ga:") :]
-            cand = snap_dir / f"{stem}.csv"
-            if cand.is_file():
-                out.append(str(cand))
-                continue
-        out.append(s)
-    return out
 
 TRACKED_KINDS: tuple[str, ...] = (
     "commit_actions",
@@ -397,9 +375,8 @@ def load_log_corpus(
 
         # Replay the transcript to capture exact redacted views before human choices.
         try:
-            commit_hash = str((doc.get("build") or {}).get("commit") or "")
-            player_decks = _resolve_log_decks(list(cfg_raw.get("playerDecks") or ()), commit_hash)
-            ai_decks = _resolve_log_decks(list(cfg_raw.get("aiDecks") or ()), commit_hash)
+            player_decks = list(cfg_raw.get("playerDecks") or ())
+            ai_decks = list(cfg_raw.get("aiDecks") or ())
             if not player_decks or not ai_decks:
                 continue
             terrain_raw = cfg_raw.get("terrainDecks") or {}
@@ -412,6 +389,7 @@ def load_log_corpus(
                 seed=cfg_raw.get("seed"),
                 frames_per_side=int(cfg_raw.get("framesPerSide") or len(player_decks) or 3),
                 terrain_decks=terrain_by_seat,
+                deck_definitions=cfg_raw.get("deckDefinitions") or None,
             )
             state = new_game(gcfg)
         except Exception:
@@ -691,6 +669,7 @@ class PartialReplayCheckpoint:
     prefix_commands: tuple[tuple[str, int, dict[str, Any]], ...]
     orig_human_vp: int
     orig_ai_vp: int
+    deck_definitions: Optional[dict[str, dict[str, Any]]] = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -704,6 +683,7 @@ class PartialReplayCheckpoint:
             "seed": self.seed,
             "frames_per_side": self.frames_per_side,
             "terrain_decks": self.terrain_decks,
+            "deck_definitions": self.deck_definitions,
             "prefix_commands": [
                 {"kind": k, "seat": s, "payload": p}
                 for k, s, p in self.prefix_commands
@@ -724,6 +704,7 @@ def reconstruct_checkpoint_state(cp: PartialReplayCheckpoint | Mapping[str, Any]
         seed=d.get("seed"),
         frames_per_side=int(d.get("frames_per_side") or len(d["player_decks"]) or 3),
         terrain_decks=t_decks,
+        deck_definitions=d.get("deck_definitions") or None,
     )
     state = new_game(gcfg)
     for item in d.get("prefix_commands") or ():
@@ -756,9 +737,9 @@ def load_partial_replay_checkpoints(
         except Exception:
             continue
         cfg_raw = doc.get("config") or {}
-        commit_hash = str((doc.get("build") or {}).get("commit") or "")
-        player_decks = _resolve_log_decks(list(cfg_raw.get("playerDecks") or ()), commit_hash)
-        ai_decks = _resolve_log_decks(list(cfg_raw.get("aiDecks") or ()), commit_hash)
+        player_decks = list(cfg_raw.get("playerDecks") or ())
+        ai_decks = list(cfg_raw.get("aiDecks") or ())
+        deck_defs = cfg_raw.get("deckDefinitions") or None
         if not player_decks or not ai_decks:
             continue
         sc = doc.get("scores") or {}
@@ -781,6 +762,7 @@ def load_partial_replay_checkpoints(
                     seed=cfg_raw.get("seed"),
                     frames_per_side=frames_per_side,
                     terrain_decks=terrain_by_seat,
+                    deck_definitions=deck_defs,
                 )
             )
         except Exception:
@@ -811,6 +793,7 @@ def load_partial_replay_checkpoints(
                     prefix_commands=tuple(prefix),
                     orig_human_vp=h_vp,
                     orig_ai_vp=a_vp,
+                    deck_definitions=deck_defs,
                 )
                 if exact_so_far:
                     exact_cps.append(cp)

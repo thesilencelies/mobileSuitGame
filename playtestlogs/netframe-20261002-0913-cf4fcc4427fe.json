@@ -133,7 +133,110 @@
   "seed": 381154591,
   "framesPerSide": 3,
   "terrainDecks": {},
-  "requestedSeed": null
+  "requestedSeed": null,
+  "deckDefinitions": {
+   "deck_church_elemiah": {
+    "cards": [
+     "Frame_Shield",
+     "Kinetic Hammer_Slam",
+     "Kinetic Hammer_Strike",
+     "Kinetic Hammer_Heavy Swing",
+     "Kinetic Hammer_Batter",
+     "Mace_Crush",
+     "Mace_Beat",
+     "Mace_Batter",
+     "Mace_Break",
+     "Booster_Shoulder barge",
+     "Booster_Explosive Exit",
+     "Booster_Full speed ahead",
+     "Tactician_Displace",
+     "Tactician_Ennervate",
+     "Tactician_Set the trap",
+     "Tactician_Outfox",
+     "Chain_Whip",
+     "Chain_Tangle",
+     "Chain_Throttle",
+     "Chain_Catch",
+     "Basic_Sprint"
+    ],
+    "openingHand": [],
+    "frame": "Elemiah"
+   },
+   "deck_guild_nautilus": {
+    "cards": [
+     "Assault Rifle_Burst Fire",
+     "Assault Rifle_Aimed Fire",
+     "Assault Rifle_From the hip",
+     "Assault Rifle_Covering Fire",
+     "Railgun_Hypervelocity Shot",
+     "Railgun_Piercing Round",
+     "Railgun_Snipe",
+     "Railgun_Kinetic Barrage",
+     "Railgun_Hypervelocity Shot",
+     "Railgun_Piercing Round",
+     "Railgun_Snipe",
+     "Railgun_Kinetic Barrage",
+     "Specialist_Combo strike",
+     "Specialist_Snipers aim",
+     "Specialist_Rebound",
+     "Specialist_Practiced Technique",
+     "Booster_Full speed ahead",
+     "Booster_Boomerang",
+     "Shield_Full Guard",
+     "Shield_Push on",
+     "Shield_Lock down"
+    ],
+    "openingHand": [],
+    "frame": "VX4-Nautilus"
+   },
+   "deck_collective_fenrir": {
+    "cards": [
+     "Frame_Bio-regen",
+     "Frame_Call of Nature",
+     "Wunderkid_Hyper",
+     "Wunderkid_Parallel Action",
+     "Wunderkid_Portal",
+     "Wunderkid_Showboating",
+     "Halberd_Crush",
+     "Halberd_Eviscerate",
+     "Halberd_Thrust",
+     "Halberd_Sweep",
+     "Chainsaw_Disembowel",
+     "Chainsaw_Rip",
+     "Chainsaw_Grind",
+     "Chainsaw_Tear"
+    ],
+    "openingHand": [],
+    "frame": "Fenrir"
+   },
+   "deck_revolution_flamekin": {
+    "cards": [
+     "Mystic_Ephemeral Images",
+     "Mystic_Teleport",
+     "Mystic_Utter darkness",
+     "Mystic_Encode the future",
+     "Sword_Lunge",
+     "Sword_Feint",
+     "Sword_Slice",
+     "Sword_Parry",
+     "Kinetic Hammer_Slam",
+     "Kinetic Hammer_Strike",
+     "Kinetic Hammer_Heavy Swing",
+     "Kinetic Hammer_Batter",
+     "Booster_Full speed ahead",
+     "Booster_Quick Step",
+     "Booster_Evasive Maneuvers",
+     "Chain_Whip",
+     "Chain_Tangle",
+     "Chain_Throttle",
+     "Chain_Catch",
+     "Basic_Dodge",
+     "Basic_Sprint"
+    ],
+    "openingHand": [],
+    "frame": "Flamekin"
+   }
+  }
  },
  "frames": [
   {

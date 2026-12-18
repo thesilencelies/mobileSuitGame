@@ -142,6 +142,7 @@ def replay(doc: Mapping[str, Any]) -> tuple[Optional[Any], list[str]]:
             int(seat): name
             for seat, name in (config.get("terrainDecks") or {}).items()
         } or None,
+        deck_definitions=config.get("deckDefinitions") or None,
     ))
     for entry in transcript:
         pending = state.pending

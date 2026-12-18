@@ -1,6 +1,6 @@
 {
   "games": 25,
-  "replayedGames": 13,
+  "replayedGames": 6,
   "humanWins": 23,
   "aiWins": 2,
   "humanAvgVp": 7.28,
@@ -22,10 +22,10 @@
   "humanBlocksPerGame": 3.72,
   "aiBlocksPerGame": 9.16,
   "examplesByKind": {
-    "deploy": 41,
-    "commit_actions": 68,
-    "move": 81,
-    "attack_target": 7,
+    "deploy": 22,
+    "commit_actions": 36,
+    "move": 60,
+    "attack_target": 3,
     "choose_block": 1
   },
   "topHumanDecks": [

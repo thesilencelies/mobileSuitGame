@@ -451,6 +451,7 @@ def try_replay_game(
                     for seat, name in (config.get("terrainDecks") or {}).items()
                 }
                 or None,
+                deck_definitions=config.get("deckDefinitions") or None,
             )
         )
     except Exception as exc:
