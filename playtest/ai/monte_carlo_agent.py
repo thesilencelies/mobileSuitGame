@@ -235,7 +235,7 @@ class MonteCarloAgent:
                 sim = world.clone()
                 sim.apply_command(self.seat, cand.command)
                 imm_val = self.evaluator.evaluate(sim.to_snapshot(self.seat), self.seat, self.catalogue)
-                sim.rollout(turns, random.Random(rollout_seeds[r_idx] ^ (idx * 2654435761 & 0xFFFFFFFF)))
+                sim.rollout(turns, random.Random(rollout_seeds[r_idx] ^ 0x5A5A5A5A))
                 end_snap = sim.to_snapshot(self.seat)
                 end_val = self.evaluator.evaluate(end_snap, self.seat, self.catalogue)
                 acc += (0.25 * imm_val + 0.75 * end_val) - 0.35 * root_eval

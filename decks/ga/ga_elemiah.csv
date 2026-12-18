@@ -1,22 +1,22 @@
 card,is_opening_hand
-Bruiser_Suplex,0
-Bruiser_Lockdown,0
-Bruiser_Bind,0
-Bruiser_Net Strength,1
-Mace_Batter,1
-Mace_Beat,1
-Mace_Break,0
-Mace_Crush,0
-Kinetic Hammer_Batter,0
-Kinetic Hammer_Heavy Swing,0
-Kinetic Hammer_Slam,0
-Kinetic Hammer_Strike,1
-Spear_Impale,0
-Spear_Jab,0
-Spear_Sweep,0
-Spear_Thrust,0
+Wunderkid_Showboating,0
+Wunderkid_Portal,0
+Wunderkid_Net Speed,1
+Wunderkid_Ace Reflexes,0
+Chainsaw_Disembowel,1
+Chainsaw_Grind,0
+Chainsaw_Rip,1
+Chainsaw_Tear,0
+Cannon_Airburst,0
+Cannon_Cannon,0
+Cannon_Fullbore,0
+Cannon_Pummel,0
+Cannon_Airburst,0
+Cannon_Cannon,0
+Cannon_Fullbore,0
+Cannon_Pummel,0
+Booster_Quick Step,1
 Booster_Jump,1
-Booster_Shoulder barge,0
-Basic_Block,0
-Basic_Throw,1
-Basic_Kick,1
+Booster_Quick Step,1
+Frame_Shield,0
+Basic_Block,1

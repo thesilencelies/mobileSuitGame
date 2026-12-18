@@ -1,0 +1,4695 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "8986ee826197",
+ "exported": 1797421308.0060022,
+ "created": 1797419652.749482,
+ "updated": 1797421248.1657705,
+ "over": true,
+ "build": {
+  "build": "babdc148",
+  "cardData": "e613e379",
+  "commit": "0f68ee9",
+  "files": 59,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "0df7f846",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Attack Dog_Max and Ceaser": "45a586f2",
+   "Attack Dog_Rex and Rover": "4904282b",
+   "Axe_Chop": "b2e708a3",
+   "Axe_Hook": "3e9e8c9b",
+   "Axe_Split": "d4403c05",
+   "Axe_Throw": "5b7b446b",
+   "Basic_Dodge": "3220504d",
+   "Basic_Punch": "cdad0a05",
+   "Basic_Sprint": "71153c8a",
+   "Basic_Throw": "e9d11157",
+   "Booster_Accelerate": "ab5c2a13",
+   "Booster_Boomerang": "50210565",
+   "Booster_Explosive Exit": "cd32bb79",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Jump": "d13ef691",
+   "Bruiser_Bind": "8d54b710",
+   "Bruiser_Intimidate": "5671031e",
+   "Bruiser_Lockdown": "b34b1973",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Relentless Assault": "19e27554",
+   "Bruiser_Suplex": "96e55c4b",
+   "Cannon_Airburst": "37369461",
+   "Cannon_Cannon": "9101e1bd",
+   "Cannon_Fullbore": "a988ffdd",
+   "Cannon_Pummel": "276bcee8",
+   "Chainsaw_Disembowel": "2e762ae6",
+   "Chainsaw_Grind": "844624ed",
+   "Chainsaw_Rip": "88d89452",
+   "Chainsaw_Tear": "e389e1f7",
+   "Engineer_Gravity Well": "d3e19af9",
+   "Engineer_Precision Tuning": "03c6e493",
+   "Engineer_Sensory Overload": "9de7bd1f",
+   "Frame_Call of Nature": "ce404eaa",
+   "Great Axe_Cleave": "4ac3bc73",
+   "Great Axe_Eviscerate": "609a94cb",
+   "Great Axe_Split": "7da4d62a",
+   "Great Axe_Whirl": "6ab98faf",
+   "Greatsword_Cleave": "ca109cf7",
+   "Greatsword_Grand Sweep": "58202575",
+   "Greatsword_Parry": "39a876a1",
+   "Greatsword_Rising Cut": "793dcdec",
+   "Halberd_Crush": "95a0b788",
+   "Halberd_Eviscerate": "ace5e200",
+   "Halberd_Sweep": "06af0645",
+   "Halberd_Thrust": "6e13477f",
+   "Plasma Rifle_Charged Shot": "fcb27171",
+   "Plasma Rifle_Plasma Stream": "60991235",
+   "Plasma Rifle_Single Shot": "13d98075",
+   "Plasma Rifle_Vent": "80da36d4",
+   "Railgun_Hypervelocity Shot": "9f946867",
+   "Railgun_Kinetic Barrage": "fc380378",
+   "Railgun_Piercing Round": "60c0a02a",
+   "Railgun_Snipe": "5ecfba73",
+   "Shield_Bash": "119cd0bb",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Specialist_Combo strike": "360a1a34",
+   "Specialist_Practiced Technique": "9073e1f6",
+   "Specialist_Rebound": "65b570ae",
+   "Specialist_Snipers aim": "fdcbc0c5",
+   "Stun Baton_Overcharge": "c50ea422",
+   "Stun Baton_Shock": "4f6ee799",
+   "Stun Baton_Strike": "83bca629",
+   "Stun Baton_Zap": "7457cc40",
+   "Stun Bow_Arc shot": "61d48994",
+   "Stun Bow_Low blow": "239929f2",
+   "Stun Bow_Rapid fire": "b1b3e777",
+   "Stun Bow_Straight shot": "b8678f70",
+   "Swarm_Crawl": "a538ad06",
+   "Swarm_Swarm": "d89c882e",
+   "Tactician_Fog of war": "845d1a2f",
+   "Tactician_Outfox": "7857fd4f",
+   "Tactician_Set the trap": "22204629",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Net Speed": "50e5fb0e",
+   "Wunderkid_Portal": "7d0ea137",
+   "Wunderkid_Showboating": "059f5115"
+  },
+  "frames": {
+   "Hector MkI": "5a413670",
+   "VX4-Nautilus": "d5e3977a",
+   "RipperSmasher": "8b2c17b4",
+   "Percival MkIV": "a16fef58",
+   "Kuwagata": "3f1ab82c",
+   "Adam": "6fd7b6b8"
+  }
+ },
+ "turn": 6,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.6,
+  "lethality": 0,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 1,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "role_synergy": 1,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.4,
+  "move_temperature": 0.1,
+  "search_width": 48,
+  "think_ms": 400,
+  "preset": "standard",
+  "model": "monte_carlo",
+  "useFrameRoles": true,
+  "framePolicies": [
+   {
+    "role": "learned"
+   },
+   {
+    "role": "learned"
+   },
+   {
+    "role": "learned"
+   }
+  ]
+ },
+ "config": {
+  "playerDecks": [
+   "deck_aegis_hector",
+   "deck_guild_nautilus",
+   "deck_revolution_ripper"
+  ],
+  "aiDecks": [
+   "ga:ga_percival",
+   "ga:ga_kuwagata",
+   "ga:ga_adam"
+  ],
+  "seed": 1495892531,
+  "framesPerSide": 3,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Hector MkI",
+   "seat": 0,
+   "name": "Hector MkI",
+   "faction": "Aegis",
+   "alive": true,
+   "damage": {
+    "High": 3,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 5,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Blue VX4-Nautilus",
+   "seat": 0,
+   "name": "VX4-Nautilus",
+   "faction": "Guild",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 1
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Blue RipperSmasher",
+   "seat": 0,
+   "name": "RipperSmasher",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 3,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 3,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Percival MkIV",
+   "seat": 1,
+   "name": "Percival MkIV",
+   "faction": "Aegis",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 7,
+    "Low": 4
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Kuwagata",
+   "seat": 1,
+   "name": "Kuwagata",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 4
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Adam",
+   "seat": 1,
+   "name": "Adam",
+   "faction": "Collective",
+   "alive": false,
+   "damage": {
+    "High": 5,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  }
+ ],
+ "scores": {
+  "0": 7,
+  "1": 0
+ },
+ "kills": {
+  "0": 2,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck assault"
+  },
+  {
+   "turn": 1,
+   "text": "game 599e1a8b2592 begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI deploys at (10,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Adam deploys at (10,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus deploys at (2,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata deploys at (7,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher deploys at (5,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV deploys at (6,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI is carrying the bomb"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "--- Long distance sensing ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI reveals weapons: Attack Dog (Attack Dog_Max and Ceaser), Axe (Axe_Chop), Halberd (Halberd_Crush), Plasma Rifle (Plasma Rifle_Charged Shot)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus reveals weapons: Assault Rifle (Assault Rifle_Burst Fire), Railgun (Railgun_Hypervelocity Shot), Shield (Shield_Full Guard)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher reveals weapons: Cannon (Cannon_Fullbore), Chainsaw (Chainsaw_Disembowel), Great Axe (Great Axe_Cleave)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV reveals weapons: Halberd (Halberd_Crush), Shield (Shield_Bash)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata reveals weapons: Assault Rifle (Assault Rifle_Aimed Fire), Stun Baton (Stun Baton_Overcharge), Stun Bow (Stun Bow_Arc shot), Swarm (Swarm_Crawl)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Adam reveals weapons: Greatsword (Greatsword_Cleave), Halberd (Halberd_Crush)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Adam draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Adam commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher resolves Booster_Accelerate (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher moves to (4,11)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI resolves Wunderkid_Net Speed (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI gets stimmed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI moves to (11,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Net Speed is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus resolves Specialist_Practiced Technique (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus gets lucid"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus gets revealed"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus's attacks next turn hit harder and gain Guard Break if every action chosen is from the same weapon"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus moves to (2,13)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher resolves Bruiser_Net Strength (initiative 5)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher's attacks this turn and next gain Guard Break and daze what they hit"
+  },
+  {
+   "turn": 1,
+   "text": "Blue RipperSmasher moves to (5,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI resolves Wunderkid_Hyper (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI may commit an extra action next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Hector MkI moves to (10,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Adam resolves Tactician_Fog of war (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Adam jams the net: next turn allies within 5 cannot be targeted by ranged attacks"
+  },
+  {
+   "turn": 1,
+   "text": "Red Adam resolves Greatsword_Parry (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Shield_Full Guard (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Shield_Full Guard (initiative 4)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus resolves Specialist_Rebound (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue VX4-Nautilus sets a rebound at (3,8), seeing within 4"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata resolves Stun Baton_Overcharge (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata moves to (8,2)"
+  },
+  {
+   "turn": 1,
+   "text": "Stun Baton_Overcharge has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata's Stun Baton must reload"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata resolves Stun Bow_Arc shot (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Kuwagata moves to (7,3)"
+  },
+  {
+   "turn": 1,
+   "text": "Stun Bow_Arc shot has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Rebound persists"
+  },
+  {
+   "turn": 1,
+   "text": "Specialist_Practiced Technique persists"
+  },
+  {
+   "turn": 1,
+   "text": "Bruiser_Net Strength persists"
+  },
+  {
+   "turn": 1,
+   "text": "Tactician_Fog of war persists"
+  },
+  {
+   "turn": 1,
+   "text": "Blue banks 1 charge at the Solar Farm (1 in all)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus draws 9"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Adam draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI commits 3 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Adam commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI resolves Wunderkid_Showboating (initiative 9)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI showboats: everything that can reach it must swing at it, and it takes 1 less damage from attacks"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI moves to (9,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Adam resolves Halberd_Thrust (initiative 8)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Adam moves to (9,3)"
+  },
+  {
+   "turn": 2,
+   "text": "Hector's first block of the turn is not discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI blocks with Wunderkid_Showboating (kept)"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Thrust is blocked by Blue Hector MkI"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV moves to (9,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI blocks with Wunderkid_Showboating (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Thrust is blocked by Blue Hector MkI"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata resolves Assault Rifle_Covering Fire (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata moves to (7,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Assault Rifle_Covering Fire has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI resolves Halberd_Crush (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Adam takes 3 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI hits Red Adam with Halberd_Crush for 3"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI moves to (10,1)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Plasma Stream (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI moves to (10,0)"
+  },
+  {
+   "turn": 2,
+   "text": "Plasma Rifle_Plasma Stream has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV resolves Halberd_Eviscerate (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV moves to (8,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Eviscerate has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus resolves Railgun_Hypervelocity Shot (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus moves to (2,12)"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique adds 1 damage"
+  },
+  {
+   "turn": 2,
+   "text": "Practiced Technique gives Railgun_Hypervelocity Shot Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "tower token destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus hits the tower for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Red Adam resolves Greatsword_Cleave (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Adam moves to (9,1)"
+  },
+  {
+   "turn": 2,
+   "text": "The Tower is scored by Blue"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Hector MkI takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Adam hits Blue Hector MkI with Greatsword_Cleave for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus resolves Railgun_Hypervelocity Shot (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Railgun_Hypervelocity Shot has no legal target"
+  },
+  {
+   "turn": 2,
+   "text": "Blue VX4-Nautilus moves to (2,13)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata resolves Assault Rifle_Aimed Fire (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata moves to (8,4)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher takes 2 High damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata hits Blue RipperSmasher with Assault Rifle_Aimed Fire for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher resolves Great Axe_Eviscerate (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher moves to (7,5)"
+  },
+  {
+   "turn": 2,
+   "text": "Net Strength gives Great Axe_Eviscerate Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata takes 2 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata takes 2 Low damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher hits Red Kuwagata with Great Axe_Eviscerate for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Red Kuwagata gets dazed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher resolves Chainsaw_Disembowel (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher moves to (9,7)"
+  },
+  {
+   "turn": 2,
+   "text": "Net Strength gives Chainsaw_Disembowel Guard Break"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 4 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue RipperSmasher hits Red Percival MkIV with Chainsaw_Disembowel for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV gets dazed"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Hyper expires"
+  },
+  {
+   "turn": 2,
+   "text": "Specialist_Practiced Technique expires"
+  },
+  {
+   "turn": 2,
+   "text": "Bruiser_Net Strength expires"
+  },
+  {
+   "turn": 2,
+   "text": "Tactician_Fog of war expires"
+  },
+  {
+   "turn": 2,
+   "text": "Blue banks 1 charge at the Solar Farm (2 in all)"
+  },
+  {
+   "turn": 2,
+   "text": "Dome Campus is scored by Blue"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV draws 4"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata draws 5"
+  },
+  {
+   "turn": 3,
+   "text": "Red Adam reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Red Adam draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata mulligans its hand"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Adam commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI resolves Halberd_Thrust (initiative 9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI moves to (9,0)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Adam blocks with Greatsword_Rising Cut (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Halberd_Thrust is blocked by Red Adam"
+  },
+  {
+   "turn": 3,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus resolves Booster_Full speed ahead (initiative 9)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus moves to (7,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI resolves Axe_Chop (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Adam takes 2 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Adam is destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI hits Red Adam with Axe_Chop for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI moves to (9,3)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV resolves Shield_Lock down (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV moves to (10,7)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus resolves Assault Rifle_Covering Fire (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue VX4-Nautilus moves to (9,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata blocks with Stun Bow_Straight shot (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Assault Rifle_Covering Fire is blocked by Red Kuwagata"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV resolves Shield_Bash (initiative 5)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV hits Blue RipperSmasher with Shield_Bash for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher gets dazed"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV moves to (9,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher resolves Great Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Shield_Bash (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV takes 2 Low damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher hits Red Percival MkIV with Great Axe_Split for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher moves to (10,5)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata resolves Stun Bow_Arc shot (initiative 3)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Kuwagata moves to (6,2)"
+  },
+  {
+   "turn": 3,
+   "text": "Hector's first block of the turn is not discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Hector MkI blocks with Axe_Chop (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Stun Bow_Arc shot is blocked by Blue Hector MkI"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher resolves Great Axe_Cleave (initiative 2)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV blocks with Shield_Bash (kept)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Percival MkIV takes 2 Low damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher hits Red Percival MkIV with Great Axe_Cleave for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Blue RipperSmasher moves to (10,7)"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher draws 5"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV draws 6"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Adam: Halberd_Eviscerate joins Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV resolves Shield_Push on (initiative 8)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV moves to (9,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata resolves Booster_Explosive Exit (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Booster_Explosive Exit has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata moves to (8,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI resolves Wunderkid_Showboating (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI showboats: everything that can reach it must swing at it, and it takes 1 less damage from attacks"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher resolves Bruiser_Relentless Assault (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher presses the attack: its other actions this turn resolve their attack twice"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher moves to (10,5)"
+  },
+  {
+   "turn": 4,
+   "text": "Bruiser_Relentless Assault is Committed and is discarded"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata resolves Assault Rifle_Covering Fire (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata moves to (8,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus blocks with Assault Rifle_From the hip (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Assault Rifle_Covering Fire is blocked by Blue VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV resolves Halberd_Eviscerate (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Hector's first block of the turn is not discarded"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI blocks with Wunderkid_Showboating (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Halberd_Eviscerate is blocked by Blue Hector MkI"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV moves to (9,5)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Plasma Stream (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Shield_Push on (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Plasma Rifle_Plasma Stream is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Hector MkI moves to (10,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher resolves Great Axe_Cleave (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher moves to (9,6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Halberd_Eviscerate (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Shield_Push on (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Great Axe_Cleave is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV blocks with Halberd_Eviscerate (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV takes 3 Mid damage"
+  },
+  {
+   "turn": 4,
+   "text": "Red Percival MkIV is destroyed"
+  },
+  {
+   "turn": 4,
+   "text": "Blue RipperSmasher hits Red Percival MkIV with Great Axe_Cleave for 3"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus resolves Railgun_Snipe (initiative 1)"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata blocks with Assault Rifle_Covering Fire (discarded)"
+  },
+  {
+   "turn": 4,
+   "text": "Railgun_Snipe is blocked by Red Kuwagata"
+  },
+  {
+   "turn": 4,
+   "text": "Red Kuwagata is knocked back to (6,4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue VX4-Nautilus moves to (10,8)"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher draws 5"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Percival MkIV: Halberd_Thrust joins Red Kuwagata"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Adam: Basic_Punch joins Red Kuwagata"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI resolves Booster_Accelerate (initiative 9)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI gets boosted"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI moves to (8,7)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata resolves Stun Bow_Low blow (initiative 5)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata moves to (7,5)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus takes 1 Low damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata hits Blue VX4-Nautilus with Stun Bow_Low blow for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus gets stunned"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI resolves Plasma Rifle_Single Shot (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI moves to (9,8)"
+  },
+  {
+   "turn": 5,
+   "text": "Plasma Rifle_Single Shot has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata resolves Stun Bow_Rapid fire (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Hector's first block of the turn is not discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI blocks with Plasma Rifle_Single Shot (kept)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI takes 1 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata hits Blue Hector MkI with Stun Bow_Rapid fire for 1"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Hector MkI gets stunned"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher resolves Great Axe_Split (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher moves to (9,4)"
+  },
+  {
+   "turn": 5,
+   "text": "Great Axe_Split has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher resolves Great Axe_Eviscerate (initiative 3)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue RipperSmasher moves to (9,6)"
+  },
+  {
+   "turn": 5,
+   "text": "Great Axe_Eviscerate has no legal target"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus resolves Railgun_Hypervelocity Shot (initiative 0)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata blocks with Stun Bow_Rapid fire (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Railgun_Hypervelocity Shot is blocked by Red Kuwagata"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata is knocked back to (5,3)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus resolves Railgun_Kinetic Barrage (initiative -1)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata blocks with Stun Bow_Low blow (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata takes 2 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata takes 2 Low damage"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus hits Red Kuwagata with Railgun_Kinetic Barrage for 4"
+  },
+  {
+   "turn": 5,
+   "text": "Red Kuwagata is knocked back to (3,1)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue VX4-Nautilus's Railgun must reload"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: cleanup ---"
+  },
+  {
+   "turn": 6,
+   "text": "game over"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Hector MkI",
+    "name": "Hector MkI",
+    "x": 10,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 33
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Adam",
+    "x": 10,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 27
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue VX4-Nautilus",
+    "name": "VX4-Nautilus",
+    "x": 2,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 20
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Kuwagata",
+    "x": 7,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 16
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue RipperSmasher",
+    "name": "RipperSmasher",
+    "x": 5,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 9
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Percival MkIV",
+    "x": 6,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 7
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_frame",
+   "payload": {
+    "frame": "Blue Hector MkI",
+    "name": "Hector MkI"
+   },
+   "prompt": "Stop the bomb: which of your frames carries it?",
+   "options": 3
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c16",
+     "c17"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Net Speed",
+    "Wunderkid_Hyper"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7,
+   "offered": [
+    "Plasma Rifle_Single Shot",
+    "Booster_Full speed ahead",
+    "Attack Dog_Max and Ceaser",
+    "Attack Dog_Rex and Rover",
+    "Wunderkid_Portal",
+    "Wunderkid_Net Speed",
+    "Wunderkid_Hyper"
+   ]
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c36",
+     "c37"
+    ]
+   },
+   "cards": [
+    "Specialist_Rebound",
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7,
+   "offered": [
+    "Railgun_Snipe",
+    "Railgun_Snipe",
+    "Specialist_Combo strike",
+    "Specialist_Rebound",
+    "Specialist_Practiced Technique",
+    "Booster_Full speed ahead",
+    "Booster_Boomerang"
+   ]
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c59",
+     "c53"
+    ]
+   },
+   "cards": [
+    "Booster_Accelerate",
+    "Bruiser_Net Strength"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7,
+   "offered": [
+    "Cannon_Airburst",
+    "Cannon_Cannon",
+    "Bruiser_Relentless Assault",
+    "Bruiser_Intimidate",
+    "Bruiser_Net Strength",
+    "Booster_Accelerate",
+    "Booster_Jump"
+   ]
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c76",
+     "c80"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Shield_Full Guard"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7,
+   "offered": [
+    "Engineer_Gravity Well",
+    "Halberd_Thrust",
+    "Shield_Bash",
+    "Shield_Full Guard",
+    "Shield_Lock down",
+    "Shield_Push on",
+    "Shield_Full Guard"
+   ]
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": false
+   },
+   "prompt": "Red Kuwagata: discard your hand and draw a new one?",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c91",
+     "c95"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Overcharge",
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7,
+   "offered": [
+    "Swarm_Swarm",
+    "Stun Baton_Overcharge",
+    "Stun Baton_Shock",
+    "Stun Baton_Strike",
+    "Stun Bow_Arc shot",
+    "Stun Bow_Rapid fire",
+    "Booster_Explosive Exit"
+   ]
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c107",
+     "c115"
+    ]
+   },
+   "cards": [
+    "Tactician_Fog of war",
+    "Greatsword_Parry"
+   ],
+   "prompt": "Commit 2 actions for Red Adam",
+   "frame": "Red Adam",
+   "options": 7,
+   "offered": [
+    "Tactician_Set the trap",
+    "Tactician_Fog of war",
+    "Halberd_Crush",
+    "Halberd_Eviscerate",
+    "Greatsword_Parry",
+    "Greatsword_Rising Cut",
+    "Basic_Punch"
+   ]
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Accelerate",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 11,
+    "cost": 5
+   },
+   "prompt": "Accelerate: move Blue RipperSmasher (up to 5)",
+   "frame": "Blue RipperSmasher",
+   "options": 41
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Net Speed",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 11,
+    "y": 10,
+    "cost": 5
+   },
+   "prompt": "Net Speed: move Blue Hector MkI (up to 5)",
+   "frame": "Blue Hector MkI",
+   "options": 33
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c37"
+   },
+   "cards": [
+    "Specialist_Practiced Technique"
+   ],
+   "prompt": "2 of your actions are tied at initiative 5",
+   "options": 2
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Practiced Technique",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 13,
+    "cost": 2
+   },
+   "prompt": "Practiced Technique: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 13
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Net Strength",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 7,
+    "cost": 4
+   },
+   "prompt": "Net Strength: move Blue RipperSmasher (up to 4)",
+   "frame": "Blue RipperSmasher",
+   "options": 53
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 9,
+    "cost": 1
+   },
+   "prompt": "Hyper: move Blue Hector MkI (up to 1)",
+   "frame": "Blue Hector MkI",
+   "options": 6
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c107",
+    "key": "Tactician_Fog of war",
+    "frame": "Red Adam"
+   },
+   "cards": [
+    "Tactician_Fog of war"
+   ],
+   "prompt": "4 of your actions are tied at initiative 4",
+   "options": 4
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Tactician_Fog of war",
+   "frame": "Red Adam",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 0
+   },
+   "prompt": "Fog of war: move Red Adam (up to 5)",
+   "frame": "Red Adam",
+   "options": 28
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c115",
+    "key": "Greatsword_Parry",
+    "frame": "Red Adam"
+   },
+   "cards": [
+    "Greatsword_Parry"
+   ],
+   "prompt": "3 of your actions are tied at initiative 4",
+   "options": 3
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 0
+   },
+   "prompt": "Parry: move Red Adam (up to 5)",
+   "frame": "Red Adam",
+   "options": 28
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c76",
+    "key": "Shield_Full Guard",
+    "frame": "Red Percival MkIV"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 0
+   },
+   "prompt": "Full Guard: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 12
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 0
+   },
+   "prompt": "Full Guard: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 12
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Specialist_Rebound",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 8
+   },
+   "prompt": "Rebound: where does the mirror go (within 6)?",
+   "frame": "Blue VX4-Nautilus",
+   "options": 78
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 13,
+    "cost": 0
+   },
+   "prompt": "Rebound: move Blue VX4-Nautilus (up to 1)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 4
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c91",
+    "key": "Stun Baton_Overcharge",
+    "frame": "Red Kuwagata"
+   },
+   "cards": [
+    "Stun Baton_Overcharge"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Overcharge",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 2
+   },
+   "prompt": "Overcharge: move Red Kuwagata (up to 2)",
+   "frame": "Red Kuwagata",
+   "options": 11
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Arc shot",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 3
+   },
+   "prompt": "Arc shot: move Red Kuwagata (up to 2)",
+   "frame": "Red Kuwagata",
+   "options": 18
+  },
+  {
+   "n": 41,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c3",
+     "c18",
+     "c14"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Plasma Stream",
+    "Halberd_Crush",
+    "Wunderkid_Showboating"
+   ],
+   "prompt": "Commit 2-3 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7,
+   "offered": [
+    "Wunderkid_Showboating",
+    "Halberd_Eviscerate",
+    "Plasma Rifle_Charged Shot",
+    "Booster_Accelerate",
+    "Halberd_Crush",
+    "Plasma Rifle_Vent",
+    "Plasma Rifle_Plasma Stream"
+   ]
+  },
+  {
+   "n": 42,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c30",
+     "c26"
+    ]
+   },
+   "cards": [
+    "Railgun_Hypervelocity Shot",
+    "Railgun_Hypervelocity Shot"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 9,
+   "offered": [
+    "Railgun_Hypervelocity Shot",
+    "Assault Rifle_From the hip",
+    "Shield_Lock down",
+    "Assault Rifle_Aimed Fire",
+    "Railgun_Hypervelocity Shot",
+    "Shield_Push on",
+    "Specialist_Snipers aim",
+    "Railgun_Kinetic Barrage",
+    "Assault Rifle_Burst Fire"
+   ]
+  },
+  {
+   "n": 43,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c58",
+     "c43"
+    ]
+   },
+   "cards": [
+    "Great Axe_Eviscerate",
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7,
+   "offered": [
+    "Great Axe_Eviscerate",
+    "Chainsaw_Grind",
+    "Cannon_Fullbore",
+    "Chainsaw_Rip",
+    "Chainsaw_Disembowel",
+    "Basic_Sprint",
+    "Great Axe_Whirl"
+   ]
+  },
+  {
+   "n": 44,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c70",
+     "c68"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7,
+   "offered": [
+    "Engineer_Sensory Overload",
+    "Booster_Boomerang",
+    "Halberd_Thrust",
+    "Halberd_Sweep",
+    "Halberd_Eviscerate",
+    "Halberd_Crush",
+    "Halberd_Crush"
+   ]
+  },
+  {
+   "n": 45,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": false
+   },
+   "prompt": "Red Kuwagata: discard your hand and draw a new one?",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 46,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c99",
+     "c101"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire",
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7,
+   "offered": [
+    "Swarm_Crawl",
+    "Assault Rifle_From the hip",
+    "Basic_Sprint",
+    "Assault Rifle_Aimed Fire",
+    "Bruiser_Lockdown",
+    "Assault Rifle_Covering Fire",
+    "Bruiser_Bind"
+   ]
+  },
+  {
+   "n": 47,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c112",
+     "c113"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Red Adam",
+   "frame": "Red Adam",
+   "options": 7,
+   "offered": [
+    "Tactician_Outfox",
+    "Greatsword_Grand Sweep",
+    "Halberd_Thrust",
+    "Basic_Dodge",
+    "Frame_Call of Nature",
+    "Greatsword_Cleave",
+    "Halberd_Sweep"
+   ]
+  },
+  {
+   "n": 48,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Showboating",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 4,
+    "cost": 5
+   },
+   "prompt": "Showboating: move Blue Hector MkI (up to 5)",
+   "frame": "Blue Hector MkI",
+   "options": 59
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Adam",
+   "options": 2
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 3
+   },
+   "prompt": "Thrust: move Red Adam (up to 6)",
+   "frame": "Red Adam",
+   "options": 36
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Wunderkid_Showboating"
+   ],
+   "prompt": "Blue Hector MkI must block High (blocking is compulsory)",
+   "frame": "Blue Hector MkI",
+   "options": 1
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 5
+   },
+   "prompt": "Thrust: move Red Percival MkIV (up to 5)",
+   "frame": "Red Percival MkIV",
+   "options": 51
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Wunderkid_Showboating"
+   ],
+   "prompt": "Blue Hector MkI must block High (blocking is compulsory)",
+   "frame": "Blue Hector MkI",
+   "options": 1
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 4
+   },
+   "prompt": "Covering Fire: move Red Kuwagata (up to 2)",
+   "frame": "Red Kuwagata",
+   "options": 18
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c18"
+   },
+   "cards": [
+    "Halberd_Crush"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Crush",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Adam"
+   },
+   "prompt": "Choose a target for Halberd_Crush",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 1,
+    "cost": 3
+   },
+   "prompt": "Crush: move Blue Hector MkI (up to 3)",
+   "frame": "Blue Hector MkI",
+   "options": 27
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Plasma Stream",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 0,
+    "cost": 1
+   },
+   "prompt": "Plasma Stream: move Blue Hector MkI (up to 3)",
+   "frame": "Blue Hector MkI",
+   "options": 19
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c68",
+    "key": "Halberd_Eviscerate",
+    "frame": "Red Percival MkIV"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Eviscerate",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 7
+   },
+   "prompt": "Eviscerate: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 14
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c30"
+   },
+   "cards": [
+    "Railgun_Hypervelocity Shot"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Hypervelocity Shot",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 12,
+    "cost": 2
+   },
+   "prompt": "Hypervelocity Shot: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 12
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Greatsword_Cleave",
+   "frame": "Red Adam",
+   "options": 2
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 1
+   },
+   "prompt": "Cleave: move Red Adam (up to 3)",
+   "frame": "Red Adam",
+   "options": 28
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Hypervelocity Shot",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 13,
+    "cost": 1
+   },
+   "prompt": "Hypervelocity Shot: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 21
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Aimed Fire",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 4
+   },
+   "prompt": "Aimed Fire: move Red Kuwagata (up to 2)",
+   "frame": "Red Kuwagata",
+   "options": 22
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c58"
+   },
+   "cards": [
+    "Great Axe_Eviscerate"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Eviscerate",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 5,
+    "cost": 4
+   },
+   "prompt": "Eviscerate: move Blue RipperSmasher (up to 4)",
+   "frame": "Blue RipperSmasher",
+   "options": 41
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Disembowel",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Disembowel: move Blue RipperSmasher (up to 4)",
+   "frame": "Blue RipperSmasher",
+   "options": 66
+  },
+  {
+   "n": 81,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c5",
+     "c21"
+    ]
+   },
+   "cards": [
+    "Axe_Chop",
+    "Halberd_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7,
+   "offered": [
+    "Axe_Split",
+    "Halberd_Sweep",
+    "Halberd_Thrust",
+    "Axe_Hook",
+    "Axe_Throw",
+    "Axe_Chop",
+    "Booster_Jump"
+   ]
+  },
+  {
+   "n": 82,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c38",
+     "c25"
+    ]
+   },
+   "cards": [
+    "Booster_Full speed ahead",
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7,
+   "offered": [
+    "Railgun_Piercing Round",
+    "Assault Rifle_Covering Fire",
+    "Railgun_Kinetic Barrage",
+    "Shield_Full Guard",
+    "Railgun_Piercing Round",
+    "Shield_Push on",
+    "Booster_Full speed ahead"
+   ]
+  },
+  {
+   "n": 83,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c56",
+     "c55"
+    ]
+   },
+   "cards": [
+    "Great Axe_Split",
+    "Great Axe_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 7,
+   "offered": [
+    "Cannon_Pummel",
+    "Basic_Throw",
+    "Bruiser_Lockdown",
+    "Great Axe_Split",
+    "Basic_Dodge",
+    "Great Axe_Cleave",
+    "Chainsaw_Tear"
+   ]
+  },
+  {
+   "n": 84,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c75",
+     "c81"
+    ]
+   },
+   "cards": [
+    "Shield_Bash",
+    "Shield_Lock down"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 4,
+   "offered": [
+    "Booster_Jump",
+    "Shield_Bash",
+    "Halberd_Sweep",
+    "Shield_Lock down"
+   ]
+  },
+  {
+   "n": 85,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "mulligan": true
+   },
+   "prompt": "Red Kuwagata: discard your hand and draw a new one?",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 86,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c98",
+     "c95"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Straight shot",
+    "Stun Bow_Arc shot"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 5,
+   "offered": [
+    "Bruiser_Intimidate",
+    "Stun Bow_Straight shot",
+    "Stun Baton_Zap",
+    "Assault Rifle_Aimed Fire",
+    "Stun Bow_Arc shot"
+   ]
+  },
+  {
+   "n": 87,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c116",
+     "c113"
+    ]
+   },
+   "cards": [
+    "Greatsword_Rising Cut",
+    "Greatsword_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Red Adam",
+   "frame": "Red Adam",
+   "options": 7,
+   "offered": [
+    "Greatsword_Rising Cut",
+    "Tactician_Fog of war",
+    "Greatsword_Cleave",
+    "Frame_Call of Nature",
+    "Basic_Dodge",
+    "Halberd_Sweep",
+    "Greatsword_Grand Sweep"
+   ]
+  },
+  {
+   "n": 88,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c21"
+   },
+   "cards": [
+    "Halberd_Thrust"
+   ],
+   "prompt": "2 of your actions are tied at initiative 9",
+   "options": 2
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 0,
+    "cost": 2
+   },
+   "prompt": "Thrust: move Blue Hector MkI (up to 4)",
+   "frame": "Blue Hector MkI",
+   "options": 19
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c116"
+   },
+   "cards": [
+    "Greatsword_Rising Cut"
+   ],
+   "prompt": "Red Adam must block High (blocking is compulsory)",
+   "frame": "Red Adam",
+   "options": 1
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 8,
+    "cost": 7
+   },
+   "prompt": "Full speed ahead: move Blue VX4-Nautilus (up to 7)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 68
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c5"
+   },
+   "cards": [
+    "Axe_Chop"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Axe_Chop",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 3,
+    "cost": 3
+   },
+   "prompt": "Chop: move Blue Hector MkI (up to 3)",
+   "frame": "Blue Hector MkI",
+   "options": 19
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Lock down",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 7
+   },
+   "prompt": "Lock down: move Red Percival MkIV (up to 4)",
+   "frame": "Red Percival MkIV",
+   "options": 31
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Covering Fire: move Blue VX4-Nautilus (up to 3)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 46
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c98"
+   },
+   "cards": [
+    "Stun Bow_Straight shot"
+   ],
+   "prompt": "Red Kuwagata must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Bash",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue RipperSmasher"
+   },
+   "prompt": "Choose a target for Shield_Bash",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 6
+   },
+   "prompt": "Bash: move Red Percival MkIV (up to 3)",
+   "frame": "Red Percival MkIV",
+   "options": 17
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c75"
+   },
+   "cards": [
+    "Shield_Bash"
+   ],
+   "prompt": "Red Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Split: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 9
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Arc shot",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 108,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 2
+   },
+   "prompt": "Arc shot: move Red Kuwagata (up to 2)",
+   "frame": "Red Kuwagata",
+   "options": 20
+  },
+  {
+   "n": 109,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c5"
+   },
+   "cards": [
+    "Axe_Chop"
+   ],
+   "prompt": "Blue Hector MkI must block High (blocking is compulsory)",
+   "frame": "Blue Hector MkI",
+   "options": 1
+  },
+  {
+   "n": 110,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Cleave",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 111,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c75"
+   },
+   "cards": [
+    "Shield_Bash"
+   ],
+   "prompt": "Red Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 112,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 7,
+    "cost": 2
+   },
+   "prompt": "Cleave: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 12
+  },
+  {
+   "n": 113,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c3",
+     "c14"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Plasma Stream",
+    "Wunderkid_Showboating"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7,
+   "offered": [
+    "Booster_Full speed ahead",
+    "Halberd_Thrust",
+    "Plasma Rifle_Plasma Stream",
+    "Wunderkid_Net Speed",
+    "Halberd_Sweep",
+    "Halberd_Eviscerate",
+    "Wunderkid_Showboating"
+   ]
+  },
+  {
+   "n": 114,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c24",
+     "c32"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_From the hip",
+    "Railgun_Snipe"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7,
+   "offered": [
+    "Specialist_Combo strike",
+    "Assault Rifle_From the hip",
+    "Specialist_Practiced Technique",
+    "Booster_Boomerang",
+    "Railgun_Snipe",
+    "Specialist_Snipers aim",
+    "Railgun_Snipe"
+   ]
+  },
+  {
+   "n": 115,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c51",
+     "c55"
+    ]
+   },
+   "cards": [
+    "Bruiser_Relentless Assault",
+    "Great Axe_Cleave"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 5,
+   "offered": [
+    "Great Axe_Cleave",
+    "Bruiser_Relentless Assault",
+    "Bruiser_Lockdown",
+    "Chainsaw_Rip",
+    "Chainsaw_Tear"
+   ]
+  },
+  {
+   "n": 116,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c72",
+     "c78"
+    ]
+   },
+   "cards": [
+    "Halberd_Eviscerate",
+    "Shield_Push on"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 6,
+   "offered": [
+    "Halberd_Eviscerate",
+    "Shield_Push on",
+    "Engineer_Precision Tuning",
+    "Halberd_Sweep",
+    "Shield_Lock down",
+    "Booster_Jump"
+   ]
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c101",
+     "c104"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_Covering Fire",
+    "Booster_Explosive Exit"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7,
+   "offered": [
+    "Assault Rifle_Covering Fire",
+    "Booster_Accelerate",
+    "Stun Baton_Strike",
+    "Assault Rifle_From the hip",
+    "Bruiser_Lockdown",
+    "Swarm_Swarm",
+    "Booster_Explosive Exit"
+   ]
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Adam",
+    "host": "Red Percival MkIV"
+   },
+   "prompt": "Echo of Red Adam: set its top card beside an ally?",
+   "frame": "Red Adam",
+   "options": 3
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 4
+   },
+   "prompt": "Push on: move Red Percival MkIV (up to 2)",
+   "frame": "Red Percival MkIV",
+   "options": 11
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 4
+   },
+   "prompt": "Explosive Exit: move Red Kuwagata (up to 6)",
+   "frame": "Red Kuwagata",
+   "options": 82
+  },
+  {
+   "n": 121,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Wunderkid_Showboating"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 122,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Showboating",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 3,
+    "cost": 0
+   },
+   "prompt": "Showboating: move Blue Hector MkI (up to 3)",
+   "frame": "Blue Hector MkI",
+   "options": 27
+  },
+  {
+   "n": 124,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Relentless Assault",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 125,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 5,
+    "cost": 2
+   },
+   "prompt": "Relentless Assault: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 12
+  },
+  {
+   "n": 126,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Covering Fire",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 127,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 6
+   },
+   "prompt": "Covering Fire: move Red Kuwagata (up to 2)",
+   "frame": "Red Kuwagata",
+   "options": 20
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue VX4-Nautilus"
+   },
+   "prompt": "Choose a target for Assault Rifle_Covering Fire",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c24"
+   },
+   "cards": [
+    "Assault Rifle_From the hip"
+   ],
+   "prompt": "Blue VX4-Nautilus must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Eviscerate",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c14"
+   },
+   "cards": [
+    "Wunderkid_Showboating"
+   ],
+   "prompt": "Blue Hector MkI must block High/Low (blocking is compulsory)",
+   "frame": "Blue Hector MkI",
+   "options": 1
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 5
+   },
+   "prompt": "Eviscerate: move Red Percival MkIV (up to 1)",
+   "frame": "Red Percival MkIV",
+   "options": 5
+  },
+  {
+   "n": 133,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Plasma Stream",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 134,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c78"
+   },
+   "cards": [
+    "Shield_Push on"
+   ],
+   "prompt": "Red Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 3
+  },
+  {
+   "n": 135,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 4,
+    "cost": 1
+   },
+   "prompt": "Plasma Stream: move Blue Hector MkI (up to 1)",
+   "frame": "Blue Hector MkI",
+   "options": 8
+  },
+  {
+   "n": 136,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Cleave",
+   "frame": "Blue RipperSmasher",
+   "options": 3
+  },
+  {
+   "n": 137,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 1
+   },
+   "prompt": "Cleave: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 13
+  },
+  {
+   "n": 138,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c72"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Red Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 3
+  },
+  {
+   "n": 139,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c78"
+   },
+   "cards": [
+    "Shield_Push on"
+   ],
+   "prompt": "Red Percival MkIV must block Mid (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 140,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c110"
+   },
+   "cards": [
+    "Halberd_Eviscerate"
+   ],
+   "prompt": "Red Percival MkIV must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 141,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Snipe",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 142,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c101"
+   },
+   "cards": [
+    "Assault Rifle_Covering Fire"
+   ],
+   "prompt": "Red Kuwagata must block High/Mid (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 1
+  },
+  {
+   "n": 143,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Snipe: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 22
+  },
+  {
+   "n": 144,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c2",
+     "c11"
+    ]
+   },
+   "cards": [
+    "Plasma Rifle_Single Shot",
+    "Booster_Accelerate"
+   ],
+   "prompt": "Commit 2 actions for Blue Hector MkI",
+   "frame": "Blue Hector MkI",
+   "options": 7,
+   "offered": [
+    "Attack Dog_Rex and Rover",
+    "Booster_Accelerate",
+    "Axe_Hook",
+    "Axe_Split",
+    "Plasma Rifle_Single Shot",
+    "Axe_Chop",
+    "Halberd_Crush"
+   ]
+  },
+  {
+   "n": 145,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c30",
+     "c33"
+    ]
+   },
+   "cards": [
+    "Railgun_Hypervelocity Shot",
+    "Railgun_Kinetic Barrage"
+   ],
+   "prompt": "Commit 2 actions for Blue VX4-Nautilus",
+   "frame": "Blue VX4-Nautilus",
+   "options": 7,
+   "offered": [
+    "Assault Rifle_Aimed Fire",
+    "Railgun_Kinetic Barrage",
+    "Shield_Lock down",
+    "Assault Rifle_Burst Fire",
+    "Railgun_Hypervelocity Shot",
+    "Railgun_Hypervelocity Shot",
+    "Assault Rifle_Covering Fire"
+   ]
+  },
+  {
+   "n": 146,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c58",
+     "c56"
+    ]
+   },
+   "cards": [
+    "Great Axe_Eviscerate",
+    "Great Axe_Split"
+   ],
+   "prompt": "Commit 2 actions for Blue RipperSmasher",
+   "frame": "Blue RipperSmasher",
+   "options": 5,
+   "offered": [
+    "Great Axe_Split",
+    "Basic_Dodge",
+    "Chainsaw_Grind",
+    "Bruiser_Net Strength",
+    "Great Axe_Eviscerate"
+   ]
+  },
+  {
+   "n": 147,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c97",
+     "c96"
+    ]
+   },
+   "cards": [
+    "Stun Bow_Rapid fire",
+    "Stun Bow_Low blow"
+   ],
+   "prompt": "Commit 2 actions for Red Kuwagata",
+   "frame": "Red Kuwagata",
+   "options": 7,
+   "offered": [
+    "Stun Bow_Rapid fire",
+    "Swarm_Crawl",
+    "Stun Bow_Low blow",
+    "Bruiser_Bind",
+    "Stun Baton_Shock",
+    "Basic_Sprint",
+    "Bruiser_Suplex"
+   ]
+  },
+  {
+   "n": 148,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Percival MkIV",
+    "host": "Red Kuwagata"
+   },
+   "prompt": "Echo of Red Percival MkIV: set its top card beside an ally?",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 149,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Adam",
+    "host": "Red Kuwagata"
+   },
+   "prompt": "Echo of Red Adam: set its top card beside an ally?",
+   "frame": "Red Adam",
+   "options": 2
+  },
+  {
+   "n": 150,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Accelerate",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 151,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 7,
+    "cost": 3
+   },
+   "prompt": "Accelerate: move Blue Hector MkI (up to 5)",
+   "frame": "Blue Hector MkI",
+   "options": 45
+  },
+  {
+   "n": 152,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Low blow",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 153,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 5
+   },
+   "prompt": "Low blow: move Red Kuwagata (up to 3)",
+   "frame": "Red Kuwagata",
+   "options": 33
+  },
+  {
+   "n": 154,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c2"
+   },
+   "cards": [
+    "Plasma Rifle_Single Shot"
+   ],
+   "prompt": "3 of your actions are tied at initiative 3",
+   "options": 3
+  },
+  {
+   "n": 155,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Plasma Rifle_Single Shot",
+   "frame": "Blue Hector MkI",
+   "options": 2
+  },
+  {
+   "n": 156,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 8,
+    "cost": 3
+   },
+   "prompt": "Single Shot: move Blue Hector MkI (up to 3)",
+   "frame": "Blue Hector MkI",
+   "options": 17
+  },
+  {
+   "n": 157,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Bow_Rapid fire",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 158,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Blue Hector MkI"
+   },
+   "prompt": "Choose a target for Stun Bow_Rapid fire",
+   "frame": "Red Kuwagata",
+   "options": 2
+  },
+  {
+   "n": 159,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c2"
+   },
+   "cards": [
+    "Plasma Rifle_Single Shot"
+   ],
+   "prompt": "Blue Hector MkI must block High/Mid (blocking is compulsory)",
+   "frame": "Blue Hector MkI",
+   "options": 1
+  },
+  {
+   "n": 160,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 5
+   },
+   "prompt": "Rapid fire: move Red Kuwagata (up to 1)",
+   "frame": "Red Kuwagata",
+   "options": 8
+  },
+  {
+   "n": 161,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c56"
+   },
+   "cards": [
+    "Great Axe_Split"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 162,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Split",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 163,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 4,
+    "cost": 2
+   },
+   "prompt": "Split: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 13
+  },
+  {
+   "n": 164,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Great Axe_Eviscerate",
+   "frame": "Blue RipperSmasher",
+   "options": 2
+  },
+  {
+   "n": 165,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Eviscerate: move Blue RipperSmasher (up to 2)",
+   "frame": "Blue RipperSmasher",
+   "options": 16
+  },
+  {
+   "n": 166,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Hypervelocity Shot",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 167,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c97"
+   },
+   "cards": [
+    "Stun Bow_Rapid fire"
+   ],
+   "prompt": "Red Kuwagata must block Mid/Low (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 4
+  },
+  {
+   "n": 168,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 8,
+    "cost": 0
+   },
+   "prompt": "Hypervelocity Shot: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 16
+  },
+  {
+   "n": 169,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Kinetic Barrage",
+   "frame": "Blue VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 170,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c96"
+   },
+   "cards": [
+    "Stun Bow_Low blow"
+   ],
+   "prompt": "Red Kuwagata must block High/Mid/Low (blocking is compulsory)",
+   "frame": "Red Kuwagata",
+   "options": 3
+  },
+  {
+   "n": 171,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 10,
+    "y": 8,
+    "cost": 0
+   },
+   "prompt": "Kinetic Barrage: move Blue VX4-Nautilus (up to 2)",
+   "frame": "Blue VX4-Nautilus",
+   "options": 16
+  }
+ ]
+}

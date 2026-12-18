@@ -226,3 +226,42 @@ def test_advanced_models_never_feint_tokens_and_pivot_around_super_blocks(cat_js
     assert cmd2.payload["id"] == "b1", (
         f"{model_id} attacked into Shield_Full Guard super block instead of pivoting to b1: {cmd2.payload}"
     )
+
+
+def test_human_log_partial_replay_and_failure_analysis():
+    """Saved human logs yield exact partial-replay checkpoints and failure diagnostics."""
+    from playtest.ai.log_baseline import (
+        analyze_game_log_failures,
+        load_partial_replay_checkpoints,
+        reconstruct_checkpoint_state,
+    )
+    from playtest.engine import is_over, load_cards
+
+    cps = load_partial_replay_checkpoints(target_turns=(2,), max_checkpoints=4)
+    assert len(cps) >= 2
+    exact = [c for c in cps if c.exact]
+    assert len(exact) >= 2, "Historical GA deck snapshots should keep Dec 2026 logs 100% exact"
+    st = reconstruct_checkpoint_state(exact[0])
+    assert not is_over(st)
+    assert int(st.turn) == 2
+
+    cards = load_cards()
+    super_key = next(
+        k for k, c in cards.items() if any(int(v or 0) >= 2 for v in (c.blocks or {}).values())
+    )
+    atk_key = next(k for k, c in cards.items() if c.is_attack and "feint" not in (c.keywords or ()))
+    frames = {"Blue Alpha": {"seat": 0}, "Red Beta": {"seat": 1}}
+    fake_log = [
+        {"text": f"Blue Alpha resolves {atk_key} (initiative 5)"},
+        {"text": f"Red Beta blocks with {super_key} (kept)"},
+        {"text": f"Blue Alpha resolves {atk_key} (initiative 4)"},
+        {"text": f"Red Beta blocks with {super_key} (discarded)"},
+        {"text": f"{atk_key} has no legal target"},
+    ]
+    d0, d1 = analyze_game_log_failures(fake_log, frames, cards, feint_on_token_counts={0: 1, 1: 0})
+    assert d0["super_block_wasted"] == 1
+    assert d0["super_block_broken"] == 1
+    assert d0["no_target"] == 1
+    assert d0["whiff_cards"][atk_key] == 1
+    assert d0["feint_on_token"] == 1
+    assert d1["blocks_kept"] == 1 and d1["blocks_discarded"] == 1

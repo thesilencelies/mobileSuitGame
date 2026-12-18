@@ -350,9 +350,53 @@ def _g_carrier_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
     return score
 
 
+def _attack_target_zones_and_card(
+    snap: Snapshot, cmd: Command, cat: Catalogue
+) -> tuple[Optional[Any], dict[str, int]]:
+    """Resolve the attacking card and exact engine zones for an `attack_target` command."""
+    if cmd.kind != "attack_target":
+        return None, {}
+    payload = cmd.payload or {}
+    tid = str(payload.get("id", ""))
+    tkind = str(payload.get("kind", ""))
+    zones: dict[str, int] = {}
+    pending = snap.pending if isinstance(snap.pending, dict) else {}
+    for opt in (pending.get("options") or ()):
+        if isinstance(opt, dict) and str(opt.get("id", "")) == tid and str(opt.get("kind", "")) == tkind:
+            zones = {str(z): int(d) for z, d in (opt.get("zones") or {}).items() if int(d or 0) > 0}
+            break
+    key = (snap.resolving or {}).get("key") if isinstance(snap.resolving, dict) else None
+    if not key:
+        key = pending.get("card") or pending.get("cardKey")
+    if not key:
+        fr = _pending_frame(snap)
+        if fr is not None:
+            for ref in fr.committed:
+                if not ref.face_down and not ref.resolved and ref.key:
+                    key = ref.key
+                    break
+    rcard = cat.get(str(key)) if key else None
+    return rcard, zones
+
+
+def _attack_stopped_by_super_block(snap: Snapshot, cmd: Command, cat: Catalogue) -> bool:
+    """True if this frame attack is non-Guard-Break and stopped for free by a face-up super block."""
+    if cmd.kind != "attack_target" or (cmd.payload or {}).get("kind") != "frame":
+        return False
+    ef = snap.frame(str((cmd.payload or {}).get("id", "")))
+    if ef is None or not ef.alive:
+        return False
+    rcard, zones = _attack_target_zones_and_card(snap, cmd, cat)
+    if rcard is None or not zones or rcard.guard_break:
+        return False
+    return S.has_known_super_block(ef, zones.keys(), rcard)
+
+
 def _g_carrier_align(snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue) -> float:
     delta = _state_delta(_g_carrier_progress, snap, next_snap, seat, cat)
     if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        if _attack_stopped_by_super_block(snap, cmd, cat):
+            return delta - 1.2
         tid = str((cmd.payload or {}).get("id", ""))
         for o in snap.objectives:
             if o.settled:
@@ -422,6 +466,8 @@ def _g_deny_obj_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
 def _g_deny_obj_align(snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue) -> float:
     delta = _state_delta(_g_deny_obj_progress, snap, next_snap, seat, cat)
     if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        if _attack_stopped_by_super_block(snap, cmd, cat):
+            return delta - 0.8
         tid = str((cmd.payload or {}).get("id", ""))
         ef = snap.frame(tid)
         if ef and ef.pos:
@@ -454,6 +500,8 @@ def _g_focus_kill_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
 def _g_focus_kill_align(snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue) -> float:
     delta = _state_delta(_g_focus_kill_progress, snap, next_snap, seat, cat)
     if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        if _attack_stopped_by_super_block(snap, cmd, cat):
+            return delta - 1.5
         tid = str((cmd.payload or {}).get("id", ""))
         ef = snap.frame(tid)
         if ef and ef.alive:
@@ -484,9 +532,16 @@ def _g_stripped_lethal_progress(snap: Snapshot, seat: int, cat: Catalogue) -> fl
 def _g_stripped_lethal_align(snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue) -> float:
     delta = _state_delta(_g_stripped_lethal_progress, snap, next_snap, seat, cat)
     if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        if _attack_stopped_by_super_block(snap, cmd, cat):
+            return delta - 1.5
         ef = snap.frame(str((cmd.payload or {}).get("id", "")))
-        if ef and ef.alive and any(ef.is_stripped(z) for z in ZONES):
-            delta += 2.2
+        if ef and ef.alive:
+            _, zones = _attack_target_zones_and_card(snap, cmd, cat)
+            if zones:
+                if any(ef.is_stripped(z) for z in zones):
+                    delta += 2.2
+            elif any(ef.is_stripped(z) for z in ZONES):
+                delta += 2.2
     elif cmd.kind == "commit_actions":
         cards = _commit_cards(cmd, snap, cat)
         enemies = [e for e in snap.enemies() if any(e.is_stripped(z) for z in ZONES)]
@@ -1093,6 +1148,8 @@ def _g_punish_exposed_progress(snap: Snapshot, seat: int, cat: Catalogue) -> flo
 def _g_punish_exposed_align(snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue) -> float:
     delta = _state_delta(_g_punish_exposed_progress, snap, next_snap, seat, cat)
     if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        if _attack_stopped_by_super_block(snap, cmd, cat):
+            return delta - 1.2
         ef = snap.frame(str((cmd.payload or {}).get("id", "")))
         if ef and ef.alive:
             if len(ef.blockers()) == 0:

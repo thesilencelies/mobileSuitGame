@@ -1,15 +1,15 @@
 card,is_opening_hand
-Tactician_Set the trap,1
-Tactician_Fog of war,1
-Tactician_Outfox,0
-Halberd_Crush,1
-Halberd_Eviscerate,1
-Halberd_Sweep,0
-Halberd_Thrust,0
-Greatsword_Cleave,0
-Greatsword_Grand Sweep,0
-Greatsword_Parry,1
-Greatsword_Rising Cut,1
+Tactician_Displace,1
+Tactician_Fog of war,0
+Tactician_Outfox,1
+Tactician_Ennervate,1
+Plasma Rifle_Charged Shot,0
+Plasma Rifle_Plasma Stream,0
+Plasma Rifle_Single Shot,1
+Plasma Rifle_Vent,0
+Sniper Rifle_Calibrated Hit,1
+Sniper Rifle_Headshot,0
+Sniper Rifle_Heartpiercer,0
+Sniper Rifle_Patience's Reward,1
+Frame_Bio-regen,1
 Frame_Call of Nature,0
-Basic_Punch,1
-Basic_Dodge,0

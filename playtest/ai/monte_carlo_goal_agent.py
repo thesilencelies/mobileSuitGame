@@ -425,7 +425,7 @@ class MonteCarloGoalAgent:
                     break
                 sim = world.clone()
                 sim.apply_command(self.seat, cand.command)
-                sim.rollout(turns, random.Random(rollout_seeds[r_idx] ^ (idx * 2654435761 & 0xFFFFFFFF)))
+                sim.rollout(turns, random.Random(rollout_seeds[r_idx] ^ 0x5A5A5A5A))
                 end_snap = sim.to_snapshot(self.seat)
                 acc += self.evaluator.evaluate_from_snapshot(
                     root_info, end_snap, self.seat, self.catalogue

@@ -1,0 +1,4657 @@
+{
+ "schema": "netframe.game-export/1",
+ "gameId": "ae6b9aac9f12",
+ "exported": 1797392025.606154,
+ "created": 1797342249.871862,
+ "updated": 1797392011.944773,
+ "over": true,
+ "build": {
+  "build": "babdc148",
+  "cardData": "e613e379",
+  "commit": "0f68ee9",
+  "files": 59,
+  "engine": 1
+ },
+ "dataset": {
+  "cards": {
+   "Assault Rifle_Aimed Fire": "cabafc83",
+   "Assault Rifle_Burst Fire": "41f4f2f6",
+   "Assault Rifle_Covering Fire": "0df7f846",
+   "Assault Rifle_From the hip": "f64dc3ab",
+   "Basic_Block": "44205ab0",
+   "Basic_Punch": "cdad0a05",
+   "Booster_Accelerate": "ab5c2a13",
+   "Booster_Boomerang": "50210565",
+   "Booster_Evasive Maneuvers": "26d39ad2",
+   "Booster_Full speed ahead": "e4fd0470",
+   "Booster_Jump": "d13ef691",
+   "Booster_Quick Step": "91334c91",
+   "Bruiser_Bind": "8d54b710",
+   "Bruiser_Intimidate": "5671031e",
+   "Bruiser_Net Strength": "af82c7de",
+   "Bruiser_Suplex": "96e55c4b",
+   "Chain_Catch": "85beec65",
+   "Chain_Tangle": "4f5906c7",
+   "Chain_Throttle": "fc9d58c0",
+   "Chain_Whip": "72029755",
+   "Chainsaw_Disembowel": "2e762ae6",
+   "Chainsaw_Grind": "844624ed",
+   "Chainsaw_Rip": "88d89452",
+   "Chainsaw_Tear": "e389e1f7",
+   "Engineer_Gravity Well": "d3e19af9",
+   "Engineer_Precision Tuning": "03c6e493",
+   "Engineer_Sensory Overload": "9de7bd1f",
+   "Frame_Bio-regen": "0ee67a72",
+   "Frame_Call of Nature": "ce404eaa",
+   "Frame_Shield": "7f1a6b84",
+   "Halberd_Crush": "95a0b788",
+   "Halberd_Eviscerate": "ace5e200",
+   "Halberd_Sweep": "06af0645",
+   "Halberd_Thrust": "6e13477f",
+   "Kinetic Hammer_Batter": "71952d57",
+   "Kinetic Hammer_Heavy Swing": "7d086327",
+   "Kinetic Hammer_Slam": "5e2eafa3",
+   "Kinetic Hammer_Strike": "ce5e6c03",
+   "Mace_Batter": "7d0822f1",
+   "Mace_Beat": "09837fd7",
+   "Mace_Break": "a261e371",
+   "Mace_Crush": "f80e918d",
+   "Mystic_Encode the future": "6fe58ac2",
+   "Mystic_Ephemeral Images": "de77f26a",
+   "Mystic_Teleport": "a8dbbff1",
+   "Mystic_Utter darkness": "b8188d61",
+   "Railgun_Hypervelocity Shot": "9f946867",
+   "Railgun_Kinetic Barrage": "fc380378",
+   "Railgun_Piercing Round": "60c0a02a",
+   "Railgun_Snipe": "5ecfba73",
+   "Shield_Bash": "119cd0bb",
+   "Shield_Full Guard": "07918a22",
+   "Shield_Lock down": "a784e860",
+   "Shield_Push on": "906945ef",
+   "Spear_Impale": "0ebb1bd7",
+   "Spear_Jab": "baee83c6",
+   "Spear_Sweep": "6c2589f7",
+   "Spear_Thrust": "8aaa4976",
+   "Specialist_Combo strike": "360a1a34",
+   "Specialist_Practiced Technique": "9073e1f6",
+   "Specialist_Rebound": "65b570ae",
+   "Specialist_Snipers aim": "fdcbc0c5",
+   "Stun Baton_Overcharge": "c50ea422",
+   "Stun Baton_Shock": "4f6ee799",
+   "Stun Baton_Strike": "83bca629",
+   "Stun Baton_Zap": "7457cc40",
+   "Swarm_Swarm": "d89c882e",
+   "Sword_Feint": "cc66b296",
+   "Sword_Lunge": "bbe9daaa",
+   "Sword_Parry": "47f1c24d",
+   "Sword_Slice": "0b365124",
+   "Wunderkid_Ace Reflexes": "7546fc70",
+   "Wunderkid_Hyper": "19c51ab1",
+   "Wunderkid_Net Speed": "50e5fb0e",
+   "Wunderkid_Parallel Action": "c0c22009",
+   "Wunderkid_Portal": "7d0ea137",
+   "Wunderkid_Showboating": "059f5115"
+  },
+  "frames": {
+   "Kamikiri": "2f039b08",
+   "Flamekin": "5de09692",
+   "Fenrir": "43f92269",
+   "VX4-Nautilus": "d5e3977a",
+   "Percival MkIV": "a16fef58",
+   "Hannael": "7a2c237e"
+  }
+ },
+ "turn": 5,
+ "phase": "finished",
+ "humanSeat": 0,
+ "aiSeat": 1,
+ "aiSource": "playtest.ai",
+ "aiParams": {
+  "defense": 1,
+  "concentration": 0.6,
+  "aggression": 1,
+  "survival": 8,
+  "focus_fire": 0.6,
+  "lethality": 0,
+  "reach": 0.15,
+  "tempo": 1,
+  "caution": 1,
+  "bait": 1,
+  "objective_weight": 2.5,
+  "positioning": 1,
+  "approach": 1,
+  "elevation": 1.5,
+  "los_caution": 0.3,
+  "standoff": 1.6,
+  "contact": 0,
+  "planning": 0,
+  "role_synergy": 1,
+  "retreat": 0,
+  "token_greed": 1,
+  "approach_falloff": 0.55,
+  "endgame": 1,
+  "pool": 7,
+  "temperature": 0.4,
+  "move_temperature": 0.1,
+  "search_width": 48,
+  "think_ms": 400,
+  "preset": "standard",
+  "model": "heuristic",
+  "useFrameRoles": true,
+  "framePolicies": [
+   {
+    "role": "default"
+   },
+   {
+    "role": "default"
+   },
+   {
+    "role": "default"
+   }
+  ]
+ },
+ "config": {
+  "playerDecks": [
+   "deck_ouwa_kamikiri",
+   "deck_revolution_flamekin",
+   "deck_collective_fenrir"
+  ],
+  "aiDecks": [
+   "deck_guild_nautilus",
+   "ga:ga_percival",
+   "ga:ga_hannael"
+  ],
+  "seed": 456553987,
+  "framesPerSide": 3,
+  "terrainDecks": {},
+  "requestedSeed": null
+ },
+ "frames": [
+  {
+   "id": "Blue Kamikiri",
+   "seat": 0,
+   "name": "Kamikiri",
+   "faction": "Ouwa",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Blue Flamekin",
+   "seat": 0,
+   "name": "Flamekin",
+   "faction": "Revolution",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 2,
+    "Mid": 2,
+    "Low": 2
+   }
+  },
+  {
+   "id": "Blue Fenrir",
+   "seat": 0,
+   "name": "Fenrir",
+   "faction": "Collective",
+   "alive": true,
+   "damage": {
+    "High": 0,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  },
+  {
+   "id": "Red VX4-Nautilus",
+   "seat": 1,
+   "name": "VX4-Nautilus",
+   "faction": "Guild",
+   "alive": false,
+   "damage": {
+    "High": 6,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Percival MkIV",
+   "seat": 1,
+   "name": "Percival MkIV",
+   "faction": "Aegis",
+   "alive": false,
+   "damage": {
+    "High": 0,
+    "Mid": 10,
+    "Low": 0
+   },
+   "armour": {
+    "High": 4,
+    "Mid": 4,
+    "Low": 4
+   }
+  },
+  {
+   "id": "Red Hannael",
+   "seat": 1,
+   "name": "Hannael",
+   "faction": "Church of the Net",
+   "alive": false,
+   "damage": {
+    "High": 5,
+    "Mid": 0,
+    "Low": 0
+   },
+   "armour": {
+    "High": 3,
+    "Mid": 3,
+    "Low": 3
+   }
+  }
+ ],
+ "scores": {
+  "0": 8,
+  "1": 0
+ },
+ "kills": {
+  "0": 3,
+  "1": 0
+ },
+ "log": [
+  {
+   "turn": 1,
+   "text": "Blue brings terrain deck control"
+  },
+  {
+   "turn": 1,
+   "text": "Red brings terrain deck siege"
+  },
+  {
+   "turn": 1,
+   "text": "game 90c48fb4bb6d begins"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys at (6,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael deploys at (5,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin deploys at (3,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus deploys at (2,0)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir deploys at (2,15)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV deploys at (7,0)"
+  },
+  {
+   "turn": 1,
+   "text": "the fugitive is placed at (11,15)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (8,11)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (5,11)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang is placed at (6,11)"
+  },
+  {
+   "turn": 1,
+   "text": "deployment complete"
+  },
+  {
+   "turn": 1,
+   "text": "--- Long distance sensing ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri reveals weapons: Halberd (Halberd_Crush), Spear (Spear_Thrust), Stun Baton (Stun Baton_Overcharge), Swarm (Swarm_Swarm)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin reveals weapons: Chain (Chain_Whip), Kinetic Hammer (Kinetic Hammer_Slam), Sword (Sword_Lunge)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir reveals weapons: Chainsaw (Chainsaw_Disembowel), Halberd (Halberd_Crush)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus reveals weapons: Assault Rifle (Assault Rifle_Burst Fire), Railgun (Railgun_Hypervelocity Shot), Shield (Shield_Full Guard)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV reveals weapons: Halberd (Halberd_Crush), Shield (Shield_Bash)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael reveals weapons: Halberd (Halberd_Crush), Mace (Mace_Batter), Stun Baton (Stun Baton_Overcharge)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: planning ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: action ---"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Booster_Accelerate (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri gets boosted"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (6,10)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus resolves Booster_Full speed ahead (initiative 9)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus moves to (6,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus resolves Booster_Boomerang (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus anchors at (6,6) and snaps back to it at the start of next turn"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus moves to (7,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (6,5)"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Stun Baton_Strike (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (8,4)"
+  },
+  {
+   "turn": 1,
+   "text": "Stun Baton_Strike has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV resolves Shield_Lock down (initiative 6)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Percival MkIV moves to (8,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Shield_Lock down has no legal target"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri resolves Swarm_Swarm (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri moves to (5,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri deploys its Swarm drone at (6,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm moves to (6,9)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm attacks Red VX4-Nautilus"
+  },
+  {
+   "turn": 1,
+   "text": "Red VX4-Nautilus takes 1 High damage"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri's Swarm hits Red VX4-Nautilus with Swarm_Swarm for 1"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael resolves Basic_Block (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Red Hannael moves to (9,7)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir resolves Wunderkid_Portal (initiative 3)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir moves to (4,12)"
+  },
+  {
+   "turn": 1,
+   "text": "a portal links (3,13) and (6,6)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir resolves Wunderkid_Hyper (initiative 2)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir may commit an extra action next turn"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (7,13)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (3,12)"
+  },
+  {
+   "turn": 1,
+   "text": "the gang moves to (6,13)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Encode the future (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin moves to (4,14)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Fenrir will choose next turn's actions from its deck"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin will choose next turn's actions from its deck"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Kamikiri will choose next turn's actions from its deck"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin resolves Mystic_Ephemeral Images (initiative 1)"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin splits into 3 images -- only one of them is real"
+  },
+  {
+   "turn": 1,
+   "text": "--- turn 1: cleanup ---"
+  },
+  {
+   "turn": 1,
+   "text": "Swarm_Swarm persists"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Encode the future persists"
+  },
+  {
+   "turn": 1,
+   "text": "Mystic_Ephemeral Images persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 1,
+   "text": "Wunderkid_Portal persists"
+  },
+  {
+   "turn": 1,
+   "text": "Booster_Boomerang persists"
+  },
+  {
+   "turn": 1,
+   "text": "Blue completes the ritual"
+  },
+  {
+   "turn": 1,
+   "text": "Blue Flamekin takes the relic"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: planning ---"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus snaps back to (6,6)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir commits 3 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: action ---"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri resolves Bruiser_Intimidate (initiative 8)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri moves to (7,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri intimidates 3 enemy frame(s)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael's Zap is exhausted: turned face up and will not resolve"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV's Precision Tuning is exhausted: turned face up and will not resolve"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus's Aimed Fire is exhausted: turned face up and will not resolve"
+  },
+  {
+   "turn": 2,
+   "text": "Bruiser_Intimidate is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV moves to (7,9)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV hits Blue Kamikiri's Swarm for 1"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir moves to (6,10)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV blocks with Engineer_Precision Tuning (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Thrust is blocked by Red Percival MkIV"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus resolves Shield_Lock down (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus moves to (4,12)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Kinetic Hammer_Batter (initiative 6)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (6,6)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (3,14)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (3,13)"
+  },
+  {
+   "turn": 2,
+   "text": "Red VX4-Nautilus blocks with Shield_Lock down (kept)"
+  },
+  {
+   "turn": 2,
+   "text": "Kinetic Hammer_Batter is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael resolves Halberd_Crush (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Hannael moves to (8,9)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Kamikiri blocks with Bruiser_Bind (discarded)"
+  },
+  {
+   "turn": 2,
+   "text": "Halberd_Crush is blocked by Blue Kamikiri"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin resolves Chain_Throttle (initiative 4)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (3,11)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (8,8)"
+  },
+  {
+   "turn": 2,
+   "text": "an image of Blue Flamekin moves to (6,8)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 2 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin hits Red Percival MkIV with Chain_Throttle for 2"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV gets stunned"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Flamekin's images fade at (6,8) -- it dealt damage, so it was never one of the images"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir resolves Chainsaw_Disembowel (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 4 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir hits Red Percival MkIV with Chainsaw_Disembowel for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir moves to (7,10)"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir resolves Chainsaw_Rip (initiative 3)"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV takes 4 Mid damage"
+  },
+  {
+   "turn": 2,
+   "text": "Red Percival MkIV is destroyed"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir hits Red Percival MkIV with Chainsaw_Rip for 4"
+  },
+  {
+   "turn": 2,
+   "text": "Blue Fenrir moves to (7,9)"
+  },
+  {
+   "turn": 2,
+   "text": "the gang moves to (7,15)"
+  },
+  {
+   "turn": 2,
+   "text": "the gang moves to (4,14)"
+  },
+  {
+   "turn": 2,
+   "text": "the gang moves to (7,13)"
+  },
+  {
+   "turn": 2,
+   "text": "--- turn 2: cleanup ---"
+  },
+  {
+   "turn": 2,
+   "text": "Mystic_Encode the future expires"
+  },
+  {
+   "turn": 2,
+   "text": "Wunderkid_Hyper expires"
+  },
+  {
+   "turn": 2,
+   "text": "Booster_Boomerang expires"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael draws 7"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: planning ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael commits 2 actions"
+  },
+  {
+   "turn": 3,
+   "text": "Echo of Red Percival MkIV: Shield_Lock down joins Red VX4-Nautilus"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: action ---"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 3,
+   "text": "Halberd_Thrust has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael moves to (5,7)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin blocks with Chain_Throttle (discarded)"
+  },
+  {
+   "turn": 3,
+   "text": "Halberd_Thrust is blocked by Blue Flamekin"
+  },
+  {
+   "turn": 3,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri resolves Spear_Thrust (initiative 7)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri moves to (6,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael loses a shield counter instead of the whole attack"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri hits Red Hannael with Spear_Thrust for 2"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri resolves Stun Baton_Shock (initiative 6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri hits Red Hannael with Stun Baton_Shock for 1"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael gets stunned"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri moves to (4,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin resolves Kinetic Hammer_Strike (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael takes 3 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin hits Red Hannael with Kinetic Hammer_Strike for 3"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael gets dazed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Flamekin moves to (7,6)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus resolves Shield_Full Guard (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus moves to (3,13)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Fenrir resolves Halberd_Crush (initiative 4)"
+  },
+  {
+   "turn": 3,
+   "text": "Halberd_Crush has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri's Swarm moves to (5,8)"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri's Swarm attacks Red Hannael"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael takes 1 High damage"
+  },
+  {
+   "turn": 3,
+   "text": "Red Hannael is destroyed"
+  },
+  {
+   "turn": 3,
+   "text": "Blue Kamikiri's Swarm hits Red Hannael with Swarm_Swarm for 1"
+  },
+  {
+   "turn": 3,
+   "text": "the gang moves to (8,15)"
+  },
+  {
+   "turn": 3,
+   "text": "the gang moves to (2,15)"
+  },
+  {
+   "turn": 3,
+   "text": "the gang moves to (8,12)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus resolves Railgun_Kinetic Barrage (initiative 1)"
+  },
+  {
+   "turn": 3,
+   "text": "Railgun_Kinetic Barrage has no legal target"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus moves to (3,14)"
+  },
+  {
+   "turn": 3,
+   "text": "Red VX4-Nautilus's Railgun must reload"
+  },
+  {
+   "turn": 3,
+   "text": "--- turn 3: cleanup ---"
+  },
+  {
+   "turn": 3,
+   "text": "The Egg is scored by Blue"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: planning ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Percival MkIV: Shield_Bash joins Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Red Hannael reshuffles its discard pile"
+  },
+  {
+   "turn": 4,
+   "text": "Echo of Red Hannael: Mace_Crush joins Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: action ---"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri moves to (3,13)"
+  },
+  {
+   "turn": 4,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus blocks with Shield_Bash (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Halberd_Thrust is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri resolves Stun Baton_Zap (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri moves to (3,15)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus takes 1 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri hits Red VX4-Nautilus with Stun Baton_Zap for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus gets stunned"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Sword_Lunge (initiative 7)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin moves to (4,14)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus blocks with Shield_Bash (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Sword_Lunge is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Sword_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir resolves Frame_Call of Nature (initiative 6)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus is moved to (4,12)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir moves to (4,11)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin resolves Kinetic Hammer_Heavy Swing (initiative 4)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Flamekin moves to (3,13)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus blocks with Shield_Bash (kept)"
+  },
+  {
+   "turn": 4,
+   "text": "Kinetic Hammer_Heavy Swing is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri's Swarm moves to (5,11)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri's Swarm attacks Red VX4-Nautilus"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus takes 1 High damage"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Kamikiri's Swarm hits Red VX4-Nautilus with Swarm_Swarm for 1"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_From the hip (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Assault Rifle_From the hip has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir resolves Wunderkid_Hyper (initiative 2)"
+  },
+  {
+   "turn": 4,
+   "text": "Blue Fenrir may commit an extra action next turn"
+  },
+  {
+   "turn": 4,
+   "text": "the gang moves to (8,15)"
+  },
+  {
+   "turn": 4,
+   "text": "the gang moves to (0,15)"
+  },
+  {
+   "turn": 4,
+   "text": "the gang moves to (9,10)"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus resolves Assault Rifle_Burst Fire (initiative 1)"
+  },
+  {
+   "turn": 4,
+   "text": "Assault Rifle_Burst Fire has no legal target"
+  },
+  {
+   "turn": 4,
+   "text": "Red VX4-Nautilus moves to (3,12)"
+  },
+  {
+   "turn": 4,
+   "text": "--- turn 4: cleanup ---"
+  },
+  {
+   "turn": 4,
+   "text": "Wunderkid_Hyper persists"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir reshuffles its discard pile"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus draws 7"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: planning ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir commits 3 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus commits 2 actions"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Percival MkIV: Halberd_Sweep joins Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Echo of Red Hannael: Booster_Quick Step joins Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "--- turn 5: action ---"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Kamikiri moves to (3,11)"
+  },
+  {
+   "turn": 5,
+   "text": "Kamikiri's first melee attack adds an extra cut Mid"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus blocks with Shield_Full Guard (kept)"
+  },
+  {
+   "turn": 5,
+   "text": "Halberd_Thrust is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Sword_Lunge (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus blocks with Assault Rifle_Aimed Fire (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Sword_Lunge is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin moves to (2,14)"
+  },
+  {
+   "turn": 5,
+   "text": "Sword_Lunge is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir resolves Halberd_Thrust (initiative 7)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir moves to (4,12)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus blocks with Shield_Full Guard (kept)"
+  },
+  {
+   "turn": 5,
+   "text": "Halberd_Thrust is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Halberd_Thrust is Committed and is discarded"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin resolves Chain_Whip (initiative 6)"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Flamekin moves to (3,14)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus blocks with Shield_Full Guard (discarded)"
+  },
+  {
+   "turn": 5,
+   "text": "Chain_Whip is blocked by Red VX4-Nautilus"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir resolves Halberd_Crush (initiative 4)"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus takes 3 High damage"
+  },
+  {
+   "turn": 5,
+   "text": "Red VX4-Nautilus is destroyed"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir hits Red VX4-Nautilus with Halberd_Crush for 3"
+  },
+  {
+   "turn": 5,
+   "text": "Blue Fenrir moves to (2,11)"
+  },
+  {
+   "turn": 5,
+   "text": "one side has no frames left"
+  },
+  {
+   "turn": 5,
+   "text": "Fugitive is scored by Blue"
+  },
+  {
+   "turn": 5,
+   "text": "Riverside is scored by Blue"
+  }
+ ],
+ "transcript": [
+  {
+   "n": 0,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Kamikiri",
+    "name": "Kamikiri",
+    "x": 6,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 30
+  },
+  {
+   "n": 1,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Hannael",
+    "x": 5,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (3 left)",
+   "options": 36
+  },
+  {
+   "n": 2,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Flamekin",
+    "name": "Flamekin",
+    "x": 3,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 18
+  },
+  {
+   "n": 3,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red VX4-Nautilus",
+    "x": 2,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (2 left)",
+   "options": 22
+  },
+  {
+   "n": 4,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Blue Fenrir",
+    "name": "Fenrir",
+    "x": 2,
+    "y": 15
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 8
+  },
+  {
+   "n": 5,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "deploy",
+   "payload": {
+    "frame": "Red Percival MkIV",
+    "x": 7,
+    "y": 0
+   },
+   "prompt": "Deploy a frame on your edge (1 left)",
+   "options": 10
+  },
+  {
+   "n": 6,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 1,
+   "who": "ai",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t114",
+    "x": 11,
+    "y": 15
+   },
+   "prompt": "Fugitive: hide it anywhere in the enemy back row",
+   "options": 7
+  },
+  {
+   "n": 7,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t115",
+    "x": 8,
+    "y": 11
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row (3 left)",
+   "options": 131
+  },
+  {
+   "n": 8,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t116",
+    "x": 5,
+    "y": 11
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row (2 left)",
+   "options": 130
+  },
+  {
+   "n": 9,
+   "turn": 1,
+   "phase": "setup",
+   "seat": 0,
+   "who": "human",
+   "kind": "place_objective",
+   "payload": {
+    "token": "t117",
+    "x": 6,
+    "y": 11
+   },
+   "prompt": "Gangs: put a gang anywhere off your own back row",
+   "options": 129
+  },
+  {
+   "n": 10,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c14",
+     "c8"
+    ]
+   },
+   "cards": [
+    "Booster_Accelerate",
+    "Swarm_Swarm"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7,
+   "offered": [
+    "Bruiser_Suplex",
+    "Bruiser_Net Strength",
+    "Swarm_Swarm",
+    "Halberd_Thrust",
+    "Booster_Quick Step",
+    "Booster_Accelerate",
+    "Spear_Jab"
+   ]
+  },
+  {
+   "n": 11,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c22",
+     "c19"
+    ]
+   },
+   "cards": [
+    "Mystic_Encode the future",
+    "Mystic_Ephemeral Images"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7,
+   "offered": [
+    "Mystic_Ephemeral Images",
+    "Mystic_Teleport",
+    "Mystic_Utter darkness",
+    "Mystic_Encode the future",
+    "Booster_Evasive Maneuvers",
+    "Chain_Whip",
+    "Chain_Catch"
+   ]
+  },
+  {
+   "n": 12,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c39",
+     "c41"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Hyper",
+    "Wunderkid_Portal"
+   ],
+   "prompt": "Commit 2 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7,
+   "offered": [
+    "Frame_Bio-regen",
+    "Frame_Call of Nature",
+    "Wunderkid_Hyper",
+    "Wunderkid_Parallel Action",
+    "Wunderkid_Portal",
+    "Halberd_Thrust",
+    "Chainsaw_Grind"
+   ]
+  },
+  {
+   "n": 13,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c67",
+     "c68"
+    ]
+   },
+   "cards": [
+    "Booster_Full speed ahead",
+    "Booster_Boomerang"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7,
+   "offered": [
+    "Railgun_Snipe",
+    "Railgun_Snipe",
+    "Specialist_Combo strike",
+    "Specialist_Rebound",
+    "Specialist_Practiced Technique",
+    "Booster_Full speed ahead",
+    "Booster_Boomerang"
+   ]
+  },
+  {
+   "n": 14,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c85",
+     "c78"
+    ]
+   },
+   "cards": [
+    "Shield_Lock down",
+    "Halberd_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7,
+   "offered": [
+    "Engineer_Gravity Well",
+    "Halberd_Thrust",
+    "Shield_Bash",
+    "Shield_Full Guard",
+    "Shield_Lock down",
+    "Shield_Push on",
+    "Shield_Full Guard"
+   ]
+  },
+  {
+   "n": 15,
+   "turn": 1,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c112",
+     "c98"
+    ]
+   },
+   "cards": [
+    "Basic_Block",
+    "Stun Baton_Strike"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7,
+   "offered": [
+    "Wunderkid_Hyper",
+    "Stun Baton_Overcharge",
+    "Stun Baton_Strike",
+    "Mace_Batter",
+    "Mace_Break",
+    "Basic_Punch",
+    "Basic_Block"
+   ]
+  },
+  {
+   "n": 16,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Booster_Accelerate",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 17,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 10,
+    "cost": 6
+   },
+   "prompt": "Accelerate: move Blue Kamikiri (up to 6)",
+   "frame": "Blue Kamikiri",
+   "options": 33
+  },
+  {
+   "n": 18,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 6
+   },
+   "prompt": "Full speed ahead: move Red VX4-Nautilus (up to 7)",
+   "frame": "Red VX4-Nautilus",
+   "options": 56
+  },
+  {
+   "n": 19,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c68",
+    "key": "Booster_Boomerang",
+    "frame": "Red VX4-Nautilus"
+   },
+   "cards": [
+    "Booster_Boomerang"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 20,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9
+   },
+   "prompt": "Boomerang: move Red VX4-Nautilus (up to 4)",
+   "frame": "Red VX4-Nautilus",
+   "options": 55
+  },
+  {
+   "n": 21,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 22,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 5
+   },
+   "prompt": "Thrust: move Red Percival MkIV (up to 5)",
+   "frame": "Red Percival MkIV",
+   "options": 46
+  },
+  {
+   "n": 23,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c98",
+    "key": "Stun Baton_Strike",
+    "frame": "Red Hannael"
+   },
+   "cards": [
+    "Stun Baton_Strike"
+   ],
+   "prompt": "2 of your actions are tied at initiative 6",
+   "options": 2
+  },
+  {
+   "n": 24,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Strike",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 25,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 4
+   },
+   "prompt": "Strike: move Red Hannael (up to 4)",
+   "frame": "Red Hannael",
+   "options": 45
+  },
+  {
+   "n": 26,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Lock down",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 27,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 9
+   },
+   "prompt": "Lock down: move Red Percival MkIV (up to 4)",
+   "frame": "Red Percival MkIV",
+   "options": 54
+  },
+  {
+   "n": 28,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c8"
+   },
+   "cards": [
+    "Swarm_Swarm"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 29,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Swarm_Swarm",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 30,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Swarm: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 46
+  },
+  {
+   "n": 31,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 9,
+    "reach": 0
+   },
+   "prompt": "Deploy Swarm beside it",
+   "frame": "Blue Kamikiri",
+   "options": 8
+  },
+  {
+   "n": 32,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 9,
+    "cost": 0
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 30
+  },
+  {
+   "n": 33,
+   "turn": 1,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 9,
+    "y": 7
+   },
+   "prompt": "Block: move Red Hannael (up to 3)",
+   "frame": "Red Hannael",
+   "options": 49
+  },
+  {
+   "n": 34,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Portal",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 35,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 12,
+    "cost": 3
+   },
+   "prompt": "Portal: move Blue Fenrir (up to 5)",
+   "frame": "Blue Fenrir",
+   "options": 20
+  },
+  {
+   "n": 36,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 13
+   },
+   "prompt": "Portal: choose both ends (within 6)",
+   "frame": "Blue Fenrir",
+   "options": 86
+  },
+  {
+   "n": 37,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 6
+   },
+   "prompt": "Portal: choose the tile to link (3,13) to",
+   "frame": "Blue Fenrir",
+   "options": 85
+  },
+  {
+   "n": 38,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 39,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 12,
+    "cost": 0
+   },
+   "prompt": "Hyper: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 8
+  },
+  {
+   "n": 40,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 7,
+    "y": 13,
+    "cost": 2,
+    "token": "t115"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 13
+  },
+  {
+   "n": 41,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 3,
+    "y": 12,
+    "cost": 2,
+    "token": "t116"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 15
+  },
+  {
+   "n": 42,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 6,
+    "y": 13,
+    "cost": 2,
+    "token": "t117"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 9
+  },
+  {
+   "n": 43,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c22"
+   },
+   "cards": [
+    "Mystic_Encode the future"
+   ],
+   "prompt": "2 of your actions are tied at initiative 1",
+   "options": 2
+  },
+  {
+   "n": 44,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Encode the future",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 45,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 14,
+    "cost": 1
+   },
+   "prompt": "Encode the future: move Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 4
+  },
+  {
+   "n": 46,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Mystic_Ephemeral Images",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 47,
+   "turn": 1,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 14,
+    "cost": 0
+   },
+   "prompt": "Ephemeral Images: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 14
+  },
+  {
+   "n": 48,
+   "turn": 1,
+   "phase": "cleanup",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_frame",
+   "payload": {
+    "frame": "Blue Flamekin",
+    "name": "Flamekin"
+   },
+   "prompt": "The Lake Ritual: which frame carries the relic?",
+   "options": 2
+  },
+  {
+   "n": 49,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c2",
+     "c4"
+    ]
+   },
+   "cards": [
+    "Bruiser_Intimidate",
+    "Bruiser_Bind"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 17,
+   "offered": [
+    "Stun Baton_Zap",
+    "Spear_Sweep",
+    "Bruiser_Intimidate",
+    "Halberd_Sweep",
+    "Halberd_Eviscerate",
+    "Stun Baton_Overcharge",
+    "Bruiser_Bind",
+    "Spear_Thrust",
+    "Halberd_Crush",
+    "Spear_Impale",
+    "Stun Baton_Shock",
+    "Bruiser_Suplex",
+    "Bruiser_Net Strength",
+    "Halberd_Thrust",
+    "Booster_Quick Step",
+    "Spear_Jab",
+    "Booster_Accelerate"
+   ]
+  },
+  {
+   "n": 50,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c35",
+     "c30"
+    ]
+   },
+   "cards": [
+    "Chain_Throttle",
+    "Kinetic Hammer_Batter"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 16,
+   "offered": [
+    "Sword_Slice",
+    "Sword_Lunge",
+    "Booster_Quick Step",
+    "Chain_Tangle",
+    "Sword_Feint",
+    "Kinetic Hammer_Heavy Swing",
+    "Kinetic Hammer_Slam",
+    "Chain_Throttle",
+    "Kinetic Hammer_Strike",
+    "Sword_Parry",
+    "Kinetic Hammer_Batter",
+    "Mystic_Teleport",
+    "Mystic_Utter darkness",
+    "Booster_Evasive Maneuvers",
+    "Chain_Whip",
+    "Chain_Catch"
+   ]
+  },
+  {
+   "n": 51,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c47",
+     "c48",
+     "c45"
+    ]
+   },
+   "cards": [
+    "Chainsaw_Disembowel",
+    "Chainsaw_Rip",
+    "Halberd_Thrust"
+   ],
+   "prompt": "Commit 2-3 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 12,
+   "offered": [
+    "Halberd_Eviscerate",
+    "Wunderkid_Showboating",
+    "Halberd_Crush",
+    "Chainsaw_Disembowel",
+    "Halberd_Sweep",
+    "Chainsaw_Tear",
+    "Chainsaw_Rip",
+    "Frame_Bio-regen",
+    "Frame_Call of Nature",
+    "Wunderkid_Parallel Action",
+    "Halberd_Thrust",
+    "Chainsaw_Grind"
+   ]
+  },
+  {
+   "n": 52,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c71",
+     "c52"
+    ]
+   },
+   "cards": [
+    "Shield_Lock down",
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7,
+   "offered": [
+    "Assault Rifle_Aimed Fire",
+    "Shield_Lock down",
+    "Railgun_Piercing Round",
+    "Assault Rifle_From the hip",
+    "Railgun_Kinetic Barrage",
+    "Railgun_Hypervelocity Shot",
+    "Assault Rifle_Covering Fire"
+   ]
+  },
+  {
+   "n": 53,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c82",
+     "c72"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Engineer_Precision Tuning"
+   ],
+   "prompt": "Commit 2 actions for Red Percival MkIV",
+   "frame": "Red Percival MkIV",
+   "options": 7,
+   "offered": [
+    "Engineer_Precision Tuning",
+    "Engineer_Sensory Overload",
+    "Halberd_Thrust",
+    "Halberd_Sweep",
+    "Booster_Jump",
+    "Booster_Boomerang",
+    "Halberd_Eviscerate"
+   ]
+  },
+  {
+   "n": 54,
+   "turn": 2,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c100",
+     "c99"
+    ]
+   },
+   "cards": [
+    "Halberd_Crush",
+    "Stun Baton_Zap"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7,
+   "offered": [
+    "Halberd_Crush",
+    "Mace_Beat",
+    "Stun Baton_Zap",
+    "Booster_Quick Step",
+    "Frame_Shield",
+    "Stun Baton_Shock",
+    "Booster_Quick Step"
+   ]
+  },
+  {
+   "n": 55,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "effect"
+    ]
+   },
+   "prompt": "Order of resolution for Bruiser_Intimidate",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 56,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Intimidate: move Blue Kamikiri (up to 6)",
+   "frame": "Blue Kamikiri",
+   "options": 99
+  },
+  {
+   "n": 57,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c99",
+    "key": "Stun Baton_Zap",
+    "exhaust": true
+   },
+   "cards": [
+    "Stun Baton_Zap"
+   ],
+   "prompt": "Red Hannael is exhausted: choose an unresolved action to turn sideways",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 58,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c72",
+    "key": "Engineer_Precision Tuning",
+    "exhaust": true
+   },
+   "cards": [
+    "Engineer_Precision Tuning"
+   ],
+   "prompt": "Red Percival MkIV is exhausted: choose an unresolved action to turn sideways",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 59,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "effect_choice",
+   "payload": {
+    "uid": "c52",
+    "key": "Assault Rifle_Aimed Fire",
+    "exhaust": true
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Red VX4-Nautilus is exhausted: choose an unresolved action to turn sideways",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 60,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 61,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9
+   },
+   "prompt": "Thrust: move Red Percival MkIV (up to 5)",
+   "frame": "Red Percival MkIV",
+   "options": 54
+  },
+  {
+   "n": 62,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 63,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 10,
+    "cost": 3
+   },
+   "prompt": "Thrust: move Blue Fenrir (up to 7)",
+   "frame": "Blue Fenrir",
+   "options": 119
+  },
+  {
+   "n": 64,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c72"
+   },
+   "cards": [
+    "Engineer_Precision Tuning"
+   ],
+   "prompt": "Red Percival MkIV must block High (blocking is compulsory)",
+   "frame": "Red Percival MkIV",
+   "options": 1
+  },
+  {
+   "n": 65,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Shield_Lock down",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 66,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 12
+   },
+   "prompt": "Lock down: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 20
+  },
+  {
+   "n": 67,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Batter",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 68,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 6,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Move illusion of Blue Flamekin at (3,14) (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 5
+  },
+  {
+   "n": 69,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 14,
+    "cost": 1
+   },
+   "prompt": "Move illusion of Blue Flamekin at (3,15) (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 5
+  },
+  {
+   "n": 70,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 13,
+    "cost": 1
+   },
+   "prompt": "Batter: move REAL Blue Flamekin at (4,14) (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 5
+  },
+  {
+   "n": 71,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c71"
+   },
+   "cards": [
+    "Shield_Lock down"
+   ],
+   "prompt": "Red VX4-Nautilus must block High/Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 72,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Crush",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 73,
+   "turn": 2,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 8,
+    "y": 9
+   },
+   "prompt": "Crush: move Red Hannael (up to 2)",
+   "frame": "Red Hannael",
+   "options": 23
+  },
+  {
+   "n": 74,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c4"
+   },
+   "cards": [
+    "Bruiser_Bind"
+   ],
+   "prompt": "Blue Kamikiri must block High (blocking is compulsory)",
+   "frame": "Blue Kamikiri",
+   "options": 1
+  },
+  {
+   "n": 75,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 76,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 3,
+    "y": 11,
+    "cost": 3
+   },
+   "prompt": "Move illusion of Blue Flamekin at (3,14) (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 9
+  },
+  {
+   "n": 77,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 8,
+    "y": 8,
+    "cost": 2
+   },
+   "prompt": "Move illusion of Blue Flamekin at (6,6) (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 38
+  },
+  {
+   "n": 78,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 8,
+    "cost": 3
+   },
+   "prompt": "Throttle: move REAL Blue Flamekin at (3,13) (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 28
+  },
+  {
+   "n": 79,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Percival MkIV"
+   },
+   "prompt": "Choose a target for Chain_Throttle",
+   "frame": "Blue Flamekin",
+   "options": 3
+  },
+  {
+   "n": 80,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c47"
+   },
+   "cards": [
+    "Chainsaw_Disembowel"
+   ],
+   "prompt": "2 of your actions are tied at initiative 3",
+   "options": 2
+  },
+  {
+   "n": 81,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Disembowel",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 82,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 10,
+    "cost": 1
+   },
+   "prompt": "Disembowel: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 12
+  },
+  {
+   "n": 83,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Chainsaw_Rip",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 84,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "attack_target",
+   "payload": {
+    "kind": "frame",
+    "id": "Red Percival MkIV"
+   },
+   "prompt": "Choose a target for Chainsaw_Rip",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 85,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9,
+    "cost": 2
+   },
+   "prompt": "Rip: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 9
+  },
+  {
+   "n": 86,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 7,
+    "y": 15,
+    "cost": 2,
+    "token": "t115"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 12
+  },
+  {
+   "n": 87,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 4,
+    "y": 14,
+    "cost": 2,
+    "token": "t116"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 7
+  },
+  {
+   "n": 88,
+   "turn": 2,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 7,
+    "y": 13,
+    "cost": 1,
+    "token": "t117"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 10
+  },
+  {
+   "n": 89,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c15",
+     "c6"
+    ]
+   },
+   "cards": [
+    "Spear_Thrust",
+    "Stun Baton_Shock"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7,
+   "offered": [
+    "Spear_Thrust",
+    "Halberd_Crush",
+    "Spear_Impale",
+    "Stun Baton_Shock",
+    "Booster_Quick Step",
+    "Halberd_Eviscerate",
+    "Spear_Jab"
+   ]
+  },
+  {
+   "n": 90,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c28",
+     "c35"
+    ]
+   },
+   "cards": [
+    "Kinetic Hammer_Strike",
+    "Chain_Throttle"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7,
+   "offered": [
+    "Kinetic Hammer_Strike",
+    "Sword_Parry",
+    "Chain_Throttle",
+    "Mystic_Teleport",
+    "Mystic_Utter darkness",
+    "Chain_Catch",
+    "Sword_Slice"
+   ]
+  },
+  {
+   "n": 91,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c45",
+     "c43"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Halberd_Crush"
+   ],
+   "prompt": "Commit 2 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7,
+   "offered": [
+    "Chainsaw_Disembowel",
+    "Wunderkid_Parallel Action",
+    "Halberd_Thrust",
+    "Chainsaw_Grind",
+    "Chainsaw_Rip",
+    "Halberd_Crush",
+    "Halberd_Eviscerate"
+   ]
+  },
+  {
+   "n": 92,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c69",
+     "c58"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Railgun_Kinetic Barrage"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7,
+   "offered": [
+    "Railgun_Kinetic Barrage",
+    "Specialist_Snipers aim",
+    "Shield_Full Guard",
+    "Railgun_Piercing Round",
+    "Assault Rifle_Burst Fire",
+    "Railgun_Hypervelocity Shot",
+    "Shield_Push on"
+   ]
+  },
+  {
+   "n": 93,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c107",
+     "c103"
+    ]
+   },
+   "cards": [
+    "Mace_Crush",
+    "Halberd_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Red Hannael",
+   "frame": "Red Hannael",
+   "options": 7,
+   "offered": [
+    "Basic_Punch",
+    "Halberd_Eviscerate",
+    "Mace_Crush",
+    "Wunderkid_Ace Reflexes",
+    "Halberd_Thrust",
+    "Halberd_Sweep",
+    "Wunderkid_Net Speed"
+   ]
+  },
+  {
+   "n": 94,
+   "turn": 3,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Percival MkIV",
+    "host": "Red VX4-Nautilus"
+   },
+   "prompt": "Echo of Red Percival MkIV: set its top card beside an ally?",
+   "frame": "Red Percival MkIV",
+   "options": 3
+  },
+  {
+   "n": 95,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c45"
+   },
+   "cards": [
+    "Halberd_Thrust"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 96,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 97,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9,
+    "cost": 0
+   },
+   "prompt": "Thrust: move Blue Fenrir (up to 7)",
+   "frame": "Blue Fenrir",
+   "options": 113
+  },
+  {
+   "n": 98,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 99,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 5,
+    "y": 7
+   },
+   "prompt": "Thrust: move Red Hannael (up to 5)",
+   "frame": "Red Hannael",
+   "options": 87
+  },
+  {
+   "n": 100,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c35"
+   },
+   "cards": [
+    "Chain_Throttle"
+   ],
+   "prompt": "Blue Flamekin must block High (blocking is compulsory)",
+   "frame": "Blue Flamekin",
+   "options": 1
+  },
+  {
+   "n": 101,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Spear_Thrust",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 102,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 6,
+    "y": 6,
+    "cost": 3
+   },
+   "prompt": "Thrust: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 43
+  },
+  {
+   "n": 103,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Shock",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 104,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 8,
+    "cost": 4
+   },
+   "prompt": "Shock: move Blue Kamikiri (up to 4)",
+   "frame": "Blue Kamikiri",
+   "options": 65
+  },
+  {
+   "n": 105,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c28"
+   },
+   "cards": [
+    "Kinetic Hammer_Strike"
+   ],
+   "prompt": "2 of your actions are tied at initiative 4",
+   "options": 2
+  },
+  {
+   "n": 106,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Strike",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 107,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 6,
+    "cost": 2
+   },
+   "prompt": "Strike: move Blue Flamekin (up to 2)",
+   "frame": "Blue Flamekin",
+   "options": 9
+  },
+  {
+   "n": 108,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 13
+   },
+   "prompt": "Full Guard: move Red VX4-Nautilus (up to 1)",
+   "frame": "Red VX4-Nautilus",
+   "options": 4
+  },
+  {
+   "n": 109,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Crush",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 110,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 7,
+    "y": 9,
+    "cost": 0
+   },
+   "prompt": "Crush: move Blue Fenrir (up to 4)",
+   "frame": "Blue Fenrir",
+   "options": 48
+  },
+  {
+   "n": 111,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 8,
+    "cost": 1
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 33
+  },
+  {
+   "n": 112,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 8,
+    "y": 15,
+    "cost": 1,
+    "token": "t115"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 7
+  },
+  {
+   "n": 113,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 2,
+    "y": 15,
+    "cost": 2,
+    "token": "t116"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 4
+  },
+  {
+   "n": 114,
+   "turn": 3,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 8,
+    "y": 12,
+    "cost": 1,
+    "token": "t117"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 12
+  },
+  {
+   "n": 115,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Railgun_Kinetic Barrage",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 116,
+   "turn": 3,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 14
+   },
+   "prompt": "Kinetic Barrage: move Red VX4-Nautilus (up to 2)",
+   "frame": "Red VX4-Nautilus",
+   "options": 13
+  },
+  {
+   "n": 117,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c11",
+     "c7"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Stun Baton_Zap"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7,
+   "offered": [
+    "Stun Baton_Zap",
+    "Halberd_Thrust",
+    "Halberd_Sweep",
+    "Bruiser_Intimidate",
+    "Bruiser_Suplex",
+    "Stun Baton_Overcharge",
+    "Bruiser_Bind"
+   ]
+  },
+  {
+   "n": 118,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c23",
+     "c29"
+    ]
+   },
+   "cards": [
+    "Sword_Lunge",
+    "Kinetic Hammer_Heavy Swing"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7,
+   "offered": [
+    "Kinetic Hammer_Batter",
+    "Booster_Evasive Maneuvers",
+    "Chain_Tangle",
+    "Sword_Lunge",
+    "Kinetic Hammer_Slam",
+    "Kinetic Hammer_Heavy Swing",
+    "Sword_Feint"
+   ]
+  },
+  {
+   "n": 119,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c39",
+     "c38"
+    ]
+   },
+   "cards": [
+    "Wunderkid_Hyper",
+    "Frame_Call of Nature"
+   ],
+   "prompt": "Commit 2 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7,
+   "offered": [
+    "Wunderkid_Hyper",
+    "Frame_Bio-regen",
+    "Frame_Call of Nature",
+    "Chainsaw_Tear",
+    "Halberd_Sweep",
+    "Wunderkid_Showboating",
+    "Chainsaw_Grind"
+   ]
+  },
+  {
+   "n": 120,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c53",
+     "c51"
+    ]
+   },
+   "cards": [
+    "Assault Rifle_From the hip",
+    "Assault Rifle_Burst Fire"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7,
+   "offered": [
+    "Specialist_Practiced Technique",
+    "Railgun_Snipe",
+    "Specialist_Rebound",
+    "Booster_Full speed ahead",
+    "Assault Rifle_From the hip",
+    "Assault Rifle_Burst Fire",
+    "Booster_Boomerang"
+   ]
+  },
+  {
+   "n": 121,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Percival MkIV",
+    "host": "Red VX4-Nautilus"
+   },
+   "prompt": "Echo of Red Percival MkIV: set its top card beside an ally?",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 122,
+   "turn": 4,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Hannael",
+    "host": "Red VX4-Nautilus"
+   },
+   "prompt": "Echo of Red Hannael: set its top card beside an ally?",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 123,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c11"
+   },
+   "cards": [
+    "Halberd_Thrust"
+   ],
+   "prompt": "3 of your actions are tied at initiative 7",
+   "options": 3
+  },
+  {
+   "n": 124,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 125,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 13,
+    "cost": 5
+   },
+   "prompt": "Thrust: move Blue Kamikiri (up to 5)",
+   "frame": "Blue Kamikiri",
+   "options": 70
+  },
+  {
+   "n": 126,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c87"
+   },
+   "cards": [
+    "Shield_Bash"
+   ],
+   "prompt": "Red VX4-Nautilus must block High/Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 127,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c7"
+   },
+   "cards": [
+    "Stun Baton_Zap"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 128,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Stun Baton_Zap",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 129,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 15,
+    "cost": 2
+   },
+   "prompt": "Zap: move Blue Kamikiri (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 30
+  },
+  {
+   "n": 130,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Lunge",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 131,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 14,
+    "cost": 4
+   },
+   "prompt": "Lunge: move Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 70
+  },
+  {
+   "n": 132,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c87"
+   },
+   "cards": [
+    "Shield_Bash"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 133,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Frame_Call of Nature",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 134,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 4,
+    "y": 12,
+    "cost": 2
+   },
+   "prompt": "Call of Nature: move Red VX4-Nautilus up to 2",
+   "frame": "Blue Fenrir",
+   "options": 4
+  },
+  {
+   "n": 135,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 11,
+    "cost": 3
+   },
+   "prompt": "Call of Nature: move Blue Fenrir (up to 4)",
+   "frame": "Blue Fenrir",
+   "options": 49
+  },
+  {
+   "n": 136,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Kinetic Hammer_Heavy Swing",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 137,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 13,
+    "cost": 1
+   },
+   "prompt": "Heavy Swing: move Blue Flamekin (up to 1)",
+   "frame": "Blue Flamekin",
+   "options": 3
+  },
+  {
+   "n": 138,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c87"
+   },
+   "cards": [
+    "Shield_Bash"
+   ],
+   "prompt": "Red VX4-Nautilus must block High/Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 3
+  },
+  {
+   "n": 139,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "effect_choice",
+   "payload": {
+    "x": 5,
+    "y": 11,
+    "cost": 3
+   },
+   "prompt": "Move Blue Kamikiri's Swarm (up to 3)",
+   "frame": "Blue Kamikiri",
+   "options": 36
+  },
+  {
+   "n": 140,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_From the hip",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 141,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 12
+   },
+   "prompt": "From the hip: move Red VX4-Nautilus (up to 3)",
+   "frame": "Red VX4-Nautilus",
+   "options": 10
+  },
+  {
+   "n": 142,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "effect",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Wunderkid_Hyper",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 143,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 11,
+    "cost": 0
+   },
+   "prompt": "Hyper: move Blue Fenrir (up to 2)",
+   "frame": "Blue Fenrir",
+   "options": 14
+  },
+  {
+   "n": 144,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 8,
+    "y": 15,
+    "cost": 0,
+    "token": "t115"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 9
+  },
+  {
+   "n": 145,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 0,
+    "y": 15,
+    "cost": 2,
+    "token": "t116"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 5
+  },
+  {
+   "n": 146,
+   "turn": 4,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move_token",
+   "payload": {
+    "x": 9,
+    "y": 10,
+    "cost": 2,
+    "token": "t117"
+   },
+   "prompt": "Move the gang (up to 2)",
+   "options": 15
+  },
+  {
+   "n": 147,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Assault Rifle_Burst Fire",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 148,
+   "turn": 4,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 12
+   },
+   "prompt": "Burst Fire: move Red VX4-Nautilus (up to 3)",
+   "frame": "Red VX4-Nautilus",
+   "options": 10
+  },
+  {
+   "n": 149,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c5",
+     "c11"
+    ]
+   },
+   "cards": [
+    "Stun Baton_Overcharge",
+    "Halberd_Thrust"
+   ],
+   "prompt": "Commit 2 actions for Blue Kamikiri",
+   "frame": "Blue Kamikiri",
+   "options": 7,
+   "offered": [
+    "Booster_Accelerate",
+    "Spear_Sweep",
+    "Bruiser_Net Strength",
+    "Halberd_Thrust",
+    "Bruiser_Intimidate",
+    "Spear_Thrust",
+    "Stun Baton_Overcharge"
+   ]
+  },
+  {
+   "n": 150,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c23",
+     "c33"
+    ]
+   },
+   "cards": [
+    "Sword_Lunge",
+    "Chain_Whip"
+   ],
+   "prompt": "Commit 2 actions for Blue Flamekin",
+   "frame": "Blue Flamekin",
+   "options": 7,
+   "offered": [
+    "Booster_Quick Step",
+    "Chain_Whip",
+    "Mystic_Encode the future",
+    "Sword_Lunge",
+    "Kinetic Hammer_Heavy Swing",
+    "Mystic_Teleport",
+    "Booster_Evasive Maneuvers"
+   ]
+  },
+  {
+   "n": 151,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 0,
+   "who": "human",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c45",
+     "c48",
+     "c43"
+    ]
+   },
+   "cards": [
+    "Halberd_Thrust",
+    "Chainsaw_Rip",
+    "Halberd_Crush"
+   ],
+   "prompt": "Commit 2-3 actions for Blue Fenrir",
+   "frame": "Blue Fenrir",
+   "options": 7,
+   "offered": [
+    "Halberd_Thrust",
+    "Chainsaw_Rip",
+    "Chainsaw_Disembowel",
+    "Halberd_Eviscerate",
+    "Wunderkid_Parallel Action",
+    "Halberd_Crush",
+    "Chainsaw_Tear"
+   ]
+  },
+  {
+   "n": 152,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "commit_actions",
+   "payload": {
+    "uids": [
+     "c69",
+     "c52"
+    ]
+   },
+   "cards": [
+    "Shield_Full Guard",
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Commit 2 actions for Red VX4-Nautilus",
+   "frame": "Red VX4-Nautilus",
+   "options": 7,
+   "offered": [
+    "Railgun_Piercing Round",
+    "Shield_Full Guard",
+    "Railgun_Hypervelocity Shot",
+    "Specialist_Combo strike",
+    "Assault Rifle_Covering Fire",
+    "Shield_Push on",
+    "Assault Rifle_Aimed Fire"
+   ]
+  },
+  {
+   "n": 153,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Percival MkIV",
+    "host": "Red VX4-Nautilus"
+   },
+   "prompt": "Echo of Red Percival MkIV: set its top card beside an ally?",
+   "frame": "Red Percival MkIV",
+   "options": 2
+  },
+  {
+   "n": 154,
+   "turn": 5,
+   "phase": "planning",
+   "seat": 1,
+   "who": "ai",
+   "kind": "echo_card",
+   "payload": {
+    "dead": "Red Hannael",
+    "host": "Red VX4-Nautilus"
+   },
+   "prompt": "Echo of Red Hannael: set its top card beside an ally?",
+   "frame": "Red Hannael",
+   "options": 2
+  },
+  {
+   "n": 155,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c11"
+   },
+   "cards": [
+    "Halberd_Thrust"
+   ],
+   "prompt": "3 of your actions are tied at initiative 7",
+   "options": 3
+  },
+  {
+   "n": 156,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Blue Kamikiri",
+   "options": 2
+  },
+  {
+   "n": 157,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 11,
+    "cost": 4
+   },
+   "prompt": "Thrust: move Blue Kamikiri (up to 5)",
+   "frame": "Blue Kamikiri",
+   "options": 15
+  },
+  {
+   "n": 158,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c69"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red VX4-Nautilus must block High/Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 159,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "choose_actor",
+   "payload": {
+    "uid": "c23"
+   },
+   "cards": [
+    "Sword_Lunge"
+   ],
+   "prompt": "2 of your actions are tied at initiative 7",
+   "options": 2
+  },
+  {
+   "n": 160,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Sword_Lunge",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 161,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c52"
+   },
+   "cards": [
+    "Assault Rifle_Aimed Fire"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 2
+  },
+  {
+   "n": 162,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 14,
+    "cost": 3
+   },
+   "prompt": "Lunge: move Blue Flamekin (up to 5)",
+   "frame": "Blue Flamekin",
+   "options": 88
+  },
+  {
+   "n": 163,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Thrust",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 164,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 4,
+    "y": 12,
+    "cost": 1
+   },
+   "prompt": "Thrust: move Blue Fenrir (up to 7)",
+   "frame": "Blue Fenrir",
+   "options": 120
+  },
+  {
+   "n": 165,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c69"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red VX4-Nautilus must block High (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 166,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "movement",
+     "attack"
+    ]
+   },
+   "prompt": "Order of resolution for Chain_Whip",
+   "frame": "Blue Flamekin",
+   "options": 2
+  },
+  {
+   "n": 167,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 3,
+    "y": 14,
+    "cost": 1
+   },
+   "prompt": "Whip: move Blue Flamekin (up to 3)",
+   "frame": "Blue Flamekin",
+   "options": 25
+  },
+  {
+   "n": 168,
+   "turn": 5,
+   "phase": "action",
+   "seat": 1,
+   "who": "ai",
+   "kind": "choose_block",
+   "payload": {
+    "uid": "c69"
+   },
+   "cards": [
+    "Shield_Full Guard"
+   ],
+   "prompt": "Red VX4-Nautilus must block Mid (blocking is compulsory)",
+   "frame": "Red VX4-Nautilus",
+   "options": 1
+  },
+  {
+   "n": 169,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "resolve_order",
+   "payload": {
+    "order": [
+     "attack",
+     "movement"
+    ]
+   },
+   "prompt": "Order of resolution for Halberd_Crush",
+   "frame": "Blue Fenrir",
+   "options": 2
+  },
+  {
+   "n": 170,
+   "turn": 5,
+   "phase": "action",
+   "seat": 0,
+   "who": "human",
+   "kind": "move",
+   "payload": {
+    "x": 2,
+    "y": 11,
+    "cost": 3
+   },
+   "prompt": "Crush: move Blue Fenrir (up to 4)",
+   "frame": "Blue Fenrir",
+   "options": 49
+  }
+ ]
+}

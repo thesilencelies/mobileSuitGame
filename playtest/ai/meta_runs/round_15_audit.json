@@ -1,0 +1,1482 @@
+{
+  "round": 15,
+  "elapsedSeconds": 86.65,
+  "modelsVsBaseline": {
+    "heuristic": {
+      "games": 12,
+      "scoreRate": 0.5417,
+      "vpMargin": 0.5,
+      "killsPerGame": 0.83,
+      "objVpPerGame": 2.5,
+      "survivorsPerGame": 2.17,
+      "dmgPerGame": 12.9,
+      "blocksPerGame": 5.92,
+      "blocksDiscardedPerGame": 5.0,
+      "blocksKeptPerGame": 0.92,
+      "noTargetPerGame": 3.08,
+      "superBlockWastedPerGame": 1.0,
+      "superBlockBrokenPerGame": 0.58,
+      "feintOnTokenTotal": 0,
+      "reloadsPerGame": 1.17,
+      "pilotShare": 0.102,
+      "droneShare": 0.046,
+      "frameCardShare": 0.01,
+      "economyShare": 0.046,
+      "topWhiffCards": [
+        [
+          "Halberd_Thrust",
+          4
+        ],
+        [
+          "Shield_Lock down",
+          4
+        ],
+        [
+          "Plasma Rifle_Vent",
+          2
+        ],
+        [
+          "Shield_Bash",
+          2
+        ],
+        [
+          "Knife_Cut",
+          2
+        ],
+        [
+          "Booster_Explosive Exit",
+          2
+        ]
+      ],
+      "worstLosses": [
+        {
+          "seed": 1578509,
+          "terrain": "siege",
+          "vp": "2-5",
+          "kills": 0,
+          "blocks": 11,
+          "no_target": 1,
+          "sb_wasted": 0,
+          "feint_on_token": 0
+        },
+        {
+          "seed": 1578502,
+          "terrain": "assault",
+          "vp": "4-6",
+          "kills": 1,
+          "blocks": 3,
+          "no_target": 2,
+          "sb_wasted": 3,
+          "feint_on_token": 0
+        },
+        {
+          "seed": 1578503,
+          "terrain": "strike",
+          "vp": "1-3",
+          "kills": 0,
+          "blocks": 6,
+          "no_target": 0,
+          "sb_wasted": 0,
+          "feint_on_token": 0
+        }
+      ]
+    },
+    "goal_oriented": {
+      "games": 12,
+      "scoreRate": 0.75,
+      "vpMargin": 2.0,
+      "killsPerGame": 1.5,
+      "objVpPerGame": 2.92,
+      "survivorsPerGame": 2.58,
+      "dmgPerGame": 21.3,
+      "blocksPerGame": 3.92,
+      "blocksDiscardedPerGame": 3.58,
+      "blocksKeptPerGame": 0.33,
+      "noTargetPerGame": 3.58,
+      "superBlockWastedPerGame": 0.67,
+      "superBlockBrokenPerGame": 1.0,
+      "feintOnTokenTotal": 1,
+      "reloadsPerGame": 1.33,
+      "pilotShare": 0.169,
+      "droneShare": 0.054,
+      "frameCardShare": 0.009,
+      "economyShare": 0.093,
+      "topWhiffCards": [
+        [
+          "Chainsaw_Rip",
+          3
+        ],
+        [
+          "Great Axe_Split",
+          3
+        ],
+        [
+          "Railgun_Hypervelocity Shot",
+          3
+        ],
+        [
+          "Halberd_Crush",
+          2
+        ],
+        [
+          "Halberd_Eviscerate",
+          2
+        ],
+        [
+          "Chainsaw_Tear",
+          2
+        ]
+      ],
+      "worstLosses": [
+        {
+          "seed": 1578506,
+          "terrain": "assault",
+          "vp": "2-8",
+          "kills": 2,
+          "blocks": 6,
+          "no_target": 5,
+          "sb_wasted": 0,
+          "feint_on_token": 1
+        },
+        {
+          "seed": 1578509,
+          "terrain": "siege",
+          "vp": "1-4",
+          "kills": 0,
+          "blocks": 4,
+          "no_target": 4,
+          "sb_wasted": 0,
+          "feint_on_token": 0
+        },
+        {
+          "seed": 1578511,
+          "terrain": "strike",
+          "vp": "2-4",
+          "kills": 0,
+          "blocks": 2,
+          "no_target": 5,
+          "sb_wasted": 0,
+          "feint_on_token": 0
+        }
+      ]
+    },
+    "monte_carlo": {
+      "games": 12,
+      "scoreRate": 0.5417,
+      "vpMargin": 0.75,
+      "killsPerGame": 1.58,
+      "objVpPerGame": 1.92,
+      "survivorsPerGame": 2.5,
+      "dmgPerGame": 18.4,
+      "blocksPerGame": 4.08,
+      "blocksDiscardedPerGame": 3.75,
+      "blocksKeptPerGame": 0.33,
+      "noTargetPerGame": 6.25,
+      "superBlockWastedPerGame": 0.67,
+      "superBlockBrokenPerGame": 0.67,
+      "feintOnTokenTotal": 0,
+      "reloadsPerGame": 1.67,
+      "pilotShare": 0.091,
+      "droneShare": 0.051,
+      "frameCardShare": 0.012,
+      "economyShare": 0.024,
+      "topWhiffCards": [
+        [
+          "Great Axe_Eviscerate",
+          7
+        ],
+        [
+          "Chainsaw_Tear",
+          5
+        ],
+        [
+          "Great Axe_Cleave",
+          5
+        ],
+        [
+          "Greatsword_Rising Cut",
+          3
+        ],
+        [
+          "Chainsaw_Rip",
+          3
+        ],
+        [
+          "Sword_Slice",
+          3
+        ]
+      ],
+      "worstLosses": [
+        {
+          "seed": 1578506,
+          "terrain": "assault",
+          "vp": "1-4",
+          "kills": 1,
+          "blocks": 6,
+          "no_target": 8,
+          "sb_wasted": 0,
+          "feint_on_token": 0
+        },
+        {
+          "seed": 1578509,
+          "terrain": "siege",
+          "vp": "2-5",
+          "kills": 1,
+          "blocks": 4,
+          "no_target": 5,
+          "sb_wasted": 0,
+          "feint_on_token": 0
+        },
+        {
+          "seed": 1578502,
+          "terrain": "assault",
+          "vp": "2-4",
+          "kills": 2,
+          "blocks": 0,
+          "no_target": 6,
+          "sb_wasted": 0,
+          "feint_on_token": 0
+        }
+      ]
+    },
+    "monte_carlo_goal": {
+      "games": 12,
+      "scoreRate": 0.9167,
+      "vpMargin": 2.667,
+      "killsPerGame": 1.42,
+      "objVpPerGame": 3.08,
+      "survivorsPerGame": 2.58,
+      "dmgPerGame": 18.3,
+      "blocksPerGame": 3.75,
+      "blocksDiscardedPerGame": 3.5,
+      "blocksKeptPerGame": 0.25,
+      "noTargetPerGame": 4.33,
+      "superBlockWastedPerGame": 1.92,
+      "superBlockBrokenPerGame": 0.67,
+      "feintOnTokenTotal": 0,
+      "reloadsPerGame": 1.08,
+      "pilotShare": 0.127,
+      "droneShare": 0.045,
+      "frameCardShare": 0.015,
+      "economyShare": 0.061,
+      "topWhiffCards": [
+        [
+          "Greatsword_Rising Cut",
+          5
+        ],
+        [
+          "Shield_Lock down",
+          4
+        ],
+        [
+          "Halberd_Eviscerate",
+          4
+        ],
+        [
+          "Chainsaw_Tear",
+          3
+        ],
+        [
+          "Great Axe_Cleave",
+          3
+        ],
+        [
+          "Chain_Throttle",
+          2
+        ]
+      ],
+      "worstLosses": [
+        {
+          "seed": 1578502,
+          "terrain": "assault",
+          "vp": "2-6",
+          "kills": 1,
+          "blocks": 2,
+          "no_target": 2,
+          "sb_wasted": 7,
+          "feint_on_token": 0
+        }
+      ]
+    }
+  },
+  "modelsVsDuelist": {
+    "heuristic": {
+      "games": 6,
+      "scoreRate": 0.6667,
+      "vpMargin": 1.833,
+      "killsPerGame": 0.83,
+      "objVpPerGame": 3.33,
+      "survivorsPerGame": 2.5,
+      "dmgPerGame": 12.2,
+      "blocksPerGame": 4.33,
+      "blocksDiscardedPerGame": 3.17,
+      "blocksKeptPerGame": 1.17,
+      "noTargetPerGame": 7.67,
+      "superBlockWastedPerGame": 0.0,
+      "superBlockBrokenPerGame": 0.0,
+      "feintOnTokenTotal": 0,
+      "reloadsPerGame": 1.5,
+      "pilotShare": 0.082,
+      "droneShare": 0.023,
+      "frameCardShare": 0.018,
+      "economyShare": 0.058,
+      "topWhiffCards": [
+        [
+          "Halberd_Thrust",
+          5
+        ],
+        [
+          "Shield_Lock down",
+          4
+        ],
+        [
+          "Axe_Throw",
+          3
+        ],
+        [
+          "Plasma Rifle_Vent",
+          2
+        ],
+        [
+          "Shield_Bash",
+          2
+        ],
+        [
+          "Greatsword_Rising Cut",
+          2
+        ]
+      ],
+      "worstLosses": [
+        {
+          "seed": 4732503,
+          "terrain": "strike",
+          "vp": "1-4",
+          "kills": 0,
+          "blocks": 4,
+          "no_target": 6,
+          "sb_wasted": 0,
+          "feint_on_token": 0
+        },
+        {
+          "seed": 4732505,
+          "terrain": "siege",
+          "vp": "1-4",
+          "kills": 0,
+          "blocks": 5,
+          "no_target": 6,
+          "sb_wasted": 0,
+          "feint_on_token": 0
+        }
+      ]
+    },
+    "goal_oriented": {
+      "games": 6,
+      "scoreRate": 0.9167,
+      "vpMargin": 4.333,
+      "killsPerGame": 1.83,
+      "objVpPerGame": 3.83,
+      "survivorsPerGame": 2.83,
+      "dmgPerGame": 19.5,
+      "blocksPerGame": 2.67,
+      "blocksDiscardedPerGame": 2.5,
+      "blocksKeptPerGame": 0.17,
+      "noTargetPerGame": 7.33,
+      "superBlockWastedPerGame": 0.0,
+      "superBlockBrokenPerGame": 0.0,
+      "feintOnTokenTotal": 0,
+      "reloadsPerGame": 1.67,
+      "pilotShare": 0.173,
+      "droneShare": 0.05,
+      "frameCardShare": 0.006,
+      "economyShare": 0.112,
+      "topWhiffCards": [
+        [
+          "Great Axe_Cleave",
+          4
+        ],
+        [
+          "Spear_Impale",
+          3
+        ],
+        [
+          "Chainsaw_Tear",
+          3
+        ],
+        [
+          "Axe_Throw",
+          2
+        ],
+        [
+          "Halberd_Thrust",
+          2
+        ],
+        [
+          "Greatsword_Rising Cut",
+          2
+        ]
+      ],
+      "worstLosses": []
+    },
+    "monte_carlo": {
+      "games": 6,
+      "scoreRate": 1.0,
+      "vpMargin": 2.0,
+      "killsPerGame": 1.5,
+      "objVpPerGame": 2.67,
+      "survivorsPerGame": 2.83,
+      "dmgPerGame": 19.8,
+      "blocksPerGame": 2.0,
+      "blocksDiscardedPerGame": 1.83,
+      "blocksKeptPerGame": 0.17,
+      "noTargetPerGame": 5.83,
+      "superBlockWastedPerGame": 0.33,
+      "superBlockBrokenPerGame": 0.17,
+      "feintOnTokenTotal": 0,
+      "reloadsPerGame": 1.67,
+      "pilotShare": 0.097,
+      "droneShare": 0.045,
+      "frameCardShare": 0.011,
+      "economyShare": 0.057,
+      "topWhiffCards": [
+        [
+          "Assault Rifle_Burst Fire",
+          2
+        ],
+        [
+          "Plasma Rifle_Plasma Stream",
+          2
+        ],
+        [
+          "Kinetic Hammer_Heavy Swing",
+          2
+        ],
+        [
+          "Railgun_Hypervelocity Shot",
+          2
+        ],
+        [
+          "Cannon_Cannon",
+          2
+        ],
+        [
+          "Chainsaw_Grind",
+          2
+        ]
+      ],
+      "worstLosses": []
+    },
+    "monte_carlo_goal": {
+      "games": 6,
+      "scoreRate": 0.9167,
+      "vpMargin": 3.0,
+      "killsPerGame": 1.5,
+      "objVpPerGame": 3.0,
+      "survivorsPerGame": 3.0,
+      "dmgPerGame": 21.3,
+      "blocksPerGame": 3.5,
+      "blocksDiscardedPerGame": 3.17,
+      "blocksKeptPerGame": 0.33,
+      "noTargetPerGame": 7.0,
+      "superBlockWastedPerGame": 0.0,
+      "superBlockBrokenPerGame": 0.0,
+      "feintOnTokenTotal": 0,
+      "reloadsPerGame": 1.67,
+      "pilotShare": 0.147,
+      "droneShare": 0.04,
+      "frameCardShare": 0.017,
+      "economyShare": 0.051,
+      "topWhiffCards": [
+        [
+          "Greatsword_Rising Cut",
+          3
+        ],
+        [
+          "Halberd_Sweep",
+          2
+        ],
+        [
+          "Halberd_Eviscerate",
+          2
+        ],
+        [
+          "Axe_Split",
+          2
+        ],
+        [
+          "Axe_Chop",
+          2
+        ],
+        [
+          "Chainsaw_Disembowel",
+          2
+        ]
+      ],
+      "worstLosses": []
+    }
+  },
+  "humanPartialReplays": {
+    "heuristic": {
+      "overall": {
+        "games": 12,
+        "scoreRate": 0.7083,
+        "vpMargin": 1.417,
+        "killsPerGame": 0.42,
+        "objVpPerGame": 4.67,
+        "survivorsPerGame": 3.25,
+        "dmgPerGame": 7.1,
+        "blocksPerGame": 4.83,
+        "blocksDiscardedPerGame": 3.75,
+        "blocksKeptPerGame": 1.08,
+        "noTargetPerGame": 6.83,
+        "superBlockWastedPerGame": 1.17,
+        "superBlockBrokenPerGame": 0.58,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.08,
+        "pilotShare": 0.128,
+        "droneShare": 0.003,
+        "frameCardShare": 0.01,
+        "economyShare": 0.028,
+        "topWhiffCards": [
+          [
+            "Shield_Lock down",
+            10
+          ],
+          [
+            "Halberd_Thrust",
+            6
+          ],
+          [
+            "Shield_Bash",
+            6
+          ],
+          [
+            "Greatsword_Rising Cut",
+            4
+          ],
+          [
+            "Sword_Feint",
+            3
+          ],
+          [
+            "Railgun_Kinetic Barrage",
+            3
+          ]
+        ],
+        "worstLosses": [
+          {
+            "seed": "8986ee826197",
+            "terrain": "T3",
+            "vp": "1-6",
+            "kills": 0,
+            "blocks": 6,
+            "no_target": 5,
+            "sb_wasted": 1,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ba0eea135698",
+            "terrain": "T3",
+            "vp": "1-6",
+            "kills": 0,
+            "blocks": 5,
+            "no_target": 3,
+            "sb_wasted": 1,
+            "feint_on_token": 0
+          }
+        ]
+      },
+      "aiSeatRecovery": {
+        "games": 6,
+        "scoreRate": 0.9167,
+        "vpMargin": 3.167,
+        "killsPerGame": 0.33,
+        "objVpPerGame": 5.33,
+        "survivorsPerGame": 3.67,
+        "dmgPerGame": 6.5,
+        "blocksPerGame": 5.17,
+        "blocksDiscardedPerGame": 3.83,
+        "blocksKeptPerGame": 1.33,
+        "noTargetPerGame": 9.5,
+        "superBlockWastedPerGame": 0.0,
+        "superBlockBrokenPerGame": 0.17,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.0,
+        "pilotShare": 0.153,
+        "droneShare": 0.006,
+        "frameCardShare": 0.006,
+        "economyShare": 0.017,
+        "topWhiffCards": [
+          [
+            "Shield_Lock down",
+            7
+          ],
+          [
+            "Shield_Bash",
+            6
+          ],
+          [
+            "Halberd_Thrust",
+            5
+          ],
+          [
+            "Greatsword_Rising Cut",
+            4
+          ],
+          [
+            "Sword_Feint",
+            3
+          ],
+          [
+            "Assault Rifle_Burst Fire",
+            3
+          ]
+        ],
+        "worstLosses": []
+      },
+      "humanSeatConversion": {
+        "games": 6,
+        "scoreRate": 0.5,
+        "vpMargin": -0.333,
+        "killsPerGame": 0.5,
+        "objVpPerGame": 4.0,
+        "survivorsPerGame": 2.83,
+        "dmgPerGame": 7.7,
+        "blocksPerGame": 4.5,
+        "blocksDiscardedPerGame": 3.67,
+        "blocksKeptPerGame": 0.83,
+        "noTargetPerGame": 4.17,
+        "superBlockWastedPerGame": 2.33,
+        "superBlockBrokenPerGame": 1.0,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.17,
+        "pilotShare": 0.088,
+        "droneShare": 0.0,
+        "frameCardShare": 0.018,
+        "economyShare": 0.044,
+        "topWhiffCards": [
+          [
+            "Shield_Lock down",
+            3
+          ],
+          [
+            "Spear_Impale",
+            3
+          ],
+          [
+            "Assault Rifle_Aimed Fire",
+            2
+          ],
+          [
+            "Axe_Throw",
+            1
+          ],
+          [
+            "Railgun_Kinetic Barrage",
+            1
+          ],
+          [
+            "Cannon_Cannon",
+            1
+          ]
+        ],
+        "worstLosses": [
+          {
+            "seed": "8986ee826197",
+            "terrain": "T3",
+            "vp": "1-6",
+            "kills": 0,
+            "blocks": 6,
+            "no_target": 5,
+            "sb_wasted": 1,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ba0eea135698",
+            "terrain": "T3",
+            "vp": "1-6",
+            "kills": 0,
+            "blocks": 5,
+            "no_target": 3,
+            "sb_wasted": 1,
+            "feint_on_token": 0
+          }
+        ]
+      }
+    },
+    "goal_oriented": {
+      "overall": {
+        "games": 12,
+        "scoreRate": 0.6667,
+        "vpMargin": 2.0,
+        "killsPerGame": 0.92,
+        "objVpPerGame": 4.42,
+        "survivorsPerGame": 3.5,
+        "dmgPerGame": 13.8,
+        "blocksPerGame": 3.25,
+        "blocksDiscardedPerGame": 2.67,
+        "blocksKeptPerGame": 0.58,
+        "noTargetPerGame": 6.25,
+        "superBlockWastedPerGame": 1.08,
+        "superBlockBrokenPerGame": 0.67,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.33,
+        "pilotShare": 0.099,
+        "droneShare": 0.041,
+        "frameCardShare": 0.02,
+        "economyShare": 0.041,
+        "topWhiffCards": [
+          [
+            "Railgun_Piercing Round",
+            5
+          ],
+          [
+            "Railgun_Hypervelocity Shot",
+            4
+          ],
+          [
+            "Railgun_Kinetic Barrage",
+            4
+          ],
+          [
+            "Greatsword_Rising Cut",
+            4
+          ],
+          [
+            "Halberd_Thrust",
+            3
+          ],
+          [
+            "Missile Rack_Missile Rack 1",
+            3
+          ]
+        ],
+        "worstLosses": [
+          {
+            "seed": "8986ee826197",
+            "terrain": "T3",
+            "vp": "1-6",
+            "kills": 0,
+            "blocks": 5,
+            "no_target": 7,
+            "sb_wasted": 0,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ae6b9aac9f12",
+            "terrain": "T3",
+            "vp": "2-5",
+            "kills": 0,
+            "blocks": 4,
+            "no_target": 2,
+            "sb_wasted": 3,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "b59ca6f87d41",
+            "terrain": "T3",
+            "vp": "4-7",
+            "kills": 2,
+            "blocks": 0,
+            "no_target": 5,
+            "sb_wasted": 3,
+            "feint_on_token": 0
+          }
+        ]
+      },
+      "aiSeatRecovery": {
+        "games": 6,
+        "scoreRate": 1.0,
+        "vpMargin": 5.333,
+        "killsPerGame": 1.17,
+        "objVpPerGame": 5.5,
+        "survivorsPerGame": 3.83,
+        "dmgPerGame": 16.2,
+        "blocksPerGame": 2.33,
+        "blocksDiscardedPerGame": 1.83,
+        "blocksKeptPerGame": 0.5,
+        "noTargetPerGame": 8.0,
+        "superBlockWastedPerGame": 0.0,
+        "superBlockBrokenPerGame": 0.17,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.5,
+        "pilotShare": 0.11,
+        "droneShare": 0.039,
+        "frameCardShare": 0.017,
+        "economyShare": 0.039,
+        "topWhiffCards": [
+          [
+            "Greatsword_Rising Cut",
+            3
+          ],
+          [
+            "Missile Rack_Missile Rack 1",
+            3
+          ],
+          [
+            "Railgun_Hypervelocity Shot",
+            3
+          ],
+          [
+            "Plasma Rifle_Plasma Stream",
+            3
+          ],
+          [
+            "Shield_Lock down",
+            2
+          ],
+          [
+            "Missile Rack_Missile Rack 2",
+            2
+          ]
+        ],
+        "worstLosses": []
+      },
+      "humanSeatConversion": {
+        "games": 6,
+        "scoreRate": 0.3333,
+        "vpMargin": -1.333,
+        "killsPerGame": 0.67,
+        "objVpPerGame": 3.33,
+        "survivorsPerGame": 3.17,
+        "dmgPerGame": 11.3,
+        "blocksPerGame": 4.17,
+        "blocksDiscardedPerGame": 3.5,
+        "blocksKeptPerGame": 0.67,
+        "noTargetPerGame": 4.5,
+        "superBlockWastedPerGame": 2.17,
+        "superBlockBrokenPerGame": 1.17,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.17,
+        "pilotShare": 0.08,
+        "droneShare": 0.045,
+        "frameCardShare": 0.027,
+        "economyShare": 0.045,
+        "topWhiffCards": [
+          [
+            "Railgun_Piercing Round",
+            3
+          ],
+          [
+            "Railgun_Kinetic Barrage",
+            3
+          ],
+          [
+            "Stun Bow_Arc shot",
+            2
+          ],
+          [
+            "Great Axe_Split",
+            2
+          ],
+          [
+            "Halberd_Thrust",
+            2
+          ],
+          [
+            "Spear_Impale",
+            2
+          ]
+        ],
+        "worstLosses": [
+          {
+            "seed": "8986ee826197",
+            "terrain": "T3",
+            "vp": "1-6",
+            "kills": 0,
+            "blocks": 5,
+            "no_target": 7,
+            "sb_wasted": 0,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ae6b9aac9f12",
+            "terrain": "T3",
+            "vp": "2-5",
+            "kills": 0,
+            "blocks": 4,
+            "no_target": 2,
+            "sb_wasted": 3,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "b59ca6f87d41",
+            "terrain": "T3",
+            "vp": "4-7",
+            "kills": 2,
+            "blocks": 0,
+            "no_target": 5,
+            "sb_wasted": 3,
+            "feint_on_token": 0
+          }
+        ]
+      }
+    },
+    "monte_carlo": {
+      "overall": {
+        "games": 12,
+        "scoreRate": 0.75,
+        "vpMargin": 1.583,
+        "killsPerGame": 1.0,
+        "objVpPerGame": 4.17,
+        "survivorsPerGame": 3.17,
+        "dmgPerGame": 16.0,
+        "blocksPerGame": 3.67,
+        "blocksDiscardedPerGame": 2.5,
+        "blocksKeptPerGame": 1.17,
+        "noTargetPerGame": 6.42,
+        "superBlockWastedPerGame": 1.08,
+        "superBlockBrokenPerGame": 0.42,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.67,
+        "pilotShare": 0.056,
+        "droneShare": 0.031,
+        "frameCardShare": 0.007,
+        "economyShare": 0.01,
+        "topWhiffCards": [
+          [
+            "Railgun_Kinetic Barrage",
+            5
+          ],
+          [
+            "Greatsword_Rising Cut",
+            5
+          ],
+          [
+            "Halberd_Thrust",
+            4
+          ],
+          [
+            "Greatsword_Cleave",
+            4
+          ],
+          [
+            "Plasma Rifle_Single Shot",
+            4
+          ],
+          [
+            "Railgun_Piercing Round",
+            3
+          ]
+        ],
+        "worstLosses": [
+          {
+            "seed": "8986ee826197",
+            "terrain": "T3",
+            "vp": "1-6",
+            "kills": 0,
+            "blocks": 6,
+            "no_target": 5,
+            "sb_wasted": 0,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ae6b9aac9f12",
+            "terrain": "T3",
+            "vp": "2-6",
+            "kills": 0,
+            "blocks": 4,
+            "no_target": 0,
+            "sb_wasted": 3,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ba0eea135698",
+            "terrain": "T3",
+            "vp": "2-5",
+            "kills": 1,
+            "blocks": 4,
+            "no_target": 2,
+            "sb_wasted": 3,
+            "feint_on_token": 0
+          }
+        ]
+      },
+      "aiSeatRecovery": {
+        "games": 6,
+        "scoreRate": 1.0,
+        "vpMargin": 4.5,
+        "killsPerGame": 1.5,
+        "objVpPerGame": 5.0,
+        "survivorsPerGame": 3.67,
+        "dmgPerGame": 18.3,
+        "blocksPerGame": 3.33,
+        "blocksDiscardedPerGame": 1.83,
+        "blocksKeptPerGame": 1.5,
+        "noTargetPerGame": 9.0,
+        "superBlockWastedPerGame": 0.17,
+        "superBlockBrokenPerGame": 0.33,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 2.0,
+        "pilotShare": 0.061,
+        "droneShare": 0.033,
+        "frameCardShare": 0.0,
+        "economyShare": 0.011,
+        "topWhiffCards": [
+          [
+            "Greatsword_Rising Cut",
+            4
+          ],
+          [
+            "Greatsword_Cleave",
+            3
+          ],
+          [
+            "Plasma Rifle_Single Shot",
+            3
+          ],
+          [
+            "Railgun_Hypervelocity Shot",
+            3
+          ],
+          [
+            "Railgun_Kinetic Barrage",
+            3
+          ],
+          [
+            "Halberd_Thrust",
+            2
+          ]
+        ],
+        "worstLosses": []
+      },
+      "humanSeatConversion": {
+        "games": 6,
+        "scoreRate": 0.5,
+        "vpMargin": -1.333,
+        "killsPerGame": 0.5,
+        "objVpPerGame": 3.33,
+        "survivorsPerGame": 2.67,
+        "dmgPerGame": 13.7,
+        "blocksPerGame": 4.0,
+        "blocksDiscardedPerGame": 3.17,
+        "blocksKeptPerGame": 0.83,
+        "noTargetPerGame": 3.83,
+        "superBlockWastedPerGame": 2.0,
+        "superBlockBrokenPerGame": 0.5,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.33,
+        "pilotShare": 0.048,
+        "droneShare": 0.029,
+        "frameCardShare": 0.019,
+        "economyShare": 0.01,
+        "topWhiffCards": [
+          [
+            "Railgun_Kinetic Barrage",
+            2
+          ],
+          [
+            "Halberd_Thrust",
+            2
+          ],
+          [
+            "Great Axe_Cleave",
+            2
+          ],
+          [
+            "Railgun_Piercing Round",
+            1
+          ],
+          [
+            "Shield_Lock down",
+            1
+          ],
+          [
+            "Assault Rifle_Aimed Fire",
+            1
+          ]
+        ],
+        "worstLosses": [
+          {
+            "seed": "8986ee826197",
+            "terrain": "T3",
+            "vp": "1-6",
+            "kills": 0,
+            "blocks": 6,
+            "no_target": 5,
+            "sb_wasted": 0,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ae6b9aac9f12",
+            "terrain": "T3",
+            "vp": "2-6",
+            "kills": 0,
+            "blocks": 4,
+            "no_target": 0,
+            "sb_wasted": 3,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ba0eea135698",
+            "terrain": "T3",
+            "vp": "2-5",
+            "kills": 1,
+            "blocks": 4,
+            "no_target": 2,
+            "sb_wasted": 3,
+            "feint_on_token": 0
+          }
+        ]
+      }
+    },
+    "monte_carlo_goal": {
+      "overall": {
+        "games": 12,
+        "scoreRate": 0.75,
+        "vpMargin": 2.167,
+        "killsPerGame": 1.17,
+        "objVpPerGame": 4.33,
+        "survivorsPerGame": 3.33,
+        "dmgPerGame": 14.9,
+        "blocksPerGame": 2.83,
+        "blocksDiscardedPerGame": 2.58,
+        "blocksKeptPerGame": 0.25,
+        "noTargetPerGame": 7.67,
+        "superBlockWastedPerGame": 1.17,
+        "superBlockBrokenPerGame": 0.67,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.42,
+        "pilotShare": 0.048,
+        "droneShare": 0.044,
+        "frameCardShare": 0.003,
+        "economyShare": 0.014,
+        "topWhiffCards": [
+          [
+            "Shield_Lock down",
+            4
+          ],
+          [
+            "Assault Rifle_Burst Fire",
+            4
+          ],
+          [
+            "Greatsword_Rising Cut",
+            4
+          ],
+          [
+            "Great Axe_Cleave",
+            4
+          ],
+          [
+            "Sword_Slice",
+            3
+          ],
+          [
+            "Spear_Impale",
+            3
+          ]
+        ],
+        "worstLosses": [
+          {
+            "seed": "8986ee826197",
+            "terrain": "T3",
+            "vp": "2-5",
+            "kills": 0,
+            "blocks": 3,
+            "no_target": 6,
+            "sb_wasted": 1,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ae6b9aac9f12",
+            "terrain": "T3",
+            "vp": "3-5",
+            "kills": 1,
+            "blocks": 2,
+            "no_target": 3,
+            "sb_wasted": 5,
+            "feint_on_token": 0
+          }
+        ]
+      },
+      "aiSeatRecovery": {
+        "games": 6,
+        "scoreRate": 1.0,
+        "vpMargin": 4.667,
+        "killsPerGame": 1.17,
+        "objVpPerGame": 5.5,
+        "survivorsPerGame": 3.83,
+        "dmgPerGame": 14.8,
+        "blocksPerGame": 3.17,
+        "blocksDiscardedPerGame": 3.17,
+        "blocksKeptPerGame": 0.0,
+        "noTargetPerGame": 10.83,
+        "superBlockWastedPerGame": 0.5,
+        "superBlockBrokenPerGame": 0.17,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.83,
+        "pilotShare": 0.056,
+        "droneShare": 0.051,
+        "frameCardShare": 0.0,
+        "economyShare": 0.006,
+        "topWhiffCards": [
+          [
+            "Assault Rifle_Burst Fire",
+            4
+          ],
+          [
+            "Shield_Lock down",
+            3
+          ],
+          [
+            "Sword_Slice",
+            3
+          ],
+          [
+            "Greatsword_Rising Cut",
+            3
+          ],
+          [
+            "Great Axe_Cleave",
+            3
+          ],
+          [
+            "Missile Rack_Missile Rack 2",
+            3
+          ]
+        ],
+        "worstLosses": []
+      },
+      "humanSeatConversion": {
+        "games": 6,
+        "scoreRate": 0.5,
+        "vpMargin": -0.333,
+        "killsPerGame": 1.17,
+        "objVpPerGame": 3.17,
+        "survivorsPerGame": 2.83,
+        "dmgPerGame": 15.0,
+        "blocksPerGame": 2.5,
+        "blocksDiscardedPerGame": 2.0,
+        "blocksKeptPerGame": 0.5,
+        "noTargetPerGame": 4.5,
+        "superBlockWastedPerGame": 1.83,
+        "superBlockBrokenPerGame": 1.17,
+        "feintOnTokenTotal": 0,
+        "reloadsPerGame": 1.0,
+        "pilotShare": 0.035,
+        "droneShare": 0.035,
+        "frameCardShare": 0.009,
+        "economyShare": 0.026,
+        "topWhiffCards": [
+          [
+            "Spear_Impale",
+            3
+          ],
+          [
+            "Spear_Thrust",
+            2
+          ],
+          [
+            "Stun Bow_Rapid fire",
+            2
+          ],
+          [
+            "Shield_Lock down",
+            1
+          ],
+          [
+            "Axe_Chop",
+            1
+          ],
+          [
+            "Axe_Split",
+            1
+          ]
+        ],
+        "worstLosses": [
+          {
+            "seed": "8986ee826197",
+            "terrain": "T3",
+            "vp": "2-5",
+            "kills": 0,
+            "blocks": 3,
+            "no_target": 6,
+            "sb_wasted": 1,
+            "feint_on_token": 0
+          },
+          {
+            "seed": "ae6b9aac9f12",
+            "terrain": "T3",
+            "vp": "3-5",
+            "kills": 1,
+            "blocks": 2,
+            "no_target": 3,
+            "sb_wasted": 5,
+            "feint_on_token": 0
+          }
+        ]
+      }
+    }
+  },
+  "humanDecisionAlignment": {
+    "heuristic": {
+      "samples": 91,
+      "alignment": 0.3038,
+      "exactMatch": 0.1099,
+      "byKind": {
+        "attack_target": {
+          "n": 4,
+          "alignment": 0.5,
+          "exactMatch": 0.5
+        },
+        "commit_actions": {
+          "n": 30,
+          "alignment": 0.2667,
+          "exactMatch": 0.0
+        },
+        "deploy": {
+          "n": 30,
+          "alignment": 0.2367,
+          "exactMatch": 0.1
+        },
+        "move": {
+          "n": 27,
+          "alignment": 0.3907,
+          "exactMatch": 0.1852
+        }
+      }
+    },
+    "goal_oriented": {
+      "samples": 116,
+      "alignment": 0.4194,
+      "exactMatch": 0.2328,
+      "byKind": {
+        "attack_target": {
+          "n": 4,
+          "alignment": 0.25,
+          "exactMatch": 0.25
+        },
+        "commit_actions": {
+          "n": 44,
+          "alignment": 0.4886,
+          "exactMatch": 0.25
+        },
+        "deploy": {
+          "n": 41,
+          "alignment": 0.3341,
+          "exactMatch": 0.1463
+        },
+        "move": {
+          "n": 27,
+          "alignment": 0.4611,
+          "exactMatch": 0.3333
+        }
+      }
+    },
+    "monte_carlo": {
+      "samples": 91,
+      "alignment": 0.3775,
+      "exactMatch": 0.1648,
+      "byKind": {
+        "attack_target": {
+          "n": 4,
+          "alignment": 0.5,
+          "exactMatch": 0.5
+        },
+        "commit_actions": {
+          "n": 30,
+          "alignment": 0.35,
+          "exactMatch": 0.1
+        },
+        "deploy": {
+          "n": 30,
+          "alignment": 0.3567,
+          "exactMatch": 0.1667
+        },
+        "move": {
+          "n": 27,
+          "alignment": 0.413,
+          "exactMatch": 0.1852
+        }
+      }
+    },
+    "monte_carlo_goal": {
+      "samples": 116,
+      "alignment": 0.3802,
+      "exactMatch": 0.1897,
+      "byKind": {
+        "attack_target": {
+          "n": 4,
+          "alignment": 0.25,
+          "exactMatch": 0.25
+        },
+        "commit_actions": {
+          "n": 44,
+          "alignment": 0.4091,
+          "exactMatch": 0.1364
+        },
+        "deploy": {
+          "n": 41,
+          "alignment": 0.3171,
+          "exactMatch": 0.1463
+        },
+        "move": {
+          "n": 27,
+          "alignment": 0.4481,
+          "exactMatch": 0.3333
+        }
+      }
+    }
+  },
+  "gaDecksVsShipped": {
+    "games": 12,
+    "gaDeckScoreRate": 0.1667,
+    "gaDeckVpMargin": -1.667
+  },
+  "commonFailureModes": {
+    "totalAuditedGames": 120,
+    "feintOnTokenTotal": 1,
+    "superBlockWastedPerGame": 0.89,
+    "superBlockBrokenPerGame": 0.53,
+    "topWhiffCards": [
+      [
+        "Greatsword_Rising Cut",
+        32
+      ],
+      [
+        "Shield_Lock down",
+        26
+      ],
+      [
+        "Halberd_Thrust",
+        24
+      ],
+      [
+        "Great Axe_Cleave",
+        16
+      ],
+      [
+        "Chainsaw_Tear",
+        13
+      ],
+      [
+        "Railgun_Kinetic Barrage",
+        12
+      ],
+      [
+        "Shield_Bash",
+        10
+      ],
+      [
+        "Railgun_Hypervelocity Shot",
+        9
+      ],
+      [
+        "Halberd_Eviscerate",
+        8
+      ],
+      [
+        "Railgun_Piercing Round",
+        8
+      ],
+      [
+        "Great Axe_Eviscerate",
+        7
+      ],
+      [
+        "Chainsaw_Rip",
+        6
+      ]
+    ]
+  }
+}

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -35,11 +36,34 @@ from ..engine import (
     is_over,
     load_cards,
     new_game,
+    scores,
     view_for,
 )
 from . import review
 
 DEFAULT_LOGS_DIR = Path(__file__).resolve().parents[2] / "playtestlogs"
+LOG_REPLAY_DECKS_DIR = Path(__file__).resolve().parent / "log_replay_decks"
+
+
+def _resolve_log_decks(decks: Sequence[str], commit: str) -> list[str]:
+    """Resolve historical `ga:*` deck references to frozen snapshots when available.
+
+    Live `decks/ga/ga_*.csv` files evolve during meta-training; freezing the
+    exact GA deck CSVs from a human playtest log's commit keeps step-for-step
+    replay and partial-replay checkpoints 100% deterministic across rounds.
+    """
+    out: list[str] = []
+    snap_dir = LOG_REPLAY_DECKS_DIR / commit if commit else None
+    for d in decks:
+        s = str(d)
+        if snap_dir is not None and snap_dir.is_dir() and s.startswith("ga:"):
+            stem = s[len("ga:") :]
+            cand = snap_dir / f"{stem}.csv"
+            if cand.is_file():
+                out.append(str(cand))
+                continue
+        out.append(s)
+    return out
 
 TRACKED_KINDS: tuple[str, ...] = (
     "commit_actions",
@@ -148,6 +172,120 @@ def _reconstruct_command(entry: Mapping[str, Any]) -> Command:
         seat=int(entry.get("seat", 0)),
         payload=dict(entry.get("payload") or {}),
     )
+
+
+def _tolerant_match_command(
+    state: Any,
+    entry: Mapping[str, Any],
+) -> Optional[Command]:
+    """Match a recorded transcript entry against `state.pending` even if older deck/terrain drifted."""
+    pending = getattr(state, "pending", None)
+    if pending is None:
+        return None
+    seat = int(pending.seat)
+    kind = str(pending.kind)
+    if str(entry.get("kind", "")) != kind or int(entry.get("seat", -1)) != seat:
+        return None
+    opts = list(pending.options or ())
+    if not opts:
+        return None
+    payload = dict(entry.get("payload") or {})
+
+    if kind == "commit_actions":
+        pick_max = getattr(pending, "pick_max", None) or len(payload.get("uids") or ()) or 2
+        take = min(int(pick_max), len(opts))
+        wanted_keys = list(entry.get("cards") or ())
+        avail = [(str(o.get("uid", "")), str(o.get("key", ""))) for o in opts]
+        chosen: list[str] = []
+        used: set[str] = set()
+        for wk in wanted_keys:
+            for uid, key in avail:
+                if uid not in used and key == wk:
+                    chosen.append(uid)
+                    used.add(uid)
+                    break
+            if len(chosen) >= take:
+                break
+        for uid, _ in avail:
+            if len(chosen) >= take:
+                break
+            if uid not in used:
+                chosen.append(uid)
+                used.add(uid)
+        return Command("commit_actions", seat, {"uids": chosen[:take]})
+
+    if kind in ("deploy", "move", "place_objective", "move_token", "effect_choice"):
+        if "x" in payload and "y" in payload:
+            tx, ty = int(payload["x"]), int(payload["y"])
+            target_frame = payload.get("frame")
+            tiled = [
+                o for o in opts
+                if "x" in o and "y" in o
+                and (target_frame is None or o.get("frame") == target_frame)
+            ]
+            if not tiled:
+                tiled = [o for o in opts if "x" in o and "y" in o]
+            if tiled:
+                best = min(
+                    tiled,
+                    key=lambda o: max(abs(int(o["x"]) - tx), abs(int(o["y"]) - ty)),
+                )
+                return Command(kind, seat, dict(best))
+
+    if kind == "choose_block":
+        wanted_keys = list(entry.get("cards") or ())
+        if wanted_keys:
+            for o in opts:
+                if str(o.get("key", "")) == wanted_keys[0]:
+                    return Command("choose_block", seat, {"uid": str(o["uid"])})
+        return Command("choose_block", seat, {"uid": str(opts[0]["uid"])})
+
+    if kind == "attack_target":
+        tid = str(payload.get("id", ""))
+        tkind = str(payload.get("kind", ""))
+        for o in opts:
+            if str(o.get("id", "")) == tid and str(o.get("kind", "")) == tkind:
+                return Command("attack_target", seat, {"kind": tkind, "id": tid})
+        return Command("attack_target", seat, {"kind": str(opts[0]["kind"]), "id": str(opts[0]["id"])})
+
+    if kind == "resolve_order":
+        want = list(payload.get("order") or ())
+        for o in opts:
+            if list(o.get("order") or ()) == want:
+                return Command("resolve_order", seat, {"order": want})
+        return Command("resolve_order", seat, {"order": list(opts[0].get("order") or ())})
+
+    if kind == "choose_actor":
+        wanted_keys = list(entry.get("cards") or ())
+        if wanted_keys:
+            for o in opts:
+                if str(o.get("key", "")) == wanted_keys[0]:
+                    return Command("choose_actor", seat, dict(o))
+        return Command("choose_actor", seat, dict(opts[0]))
+
+    if kind == "choose_frame":
+        want = str(payload.get("frame", ""))
+        for o in opts:
+            if str(o.get("frame", "")) == want:
+                return Command("choose_frame", seat, dict(o))
+        return Command("choose_frame", seat, dict(opts[0]))
+
+    if kind == "echo_card":
+        want_host = str(payload.get("host", ""))
+        for o in opts:
+            if str(o.get("host", "")) == want_host:
+                return Command("echo_card", seat, dict(o))
+        return Command("echo_card", seat, dict(opts[0]))
+
+    return Command(kind, seat, dict(opts[0]))
+
+
+def _is_nontrivial_pending(kind: str, pending: Mapping[str, Any]) -> bool:
+    opts = pending.get("options") or ()
+    if kind == "commit_actions":
+        pick_max = int(pending.get("pickMax") or pending.get("count") or 2)
+        return len(opts) > pick_max
+    return len(opts) >= 2
 
 
 def load_log_corpus(
@@ -259,8 +397,9 @@ def load_log_corpus(
 
         # Replay the transcript to capture exact redacted views before human choices.
         try:
-            player_decks = list(cfg_raw.get("playerDecks") or ())
-            ai_decks = list(cfg_raw.get("aiDecks") or ())
+            commit_hash = str((doc.get("build") or {}).get("commit") or "")
+            player_decks = _resolve_log_decks(list(cfg_raw.get("playerDecks") or ()), commit_hash)
+            ai_decks = _resolve_log_decks(list(cfg_raw.get("aiDecks") or ()), commit_hash)
             if not player_decks or not ai_decks:
                 continue
             terrain_raw = cfg_raw.get("terrainDecks") or {}
@@ -285,41 +424,46 @@ def load_log_corpus(
             if is_over(state) or state.pending is None:
                 break
             cmd = _reconstruct_command(step)
-            if (
+            is_human_tracked = (
                 str(step.get("who", "")) == "human"
                 and cmd.seat == human_seat
                 and cmd.kind in wanted_kinds
                 and (not only_winning_human or h_won)
-            ):
-                # Only keep decisions with >= 2 meaningful choices.
-                v = view_for(state, human_seat)
-                pending = v.get("pending") or {}
-                opts = pending.get("options") or []
-                is_nontrivial = (
-                    len(opts) >= 2
-                    if cmd.kind != "commit_actions"
-                    else len(pending.get("hand") or ()) > int(pending.get("count", 2) or 2)
-                )
-                if is_nontrivial:
+            )
+            pre_view = view_for(state, human_seat) if is_human_tracked else None
+            try:
+                next_state = apply_command(state, cmd)
+                matched_cmd = cmd
+            except Exception:
+                replayed_ok = False
+                # Tolerant fallback for older logs whose deck/terrain drifted slightly:
+                # only record exact-match steps as gold off-policy examples.
+                matched_cmd = _tolerant_match_command(state, step)
+                if matched_cmd is None:
+                    break
+                try:
+                    next_state = apply_command(state, matched_cmd)
+                except Exception:
+                    break
+                pre_view = None
+            if pre_view is not None:
+                pending = pre_view.get("pending") or {}
+                if _is_nontrivial_pending(matched_cmd.kind, pending):
                     game_examples.append(
                         DecisionExample(
                             game_id=game_id,
                             turn=int(state.turn),
-                            kind=cmd.kind,
+                            kind=matched_cmd.kind,
                             seat=human_seat,
-                            view=v,
-                            command=cmd,
+                            view=pre_view,
+                            command=matched_cmd,
                             vp_margin=h_vp - a_vp,
                             won=h_won,
                             frame_name=str(step.get("frame", "")),
                             card_keys=tuple(str(k) for k in (step.get("cards") or ())),
                         )
                     )
-            try:
-                state = apply_command(state, cmd)
-            except Exception:
-                replayed_ok = False
-                break
+            state = next_state
 
         if replayed_ok or len(game_examples) >= 5:
             summary.replayed_games += 1
@@ -412,7 +556,7 @@ def _command_similarity(kind: str, pred: Optional[Command], target: Command, vie
         # Partial credit for matching card keys (handles duplicate copies) or overlap.
         hand_map: dict[str, str] = {}
         pending = view.get("pending") or {}
-        for item in pending.get("hand") or ():
+        for item in (pending.get("options") or pending.get("hand") or ()):
             if isinstance(item, Mapping):
                 hand_map[str(item.get("uid", ""))] = str(item.get("key", ""))
         p_keys = Counter(hand_map.get(u, u) for u in p_uids)
@@ -512,10 +656,292 @@ def evaluate_human_alignment(
     }
 
 
+# ---------------------------------------------------------------------------
+# Partial replay checkpoints & log failure-mode analysis
+# ---------------------------------------------------------------------------
+
+_RE_LOG_RESOLVES = re.compile(r"^(?P<who>.+?) resolves (?P<key>.+?) \(initiative")
+_RE_LOG_BLOCKS = re.compile(r"^(?P<who>.+?) blocks with (?P<key>.+?) \((?P<fate>kept|discarded)\)")
+_RE_LOG_NO_TARGET = re.compile(r"^(?P<key>.+?) has no legal target$")
+_RE_LOG_DAMAGE = re.compile(r"^(?P<who>.+?) takes (?P<n>\d+) (?P<zone>High|Mid|Low) damage$")
+_RE_LOG_DESTROYED = re.compile(r"^(?P<who>.+?) is destroyed")
+_RE_LOG_RELOAD = re.compile(r"^(?P<who>.+?)'s (?P<group>.+?) must reload$")
+
+
+@dataclass
+class PartialReplayCheckpoint:
+    """A mid-game board state reconstructed from a saved human playtest log.
+
+    Stores the game config and the exact sequence of commands that bring a fresh
+    `GameState` to the checkpoint (`target_turn` planning phase) so worker
+    processes can deterministically replay up to the mid-game human position and
+    let candidate AIs play out the remainder of the game.
+    """
+
+    game_id: str
+    turn: int
+    human_seat: int
+    ai_seat: int
+    exact: bool
+    player_decks: tuple[str, ...]
+    ai_decks: tuple[str, ...]
+    seed: Optional[int]
+    frames_per_side: int
+    terrain_decks: Optional[dict[int, str]]
+    prefix_commands: tuple[tuple[str, int, dict[str, Any]], ...]
+    orig_human_vp: int
+    orig_ai_vp: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "game_id": self.game_id,
+            "turn": self.turn,
+            "human_seat": self.human_seat,
+            "ai_seat": self.ai_seat,
+            "exact": self.exact,
+            "player_decks": list(self.player_decks),
+            "ai_decks": list(self.ai_decks),
+            "seed": self.seed,
+            "frames_per_side": self.frames_per_side,
+            "terrain_decks": self.terrain_decks,
+            "prefix_commands": [
+                {"kind": k, "seat": s, "payload": p}
+                for k, s, p in self.prefix_commands
+            ],
+            "orig_human_vp": self.orig_human_vp,
+            "orig_ai_vp": self.orig_ai_vp,
+        }
+
+
+def reconstruct_checkpoint_state(cp: PartialReplayCheckpoint | Mapping[str, Any]):
+    """Reconstruct the `GameState` at a saved `PartialReplayCheckpoint`."""
+    d = cp.to_dict() if isinstance(cp, PartialReplayCheckpoint) else dict(cp)
+    t_raw = d.get("terrain_decks")
+    t_decks = {int(k): str(v) for k, v in t_raw.items()} if isinstance(t_raw, Mapping) else None
+    gcfg = GameConfig(
+        player_decks=list(d["player_decks"]),
+        ai_decks=list(d["ai_decks"]),
+        seed=d.get("seed"),
+        frames_per_side=int(d.get("frames_per_side") or len(d["player_decks"]) or 3),
+        terrain_decks=t_decks,
+    )
+    state = new_game(gcfg)
+    for item in d.get("prefix_commands") or ():
+        cmd = Command(str(item["kind"]), int(item["seat"]), dict(item.get("payload") or {}))
+        state = apply_command(state, cmd)
+    return state
+
+
+def load_partial_replay_checkpoints(
+    logs_dir: str | Path = DEFAULT_LOGS_DIR,
+    *,
+    target_turns: Sequence[int] = (2, 3),
+    max_checkpoints: int = 16,
+) -> list[PartialReplayCheckpoint]:
+    """Build mid-game partial replay checkpoints from saved human logs.
+
+    Prioritizes logs that replay 100% step-for-step (`exact=True`), then fills
+    remaining slots with tolerant prefix replays from older winning human logs
+    so partial replay checks cover diverse squads, factions, and terrains.
+    """
+    root = Path(logs_dir)
+    files = sorted(root.glob("*.json"), reverse=True)
+    wanted_turns = sorted(set(int(t) for t in target_turns))
+    exact_cps: list[PartialReplayCheckpoint] = []
+    tolerant_cps: list[PartialReplayCheckpoint] = []
+
+    for path in files:
+        try:
+            doc = review.load(path)
+        except Exception:
+            continue
+        cfg_raw = doc.get("config") or {}
+        commit_hash = str((doc.get("build") or {}).get("commit") or "")
+        player_decks = _resolve_log_decks(list(cfg_raw.get("playerDecks") or ()), commit_hash)
+        ai_decks = _resolve_log_decks(list(cfg_raw.get("aiDecks") or ()), commit_hash)
+        if not player_decks or not ai_decks:
+            continue
+        sc = doc.get("scores") or {}
+        human_seat = int(doc.get("humanSeat", 0))
+        ai_seat = int(doc.get("aiSeat", 1 - human_seat))
+        h_vp = int(sc.get(str(human_seat), sc.get(human_seat, 0)) or 0)
+        a_vp = int(sc.get(str(ai_seat), sc.get(ai_seat, 0)) or 0)
+        if h_vp <= a_vp:
+            continue
+        terrain_raw = cfg_raw.get("terrainDecks") or {}
+        terrain_by_seat = {
+            int(k): str(v) for k, v in terrain_raw.items() if v
+        } or None
+        frames_per_side = int(cfg_raw.get("framesPerSide") or len(player_decks) or 3)
+        try:
+            state = new_game(
+                GameConfig(
+                    player_decks=player_decks,
+                    ai_decks=ai_decks,
+                    seed=cfg_raw.get("seed"),
+                    frames_per_side=frames_per_side,
+                    terrain_decks=terrain_by_seat,
+                )
+            )
+        except Exception:
+            continue
+
+        game_id = str(doc.get("gameId") or path.stem)
+        exact_so_far = True
+        prefix: list[tuple[str, int, dict[str, Any]]] = []
+        captured_turns: set[int] = set()
+        max_t = max(wanted_turns)
+
+        for step in doc.get("transcript") or []:
+            if is_over(state) or state.pending is None:
+                break
+            cur_turn = int(state.turn)
+            if cur_turn in wanted_turns and cur_turn not in captured_turns and str(state.phase) == "planning":
+                cp = PartialReplayCheckpoint(
+                    game_id=game_id,
+                    turn=cur_turn,
+                    human_seat=human_seat,
+                    ai_seat=ai_seat,
+                    exact=exact_so_far,
+                    player_decks=tuple(player_decks),
+                    ai_decks=tuple(ai_decks),
+                    seed=cfg_raw.get("seed"),
+                    frames_per_side=frames_per_side,
+                    terrain_decks=terrain_by_seat,
+                    prefix_commands=tuple(prefix),
+                    orig_human_vp=h_vp,
+                    orig_ai_vp=a_vp,
+                )
+                if exact_so_far:
+                    exact_cps.append(cp)
+                else:
+                    tolerant_cps.append(cp)
+                captured_turns.add(cur_turn)
+                if cur_turn >= max_t:
+                    break
+
+            cmd = _reconstruct_command(step)
+            try:
+                state = apply_command(state, cmd)
+                prefix.append((cmd.kind, int(cmd.seat), dict(cmd.payload)))
+            except Exception:
+                exact_so_far = False
+                matched = _tolerant_match_command(state, step)
+                if matched is None:
+                    # Older log had an extra/missing intermediate prompt (e.g. choose_frame
+                    # or mulligan); advance legally with the first offered option so we
+                    # can still reach the Turn 2/3 mid-game checkpoint.
+                    p_cur = getattr(state, "pending", None)
+                    if p_cur is None or not p_cur.options:
+                        break
+                    p_kind = str(p_cur.kind)
+                    p_seat = int(p_cur.seat)
+                    if p_kind == "commit_actions":
+                        pk = min(int(getattr(p_cur, "pick_max", 2) or 2), len(p_cur.options))
+                        matched = Command(p_kind, p_seat, {"uids": [str(o["uid"]) for o in p_cur.options[:pk]]})
+                    else:
+                        matched = Command(p_kind, p_seat, dict(p_cur.options[0]))
+                try:
+                    state = apply_command(state, matched)
+                    prefix.append((matched.kind, int(matched.seat), dict(matched.payload)))
+                except Exception:
+                    break
+
+    combined = exact_cps + tolerant_cps
+    return combined[:max_checkpoints]
+
+
+def analyze_game_log_failures(
+    log_entries: Sequence[Any],
+    frames: Mapping[str, Any],
+    cards: Mapping[str, Any],
+    *,
+    feint_on_token_counts: Optional[Mapping[int, int]] = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Extract per-seat combat and failure-mode diagnostics from a finished game log."""
+    diag: dict[int, Counter[str]] = {0: Counter(), 1: Counter()}
+    whiff_cards: dict[int, Counter[str]] = {0: Counter(), 1: Counter()}
+    frame_seat = {
+        fid: int(f.seat if hasattr(f, "seat") else f.get("seat", 0))
+        for fid, f in frames.items()
+    }
+    last_resolver_seat: Optional[int] = None
+    last_resolver_card: Optional[str] = None
+
+    for entry in log_entries:
+        txt = str(entry.text if hasattr(entry, "text") else entry.get("text", ""))
+        m = _RE_LOG_RESOLVES.match(txt)
+        if m:
+            who, key = m.group("who"), m.group("key")
+            s = frame_seat.get(who, 0 if who.startswith("Blue ") else 1)
+            last_resolver_seat = s
+            last_resolver_card = key
+            diag[s]["resolves"] += 1
+            c = cards.get(key)
+            if c is not None:
+                diag[s][f"type_{c.card_type}"] += 1
+                if "feint" in (c.keywords or ()):
+                    diag[s]["feint_resolves"] += 1
+                if len(c.initiative) >= 2 or "extra action" in (c.text or "").lower() or "resolve twice" in (c.text or "").lower():
+                    diag[s]["economy"] += 1
+            continue
+        m = _RE_LOG_BLOCKS.match(txt)
+        if m:
+            who, key, fate = m.group("who"), m.group("key"), m.group("fate")
+            defender_s = frame_seat.get(who, 0 if who.startswith("Blue ") else 1)
+            attacker_s = 1 - defender_s
+            diag[defender_s]["blocks"] += 1
+            c = cards.get(key)
+            is_super_card = bool(c is not None and any(int(v or 0) >= 2 for v in (c.blocks or {}).values()))
+            if fate == "kept":
+                diag[defender_s]["blocks_kept"] += 1
+                if is_super_card:
+                    diag[attacker_s]["super_block_wasted"] += 1
+            else:
+                diag[defender_s]["blocks_discarded"] += 1
+                if is_super_card:
+                    diag[attacker_s]["super_block_broken"] += 1
+            continue
+        m = _RE_LOG_NO_TARGET.match(txt)
+        if m:
+            key = m.group("key")
+            s = getattr(entry, "seat", None)
+            if s not in (0, 1):
+                s = last_resolver_seat
+            if s in (0, 1):
+                diag[s]["no_target"] += 1
+                whiff_cards[s][key] += 1
+            continue
+        m = _RE_LOG_DAMAGE.match(txt)
+        if m:
+            who, dmg = m.group("who"), int(m.group("n"))
+            victim_s = frame_seat.get(who, 0 if who.startswith("Blue ") else 1)
+            diag[1 - victim_s]["damage_dealt"] += dmg
+            continue
+        m = _RE_LOG_RELOAD.match(txt)
+        if m:
+            who = m.group("who")
+            s = frame_seat.get(who, 0 if who.startswith("Blue ") else 1)
+            diag[s]["reloads_triggered"] += 1
+            continue
+
+    out = []
+    for s in (0, 1):
+        d = dict(diag[s])
+        if feint_on_token_counts is not None:
+            d["feint_on_token"] = int(feint_on_token_counts.get(s, 0))
+        d["whiff_cards"] = dict(whiff_cards[s])
+        out.append(d)
+    return out[0], out[1]
+
+
 def main() -> int:
     summary, examples = load_log_corpus()
+    save_log_priors(summary)
+    cps = load_partial_replay_checkpoints()
     print(json.dumps(summary.to_dict(), indent=2))
     print(f"Total nontrivial winning human decision examples: {len(examples)}")
+    print(f"Partial replay checkpoints loaded: {len(cps)} (exact={sum(1 for c in cps if c.exact)})")
     return 0
 
 

@@ -1,22 +1,22 @@
 card,is_opening_hand
+Wunderkid_Parallel Action,0
 Wunderkid_Portal,0
-Wunderkid_Showboating,0
-Stun Baton_Overcharge,0
-Stun Baton_Shock,0
-Stun Baton_Strike,1
-Stun Baton_Zap,0
-Cannon_Airburst,0
-Cannon_Cannon,0
-Cannon_Fullbore,0
-Cannon_Pummel,0
-Knife_Cut,1
-Knife_Lunge,0
-Knife_Slit,1
-Knife_Stab,0
-Booster_Quick Step,1
-Booster_Evasive Maneuvers,0
-Basic_Sprint,1
-Basic_Sprint,1
+Wunderkid_Ace Reflexes,1
+Wunderkid_Net Speed,0
+Sniper Rifle_Calibrated Hit,1
+Sniper Rifle_Headshot,1
+Sniper Rifle_Heartpiercer,1
+Sniper Rifle_Patience's Reward,0
+Chain_Catch,0
+Chain_Tangle,0
+Chain_Throttle,1
+Chain_Whip,0
+Plasma Rifle_Charged Shot,0
+Plasma Rifle_Plasma Stream,0
+Plasma Rifle_Single Shot,0
+Plasma Rifle_Vent,0
+Booster_Jump,0
+Booster_Shoulder barge,1
 Basic_Throw,1
-Basic_Throw,0
-Basic_Dodge,0
+Basic_Sprint,0
+Basic_Sprint,0

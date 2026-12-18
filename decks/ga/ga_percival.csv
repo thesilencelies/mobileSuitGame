@@ -1,22 +1,22 @@
 card,is_opening_hand
-Engineer_Precision Tuning,0
+Engineer_Battlefield Repairs,0
 Engineer_Gravity Well,1
-Engineer_Sensory Overload,0
-Halberd_Crush,0
-Halberd_Eviscerate,0
-Halberd_Sweep,0
-Halberd_Thrust,1
-Halberd_Crush,0
-Halberd_Eviscerate,0
-Halberd_Sweep,0
-Halberd_Thrust,0
-Shield_Bash,1
-Shield_Full Guard,1
-Shield_Lock down,1
-Shield_Push on,1
-Shield_Bash,0
-Shield_Full Guard,1
-Shield_Lock down,0
-Shield_Push on,0
-Booster_Boomerang,0
-Booster_Jump,0
+Engineer_Precision Tuning,1
+Kinetic Hammer_Batter,0
+Kinetic Hammer_Heavy Swing,1
+Kinetic Hammer_Slam,1
+Kinetic Hammer_Strike,1
+Assault Rifle_Aimed Fire,0
+Assault Rifle_Burst Fire,0
+Assault Rifle_Covering Fire,0
+Assault Rifle_From the hip,0
+Greatsword_Grand Sweep,1
+Greatsword_Cleave,0
+Greatsword_Parry,0
+Greatsword_Rising Cut,0
+Stun Bow_Arc shot,0
+Stun Bow_Low blow,1
+Stun Bow_Rapid fire,0
+Stun Bow_Straight shot,0
+Booster_Quick Step,0
+Booster_Accelerate,0

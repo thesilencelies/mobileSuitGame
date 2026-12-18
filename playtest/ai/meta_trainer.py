@@ -52,7 +52,7 @@ from ..engine import (
 from ..engine import cards as cardlib
 from .agent import Agent
 from .arena import MAX_DECISIONS, OBJECTIVE_MIXES
-from .baseline import BaiterAgent, CamperAgent
+from .baseline import BaiterAgent, CamperAgent, DuelistAgent
 from .board_eval import (
     ALL_FEATURE_NAMES,
     DEFAULT_BOARD_EVAL_WEIGHTS,
@@ -74,7 +74,14 @@ from .ga import (
 )
 from .goal_agent import GoalOrientedAgent
 from .goals import DEFAULT_GOAL_REGISTRY, ESSENTIAL_GOALS, GOAL_WEIGHT_MAX, GOAL_WEIGHT_MIN
-from .log_baseline import DEFAULT_PRIORS_PATH
+from .log_baseline import (
+    DEFAULT_PRIORS_PATH,
+    analyze_game_log_failures,
+    evaluate_human_alignment,
+    load_log_corpus,
+    load_partial_replay_checkpoints,
+    reconstruct_checkpoint_state,
+)
 from .model_params import default_model_params_path, load_model_params, save_model_params
 from .monte_carlo_agent import MonteCarloAgent
 from .monte_carlo_goal_agent import MonteCarloGoalAgent
@@ -233,6 +240,8 @@ def _build_side_agent(
         return CamperAgent(seat=seat, catalogue=cat_json, seed=seed, name="camper")
     if kind == "baiter":
         return BaiterAgent(seat=seat, catalogue=cat_json, seed=seed, name="baiter")
+    if kind == "duelist":
+        return DuelistAgent(seat=seat, catalogue=cat_json, seed=seed, name="duelist")
     if kind == "baseline":
         return Agent(
             seat=seat,
@@ -321,11 +330,21 @@ def _eval_game_worker(task: dict[str, Any]) -> dict[str, Any]:
 
     t0 = time.perf_counter()
     steps = 0
+    feint_on_token = {0: 0, 1: 0}
     while not is_over(state) and steps < MAX_DECISIONS:
         seat = int(state.pending.seat)
         cmd = (a0 if seat == 0 else a1).act(view_for(state, seat))
         if cmd is None:
             break
+        if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "token":
+            tid = str((cmd.payload or {}).get("id", ""))
+            tok = state.tokens.get(tid)
+            res = getattr(state, "resolution", None)
+            if tok is not None and tok.kind != "image" and res is not None:
+                inst = state.cards.get(res.uid)
+                rc = _W_CARDS.get(inst.key) if inst is not None else None
+                if rc is not None and "feint" in (rc.keywords or ()):
+                    feint_on_token[seat] += 1
         state = apply_command(state, cmd)
         steps += 1
     dt = time.perf_counter() - t0
@@ -355,48 +374,117 @@ def _eval_game_worker(task: dict[str, Any]) -> dict[str, Any]:
     }
 
     if task.get("diagnostics"):
-        diag = {
-            0: Counter(),
-            1: Counter(),
-        }
-        frame_seat = {f.id: f.seat for f in state.frames.values()}
-        last_resolver_seat: Optional[int] = None
-        for entry in state.log:
-            txt = str(entry.text if hasattr(entry, "text") else entry.get("text", ""))
-            m = _RE_RESOLVES.match(txt)
-            if m:
-                who, key = m.group("who"), m.group("key")
-                s = frame_seat.get(who, 0 if who.startswith("Blue ") else 1)
-                last_resolver_seat = s
-                diag[s]["resolves"] += 1
-                c = _W_CARDS.get(key)
-                if c is not None:
-                    diag[s][f"type_{c.card_type}"] += 1
-                    if len(c.initiative) >= 2 or "extra action" in (c.text or "").lower():
-                        diag[s]["economy"] += 1
-                continue
-            m = _RE_BLOCKS.match(txt)
-            if m:
-                who = m.group("who")
-                s = frame_seat.get(who, 0 if who.startswith("Blue ") else 1)
-                diag[s]["blocks"] += 1
-                continue
-            m = _RE_NO_TARGET.match(txt)
-            if m:
-                s = getattr(entry, "seat", None)
-                if s not in (0, 1):
-                    s = last_resolver_seat
-                if s in (0, 1):
-                    diag[s]["no_target"] += 1
-                continue
-            m = _RE_DAMAGE.match(txt)
-            if m:
-                who, dmg = m.group("who"), int(m.group("n"))
-                victim_s = frame_seat.get(who, 0 if who.startswith("Blue ") else 1)
-                diag[1 - victim_s]["damage_dealt"] += dmg
-        out["diag"] = (dict(diag[0]), dict(diag[1]))
+        out["diag"] = analyze_game_log_failures(
+            state.log, state.frames, _W_CARDS, feint_on_token_counts=feint_on_token
+        )
 
     return out
+
+
+def _eval_partial_replay_worker(task: dict[str, Any]) -> dict[str, Any]:
+    """Continue a saved human mid-game checkpoint with a candidate AI on one seat."""
+    global _W_CARDS, _W_CAT_JSON
+    if _W_CAT_JSON is None:
+        _worker_init()
+    assert _W_CAT_JSON is not None and _W_CARDS is not None
+
+    cp = task["checkpoint"]
+    state = reconstruct_checkpoint_state(cp)
+    cand_seat = int(task["cand_seat"])
+    sw = int(task.get("search_width", 20))
+    seed = int(task.get("seed", 1))
+    decks0 = list(cp["player_decks"])
+    decks1 = list(cp["ai_decks"])
+    opp_spec = task.get("opp_spec") or {"kind": "baseline"}
+
+    side0 = task["cand_spec"] if cand_seat == 0 else opp_spec
+    side1 = task["cand_spec"] if cand_seat == 1 else opp_spec
+    a0 = _build_side_agent(side0, 0, _W_CAT_JSON, seed * 2 + 1, decks0, sw)
+    a1 = _build_side_agent(side1, 1, _W_CAT_JSON, seed * 2 + 2, decks1, sw)
+
+    start_log_len = len(state.log)
+    t0 = time.perf_counter()
+    steps = 0
+    feint_on_token = {0: 0, 1: 0}
+    while not is_over(state) and state.pending is not None and steps < MAX_DECISIONS:
+        seat = int(state.pending.seat)
+        cmd = (a0 if seat == 0 else a1).act(view_for(state, seat))
+        if cmd is None:
+            break
+        if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "token":
+            tid = str((cmd.payload or {}).get("id", ""))
+            tok = state.tokens.get(tid)
+            res = getattr(state, "resolution", None)
+            if tok is not None and tok.kind != "image" and res is not None:
+                inst = state.cards.get(res.uid)
+                rc = _W_CARDS.get(inst.key) if inst is not None else None
+                if rc is not None and "feint" in (rc.keywords or ()):
+                    feint_on_token[seat] += 1
+        state = apply_command(state, cmd)
+        steps += 1
+    dt = time.perf_counter() - t0
+
+    sc = scores(state)
+    vp0, vp1 = int(sc.get(0, 0)), int(sc.get(1, 0))
+    kills = {
+        0: sum(1 for f in state.frames.values() if f.seat == 1 and not f.alive),
+        1: sum(1 for f in state.frames.values() if f.seat == 0 and not f.alive),
+    }
+    survivors = {
+        0: sum(1 for f in state.frames.values() if f.seat == 0 and f.alive),
+        1: sum(1 for f in state.frames.values() if f.seat == 1 and f.alive),
+    }
+    obj_vp = {0: max(0, vp0 - kills[0]), 1: max(0, vp1 - kills[1])}
+
+    out: dict[str, Any] = {
+        "tag": task.get("tag"),
+        "game_id": cp["game_id"],
+        "checkpoint_turn": cp["turn"],
+        "exact": bool(cp.get("exact")),
+        "cand_seat": cand_seat,
+        "vp": (vp0, vp1),
+        "kills": (kills[0], kills[1]),
+        "obj_vp": (obj_vp[0], obj_vp[1]),
+        "survivors": (survivors[0], survivors[1]),
+        "elapsed": round(dt, 3),
+    }
+    if task.get("diagnostics"):
+        # Analyze only the log entries generated AFTER the human checkpoint takeover!
+        out["diag"] = analyze_game_log_failures(
+            state.log[start_log_len:], state.frames, _W_CARDS,
+            feint_on_token_counts=feint_on_token,
+        )
+    return out
+
+
+_W_HUMAN_EXAMPLES: Optional[list[Any]] = None
+
+
+def _eval_alignment_worker(task: dict[str, Any]) -> dict[str, Any]:
+    """Evaluate off-policy winning human decision alignment for one AI spec."""
+    global _W_CAT_JSON, _W_HUMAN_EXAMPLES
+    if _W_CAT_JSON is None:
+        _worker_init()
+    if _W_HUMAN_EXAMPLES is None:
+        _, _W_HUMAN_EXAMPLES = load_log_corpus(only_winning_human=True)
+    assert _W_CAT_JSON is not None
+
+    spec = task["spec"]
+    sw = int(task.get("search_width", 20))
+    max_ex = int(task.get("max_examples", 48))
+    seed = int(task.get("seed", 17))
+
+    def factory(seat: int, cat: Mapping[str, Any], s: int) -> Any:
+        return _build_side_agent(spec, seat, cat, s, (), sw)
+
+    res = evaluate_human_alignment(
+        factory,
+        _W_HUMAN_EXAMPLES,
+        catalogue=_W_CAT_JSON,
+        max_examples=max_ex,
+        seed=seed,
+    )
+    return {"tag": task.get("tag"), "result": res}
 
 
 # ---------------------------------------------------------------------------
@@ -738,6 +826,8 @@ def run_ai_round(
     champions: dict[str, AIGenome] = {cat: copy.deepcopy(pops[cat][0]) for cat in ALL_CATEGORIES}
     history: list[dict[str, Any]] = []
     total_games = 0
+    human_cps = [cp.to_dict() for cp in load_partial_replay_checkpoints(target_turns=(2, 3), max_checkpoints=8)]
+    align_cache: dict[str, float] = {}
 
     def log(msg: str) -> None:
         if not quiet:
@@ -745,13 +835,14 @@ def run_ai_round(
 
     log(
         f"[AI Round {round_num}] Starting {generations} gens × {len(ALL_CATEGORIES)} models "
-        f"(pop={pop_size}/model, squads={len(squads)}, sw={search_width}, workers={workers})"
+        f"(pop={pop_size}/model, squads={len(squads)}, human_cps={len(human_cps)}, sw={search_width}, workers={workers})"
     )
 
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init) as ex:
         for gen in range(generations):
             t_gen = time.perf_counter()
             tasks: list[dict[str, Any]] = []
+            align_tasks: list[dict[str, Any]] = []
             terrain_a = OBJECTIVE_MIXES[(gen * 2) % len(OBJECTIVE_MIXES)]
             terrain_b = OBJECTIVE_MIXES[(gen * 2 + 1) % len(OBJECTIVE_MIXES)]
 
@@ -768,19 +859,28 @@ def run_ai_round(
                     sq_b = list(squads[(gen + idx + 1) % len(squads)])
                     g_spec = g.to_side_spec(fast_mc=True)
                     base_seed = seed * 10000 + round_num * 1000 + gen * 73 + idx * 7
+                    if g.genome_id not in align_cache:
+                        align_tasks.append({
+                            "tag": g.genome_id,
+                            "spec": g_spec,
+                            "search_width": search_width,
+                            "max_examples": 40,
+                            "seed": seed + round_num * 31,
+                        })
 
-                    # 1 baseline game (alternating seat & terrain each gen)
+                    # 1 anchor game: alternate untuned baseline & human-style duelist
+                    anchor_opp = {"kind": "duelist"} if (gen % 3 == 2) else {"kind": "baseline"}
                     if (gen + idx) % 2 == 0:
                         tasks.append({
                             "tag": ("base", cat, idx, 0),
-                            "side0": g_spec, "side1": {"kind": "baseline"},
+                            "side0": g_spec, "side1": anchor_opp,
                             "decks0": sq_a, "decks1": sq_b,
                             "terrain": terrain_a, "seed": base_seed + 1, "search_width": search_width,
                         })
                     else:
                         tasks.append({
                             "tag": ("base", cat, idx, 1),
-                            "side0": {"kind": "baseline"}, "side1": g_spec,
+                            "side0": anchor_opp, "side1": g_spec,
                             "decks0": sq_b, "decks1": sq_a,
                             "terrain": terrain_b, "seed": base_seed + 2, "search_width": search_width,
                         })
@@ -819,6 +919,10 @@ def run_ai_round(
                         "search_width": search_width,
                     })
 
+            if align_tasks:
+                for ares in ex.map(_eval_alignment_worker, align_tasks):
+                    align_cache[str(ares["tag"])] = float(ares["result"].get("alignment", 0.5))
+
             results = list(ex.map(_eval_game_worker, tasks))
             total_games += len(results)
 
@@ -851,12 +955,13 @@ def run_ai_round(
                     bs = statistics.fmean(b["base"]) if b["base"] else 0.5
                     os_ = statistics.fmean(b["other"]) if b["other"] else 0.5
                     ss = statistics.fmean(b["self"]) if b["self"] else 0.5
+                    ha = align_cache.get(g.genome_id, 0.5)
                     g.baseline_score = bs
                     g.other_score = os_
                     g.self_score = ss
                     g.vp_margin = statistics.fmean(b["vp"]) if b["vp"] else 0.0
-                    # Smooth rolling fitness with stronger multi-gen elite memory
-                    new_fit = 0.45 * bs + 0.30 * os_ + 0.25 * ss
+                    # Human-anchored smooth rolling fitness (prevents inbred self-play drift)
+                    new_fit = 0.38 * bs + 0.25 * os_ + 0.25 * ss + 0.12 * ha
                     g.fitness = (0.55 * g.fitness + 0.45 * new_fit) if g.fitness > 0.0 else new_fit
 
                 pops[cat].sort(key=lambda x: x.fitness, reverse=True)
@@ -869,6 +974,7 @@ def run_ai_round(
                     "fitness": round(best.fitness, 4),
                     "base": round(best.baseline_score, 3),
                     "other": round(best.other_score, 3),
+                    "humanAlign": round(align_cache.get(best.genome_id, 0.5), 3),
                     "vp": round(best.vp_margin, 2),
                 }
 
@@ -890,15 +996,18 @@ def run_ai_round(
             history.append(gen_summary)
             if (gen + 1) % 10 == 0 or gen == 0 or gen + 1 == generations:
                 parts = " | ".join(
-                    f"{c[:4]}:{gen_summary['categories'][c]['fitness']:.3f}(vp{gen_summary['categories'][c]['vp']:+.2f})"
+                    f"{c[:4]}:{gen_summary['categories'][c]['fitness']:.3f}(vp{gen_summary['categories'][c]['vp']:+.2f},ha{gen_summary['categories'][c]['humanAlign']:.2f})"
                     for c in ALL_CATEGORIES
                 )
                 log(f"  gen {gen+1:2d}/{generations} ({time.perf_counter()-t_gen:.1f}s): {parts}")
 
-        # Finalist playoff on fresh seeds (16 games each vs baseline across all 4 terrains)
-        # including BOTH pre-round saved champion AND clean default anchor so noisy spikes never regress.
-        log(f"[AI Round {round_num}] Running 16-game fresh-seed finalist playoff...")
+        # Finalist playoff on fresh seeds (16 games: baseline + duelist) + human partial
+        # replay checks (8 mid-game continuations) + full human decision alignment so
+        # noisy self-play spikes never displace a stronger human-anchored champion.
+        log(f"[AI Round {round_num}] Running fresh-seed + human partial-replay finalist playoff...")
         playoff_tasks: list[dict[str, Any]] = []
+        pr_tasks: list[dict[str, Any]] = []
+        po_align_tasks: list[dict[str, Any]] = []
         finalists_by_cat: dict[str, list[AIGenome]] = {}
         for cat in ALL_CATEGORIES:
             cands = [pops[cat][0]]
@@ -911,33 +1020,61 @@ def run_ai_round(
             finalists_by_cat[cat] = cands
             for f_idx, cand in enumerate(cands):
                 spec = cand.to_side_spec(fast_mc=False)
+                po_align_tasks.append({
+                    "tag": (cat, f_idx),
+                    "spec": spec,
+                    "search_width": 24,
+                    "max_examples": 120,
+                    "seed": seed + round_num * 97,
+                })
                 for g_i in range(16):
                     sq_a = list(squads[g_i % len(squads)])
                     sq_b = list(squads[(g_i + 1) % len(squads)])
                     ter = OBJECTIVE_MIXES[g_i % len(OBJECTIVE_MIXES)]
                     pseed = seed * 99991 + round_num * 3000 + g_i * 13
+                    opp_spec = {"kind": "duelist"} if g_i >= 10 else {"kind": "baseline"}
                     if g_i % 2 == 0:
                         playoff_tasks.append({
                             "tag": (cat, f_idx, 0),
-                            "side0": spec, "side1": {"kind": "baseline"},
+                            "side0": spec, "side1": opp_spec,
                             "decks0": sq_a, "decks1": sq_b,
                             "terrain": ter, "seed": pseed, "search_width": 24,
                         })
                     else:
                         playoff_tasks.append({
                             "tag": (cat, f_idx, 1),
-                            "side0": {"kind": "baseline"}, "side1": spec,
+                            "side0": opp_spec, "side1": spec,
                             "decks0": sq_b, "decks1": sq_a,
                             "terrain": ter, "seed": pseed, "search_width": 24,
                         })
+                # 8 partial-replay checks from saved human mid-game checkpoints
+                for cp_i, cp in enumerate(human_cps[:8]):
+                    cand_seat = cp["ai_seat"] if cp_i % 2 == 0 else cp["human_seat"]
+                    opp_spec = {"kind": "duelist"} if cand_seat == cp["ai_seat"] else {"kind": "baseline"}
+                    pr_tasks.append({
+                        "tag": (cat, f_idx, cand_seat),
+                        "checkpoint": cp,
+                        "cand_seat": cand_seat,
+                        "cand_spec": spec,
+                        "opp_spec": opp_spec,
+                        "search_width": 24,
+                        "seed": seed * 4441 + round_num * 100 + cp_i,
+                    })
 
         po_res = list(ex.map(_eval_game_worker, playoff_tasks))
-        total_games += len(po_res)
+        pr_res = list(ex.map(_eval_partial_replay_worker, pr_tasks)) if pr_tasks else []
+        po_align_res = {
+            r["tag"]: float(r["result"].get("alignment", 0.5))
+            for r in ex.map(_eval_alignment_worker, po_align_tasks)
+        }
+        total_games += len(po_res) + len(pr_res)
         saved_paths: dict[str, str] = {}
         final_champs: dict[str, Any] = {}
         for cat in ALL_CATEGORIES:
             best_cand = finalists_by_cat[cat][0]
-            best_po = -999.0
+            best_combined = -999.0
+            best_pr_u = 0.5
+            best_ha = 0.5
             for f_idx, cand in enumerate(finalists_by_cat[cat]):
                 sub = [r for r in po_res if r["tag"][0] == cat and r["tag"][1] == f_idx]
                 utils, vps = [], []
@@ -948,19 +1085,34 @@ def run_ai_round(
                     vps.append(my_vp - op_vp)
                 po_u = statistics.fmean(utils) if utils else 0.5
                 po_vp = statistics.fmean(vps) if vps else 0.0
-                if po_u > best_po:
-                    best_po = po_u
+
+                pr_sub = [r for r in pr_res if r["tag"][0] == cat and r["tag"][1] == f_idx]
+                pr_utils = []
+                for r in pr_sub:
+                    s = r["cand_seat"]
+                    mv, ov = (r["vp"][0], r["vp"][1]) if s == 0 else (r["vp"][1], r["vp"][0])
+                    pr_utils.append(_match_utility(mv, ov))
+                pr_u = statistics.fmean(pr_utils) if pr_utils else po_u
+                ha = po_align_res.get((cat, f_idx), 0.5)
+                combined = 0.55 * po_u + 0.30 * pr_u + 0.15 * ha
+                if combined > best_combined:
+                    best_combined = combined
+                    best_pr_u = pr_u
+                    best_ha = ha
                     best_cand = cand
                     best_cand.baseline_score = po_u
                     best_cand.vp_margin = po_vp
             champions[cat] = best_cand
             payload = best_cand.export_saved_payload(round_num, round_num * generations)
+            payload["meta"]["partialReplayScore"] = round(best_pr_u, 4)
+            payload["meta"]["humanAlignment"] = round(best_ha, 4)
             p = save_model_params(cat, payload, version=round_num)
             saved_paths[cat] = str(p)
             final_champs[cat] = payload
             log(
                 f"  -> {cat:17s} winner={best_cand.genome_id} "
-                f"playoff_score={best_cand.baseline_score:.3f} vp={best_cand.vp_margin:+.2f}"
+                f"playoff={best_cand.baseline_score:.3f} vp={best_cand.vp_margin:+.2f} "
+                f"partialReplay={best_pr_u:.3f} humanAlign={best_ha:.3f}"
             )
 
     elapsed = time.perf_counter() - t0
@@ -1300,8 +1452,12 @@ def run_deck_round(
                     next_pop.append(DeckSquad(id=f"ds_r{round_num}_g{gen+1}_{len(next_pop)}", units=new_units))
                 population = next_pop
 
-        # Held-out per-group gate: test each 3-frame group independently (4 games per group
-        # = 16 games across all 4 AI models & terrains) and accept each group that improves!
+        # Held-out per-group 3-way mirror gate: for each 3-frame group, run a
+        # round-robin across (new GA, old GA, shipped human decks for the EXACT
+        # same 3 frames) across all 4 AI models & terrains (12 games/group:
+        # 4 new vs old, 4 new vs shipped, 4 old vs shipped). Pick the highest-
+        # scoring build so GA decks strictly climb above shipped human decks and
+        # can never drift downward by beating only a weak prior GA build.
         gate_tasks: list[dict[str, Any]] = []
         groups = [
             frame_names[i : i + frames_per_side]
@@ -1317,50 +1473,84 @@ def run_deck_round(
              for fn in grp]
             for grp in groups
         ]
+        shipped_squads_3 = [
+            [{"frame": fn, "cards": list(shipped_units[fn].cards), "openingHand": list(shipped_units[fn].opening_hand)}
+             for fn in grp]
+            for grp in groups
+        ]
+        cand_map_by_grp = [
+            {"new": new_squads_3[i], "old": old_squads_3[i], "shipped": shipped_squads_3[i]}
+            for i in range(len(groups))
+        ]
+        pairings = (("new", "old"), ("new", "shipped"), ("old", "shipped"))
         for grp_idx in range(len(groups)):
-            for g_i in range(4):
-                m_spec = model_specs[(grp_idx + g_i) % len(model_specs)]
-                ter = OBJECTIVE_MIXES[g_i % len(OBJECTIVE_MIXES)]
-                gseed = seed * 77773 + round_num * 500 + grp_idx * 17 + g_i
-                if g_i % 2 == 0:
-                    gate_tasks.append({
-                        "tag": ("gate", grp_idx, 0), "side0": m_spec, "side1": m_spec,
-                        "decks0": new_squads_3[grp_idx], "decks1": old_squads_3[grp_idx],
-                        "terrain": ter, "seed": gseed, "search_width": 20,
-                    })
-                else:
-                    gate_tasks.append({
-                        "tag": ("gate", grp_idx, 1), "side0": m_spec, "side1": m_spec,
-                        "decks0": old_squads_3[grp_idx], "decks1": new_squads_3[grp_idx],
-                        "terrain": ter, "seed": gseed, "search_width": 20,
-                    })
+            for p_idx, (a_lbl, b_lbl) in enumerate(pairings):
+                for g_i in range(4):
+                    m_spec = model_specs[(grp_idx + p_idx + g_i) % len(model_specs)]
+                    ter = OBJECTIVE_MIXES[(p_idx + g_i) % len(OBJECTIVE_MIXES)]
+                    gseed = seed * 77773 + round_num * 500 + grp_idx * 31 + p_idx * 11 + g_i
+                    sq_a = cand_map_by_grp[grp_idx][a_lbl]
+                    sq_b = cand_map_by_grp[grp_idx][b_lbl]
+                    if g_i % 2 == 0:
+                        gate_tasks.append({
+                            "tag": ("gate", grp_idx, a_lbl, b_lbl), "side0": m_spec, "side1": m_spec,
+                            "decks0": sq_a, "decks1": sq_b,
+                            "terrain": ter, "seed": gseed, "search_width": 20,
+                        })
+                    else:
+                        gate_tasks.append({
+                            "tag": ("gate", grp_idx, b_lbl, a_lbl), "side0": m_spec, "side1": m_spec,
+                            "decks0": sq_b, "decks1": sq_a,
+                            "terrain": ter, "seed": gseed, "search_width": 20,
+                        })
         gate_res = list(ex.map(_eval_game_worker, gate_tasks))
         total_games += len(gate_res)
-        accepted_frames: set[str] = set()
+        chosen_source: dict[str, str] = {}
         for grp_idx, grp in enumerate(groups):
             sub = [r for r in gate_res if r["tag"][1] == grp_idx]
-            g_utils, g_vps = [], []
+            scores_u: dict[str, list[float]] = {"new": [], "old": [], "shipped": []}
+            scores_vp: dict[str, list[float]] = {"new": [], "old": [], "shipped": []}
             for r in sub:
-                s = r["tag"][2]
-                mv, ov = (r["vp"][0], r["vp"][1]) if s == 0 else (r["vp"][1], r["vp"][0])
-                g_utils.append(_match_utility(mv, ov))
-                g_vps.append(mv - ov)
-            gsr = statistics.fmean(g_utils) if g_utils else 0.5
-            gvp = statistics.fmean(g_vps) if g_vps else 0.0
-            ok = gsr >= 0.50 and gvp >= -0.10
-            if ok:
-                accepted_frames.update(grp)
-            log(f"  [Deck Gate grp {grp_idx} {grp}]: util={gsr:.3f} vp={gvp:+.2f} -> {'ACCEPTED' if ok else 'KEPT'}")
+                _, _, l0, l1 = r["tag"]
+                v0, v1 = r["vp"]
+                scores_u[l0].append(_match_utility(v0, v1))
+                scores_vp[l0].append(float(v0 - v1))
+                scores_u[l1].append(_match_utility(v1, v0))
+                scores_vp[l1].append(float(v1 - v0))
+            u_new = statistics.fmean(scores_u["new"]) if scores_u["new"] else 0.5
+            u_old = statistics.fmean(scores_u["old"]) if scores_u["old"] else 0.5
+            u_shp = statistics.fmean(scores_u["shipped"]) if scores_u["shipped"] else 0.5
+            vp_new = statistics.fmean(scores_vp["new"]) if scores_vp["new"] else 0.0
+            vp_old = statistics.fmean(scores_vp["old"]) if scores_vp["old"] else 0.0
+            vp_shp = statistics.fmean(scores_vp["shipped"]) if scores_vp["shipped"] else 0.0
+            # Require strict/clear win to replace old; adopt shipped if shipped clearly beats both
+            if u_new >= max(u_old, u_shp) and u_new >= 0.50:
+                winner = "new"
+            elif u_shp > u_old + 0.04:
+                winner = "shipped"
+            else:
+                winner = "old"
+            for fn in grp:
+                chosen_source[fn] = winner
+            log(
+                f"  [Deck Gate grp {grp_idx} {grp}]: new={u_new:.3f}({vp_new:+.2f}) "
+                f"old={u_old:.3f}({vp_old:+.2f}) ship={u_shp:.3f}({vp_shp:+.2f}) -> {winner.upper()}"
+            )
 
         cardlib.GA_DECK_DIR.mkdir(parents=True, exist_ok=True)
         updated_frames: dict[str, Any] = {}
         card_freq: Counter[str] = Counter()
         type_freq: Counter[str] = Counter()
         for fn in frame_names:
-            ok_fn = fn in accepted_frames
-            sc_val, unit = frame_archive[fn] if ok_fn else (0.0, base_units[fn])
+            src_kind = chosen_source.get(fn, "old")
+            if src_kind == "new":
+                sc_val, unit = frame_archive[fn]
+            elif src_kind == "shipped":
+                sc_val, unit = 0.0, shipped_units[fn]
+            else:
+                sc_val, unit = 0.0, base_units[fn]
             slug = _frame_slug(fn)
-            if ok_fn:
+            if src_kind in ("new", "shipped"):
                 csv_path = cardlib.GA_DECK_DIR / f"ga_{slug}.csv"
                 csv_path.write_text(cardlib.format_deck_csv(unit.cards, unit.opening_hand), encoding="utf-8")
             for k in unit.cards:
@@ -1400,6 +1590,78 @@ def run_deck_round(
 # Manual Error-Analysis Audit Harness (run after every round!)
 # ---------------------------------------------------------------------------
 
+def _summarize_model_games(sub: Sequence[Mapping[str, Any]], seat_fn) -> dict[str, Any]:
+    wins = vps = kills = obj_vps = survs = 0.0
+    blocks = blocks_disc = blocks_kept = no_targs = resolves = 0.0
+    pilots = drones = frames_c = econ = dmg = 0.0
+    sb_wasted = sb_broken = feint_tok = reloads = 0.0
+    whiff_counter: Counter[str] = Counter()
+    worst_losses: list[dict[str, Any]] = []
+    for r in sub:
+        s = seat_fn(r)
+        my_vp, op_vp = (r["vp"][0], r["vp"][1]) if s == 0 else (r["vp"][1], r["vp"][0])
+        wins += 1.0 if my_vp > op_vp else (0.5 if my_vp == op_vp else 0.0)
+        vps += my_vp - op_vp
+        kills += r["kills"][s]
+        obj_vps += r["obj_vp"][s]
+        survs += r["survivors"][s]
+        d = r.get("diag", ({}, {}))[s]
+        blocks += d.get("blocks", 0)
+        blocks_disc += d.get("blocks_discarded", 0)
+        blocks_kept += d.get("blocks_kept", 0)
+        no_targs += d.get("no_target", 0)
+        resolves += d.get("resolves", 0)
+        pilots += d.get("type_pilot", 0)
+        drones += d.get("type_drone", 0)
+        frames_c += d.get("type_frame", 0)
+        econ += d.get("economy", 0)
+        dmg += d.get("damage_dealt", 0)
+        sb_wasted += d.get("super_block_wasted", 0)
+        sb_broken += d.get("super_block_broken", 0)
+        feint_tok += d.get("feint_on_token", 0)
+        reloads += d.get("reloads_triggered", 0)
+        for ck, cnt in (d.get("whiff_cards") or {}).items():
+            whiff_counter[ck] += int(cnt)
+        if my_vp - op_vp <= -2:
+            worst_losses.append({
+                "seed": r.get("seed", r.get("game_id")),
+                "terrain": r.get("terrain", f"T{r.get('checkpoint_turn', '?')}"),
+                "vp": f"{my_vp}-{op_vp}",
+                "kills": r["kills"][s],
+                "blocks": d.get("blocks", 0),
+                "no_target": d.get("no_target", 0),
+                "sb_wasted": d.get("super_block_wasted", 0),
+                "feint_on_token": d.get("feint_on_token", 0),
+            })
+    n = max(1, len(sub))
+    return {
+        "games": len(sub),
+        "scoreRate": round(wins / n, 4),
+        "vpMargin": round(vps / n, 3),
+        "killsPerGame": round(kills / n, 2),
+        "objVpPerGame": round(obj_vps / n, 2),
+        "survivorsPerGame": round(survs / n, 2),
+        "dmgPerGame": round(dmg / n, 1),
+        "blocksPerGame": round(blocks / n, 2),
+        "blocksDiscardedPerGame": round(blocks_disc / n, 2),
+        "blocksKeptPerGame": round(blocks_kept / n, 2),
+        "noTargetPerGame": round(no_targs / n, 2),
+        "superBlockWastedPerGame": round(sb_wasted / n, 2),
+        "superBlockBrokenPerGame": round(sb_broken / n, 2),
+        "feintOnTokenTotal": int(feint_tok),
+        "reloadsPerGame": round(reloads / n, 2),
+        "pilotShare": round(pilots / max(1, resolves), 3),
+        "droneShare": round(drones / max(1, resolves), 3),
+        "frameCardShare": round(frames_c / max(1, resolves), 3),
+        "economyShare": round(econ / max(1, resolves), 3),
+        "topWhiffCards": whiff_counter.most_common(6),
+        "worstLosses": sorted(
+            worst_losses,
+            key=lambda x: int(x["vp"].split("-")[0]) - int(x["vp"].split("-")[1]),
+        )[:3],
+    }
+
+
 def run_audit(
     *,
     round_num: int,
@@ -1409,10 +1671,11 @@ def run_audit(
     seed: int = 777,
     quiet: bool = False,
 ) -> dict[str, Any]:
-    """Fresh-seed diagnostic benchmark of all 4 saved AI models + GA decks vs shipped anchors."""
+    """Fresh-seed + human-log partial-replay diagnostic audit across all 4 AI models & GA decks."""
     t0 = time.perf_counter()
     shipped = _load_winning_human_squads(3)
     ga_sq = _ga_squads(3) or shipped
+    human_cps = [cp.to_dict() for cp in load_partial_replay_checkpoints(target_turns=(2, 3), max_checkpoints=12)]
 
     model_specs = {}
     for cat in ALL_CATEGORIES:
@@ -1442,11 +1705,38 @@ def run_audit(
                     "terrain": ter, "seed": gseed, "search_width": search_width, "diagnostics": True,
                 })
 
-    # 2. GA evolved decks vs Shipped decks (using all 4 models symmetrically)
+        # 2. Each of the 4 models vs human-style Duelist opponent
+        for g_i in range(max(4, games_per_matchup // 2)):
+            sq_a = list(shipped[g_i % len(shipped)])
+            sq_b = list(shipped[(g_i + 2) % len(shipped)])
+            ter = OBJECTIVE_MIXES[g_i % len(OBJECTIVE_MIXES)]
+            gseed = seed * 3000 + round_num * 100 + g_i
+            if g_i % 2 == 0:
+                tasks.append({
+                    "tag": ("model_vs_duelist", cat, 0),
+                    "side0": model_specs[cat], "side1": {"kind": "duelist"},
+                    "decks0": sq_a, "decks1": sq_b,
+                    "terrain": ter, "seed": gseed, "search_width": search_width, "diagnostics": True,
+                })
+            else:
+                tasks.append({
+                    "tag": ("model_vs_duelist", cat, 1),
+                    "side0": {"kind": "duelist"}, "side1": model_specs[cat],
+                    "decks0": sq_b, "decks1": sq_a,
+                    "terrain": ter, "seed": gseed, "search_width": search_width, "diagnostics": True,
+                })
+
+    # 3. GA evolved decks vs Shipped decks (same-frame mirror across all 4 models
+    #    so deck strength is not confounded with frame-roster differences)
     for g_i in range(games_per_matchup):
         m_cat = ALL_CATEGORIES[g_i % len(ALL_CATEGORIES)]
-        sq_ga = list(ga_sq[g_i % len(ga_sq)])
         sq_sh = list(shipped[g_i % len(shipped)])
+        sq_ga = [
+            f"{cardlib.GA_DECK_PREFIX}ga_{d.split('_')[-1].lower()}"
+            if (cardlib.GA_DECK_DIR / f"ga_{d.split('_')[-1].lower()}.csv").is_file()
+            else d
+            for d in sq_sh
+        ]
         ter = OBJECTIVE_MIXES[g_i % len(OBJECTIVE_MIXES)]
         gseed = seed * 2000 + round_num * 100 + g_i
         if g_i % 2 == 0:
@@ -1464,54 +1754,65 @@ def run_audit(
                 "terrain": ter, "seed": gseed, "search_width": search_width, "diagnostics": True,
             })
 
+    # 4. Human partial-replay checks (AI-seat recovery + Human-seat conversion)
+    pr_tasks: list[dict[str, Any]] = []
+    align_tasks: list[dict[str, Any]] = []
+    for cat in ALL_CATEGORIES:
+        align_tasks.append({
+            "tag": cat,
+            "spec": model_specs[cat],
+            "search_width": search_width,
+            "max_examples": 120,
+            "seed": seed + round_num * 19,
+        })
+        for cp_i, cp in enumerate(human_cps):
+            # Alternate AI-seat recovery (against duelist) and Human-seat conversion (against baseline)
+            mode = "ai_recovery" if cp_i % 2 == 0 else "human_conversion"
+            cand_seat = cp["ai_seat"] if mode == "ai_recovery" else cp["human_seat"]
+            opp_spec = {"kind": "duelist"} if mode == "ai_recovery" else {"kind": "baseline"}
+            pr_tasks.append({
+                "tag": (cat, mode),
+                "checkpoint": cp,
+                "cand_seat": cand_seat,
+                "cand_spec": model_specs[cat],
+                "opp_spec": opp_spec,
+                "search_width": search_width,
+                "seed": seed * 5000 + round_num * 100 + cp_i,
+                "diagnostics": True,
+            })
+
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init) as ex:
         results = list(ex.map(_eval_game_worker, tasks))
+        pr_results = list(ex.map(_eval_partial_replay_worker, pr_tasks)) if pr_tasks else []
+        align_results = {r["tag"]: r["result"] for r in ex.map(_eval_alignment_worker, align_tasks)}
 
     model_report: dict[str, Any] = {}
+    duelist_report: dict[str, Any] = {}
+    partial_report: dict[str, Any] = {}
+    global_whiffs: Counter[str] = Counter()
+    total_feint_tok = 0
+    total_sb_wasted = 0.0
+    total_sb_broken = 0.0
+
     for cat in ALL_CATEGORIES:
-        sub = [r for r in results if r["tag"][0] == "model_vs_base" and r["tag"][1] == cat]
-        wins = vps = kills = obj_vps = survs = blocks = no_targs = resolves = pilots = drones = frames_c = econ = dmg = 0.0
-        worst_losses: list[dict[str, Any]] = []
-        for r in sub:
-            s = r["tag"][2]
-            my_vp, op_vp = (r["vp"][0], r["vp"][1]) if s == 0 else (r["vp"][1], r["vp"][0])
-            wins += 1.0 if my_vp > op_vp else (0.5 if my_vp == op_vp else 0.0)
-            vps += my_vp - op_vp
-            kills += r["kills"][s]
-            obj_vps += r["obj_vp"][s]
-            survs += r["survivors"][s]
-            d = r.get("diag", ({}, {}))[s]
-            blocks += d.get("blocks", 0)
-            no_targs += d.get("no_target", 0)
-            resolves += d.get("resolves", 0)
-            pilots += d.get("type_pilot", 0)
-            drones += d.get("type_drone", 0)
-            frames_c += d.get("type_frame", 0)
-            econ += d.get("economy", 0)
-            dmg += d.get("damage_dealt", 0)
-            if my_vp - op_vp <= -2:
-                worst_losses.append({
-                    "seed": r["seed"], "terrain": r["terrain"],
-                    "vp": f"{my_vp}-{op_vp}", "kills": r["kills"][s],
-                    "blocks": d.get("blocks", 0), "no_target": d.get("no_target", 0),
-                })
-        n = max(1, len(sub))
-        model_report[cat] = {
-            "games": len(sub),
-            "scoreRate": round(wins / n, 4),
-            "vpMargin": round(vps / n, 3),
-            "killsPerGame": round(kills / n, 2),
-            "objVpPerGame": round(obj_vps / n, 2),
-            "survivorsPerGame": round(survs / n, 2),
-            "dmgPerGame": round(dmg / n, 1),
-            "blocksPerGame": round(blocks / n, 2),
-            "noTargetPerGame": round(no_targs / n, 2),
-            "pilotShare": round(pilots / max(1, resolves), 3),
-            "droneShare": round(drones / max(1, resolves), 3),
-            "frameCardShare": round(frames_c / max(1, resolves), 3),
-            "economyShare": round(econ / max(1, resolves), 3),
-            "worstLosses": sorted(worst_losses, key=lambda x: int(x["vp"].split("-")[0]) - int(x["vp"].split("-")[1]))[:3],
+        sub_base = [r for r in results if r["tag"][0] == "model_vs_base" and r["tag"][1] == cat]
+        model_report[cat] = _summarize_model_games(sub_base, lambda r: r["tag"][2])
+        sub_duel = [r for r in results if r["tag"][0] == "model_vs_duelist" and r["tag"][1] == cat]
+        duelist_report[cat] = _summarize_model_games(sub_duel, lambda r: r["tag"][2])
+        sub_pr = [r for r in pr_results if r["tag"][0] == cat]
+        sub_pr_ai = [r for r in sub_pr if r["tag"][1] == "ai_recovery"]
+        sub_pr_hu = [r for r in sub_pr if r["tag"][1] == "human_conversion"]
+        partial_report[cat] = {
+            "overall": _summarize_model_games(sub_pr, lambda r: r["cand_seat"]),
+            "aiSeatRecovery": _summarize_model_games(sub_pr_ai, lambda r: r["cand_seat"]) if sub_pr_ai else {},
+            "humanSeatConversion": _summarize_model_games(sub_pr_hu, lambda r: r["cand_seat"]) if sub_pr_hu else {},
         }
+        for rep in (model_report[cat], duelist_report[cat], partial_report[cat]["overall"]):
+            total_feint_tok += int(rep.get("feintOnTokenTotal", 0))
+            total_sb_wasted += float(rep.get("superBlockWastedPerGame", 0.0)) * int(rep.get("games", 0))
+            total_sb_broken += float(rep.get("superBlockBrokenPerGame", 0.0)) * int(rep.get("games", 0))
+            for ck, cnt in rep.get("topWhiffCards", ()):
+                global_whiffs[ck] += int(cnt)
 
     deck_sub = [r for r in results if r["tag"][0] == "ga_deck_vs_shipped"]
     d_wins = d_vps = 0.0
@@ -1527,11 +1828,27 @@ def run_audit(
         "gaDeckVpMargin": round(d_vps / nd, 3),
     }
 
+    total_diag_games = sum(
+        model_report[c]["games"] + duelist_report[c]["games"] + partial_report[c]["overall"]["games"]
+        for c in ALL_CATEGORIES
+    )
+    failure_summary = {
+        "totalAuditedGames": total_diag_games,
+        "feintOnTokenTotal": total_feint_tok,
+        "superBlockWastedPerGame": round(total_sb_wasted / max(1, total_diag_games), 2),
+        "superBlockBrokenPerGame": round(total_sb_broken / max(1, total_diag_games), 2),
+        "topWhiffCards": global_whiffs.most_common(12),
+    }
+
     report = {
         "round": round_num,
         "elapsedSeconds": round(time.perf_counter() - t0, 2),
         "modelsVsBaseline": model_report,
+        "modelsVsDuelist": duelist_report,
+        "humanPartialReplays": partial_report,
+        "humanDecisionAlignment": align_results,
         "gaDecksVsShipped": deck_report,
+        "commonFailureModes": failure_summary,
     }
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     out = REPORTS_DIR / f"round_{round_num:02d}_audit.json"

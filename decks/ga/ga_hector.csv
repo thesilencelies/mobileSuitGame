@@ -1,22 +1,22 @@
 card,is_opening_hand
-Tactician_Ennervate,1
-Tactician_Set the trap,1
-Tactician_Tactical broadcast,0
-Railgun_Kinetic Barrage,1
-Railgun_Hypervelocity Shot,1
+Bruiser_Net Strength,0
+Bruiser_Lockdown,0
+Chain_Catch,0
+Chain_Tangle,0
+Chain_Throttle,1
+Chain_Whip,1
+Chain_Catch,0
+Chain_Tangle,0
+Chain_Throttle,0
+Chain_Whip,0
+Stun Baton_Overcharge,1
+Stun Baton_Shock,1
+Stun Baton_Strike,1
+Stun Baton_Zap,0
+Railgun_Hypervelocity Shot,0
+Railgun_Kinetic Barrage,0
 Railgun_Piercing Round,0
-Cannon_Fullbore,0
-Cannon_Airburst,0
-Cannon_Cannon,0
-Cannon_Pummel,0
-Plasma Rifle_Charged Shot,0
-Plasma Rifle_Plasma Stream,1
-Plasma Rifle_Single Shot,0
-Plasma Rifle_Vent,1
-Great Axe_Cleave,0
-Great Axe_Eviscerate,1
-Great Axe_Split,0
-Great Axe_Whirl,0
-Booster_Boomerang,0
-Booster_Accelerate,0
-Basic_Dodge,0
+Railgun_Snipe,0
+Booster_Jump,1
+Booster_Quick Step,1
+Bruiser_Intimidate,0

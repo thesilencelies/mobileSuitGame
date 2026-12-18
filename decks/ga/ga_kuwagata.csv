@@ -1,22 +1,22 @@
 card,is_opening_hand
-Bruiser_Lockdown,0
-Bruiser_Bind,0
+Bruiser_Relentless Assault,0
+Bruiser_Net Strength,0
 Bruiser_Suplex,0
-Bruiser_Intimidate,0
-Swarm_Crawl,0
-Swarm_Swarm,1
-Stun Baton_Overcharge,1
-Stun Baton_Shock,1
-Stun Baton_Strike,1
-Stun Baton_Zap,0
-Stun Bow_Arc shot,1
-Stun Bow_Low blow,0
-Stun Bow_Rapid fire,1
-Stun Bow_Straight shot,0
-Assault Rifle_Aimed Fire,0
-Assault Rifle_Burst Fire,0
-Assault Rifle_Covering Fire,0
-Assault Rifle_From the hip,0
-Booster_Accelerate,0
+Halberd_Sweep,1
+Halberd_Thrust,0
+Halberd_Eviscerate,0
+Halberd_Crush,1
+Sniper Rifle_Headshot,0
+Sniper Rifle_Headshot,0
+Sniper Rifle_Patience's Reward,0
+Sniper Rifle_Heartpiercer,1
+Sniper Rifle_Calibrated Hit,1
+Sniper Rifle_Heartpiercer,1
+Sniper Rifle_Calibrated Hit,0
+Chainsaw_Disembowel,0
+Chainsaw_Grind,0
+Chainsaw_Rip,0
+Chainsaw_Tear,0
+Booster_Full speed ahead,1
 Booster_Explosive Exit,1
-Basic_Sprint,0
+Basic_Dodge,0

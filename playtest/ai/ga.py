@@ -276,8 +276,10 @@ def repair_deck(
             excess -= drop
         combined = pilots + weapons + boosters + frame_cards + basics
 
-    # 6. Pad if under exact deck size: prefer unused cards from already-equipped
-    #    weapon groups (zero extra weapon slots!), then basics.
+    # 6. Pad if under exact deck size: prefer high-value faction cards (missing
+    #    pilots from the equipped pilot group, boosters up to slot cap, faction
+    #    frame cards, and unused cards from already-equipped weapon/drone groups)
+    #    before falling back to weak Basic cards.
     while len(combined) < spec.deck_size:
         need = spec.deck_size - len(combined)
         added = False
@@ -288,7 +290,50 @@ def repair_deck(
             for c in pools.weapons_by_group.get(grp, ()):
                 if counts[c.key] < cap:
                     free_weapon_adds.append(c)
-        if free_weapon_adds and rng.random() < 0.7:
+
+        # Missing pilots from the equipped pilot group (up to MAX_PILOT_CARDS).
+        free_pilot_adds: list[Card] = []
+        if len(pilots) < cardlib.MAX_PILOT_CARDS and pools.pilots_by_group:
+            pg = pilots[0].group if pilots else rng.choice(list(pools.pilots_by_group))
+            have_p = {c.key for c in pilots}
+            free_pilot_adds = [c for c in pools.pilots_by_group.get(pg, ()) if c.key not in have_p]
+
+        # Missing boosters (up to spec.booster_slots) and unused frame cards.
+        free_boost_adds = list(pools.boosters) if (len(boosters) < spec.booster_slots and pools.boosters) else []
+        have_f = {c.key for c in frame_cards}
+        free_frame_adds = [c for c in pools.frame_cards if c.key not in have_f]
+
+        if free_pilot_adds and rng.random() < 0.55:
+            pick = rng.choice(free_pilot_adds)
+            pilots.append(pick)
+            combined.append(pick)
+            added = True
+        elif free_boost_adds and rng.random() < 0.45:
+            pick = rng.choice(free_boost_adds)
+            boosters.append(pick)
+            combined.append(pick)
+            added = True
+        elif free_frame_adds and rng.random() < 0.45:
+            pick = rng.choice(free_frame_adds)
+            frame_cards.append(pick)
+            combined.append(pick)
+            added = True
+        elif free_weapon_adds and rng.random() < 0.90:
+            pick = rng.choice(free_weapon_adds)
+            weapons.append(pick)
+            combined.append(pick)
+            added = True
+        elif free_pilot_adds:
+            pick = rng.choice(free_pilot_adds)
+            pilots.append(pick)
+            combined.append(pick)
+            added = True
+        elif free_boost_adds:
+            pick = rng.choice(free_boost_adds)
+            boosters.append(pick)
+            combined.append(pick)
+            added = True
+        elif free_weapon_adds:
             pick = rng.choice(free_weapon_adds)
             weapons.append(pick)
             combined.append(pick)
