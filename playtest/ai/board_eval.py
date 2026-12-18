@@ -19,7 +19,7 @@ from ..engine.types import Pos, TURNS_PER_GAME, ZONES
 from . import scoring as S
 from .view import Catalogue, FrameView, ObjectiveView, Snapshot
 
-EVAL_WEIGHT_MIN = -3.0
+EVAL_WEIGHT_MIN = 0.0
 EVAL_WEIGHT_MAX = 4.0
 
 #: Core tactical features always enabled by default.
@@ -54,6 +54,19 @@ EXTENDED_FEATURE_NAMES: tuple[str, ...] = (
     "objective_spread_diff",
     "late_turn_vp_urgency_diff",
     "kill_conversion_potential_diff",
+    "super_block_pressure_diff",
+    "elevation_zone_match_diff",
+    "action_reach_reliability_diff",
+    "early_tempo_investment_diff",
+    "siege_defense_pressure_diff",
+    "zone_wear_asymmetry_diff",
+    "recurring_objective_lock_diff",
+    "endgame_lead_conversion_diff",
+    "bounty_and_carrier_threat_diff",
+    "reload_and_ammo_efficiency_diff",
+    "multi_angle_overwhelm_diff",
+    "unresolved_offense_integrity_diff",
+    "ranged_sightline_coverage_diff",
 )
 
 ALL_FEATURE_NAMES: tuple[str, ...] = DEFAULT_FEATURE_NAMES + EXTENDED_FEATURE_NAMES
@@ -103,6 +116,19 @@ DEFAULT_BOARD_EVAL_WEIGHTS: dict[str, float] = {
     "objective_spread_diff": 0.40,
     "late_turn_vp_urgency_diff": 0.85,
     "kill_conversion_potential_diff": 0.75,
+    "super_block_pressure_diff": 0.65,
+    "elevation_zone_match_diff": 0.55,
+    "action_reach_reliability_diff": 0.65,
+    "early_tempo_investment_diff": 0.70,
+    "siege_defense_pressure_diff": 0.75,
+    "zone_wear_asymmetry_diff": 0.85,
+    "recurring_objective_lock_diff": 0.85,
+    "endgame_lead_conversion_diff": 0.80,
+    "bounty_and_carrier_threat_diff": 0.90,
+    "reload_and_ammo_efficiency_diff": 0.70,
+    "multi_angle_overwhelm_diff": 0.75,
+    "unresolved_offense_integrity_diff": 0.75,
+    "ranged_sightline_coverage_diff": 0.65,
 }
 
 
@@ -472,6 +498,333 @@ def extract_board_features(
     kill_conversion_potential_diff = (my_kill_conv - opp_kill_conv) / 2.0
     late_turn_vp_urgency_diff = late_factor * (vp_diff + 0.75 * projected_obj_vp_diff)
 
+    # New tactical heuristics: super-block pressure, elevation-shifted zone match,
+    # and slow-card reach reliability.
+    my_sb_press = 0.0
+    opp_sb_press = 0.0
+    my_elev_match = 0.0
+    opp_elev_match = 0.0
+    my_reach_rel = 0.0
+    opp_reach_rel = 0.0
+    if catalogue is not None:
+        for m in mine:
+            for ref in m.committed + m.on_field:
+                if ref.key:
+                    c = catalogue.get(ref.key)
+                    if c is not None and any(int(v or 0) >= 2 for v in c.blocks.values()):
+                        my_sb_press += 1.0
+            if m.pos is not None and enemies:
+                near_e = min((e for e in enemies if e.pos is not None), key=lambda e: snap.distance(m.pos, e.pos), default=None)
+                if near_e is not None and near_e.pos is not None:
+                    d_ne = snap.distance(m.pos, near_e.pos)
+                    de = snap.elevation(m.pos) - snap.elevation(near_e.pos)
+                    for ref in m.committed:
+                        if ref.resolved or not ref.key:
+                            continue
+                        c = catalogue.get(ref.key)
+                        if c is None or not c.is_attack:
+                            continue
+                        bud = max(0, m.movement + c.movement)
+                        if not c.is_ranged:
+                            if d_ne <= max(1, bud):
+                                my_reach_rel += 0.5
+                            elif c.init <= 4 and c.movement <= -2:
+                                my_reach_rel -= 0.7
+                            if d_ne <= 2 and de != 0:
+                                sh = S.elevation_shift(c.attacks, de)
+                                if not sh:
+                                    my_elev_match -= 0.6
+                                elif any(near_e.is_stripped(z) or near_e.remaining(z) <= dmg for z, dmg in sh.items()):
+                                    my_elev_match += 0.8
+                                else:
+                                    my_elev_match += 0.2
+                        else:
+                            rng_c = c.max_range + S.RANGE_BONUS_FRAMES.get(m.name, 0)
+                            if d_ne <= rng_c + bud:
+                                my_reach_rel += 0.4
+                            else:
+                                my_reach_rel -= 0.5
+        for e in enemies:
+            for ref in e.committed + e.on_field:
+                if ref.key:
+                    c = catalogue.get(ref.key)
+                    if c is not None and any(int(v or 0) >= 2 for v in c.blocks.values()):
+                        opp_sb_press += 1.0
+            if e.pos is not None and mine:
+                near_m = min((m for m in mine if m.pos is not None), key=lambda m: snap.distance(e.pos, m.pos), default=None)
+                if near_m is not None and near_m.pos is not None:
+                    d_nm = snap.distance(e.pos, near_m.pos)
+                    de = snap.elevation(e.pos) - snap.elevation(near_m.pos)
+                    for ref in e.committed:
+                        if ref.resolved or not ref.key:
+                            continue
+                        c = catalogue.get(ref.key)
+                        if c is None or not c.is_attack:
+                            continue
+                        bud = max(0, e.movement + c.movement)
+                        if not c.is_ranged:
+                            if d_nm <= max(1, bud):
+                                opp_reach_rel += 0.5
+                            elif c.init <= 4 and c.movement <= -2:
+                                opp_reach_rel -= 0.7
+                            if d_nm <= 2 and de != 0:
+                                sh = S.elevation_shift(c.attacks, de)
+                                if not sh:
+                                    opp_elev_match -= 0.6
+                                elif any(near_m.is_stripped(z) or near_m.remaining(z) <= dmg for z, dmg in sh.items()):
+                                    opp_elev_match += 0.8
+                                else:
+                                    opp_elev_match += 0.2
+                        else:
+                            rng_c = c.max_range + S.RANGE_BONUS_FRAMES.get(e.name, 0)
+                            if d_nm <= rng_c + bud:
+                                opp_reach_rel += 0.4
+                            else:
+                                opp_reach_rel -= 0.5
+
+    super_block_pressure_diff = (my_sb_press - opp_sb_press) / 2.0
+    elevation_zone_match_diff = (my_elev_match - opp_elev_match) / 2.0
+    action_reach_reliability_diff = (my_reach_rel - opp_reach_rel) / 2.5
+
+    # Early-turn tempo investment (pilots/drones/economy weighted by remaining turns)
+    rem_mult = max(0.25, (TURNS_PER_GAME - turn + 1) / float(TURNS_PER_GAME))
+    my_tempo_inv = float(len(my_drones))
+    opp_tempo_inv = float(len(opp_drones))
+    if catalogue is not None:
+        for m in mine:
+            for ref in m.committed + m.on_field:
+                if ref.key:
+                    c = catalogue.get(ref.key)
+                    if c is not None and (c.card_type in ("pilot", "drone", "frame") or len(c.initiative) >= 2 or "extra action" in (c.text or "").lower()):
+                        my_tempo_inv += 0.65
+        for e in enemies:
+            for ref in e.committed + e.on_field:
+                if ref.key:
+                    c = catalogue.get(ref.key)
+                    if c is not None and (c.card_type in ("pilot", "drone", "frame") or len(c.initiative) >= 2 or "extra action" in (c.text or "").lower()):
+                        opp_tempo_inv += 0.65
+    early_tempo_investment_diff = rem_mult * (my_tempo_inv - opp_tempo_inv) / 2.5
+
+    # Siege token defense pressure: penalize enemies near our defend tokens,
+    # reward our frames threatening enemy siege attackers / tokens.
+    siege_def = 0.0
+    for obj in snap.objectives:
+        if obj.settled:
+            continue
+        for tok in snap.tokens_for(obj):
+            if not tok.alive or tok.max_hp <= 0 or tok.pos is None:
+                continue
+            tok_mine = (tok.owner == seat) if tok.owner is not None else (obj.owner == seat)
+            if tok_mine:
+                for e in enemies:
+                    if e.pos is not None:
+                        d_et = snap.distance(e.pos, tok.pos)
+                        if d_et <= 4:
+                            siege_def -= 0.7 / (1.0 + 0.45 * d_et)
+                for m in mine:
+                    if m.pos is not None:
+                        d_mt = snap.distance(m.pos, tok.pos)
+                        if d_mt <= 3:
+                            siege_def += 0.3 / (1.0 + 0.5 * d_mt)
+            else:
+                for m in mine:
+                    if m.pos is not None:
+                        d_mt = snap.distance(m.pos, tok.pos)
+                        if d_mt <= 4:
+                            siege_def += 0.7 / (1.0 + 0.45 * d_mt)
+    siege_defense_pressure_diff = siege_def / 2.0
+
+    # Continuous single-zone wear-down asymmetry: convex (damage/armour)^2 rewards
+    # focusing one enemy armor zone across turns toward stripping & lethal!
+    def _zone_wear_sum(frames_list):
+        tot = 0.0
+        for f in frames_list:
+            for z in ZONES:
+                arm = max(1, int(f.armour.get(z, 1) or 1))
+                dmg_z = max(0, int(f.damage.get(z, 0) or 0))
+                frac = min(1.2, dmg_z / float(arm))
+                tot += frac * frac
+        return tot
+
+    zone_wear_asymmetry_diff = (_zone_wear_sum(enemies) - _zone_wear_sum(mine)) / 2.0
+
+    # Recurring / multi-turn control objective lock weighted by remaining turns
+    rec_lock = 0.0
+    for obj in snap.objectives:
+        if obj.settled or snap.tokens_for(obj) or obj.carrier:
+            continue
+        anchors = obj.tiles if obj.tiles else obj.card_tiles
+        if not anchors:
+            continue
+        if obj.tally or obj.value_for(seat) >= 2 or obj.value_for(opp) >= 2:
+            aset = set(anchors)
+            me_on = sum(1 for f in mine if f.pos in aset)
+            op_on = sum(1 for e in enemies if e.pos in aset)
+            if me_on > op_on:
+                rec_lock += rem_mult * float(obj.value_for(seat))
+            elif op_on > me_on:
+                rec_lock -= rem_mult * float(obj.value_for(opp))
+    recurring_objective_lock_diff = rec_lock / 2.5
+
+    # Endgame VP-lead conversion (Turns 4-5): when ahead, lock surviving frames
+    # + safe objective holds; when behind, escalate kill/contest pressure.
+    if turn >= max(3, TURNS_PER_GAME - 1):
+        end_w = 0.7 if turn == TURNS_PER_GAME - 1 else 1.25
+        if (my_vp + proj_my_vp) >= (opp_vp + proj_opp_vp):
+            endgame_lead_conversion_diff = end_w * (
+                0.55 * vp_diff + 0.50 * projected_obj_vp_diff + 0.45 * alive_frames_diff + 0.30 * los_safety_diff
+            )
+        else:
+            endgame_lead_conversion_diff = end_w * (
+                0.65 * projected_obj_vp_diff + 0.55 * kill_conversion_potential_diff + 0.40 * control_obj_occupancy_diff
+            )
+    else:
+        endgame_lead_conversion_diff = 0.0
+
+    # Bounty / carrier / Fugitive threat differential
+    bounty_score = 0.0
+    for obj in snap.objectives:
+        if obj.settled:
+            continue
+        b_fids = []
+        if obj.carrier:
+            b_fids.append(obj.carrier)
+        for tok in snap.tokens_for(obj):
+            if tok.alive and tok.carrier:
+                b_fids.append(tok.carrier)
+        if getattr(obj, "target", None):
+            b_fids.append(str(obj.target))
+        for fid in b_fids:
+            bf = snap.frame(fid)
+            if bf is None or not bf.alive or bf.pos is None:
+                continue
+            dmg_ratio = sum(bf.damage.values()) / float(max(1, sum(bf.armour.values())))
+            if bf.seat != seat:
+                bounty_score += 1.4 * dmg_ratio
+                if mine:
+                    d = min((snap.distance(m.pos, bf.pos) for m in mine if m.pos is not None), default=99)
+                    bounty_score += 0.9 / (1.0 + 0.4 * d)
+            else:
+                bounty_score -= 1.4 * dmg_ratio
+                if enemies:
+                    d = min((snap.distance(e.pos, bf.pos) for e in enemies if e.pos is not None), default=99)
+                    if d <= 2:
+                        bounty_score -= 0.9 / (1.0 + 0.5 * d)
+    bounty_and_carrier_threat_diff = bounty_score / 2.0
+
+    # Reload / ammo efficiency: penalize frames locked in Reload (`aside`) or
+    # committing 2+ cards from the same Reload group in the same turn.
+    def _reload_penalty(frames_list) -> float:
+        pen = 0.0
+        if catalogue is None:
+            return pen
+        for f in frames_list:
+            reloading_grps = set()
+            for _, k in f.aside:
+                c = catalogue.get(k)
+                if c is not None and c.reload:
+                    reloading_grps.add(c.group)
+            pen += 0.7 * len(reloading_grps)
+            grp_counts: dict[str, int] = {}
+            for ref in f.committed:
+                if not ref.resolved and ref.key:
+                    c = catalogue.get(ref.key)
+                    if c is not None and c.reload and c.is_attack:
+                        if c.group in reloading_grps:
+                            pen += 1.2
+                        grp_counts[c.group] = grp_counts.get(c.group, 0) + 1
+            for cnt in grp_counts.values():
+                if cnt >= 2:
+                    pen += 1.0 * (cnt - 1)
+        return pen
+
+    reload_and_ammo_efficiency_diff = (_reload_penalty(enemies) - _reload_penalty(mine)) / 2.0
+
+    # Multi-angle cross-zone overwhelm: count distinct attack zones + allied frames
+    # converging simultaneously on worn-down or super-block enemy frames.
+    def _overwhelm_score(attackers, defenders) -> float:
+        if catalogue is None or not attackers or not defenders:
+            return 0.0
+        tot = 0.0
+        for df in defenders:
+            if df.pos is None:
+                continue
+            zset: set[str] = set()
+            n_att = 0
+            for af in attackers:
+                if af.pos is None:
+                    continue
+                d = snap.distance(af.pos, df.pos)
+                af_z: set[str] = set()
+                for ref in af.committed:
+                    if not ref.resolved and ref.key:
+                        c = catalogue.get(ref.key)
+                        if c is not None and c.is_attack and not c.feint:
+                            rng = max(1, c.max_range) + (S.RANGE_BONUS_FRAMES.get(af.name, 0) if c.is_ranged else 0)
+                            if d <= rng + max(0, af.movement + c.movement):
+                                af_z.update(c.attack_zones)
+                if af_z:
+                    n_att += 1
+                    zset.update(af_z)
+            if len(zset) >= 2 and n_att >= 1:
+                vuln = 1.4 if (any(df.is_stripped(z) for z in ZONES) or sum(df.damage.values()) >= 2) else 1.0
+                tot += vuln * (0.45 * len(zset) + 0.45 * max(0, n_att - 1))
+        return tot
+
+    multi_angle_overwhelm_diff = (_overwhelm_score(mine, enemies) - _overwhelm_score(enemies, mine)) / 2.5
+
+    # Unresolved offense integrity: remaining committed offensive punch discounted
+    # when exposed to multi-attacker crossfire (prevents 10+ block 0-kill spirals).
+    def _offense_integrity(frames_list, threats_map) -> float:
+        if catalogue is None:
+            return 0.0
+        tot = 0.0
+        for f in frames_list:
+            unres_dmg = 0.0
+            for ref in f.committed:
+                if not ref.resolved and ref.key:
+                    c = catalogue.get(ref.key)
+                    if c is not None and c.is_attack and not c.feint:
+                        unres_dmg += 0.5 + 0.25 * sum(c.attacks.values())
+            if unres_dmg > 0.0:
+                n_th = threats_map.get(f.id, 0)
+                surv_factor = 1.0 / (1.0 + 0.30 * max(0, n_th - 1))
+                tot += unres_dmg * surv_factor
+        return tot
+
+    unresolved_offense_integrity_diff = (
+        _offense_integrity(mine, ally_threateners) - _offense_integrity(enemies, enemy_threateners)
+    ) / 3.0
+
+    # Ranged sightline coverage: unobstructed standoff LoS lanes from ranged frames
+    # onto enemies (reduces ranged LoS whiffs on Assault Rifle / Railgun / Cannon).
+    my_rlos = 0.0
+    opp_rlos = 0.0
+    if board is not None:
+        for m in mine:
+            if m.pos is None or my_ranges[m.id] < 4:
+                continue
+            hits_m = 0
+            for e in enemies:
+                if e.pos is None:
+                    continue
+                d = snap.distance(m.pos, e.pos)
+                if 2 <= d <= my_ranges[m.id] and S.has_los(snap, m.pos, e):
+                    hits_m += 1
+            my_rlos += min(2, hits_m)
+        for e in enemies:
+            if e.pos is None or opp_ranges[e.id] < 4:
+                continue
+            hits_e = 0
+            for m in mine:
+                if m.pos is None:
+                    continue
+                d = snap.distance(e.pos, m.pos)
+                if 2 <= d <= opp_ranges[e.id] and S.has_los(snap, e.pos, m):
+                    hits_e += 1
+            opp_rlos += min(2, hits_e)
+    ranged_sightline_coverage_diff = (my_rlos - opp_rlos) / 2.5
+
     return {
         "vp_diff": vp_diff,
         "projected_obj_vp_diff": projected_obj_vp_diff,
@@ -499,6 +852,19 @@ def extract_board_features(
         "objective_spread_diff": objective_spread_diff,
         "late_turn_vp_urgency_diff": late_turn_vp_urgency_diff,
         "kill_conversion_potential_diff": kill_conversion_potential_diff,
+        "super_block_pressure_diff": super_block_pressure_diff,
+        "elevation_zone_match_diff": elevation_zone_match_diff,
+        "action_reach_reliability_diff": action_reach_reliability_diff,
+        "early_tempo_investment_diff": early_tempo_investment_diff,
+        "siege_defense_pressure_diff": siege_defense_pressure_diff,
+        "zone_wear_asymmetry_diff": zone_wear_asymmetry_diff,
+        "recurring_objective_lock_diff": recurring_objective_lock_diff,
+        "endgame_lead_conversion_diff": endgame_lead_conversion_diff,
+        "bounty_and_carrier_threat_diff": bounty_and_carrier_threat_diff,
+        "reload_and_ammo_efficiency_diff": reload_and_ammo_efficiency_diff,
+        "multi_angle_overwhelm_diff": multi_angle_overwhelm_diff,
+        "unresolved_offense_integrity_diff": unresolved_offense_integrity_diff,
+        "ranged_sightline_coverage_diff": ranged_sightline_coverage_diff,
     }
 
 

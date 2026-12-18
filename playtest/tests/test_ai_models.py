@@ -266,3 +266,40 @@ def test_human_log_partial_replay_and_failure_analysis():
     assert d0["whiff_cards"][atk_key] == 1
     assert d0["feint_on_token"] == 1
     assert d1["blocks_kept"] == 1 and d1["blocks_discarded"] == 1
+
+
+def test_expanded_goals_and_board_eval_features_smoke():
+    """All registered goals and non-negative board-eval features evaluate cleanly."""
+    from playtest.ai.board_eval import ALL_FEATURE_NAMES, BoardEvaluator, EVAL_WEIGHT_MIN, extract_board_features
+    from playtest.ai.goals import DEFAULT_GOAL_REGISTRY
+    from playtest.ai.view import Catalogue, Snapshot
+    from playtest.engine import GameConfig, catalogue_json, load_cards, new_game, view_for
+
+    assert EVAL_WEIGHT_MIN >= 0.0
+    assert len(DEFAULT_GOAL_REGISTRY.all_goal_ids(include_extended=True)) >= 37
+    assert len(ALL_FEATURE_NAMES) >= 39
+
+    cards = load_cards()
+    cat_json = catalogue_json(cards)
+    state = new_game(
+        GameConfig(
+            player_decks=["deck_aegis_percival", "deck_collective_adam", "deck_guild_nautilus"],
+            ai_decks=["deck_revolution_flamekin", "deck_ouwa_kuwagata", "deck_church_hannael"],
+            seed=123,
+            frames_per_side=3,
+            terrain_decks={0: "control", 1: "control"},
+        )
+    )
+    ag = make_agent(0, cat_json, {"model": "heuristic", "think_ms": 0}, seed=1)
+    cat = ag.catalogue
+    snap = ag._snapshot(view_for(state, 0))
+    feats = extract_board_features(snap, 0, cat)
+    for fname in ALL_FEATURE_NAMES:
+        assert fname in feats and isinstance(feats[fname], float)
+    ev = BoardEvaluator(active_features=ALL_FEATURE_NAMES)
+    val = ev.evaluate(snap, 0, cat)
+    assert -1.0 <= val <= 1.0
+    for g in DEFAULT_GOAL_REGISTRY.all_goals(include_extended=True):
+        act = g.is_active(snap, 0, cat)
+        prog = g.progress(snap, 0, cat)
+        assert isinstance(act, float) and isinstance(prog, float)

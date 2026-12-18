@@ -1,22 +1,22 @@
 card,is_opening_hand
-Bruiser_Relentless Assault,0
-Bruiser_Net Strength,0
-Bruiser_Suplex,0
-Halberd_Sweep,1
-Halberd_Thrust,0
-Halberd_Eviscerate,0
-Halberd_Crush,1
-Sniper Rifle_Headshot,0
-Sniper Rifle_Headshot,0
-Sniper Rifle_Patience's Reward,0
-Sniper Rifle_Heartpiercer,1
-Sniper Rifle_Calibrated Hit,1
-Sniper Rifle_Heartpiercer,1
-Sniper Rifle_Calibrated Hit,0
-Chainsaw_Disembowel,0
-Chainsaw_Grind,0
-Chainsaw_Rip,0
-Chainsaw_Tear,0
-Booster_Full speed ahead,1
-Booster_Explosive Exit,1
-Basic_Dodge,0
+Specialist_Practiced Technique,0
+Specialist_Snipers aim,0
+Greatsword_Cleave,1
+Greatsword_Grand Sweep,0
+Greatsword_Parry,1
+Greatsword_Rising Cut,1
+Greatsword_Cleave,1
+Greatsword_Grand Sweep,0
+Greatsword_Parry,0
+Greatsword_Rising Cut,1
+Cannon_Airburst,1
+Cannon_Cannon,0
+Cannon_Fullbore,0
+Cannon_Pummel,0
+Chain_Catch,0
+Chain_Tangle,0
+Chain_Throttle,0
+Chain_Whip,0
+Booster_Evasive Maneuvers,0
+Specialist_Cage Fight,1
+Specialist_Combo strike,0

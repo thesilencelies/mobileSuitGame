@@ -37,17 +37,17 @@
     "vp_weight": 1.6
   },
   "meta": {
-    "baselineScore": 0.7424,
+    "baselineScore": 0.6078,
     "fitness": 0.0,
-    "generations": 950,
-    "humanAlignment": 0.3785,
+    "generations": 600,
+    "humanAlignment": 0.4851,
     "otherScore": 0.0,
-    "partialReplayScore": 0.8282,
-    "round": 19,
+    "partialReplayScore": 0.7317,
+    "round": 30,
     "selfScore": 0.0,
-    "vpMargin": 2.25
+    "vpMargin": 1.042
   },
   "model": "monte_carlo_goal",
   "schema": "netframe.ai-model-params/1",
-  "version": 19
+  "version": 30
 }

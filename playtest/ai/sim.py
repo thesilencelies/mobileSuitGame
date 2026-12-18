@@ -786,7 +786,12 @@ class TacticalSimState:
                                 continue
                             if self.board.tile(cand).impassable:
                                 continue
-                            if self._dist(frame.pos, cand) > budget:
+                            # Include elevation climb cost (unless flying or climb-free)
+                            # so rollouts accurately predict slow melee whiffs on slopes!
+                            climb = 0
+                            if not getattr(frame, "flying", False) and not S.card_climb_free(card):
+                                climb = max(0, self.board.tile(cand).elevation - self.board.tile(frame.pos).elevation)
+                            if self._dist(frame.pos, cand) + climb > budget:
                                 continue
                             sc = self._sim_attack_preview_score(frame, card, cand, e, carrier_ids)
                             if sc > 0.0 and (best_adj is None or sc > best_adj[0]):

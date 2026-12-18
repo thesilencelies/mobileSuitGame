@@ -1,22 +1,22 @@
 card,is_opening_hand
-Bruiser_Net Strength,0
-Bruiser_Lockdown,0
-Chain_Catch,0
-Chain_Tangle,0
-Chain_Throttle,1
-Chain_Whip,1
-Chain_Catch,0
-Chain_Tangle,0
-Chain_Throttle,0
-Chain_Whip,0
-Stun Baton_Overcharge,1
-Stun Baton_Shock,1
-Stun Baton_Strike,1
-Stun Baton_Zap,0
-Railgun_Hypervelocity Shot,0
-Railgun_Kinetic Barrage,0
-Railgun_Piercing Round,0
-Railgun_Snipe,0
-Booster_Jump,1
+Mystic_Teleport,0
+Mystic_Psychic Storm,1
+Mystic_Doom,0
+Mystic_Encode the future,0
+Greatsword_Cleave,1
+Greatsword_Grand Sweep,0
+Greatsword_Parry,0
+Greatsword_Rising Cut,0
+Knife_Cut,0
+Knife_Lunge,0
+Knife_Slit,1
+Knife_Stab,1
+Sword_Feint,0
+Sword_Lunge,1
+Sword_Parry,1
+Sword_Slice,0
+Attack Dog_Max and Ceaser,0
+Attack Dog_Rex and Rover,0
 Booster_Quick Step,1
-Bruiser_Intimidate,0
+Booster_Jump,0
+Booster_Explosive Exit,0

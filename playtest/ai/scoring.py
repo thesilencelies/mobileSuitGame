@@ -1440,11 +1440,19 @@ def score_hand(
         if card.feint:
             # Feint deals zero damage, but still forces a compulsory block at
             # its initiative -- stripping a blocker before slower follow-ups.
+            # Without a slower non-feint follow-up in the same hand, stripping a
+            # block is much less valuable (only helps allied follow-ups).
+            has_followup = any(
+                (not oc.feint) and oc.init <= card.init
+                for oi, oc, _ in attackers
+                if oi != i
+            )
+            feint_mult = 1.0 if has_followup else 0.35
             zb = max(zones, key=lambda za: budget[za[0]])[0]
             blocked = min(1.0, max(0.0, budget[zb] * cqm))
             if blocked > 0.0 and forced[zb] < 1:
                 offense += (
-                    FORCE_WEIGHT * sum(d for _, d in zones) * blocked * t * opp
+                    FORCE_WEIGHT * feint_mult * sum(d for _, d in zones) * blocked * t * opp
                 )
                 forced[zb] += 1
             if opp > 0.0:

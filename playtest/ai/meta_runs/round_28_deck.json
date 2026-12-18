@@ -1,0 +1,723 @@
+{
+  "schema": "netframe.meta-deck-round/1",
+  "round": 28,
+  "generations": 25,
+  "totalGames": 548,
+  "elapsedSeconds": 177.15,
+  "championSquad": [
+    "RipperSmasher",
+    "Percival MkIV",
+    "Hector MkI"
+  ],
+  "championFitness": 0.9244,
+  "cardTypeMix": {
+    "pilot": 47,
+    "weapon": 153,
+    "frame": 4,
+    "basic": 8,
+    "booster": 22,
+    "drone": 2
+  },
+  "topCards": [
+    [
+      "Plasma Rifle_Plasma Stream",
+      6
+    ],
+    [
+      "Plasma Rifle_Single Shot",
+      6
+    ],
+    [
+      "Plasma Rifle_Vent",
+      6
+    ],
+    [
+      "Kinetic Hammer_Batter",
+      5
+    ],
+    [
+      "Kinetic Hammer_Heavy Swing",
+      5
+    ],
+    [
+      "Kinetic Hammer_Slam",
+      5
+    ],
+    [
+      "Booster_Quick Step",
+      5
+    ],
+    [
+      "Plasma Rifle_Charged Shot",
+      5
+    ],
+    [
+      "Kinetic Hammer_Strike",
+      4
+    ],
+    [
+      "Halberd_Crush",
+      4
+    ],
+    [
+      "Halberd_Eviscerate",
+      4
+    ],
+    [
+      "Halberd_Sweep",
+      4
+    ],
+    [
+      "Halberd_Thrust",
+      4
+    ],
+    [
+      "Booster_Explosive Exit",
+      4
+    ],
+    [
+      "Booster_Jump",
+      4
+    ],
+    [
+      "Spear_Impale",
+      3
+    ],
+    [
+      "Spear_Jab",
+      3
+    ],
+    [
+      "Spear_Thrust",
+      3
+    ],
+    [
+      "Specialist_Cage Fight",
+      3
+    ],
+    [
+      "Specialist_Snipers aim",
+      3
+    ]
+  ],
+  "frames": {
+    "Adam": {
+      "archiveScore": 0.0,
+      "deck": "ga:ga_adam",
+      "openingHand": [
+        "Kinetic Hammer_Slam",
+        "Kinetic Hammer_Strike",
+        "Mystic_Psychic Storm",
+        "Spear_Jab",
+        "Basic_Punch",
+        "Frame_Bio-regen",
+        "Spear_Sweep"
+      ],
+      "cards": [
+        "Mystic_Psychic Storm",
+        "Mystic_Encode the future",
+        "Mystic_Utter darkness",
+        "Mystic_Teleport",
+        "Kinetic Hammer_Batter",
+        "Kinetic Hammer_Heavy Swing",
+        "Kinetic Hammer_Slam",
+        "Kinetic Hammer_Strike",
+        "Spear_Impale",
+        "Spear_Jab",
+        "Spear_Sweep",
+        "Spear_Thrust",
+        "Frame_Bio-regen",
+        "Basic_Punch"
+      ]
+    },
+    "Elemiah": {
+      "archiveScore": 0.0,
+      "deck": "ga:ga_elemiah",
+      "openingHand": [
+        "Booster_Full speed ahead",
+        "Kinetic Hammer_Heavy Swing",
+        "Specialist_Combo strike",
+        "Halberd_Crush",
+        "Booster_Shoulder barge",
+        "Kinetic Hammer_Slam",
+        "Specialist_Cage Fight"
+      ],
+      "cards": [
+        "Specialist_Cage Fight",
+        "Specialist_Snipers aim",
+        "Specialist_Combo strike",
+        "Halberd_Crush",
+        "Halberd_Eviscerate",
+        "Halberd_Sweep",
+        "Halberd_Thrust",
+        "Kinetic Hammer_Batter",
+        "Kinetic Hammer_Heavy Swing",
+        "Kinetic Hammer_Slam",
+        "Kinetic Hammer_Strike",
+        "Kinetic Hammer_Batter",
+        "Kinetic Hammer_Heavy Swing",
+        "Kinetic Hammer_Slam",
+        "Kinetic Hammer_Strike",
+        "Booster_Full speed ahead",
+        "Booster_Shoulder barge",
+        "Frame_Shield",
+        "Specialist_Rebound",
+        "Booster_Explosive Exit",
+        "Basic_Kick"
+      ]
+    },
+    "Fenrir": {
+      "archiveScore": 0.0,
+      "deck": "ga:ga_fenrir",
+      "openingHand": [
+        "Engineer_System Override",
+        "Greatsword_Cleave",
+        "Greatsword_Rising Cut",
+        "Greatsword_Grand Sweep",
+        "Engineer_Precision Tuning",
+        "Shield_Bash",
+        "Shield_Push on"
+      ],
+      "cards": [
+        "Engineer_System Override",
+        "Engineer_Precision Tuning",
+        "Engineer_Barricade",
+        "Greatsword_Cleave",
+        "Greatsword_Grand Sweep",
+        "Greatsword_Parry",
+        "Greatsword_Rising Cut",
+        "Shield_Bash",
+        "Shield_Full Guard",
+        "Shield_Lock down",
+        "Shield_Push on",
+        "Frame_Bio-regen",
+        "Engineer_Battlefield Repairs",
+        "Basic_Kick"
+      ]
+    },
+    "Flamekin": {
+      "archiveScore": 1.311,
+      "deck": "ga:ga_flamekin",
+      "openingHand": [
+        "Booster_Quick Step",
+        "Mystic_Doom",
+        "Cannon_Cannon",
+        "Cannon_Pummel",
+        "Mystic_Utter darkness",
+        "Halberd_Eviscerate",
+        "Booster_Jump"
+      ],
+      "cards": [
+        "Mystic_Doom",
+        "Mystic_Utter darkness",
+        "Mystic_Encode the future",
+        "Mystic_Ephemeral Images",
+        "Cannon_Airburst",
+        "Cannon_Cannon",
+        "Cannon_Fullbore",
+        "Cannon_Pummel",
+        "Halberd_Crush",
+        "Halberd_Eviscerate",
+        "Halberd_Sweep",
+        "Halberd_Thrust",
+        "Halberd_Crush",
+        "Halberd_Eviscerate",
+        "Halberd_Sweep",
+        "Halberd_Thrust",
+        "Booster_Jump",
+        "Booster_Quick Step"
+      ]
+    },
+    "Hannael": {
+      "archiveScore": 1.959,
+      "deck": "ga:ga_hannael",
+      "openingHand": [
+        "Kinetic Hammer_Strike",
+        "Sword_Parry",
+        "Booster_Explosive Exit",
+        "Stun Baton_Strike",
+        "Stun Baton_Overcharge",
+        "Specialist_Snipers aim",
+        "Sword_Slice"
+      ],
+      "cards": [
+        "Specialist_Cage Fight",
+        "Specialist_Master duelist",
+        "Specialist_Snipers aim",
+        "Sword_Feint",
+        "Sword_Lunge",
+        "Sword_Parry",
+        "Sword_Slice",
+        "Stun Baton_Overcharge",
+        "Stun Baton_Shock",
+        "Stun Baton_Strike",
+        "Stun Baton_Zap",
+        "Kinetic Hammer_Batter",
+        "Kinetic Hammer_Heavy Swing",
+        "Kinetic Hammer_Slam",
+        "Kinetic Hammer_Strike",
+        "Booster_Explosive Exit",
+        "Booster_Jump",
+        "Booster_Jump",
+        "Frame_Shield",
+        "Specialist_Combo strike",
+        "Booster_Shoulder barge"
+      ]
+    },
+    "Hector MkI": {
+      "archiveScore": 0.635,
+      "deck": "ga:ga_hector",
+      "openingHand": [
+        "Mace_Beat",
+        "Booster_Quick Step",
+        "Mace_Break",
+        "Booster_Shoulder barge",
+        "Booster_Quick Step",
+        "Plasma Rifle_Charged Shot",
+        "Mace_Crush"
+      ],
+      "cards": [
+        "Wunderkid_Parallel Action",
+        "Wunderkid_Portal",
+        "Wunderkid_Hyper",
+        "Wunderkid_Net Speed",
+        "Mace_Batter",
+        "Mace_Beat",
+        "Mace_Break",
+        "Mace_Crush",
+        "Attack Dog_Max and Ceaser",
+        "Attack Dog_Rex and Rover",
+        "Plasma Rifle_Charged Shot",
+        "Plasma Rifle_Plasma Stream",
+        "Plasma Rifle_Single Shot",
+        "Plasma Rifle_Vent",
+        "Stun Bow_Arc shot",
+        "Stun Bow_Low blow",
+        "Stun Bow_Rapid fire",
+        "Stun Bow_Straight shot",
+        "Booster_Quick Step",
+        "Booster_Shoulder barge",
+        "Booster_Quick Step"
+      ]
+    },
+    "J7R-Salaryman": {
+      "archiveScore": 0.0,
+      "deck": "ga:ga_salaryman",
+      "openingHand": [
+        "Halberd_Crush",
+        "Greatsword_Rising Cut",
+        "Greatsword_Parry",
+        "Greatsword_Grand Sweep",
+        "Halberd_Eviscerate",
+        "Basic_Sprint",
+        "Mystic_Doom"
+      ],
+      "cards": [
+        "Mystic_Teleport",
+        "Mystic_Ephemeral Images",
+        "Mystic_Psychic Storm",
+        "Mystic_Doom",
+        "Plasma Rifle_Charged Shot",
+        "Plasma Rifle_Plasma Stream",
+        "Plasma Rifle_Single Shot",
+        "Plasma Rifle_Vent",
+        "Missile Rack_Missile Rack 1",
+        "Missile Rack_Missile Rack 2",
+        "Missile Rack_Missile Rack 3",
+        "Greatsword_Cleave",
+        "Greatsword_Grand Sweep",
+        "Greatsword_Parry",
+        "Greatsword_Rising Cut",
+        "Railgun_Hypervelocity Shot",
+        "Railgun_Kinetic Barrage",
+        "Railgun_Piercing Round",
+        "Railgun_Snipe",
+        "Halberd_Crush",
+        "Halberd_Eviscerate",
+        "Halberd_Sweep",
+        "Halberd_Thrust",
+        "Booster_Jump",
+        "Basic_Sprint"
+      ]
+    },
+    "Kamikiri": {
+      "archiveScore": 0.0,
+      "deck": "ga:ga_kamikiri",
+      "openingHand": [
+        "Railgun_Hypervelocity Shot",
+        "Bruiser_Suplex",
+        "Spear_Jab",
+        "Mace_Break",
+        "Bruiser_Relentless Assault",
+        "Stun Bow_Arc shot",
+        "Stun Bow_Straight shot"
+      ],
+      "cards": [
+        "Bruiser_Lockdown",
+        "Bruiser_Bind",
+        "Bruiser_Relentless Assault",
+        "Railgun_Hypervelocity Shot",
+        "Stun Bow_Straight shot",
+        "Spear_Impale",
+        "Stun Bow_Rapid fire",
+        "Stun Bow_Arc shot",
+        "Spear_Jab",
+        "Railgun_Piercing Round",
+        "Stun Bow_Low blow",
+        "Railgun_Kinetic Barrage",
+        "Mace_Crush",
+        "Mace_Break",
+        "Spear_Thrust",
+        "Booster_Evasive Maneuvers",
+        "Booster_Explosive Exit",
+        "Bruiser_Suplex"
+      ]
+    },
+    "Kuwagata": {
+      "archiveScore": 0.0,
+      "deck": "ga:ga_kuwagata",
+      "openingHand": [
+        "Stun Baton_Overcharge",
+        "Plasma Rifle_Charged Shot",
+        "Plasma Rifle_Plasma Stream",
+        "Plasma Rifle_Single Shot",
+        "Plasma Rifle_Plasma Stream",
+        "Stun Baton_Shock",
+        "Plasma Rifle_Vent"
+      ],
+      "cards": [
+        "Tactician_Tactical broadcast",
+        "Tactician_Displace",
+        "Plasma Rifle_Charged Shot",
+        "Plasma Rifle_Plasma Stream",
+        "Plasma Rifle_Single Shot",
+        "Plasma Rifle_Vent",
+        "Plasma Rifle_Charged Shot",
+        "Plasma Rifle_Plasma Stream",
+        "Plasma Rifle_Single Shot",
+        "Plasma Rifle_Vent",
+        "Stun Baton_Overcharge",
+        "Stun Baton_Shock",
+        "Stun Baton_Strike",
+        "Stun Baton_Zap",
+        "Stun Baton_Overcharge",
+        "Stun Baton_Shock",
+        "Stun Baton_Strike",
+        "Stun Baton_Zap",
+        "Booster_Quick Step",
+        "Tactician_Outfox",
+        "Tactician_Set the trap"
+      ]
+    },
+    "Percival MkIV": {
+      "archiveScore": -2.022,
+      "deck": "ga:ga_percival",
+      "openingHand": [
+        "Booster_Accelerate",
+        "Kinetic Hammer_Heavy Swing",
+        "Greatsword_Cleave",
+        "Shield_Push on",
+        "Shield_Bash",
+        "Engineer_System Override",
+        "Kinetic Hammer_Batter"
+      ],
+      "cards": [
+        "Engineer_Gravity Well",
+        "Engineer_Sensory Overload",
+        "Engineer_Battlefield Repairs",
+        "Greatsword_Grand Sweep",
+        "Shield_Lock down",
+        "Shield_Bash",
+        "Stun Bow_Arc shot",
+        "Greatsword_Cleave",
+        "Shield_Full Guard",
+        "Greatsword_Rising Cut",
+        "Kinetic Hammer_Slam",
+        "Kinetic Hammer_Heavy Swing",
+        "Kinetic Hammer_Batter",
+        "Stun Bow_Straight shot",
+        "Shield_Push on",
+        "Stun Bow_Rapid fire",
+        "Stun Bow_Low blow",
+        "Greatsword_Parry",
+        "Booster_Accelerate",
+        "Booster_Explosive Exit",
+        "Engineer_System Override"
+      ]
+    },
+    "RipperSmasher": {
+      "archiveScore": 1.612,
+      "deck": "ga:ga_ripper",
+      "openingHand": [
+        "Railgun_Snipe",
+        "Specialist_Rebound",
+        "Booster_Full speed ahead",
+        "Railgun_Hypervelocity Shot",
+        "Plasma Rifle_Vent",
+        "Plasma Rifle_Charged Shot",
+        "Basic_Kick"
+      ],
+      "cards": [
+        "Specialist_Snipers aim",
+        "Specialist_Rebound",
+        "Specialist_Practiced Technique",
+        "Specialist_Cage Fight",
+        "Mace_Batter",
+        "Mace_Beat",
+        "Mace_Break",
+        "Mace_Crush",
+        "Railgun_Hypervelocity Shot",
+        "Railgun_Kinetic Barrage",
+        "Railgun_Piercing Round",
+        "Railgun_Snipe",
+        "Plasma Rifle_Charged Shot",
+        "Plasma Rifle_Plasma Stream",
+        "Plasma Rifle_Single Shot",
+        "Plasma Rifle_Vent",
+        "Booster_Full speed ahead",
+        "Booster_Boomerang",
+        "Basic_Throw",
+        "Basic_Throw",
+        "Basic_Kick"
+      ]
+    },
+    "VX4-Nautilus": {
+      "archiveScore": 0.607,
+      "deck": "ga:ga_nautilus",
+      "openingHand": [
+        "Booster_Full speed ahead",
+        "Chainsaw_Tear",
+        "Spear_Impale",
+        "Spear_Thrust",
+        "Plasma Rifle_Vent",
+        "Chainsaw_Grind",
+        "Chainsaw_Rip"
+      ],
+      "cards": [
+        "Bruiser_Intimidate",
+        "Bruiser_Lockdown",
+        "Bruiser_Relentless Assault",
+        "Great Axe_Eviscerate",
+        "Spear_Jab",
+        "Plasma Rifle_Vent",
+        "Chainsaw_Grind",
+        "Chainsaw_Disembowel",
+        "Great Axe_Split",
+        "Great Axe_Cleave",
+        "Spear_Thrust",
+        "Chainsaw_Tear",
+        "Spear_Sweep",
+        "Spear_Impale",
+        "Chainsaw_Rip",
+        "Plasma Rifle_Single Shot",
+        "Great Axe_Whirl",
+        "Plasma Rifle_Plasma Stream",
+        "Booster_Quick Step",
+        "Booster_Full speed ahead",
+        "Basic_Punch"
+      ]
+    }
+  },
+  "history": [
+    {
+      "gen": 1,
+      "model": "heuristic",
+      "bestId": "ds_r28_init1",
+      "fitness": 0.8766,
+      "anchorVp": 1.0,
+      "meanAnchorVp": -0.94
+    },
+    {
+      "gen": 2,
+      "model": "goal_oriented",
+      "bestId": "ds_r28_init2",
+      "fitness": 0.7547,
+      "anchorVp": 2.0,
+      "meanAnchorVp": -2.25
+    },
+    {
+      "gen": 3,
+      "model": "monte_carlo",
+      "bestId": "ds_r28_init1",
+      "fitness": 0.7493,
+      "anchorVp": 1.5,
+      "meanAnchorVp": 0.62
+    },
+    {
+      "gen": 4,
+      "model": "monte_carlo_goal",
+      "bestId": "ds_r28_g3_6",
+      "fitness": 0.8643,
+      "anchorVp": 1.5,
+      "meanAnchorVp": -0.25
+    },
+    {
+      "gen": 5,
+      "model": "heuristic",
+      "bestId": "ds_r28_g4_6",
+      "fitness": 0.6574,
+      "anchorVp": 0.5,
+      "meanAnchorVp": -1.75
+    },
+    {
+      "gen": 6,
+      "model": "goal_oriented",
+      "bestId": "ds_r28_g5_4",
+      "fitness": 0.6788,
+      "anchorVp": 0.5,
+      "meanAnchorVp": -3.06
+    },
+    {
+      "gen": 7,
+      "model": "monte_carlo",
+      "bestId": "ds_r28_g6_6",
+      "fitness": 0.6639,
+      "anchorVp": -0.5,
+      "meanAnchorVp": -0.94
+    },
+    {
+      "gen": 8,
+      "model": "monte_carlo_goal",
+      "bestId": "ds_r28_g7_6",
+      "fitness": 0.6768,
+      "anchorVp": -0.5,
+      "meanAnchorVp": -0.12
+    },
+    {
+      "gen": 9,
+      "model": "heuristic",
+      "bestId": "ds_r28_g8_5",
+      "fitness": 0.7662,
+      "anchorVp": 0.5,
+      "meanAnchorVp": -1.06
+    },
+    {
+      "gen": 10,
+      "model": "goal_oriented",
+      "bestId": "ds_r28_g9_7",
+      "fitness": 0.9253,
+      "anchorVp": 4.5,
+      "meanAnchorVp": 0.38
+    },
+    {
+      "gen": 11,
+      "model": "monte_carlo",
+      "bestId": "ds_r28_g9_7",
+      "fitness": 0.7423,
+      "anchorVp": 0.5,
+      "meanAnchorVp": -1.44
+    },
+    {
+      "gen": 12,
+      "model": "monte_carlo_goal",
+      "bestId": "ds_r28_g8_3",
+      "fitness": 0.8413,
+      "anchorVp": 2.5,
+      "meanAnchorVp": -0.56
+    },
+    {
+      "gen": 13,
+      "model": "heuristic",
+      "bestId": "ds_r28_g8_3",
+      "fitness": 0.7355,
+      "anchorVp": 0.0,
+      "meanAnchorVp": -1.56
+    },
+    {
+      "gen": 14,
+      "model": "goal_oriented",
+      "bestId": "ds_r28_g8_3",
+      "fitness": 0.7628,
+      "anchorVp": 0.5,
+      "meanAnchorVp": -1.75
+    },
+    {
+      "gen": 15,
+      "model": "monte_carlo",
+      "bestId": "ds_r28_g14_4",
+      "fitness": 0.7535,
+      "anchorVp": 3.5,
+      "meanAnchorVp": 1.06
+    },
+    {
+      "gen": 16,
+      "model": "monte_carlo_goal",
+      "bestId": "ds_r28_g15_3",
+      "fitness": 0.9129,
+      "anchorVp": 5.0,
+      "meanAnchorVp": 3.31
+    },
+    {
+      "gen": 17,
+      "model": "heuristic",
+      "bestId": "ds_r28_g15_3",
+      "fitness": 0.7248,
+      "anchorVp": -0.5,
+      "meanAnchorVp": -1.75
+    },
+    {
+      "gen": 18,
+      "model": "goal_oriented",
+      "bestId": "ds_r28_g17_7",
+      "fitness": 0.901,
+      "anchorVp": 4.5,
+      "meanAnchorVp": 2.81
+    },
+    {
+      "gen": 19,
+      "model": "monte_carlo",
+      "bestId": "ds_r28_g18_5",
+      "fitness": 0.905,
+      "anchorVp": 3.5,
+      "meanAnchorVp": 1.56
+    },
+    {
+      "gen": 20,
+      "model": "monte_carlo_goal",
+      "bestId": "ds_r28_g15_3",
+      "fitness": 0.7174,
+      "anchorVp": -1.5,
+      "meanAnchorVp": -1.12
+    },
+    {
+      "gen": 21,
+      "model": "heuristic",
+      "bestId": "ds_r28_g19_5",
+      "fitness": 0.8273,
+      "anchorVp": 3.5,
+      "meanAnchorVp": -0.06
+    },
+    {
+      "gen": 22,
+      "model": "goal_oriented",
+      "bestId": "ds_r28_g21_7",
+      "fitness": 0.8,
+      "anchorVp": 1.0,
+      "meanAnchorVp": -0.5
+    },
+    {
+      "gen": 23,
+      "model": "monte_carlo",
+      "bestId": "ds_r28_g22_3",
+      "fitness": 0.8564,
+      "anchorVp": 2.0,
+      "meanAnchorVp": -0.06
+    },
+    {
+      "gen": 24,
+      "model": "monte_carlo_goal",
+      "bestId": "ds_r28_g23_4",
+      "fitness": 0.8907,
+      "anchorVp": 2.5,
+      "meanAnchorVp": 0.62
+    },
+    {
+      "gen": 25,
+      "model": "heuristic",
+      "bestId": "ds_r28_g24_3",
+      "fitness": 0.9244,
+      "anchorVp": 2.5,
+      "meanAnchorVp": 2.62
+    }
+  ]
+}

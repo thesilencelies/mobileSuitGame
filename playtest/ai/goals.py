@@ -840,6 +840,15 @@ def _g_avoid_dead_align(snap: Snapshot, seat: int, cmd: Command, next_snap: Opti
                     delta += 0.65
                 else:
                     delta -= 1.05
+        # Penalize committing 2+ cards from the same Reload weapon group in one
+        # turn (the second triggers a wasted reload dud).
+        reload_grps: dict[str, int] = {}
+        for c in cards:
+            if c.reload and c.is_attack:
+                reload_grps[c.group] = reload_grps.get(c.group, 0) + 1
+        for cnt in reload_grps.values():
+            if cnt >= 2:
+                delta -= 1.8 * (cnt - 1)
     return delta
 
 
@@ -1163,6 +1172,834 @@ def _g_punish_exposed_align(snap: Snapshot, seat: int, cmd: Command, next_snap: 
 # Registry
 # ---------------------------------------------------------------------------
 
+# 25. Break or bypass face-up super blocks (EXTENDED)
+def _enemy_super_block_cards(enemy: FrameView, cat: Catalogue) -> list[CardInfo]:
+    out: list[CardInfo] = []
+    for ref in enemy.committed + enemy.on_field:
+        if ref.key:
+            c = cat.get(ref.key)
+            if c is not None and any(int(v or 0) >= 2 for v in c.blocks.values()):
+                out.append(c)
+    return out
+
+
+def _g_break_super_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 1.0 if any(_enemy_super_block_cards(e, cat) for e in snap.enemies()) else 0.0
+
+
+def _g_break_super_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    opp_sb = sum(len(_enemy_super_block_cards(e, cat)) for e in snap.enemies())
+    my_sb = sum(len(_enemy_super_block_cards(m, cat)) for m in snap.mine())
+    return 0.85 * (my_sb - opp_sb)
+
+
+def _zones_stopped_by_super_block(
+    target: FrameView, zones: Mapping[str, int], card: Optional[CardInfo], cat: Catalogue
+) -> bool:
+    if not zones:
+        return False
+    if card is not None and card.guard_break and len(zones) >= 2:
+        return False
+    sb_zones = {
+        z
+        for bc in _enemy_super_block_cards(target, cat)
+        for z, bv in bc.blocks.items()
+        if bv >= 2
+    }
+    if not sb_zones:
+        return False
+    if card is not None and card.guard_break:
+        return all(z in sb_zones for z in zones)
+    return any(z in sb_zones for z in zones)
+
+
+def _g_break_super_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_break_super_progress, snap, next_snap, seat, cat)
+    if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        target = snap.frame(str((cmd.payload or {}).get("id", "")))
+        if target is not None and target.seat != seat:
+            card, zones = _attack_target_zones_and_card(snap, cmd, cat)
+            if _attack_stopped_by_super_block(snap, cmd, cat):
+                delta -= 2.4
+            else:
+                sbs = _enemy_super_block_cards(target, cat)
+                if sbs:
+                    # Hitting a super-block holder in a non-super zone (or with Guard Break)
+                    # forces them to discard the super-block card or take real damage!
+                    sb_non_super = {
+                        z for bc in sbs for z, bv in bc.blocks.items() if bv == 1
+                    }
+                    if any(z in sb_non_super for z in zones) or (card is not None and card.guard_break):
+                        delta += 1.6
+                    else:
+                        delta += 0.9
+                else:
+                    # Pivoting onto an enemy without a face-up super block
+                    if any(_enemy_super_block_cards(e, cat) for e in snap.enemies()):
+                        delta += 0.75
+    elif cmd.kind == "commit_actions":
+        sb_zones_opp: set[str] = set()
+        non_sb_zones_opp: set[str] = set()
+        for e in snap.enemies():
+            for bc in _enemy_super_block_cards(e, cat):
+                for z, bv in bc.blocks.items():
+                    if bv >= 2:
+                        sb_zones_opp.add(z)
+                    elif bv == 1:
+                        non_sb_zones_opp.add(z)
+        if sb_zones_opp:
+            for c in _commit_cards(cmd, snap, cat):
+                if not c.is_attack:
+                    continue
+                az = set(c.attack_zones)
+                if c.guard_break or len(az) >= 2:
+                    delta += 0.55
+                if az & non_sb_zones_opp:
+                    delta += 0.45
+                elif az and az <= sb_zones_opp and not c.guard_break:
+                    delta -= 0.45
+    return delta
+
+
+# 26. Exploit elevation-induced zone shifts & avoid off-band melee whiffs (EXTENDED)
+def _g_elev_zone_shift_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 0.95 if snap.enemies() else 0.0
+
+
+def _g_elev_zone_shift_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    enemies = [e for e in snap.enemies() if e.pos is not None]
+    if not enemies:
+        return 0.0
+    score = 0.0
+    for f in snap.mine():
+        if f.pos is None:
+            continue
+        f_elev = snap.elevation(f.pos)
+        melee_cards: list[CardInfo] = []
+        for ref in f.committed:
+            if not ref.resolved and ref.key:
+                c = cat.get(ref.key)
+                if c is not None and c.is_attack and not c.is_ranged:
+                    melee_cards.append(c)
+        if not melee_cards:
+            for _, k in f.hand:
+                c = cat.get(k)
+                if c is not None and c.is_attack and not c.is_ranged:
+                    melee_cards.append(c)
+        if not melee_cards:
+            continue
+        near = min(enemies, key=lambda e: snap.distance(f.pos, e.pos))
+        if snap.distance(f.pos, near.pos) > 3:
+            continue
+        delta_e = f_elev - snap.elevation(near.pos)
+        if delta_e == 0:
+            continue
+        for c in melee_cards[:3]:
+            shifted = S.elevation_shift(c.attacks, delta_e)
+            if not shifted:
+                score -= 0.55
+            else:
+                for z, dmg in shifted.items():
+                    if near.is_stripped(z) or near.remaining(z) <= dmg:
+                        score += 0.65
+                    elif near.damage.get(z, 0) > 0:
+                        score += 0.25
+    return score
+
+
+def _pending_card(snap: Snapshot, cat: Catalogue) -> Optional[CardInfo]:
+    pending = snap.pending or {}
+    key = str(pending.get("card") or "")
+    return cat.get(key) if key else None
+
+
+def _g_elev_zone_shift_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_elev_zone_shift_progress, snap, next_snap, seat, cat)
+    if cmd.kind == "move":
+        dest = _cmd_pos(cmd)
+        fr = _pending_frame(snap)
+        card = _pending_card(snap, cat)
+        if dest is not None and fr is not None and card is not None and card.is_attack and not card.is_ranged:
+            d_elev = snap.elevation(dest)
+            best = None
+            for e in snap.enemies():
+                if e.pos is None or snap.distance(dest, e.pos) > 1:
+                    continue
+                ed = d_elev - snap.elevation(e.pos)
+                shifted = S.elevation_shift(card.attacks, ed)
+                if not shifted:
+                    val = -1.35
+                else:
+                    val = 0.0
+                    if _zones_stopped_by_super_block(e, shifted, card, cat):
+                        val -= 1.2
+                    else:
+                        for z, dmg in shifted.items():
+                            if e.is_stripped(z) or e.remaining(z) <= dmg:
+                                val += 1.25
+                            elif e.damage.get(z, 0) > 0:
+                                val += 0.45
+                            else:
+                                val += 0.15
+                if best is None or val > best:
+                    best = val
+            if best is not None:
+                delta += best
+    return delta
+
+
+# 27. Avoid slow negative-movement whiff commits (EXTENDED)
+def _g_slow_whiff_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 0.95 if snap.enemies() else 0.0
+
+
+def _g_slow_whiff_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    enemies = [e for e in snap.enemies() if e.pos is not None]
+    if not enemies:
+        return 0.0
+    score = 0.0
+    for f in snap.mine():
+        if f.pos is None:
+            continue
+        min_e = min(snap.distance(f.pos, e.pos) for e in enemies)
+        for ref in f.committed:
+            if ref.resolved or not ref.key:
+                continue
+            c = cat.get(ref.key)
+            if c is None or not c.is_attack:
+                continue
+            bud = max(0, f.movement + c.movement)
+            if not c.is_ranged:
+                if c.init <= 4 and c.movement <= -2 and min_e > bud:
+                    score -= 0.9
+                elif c.init <= 4 and min_e <= max(1, bud):
+                    score += 0.3
+            else:
+                if bud == 0 and c.init <= 2 and min_e > c.max_range:
+                    score -= 0.7
+    return score
+
+
+def _g_slow_whiff_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_slow_whiff_progress, snap, next_snap, seat, cat)
+    if cmd.kind == "commit_actions":
+        fr = _pending_frame(snap)
+        enemies = [e for e in snap.enemies() if e.pos is not None]
+        if fr is not None and fr.pos is not None and enemies:
+            cards = _commit_cards(cmd, snap, cat)
+            min_e = min(snap.distance(fr.pos, e.pos) for e in enemies)
+            has_fast_mob = any(
+                (c.card_type == "booster" or c.movement >= 2) and c.init >= 6 for c in cards
+            )
+            for c in cards:
+                if not c.is_attack:
+                    continue
+                bud = max(0, fr.movement + c.movement)
+                if not c.is_ranged:
+                    # Slow negative-movement melee swings get kited unless already in contact
+                    # or paired with a fast booster/mobility card.
+                    if c.init <= 4 and c.movement <= -1:
+                        eff_reach = bud + (2 if has_fast_mob else 0)
+                        if min_e > eff_reach:
+                            delta -= 1.25
+                        elif min_e > 1 and c.movement <= -2 and not has_fast_mob:
+                            delta -= 0.65
+                        elif min_e <= 1:
+                            delta += 0.40
+                    # Single-zone Low/High melee cards risk off-band whiff if on mismatched elevation
+                    if len(c.attack_zones) == 1 and min_e <= max(2, bud + 1):
+                        near = min(enemies, key=lambda e: snap.distance(fr.pos, e.pos))
+                        ed = snap.elevation(fr.pos) - snap.elevation(near.pos)
+                        if not S.elevation_shift(c.attacks, ed):
+                            delta -= 0.75
+                else:
+                    # Low-mobility ranged shots (e.g. Railgun mov -3, Cannon/AR mov -2)
+                    # whiff if LoS is currently blocked and no earlier card repositions.
+                    if (bud <= 1 and c.movement <= -2) and not has_fast_mob:
+                        rng = c.max_range + (S.RANGE_BONUS_FRAMES.get(fr.name, 0))
+                        has_any_los = any(
+                            snap.distance(fr.pos, e.pos) <= rng
+                            and (snap.board is None or S.has_los(snap, fr.pos, e))
+                            for e in enemies
+                        )
+                        if not has_any_los:
+                            delta -= 1.15 if bud == 0 else 0.70
+    return delta
+
+
+# 28. Frontload pilot, drone, and action-economy tempo in Turns 1-3 (EXTENDED)
+def _g_frontload_econ_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 1.0 if int(snap.turn) <= 3 else 0.4
+
+
+def _g_frontload_econ_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    rem_mult = max(0.3, (TURNS_PER_GAME - int(snap.turn) + 1) / float(TURNS_PER_GAME))
+    my_drones = sum(1 for t in snap.tokens if t.alive and t.kind == "drone" and t.owner == seat)
+    op_drones = sum(1 for t in snap.tokens if t.alive and t.kind == "drone" and t.owner != seat)
+    my_invest = 0.0
+    for f in snap.mine():
+        for ref in f.committed + f.on_field:
+            if ref.key:
+                c = cat.get(ref.key)
+                if c is not None:
+                    if c.card_type in ("pilot", "drone", "frame"):
+                        my_invest += 0.65
+                    elif len(c.initiative) >= 2 or "extra action" in (c.text or "").lower() or "resolve twice" in (c.text or "").lower():
+                        my_invest += 0.75
+    return rem_mult * (1.25 * (my_drones - op_drones) + my_invest)
+
+
+def _g_frontload_econ_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_frontload_econ_progress, snap, next_snap, seat, cat)
+    if cmd.kind == "commit_actions":
+        rem_mult = max(0.35, (TURNS_PER_GAME - int(snap.turn) + 1) / float(TURNS_PER_GAME))
+        for c in _commit_cards(cmd, snap, cat):
+            if c.card_type == "drone":
+                delta += 1.25 * rem_mult
+            elif c.card_type == "pilot":
+                delta += 1.05 * rem_mult
+            elif c.card_type == "frame":
+                delta += 0.90 * rem_mult
+            elif len(c.initiative) >= 2 or "extra action" in (c.text or "").lower() or "resolve twice" in (c.text or "").lower() or "draw" in (c.text or "").lower():
+                delta += 0.95 * rem_mult
+    return delta
+
+
+# 29. Defend own siege/objective tokens by intercepting & focusing attackers (EXTENDED)
+def _own_defend_tokens(snap: Snapshot, seat: int):
+    out = []
+    for o in snap.objectives:
+        if o.settled:
+            continue
+        for t in snap.tokens_for(o):
+            if not t.alive or t.max_hp <= 0 or t.pos is None:
+                continue
+            defended = (t.owner == seat) if t.owner is not None else (o.owner == seat)
+            if defended:
+                out.append((o, t))
+    return out
+
+
+def _g_defend_tokens_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 1.0 if _own_defend_tokens(snap, seat) else 0.0
+
+
+def _g_defend_tokens_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    toks = _own_defend_tokens(snap, seat)
+    if not toks:
+        return 0.0
+    score = 0.0
+    enemies = [e for e in snap.enemies() if e.pos is not None]
+    for o, t in toks:
+        val = float(o.value_for(seat))
+        score += 0.8 * val * (t.hp / float(max(1, t.max_hp)))
+        # Penalize healthy enemies standing close to our defend token
+        for e in enemies:
+            d = snap.distance(e.pos, t.pos)
+            if d <= 4:
+                score -= (0.45 * val) / (1.0 + 0.5 * d)
+    return score
+
+
+def _g_defend_tokens_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_defend_tokens_progress, snap, next_snap, seat, cat)
+    toks = _own_defend_tokens(snap, seat)
+    if not toks:
+        return delta
+    if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        target = snap.frame(str((cmd.payload or {}).get("id", "")))
+        if target is not None and target.seat != seat and target.pos is not None:
+            if not _attack_stopped_by_super_block(snap, cmd, cat):
+                min_td = min(snap.distance(target.pos, t.pos) for _, t in toks)
+                if min_td <= 3:
+                    delta += 1.4 / (1.0 + 0.35 * min_td)
+    elif cmd.kind == "move":
+        dest = _cmd_pos(cmd)
+        if dest is not None:
+            enemies_near_tok = [
+                e for e in snap.enemies()
+                if e.pos is not None and min(snap.distance(e.pos, t.pos) for _, t in toks) <= 4
+            ]
+            if enemies_near_tok:
+                best_e = min(enemies_near_tok, key=lambda e: snap.distance(dest, e.pos))
+                d_e = snap.distance(dest, best_e.pos)
+                delta += 0.65 / (1.0 + 0.4 * d_e)
+    return delta
+
+
+# 30. Prioritize VP targets (frames & objective tokens) over 0-VP drone chasing (EXTENDED)
+def _g_vp_over_drones_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    has_opp_drone = any(t.alive and t.kind == "drone" and t.owner != seat for t in snap.tokens)
+    return 1.0 if has_opp_drone else 0.0
+
+
+def _g_vp_over_drones_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    # Value VP + enemy frame wear above raw drone clearing
+    opp = 1 - seat
+    vp_diff = float(snap.vp.get(str(seat), snap.vp.get(seat, 0)) or 0) - float(
+        snap.vp.get(str(opp), snap.vp.get(opp, 0)) or 0
+    )
+    opp_dmg = sum(sum(e.damage.values()) for e in snap.enemies(alive_only=False))
+    return 1.2 * vp_diff + 0.25 * opp_dmg
+
+
+def _g_vp_over_drones_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_vp_over_drones_progress, snap, next_snap, seat, cat)
+    if cmd.kind == "attack_target":
+        payload = cmd.payload or {}
+        pending = snap.pending or {}
+        opts = pending.get("options") or ()
+        tok_by_id = {t.id: t for t in snap.tokens}
+        has_vp_opt = any(
+            o.get("kind") == "frame"
+            or (
+                o.get("kind") == "token"
+                and str(o.get("id", "")) in tok_by_id
+                and tok_by_id[str(o.get("id", ""))].kind not in ("drone", "image")
+            )
+            for o in opts
+        )
+        if payload.get("kind") == "token":
+            tok = tok_by_id.get(str(payload.get("id", "")))
+            if tok is not None and tok.kind == "drone" and has_vp_opt:
+                card = _pending_card(snap, cat)
+                dmg = sum(card.attacks.values()) if card is not None else 2
+                # Penalize wasting a heavy swing on a 0-VP drone when a frame or
+                # scoring objective token is also a legal target!
+                delta -= 0.75 + 0.25 * dmg
+        elif payload.get("kind") == "frame" and has_vp_opt:
+            if not _attack_stopped_by_super_block(snap, cmd, cat):
+                delta += 0.45
+    return delta
+
+
+# 31. Contest recurring / high-value control objectives early (EXTENDED)
+def _recurring_control_objs(snap: Snapshot) -> list[ObjectiveView]:
+    out: list[ObjectiveView] = []
+    for o in snap.objectives:
+        if o.settled:
+            continue
+        if snap.tokens_for(o) or o.carrier:
+            continue
+        tiles = _obj_tiles(o)
+        if not tiles:
+            continue
+        # Recurring / tally / multi-VP control objectives (e.g. Dome Campus)
+        if o.tally or o.value_for(0) >= 2 or o.value_for(1) >= 2:
+            out.append(o)
+    return out
+
+
+def _g_recurring_obj_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 1.0 if _recurring_control_objs(snap) else 0.0
+
+
+def _g_recurring_obj_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    objs = _recurring_control_objs(snap)
+    if not objs:
+        return 0.0
+    rem = max(0.5, (TURNS_PER_GAME - int(snap.turn) + 1) / 3.0)
+    mine = [f for f in snap.mine() if f.pos is not None]
+    enemies = [e for e in snap.enemies() if e.pos is not None]
+    score = 0.0
+    for o in objs:
+        tiles = set(_obj_tiles(o))
+        vm = float(o.value_for(seat))
+        vo = float(o.value_for(1 - seat))
+        me_on = sum(1 for f in mine if f.pos in tiles)
+        op_on = sum(1 for e in enemies if e.pos in tiles)
+        if me_on > op_on:
+            score += rem * vm * 1.15
+        elif op_on > me_on:
+            score -= rem * vo * 1.35
+        elif me_on > 0 and me_on == op_on:
+            score += rem * 0.35 * vo  # actively denying recurring enemy score
+    return score
+
+
+def _g_recurring_obj_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_recurring_obj_progress, snap, next_snap, seat, cat)
+    objs = _recurring_control_objs(snap)
+    if not objs:
+        return delta
+    if cmd.kind in ("move", "deploy"):
+        dest = _cmd_pos(cmd)
+        if dest is not None:
+            enemies = [e for e in snap.enemies() if e.pos is not None]
+            for o in objs:
+                tiles = _obj_tiles(o)
+                tset = set(tiles)
+                op_on = sum(1 for e in enemies if e.pos in tset)
+                d1 = _min_dist(dest, tiles, snap)
+                if d1 == 0:
+                    # Huge bonus for stepping on an enemy-held recurring objective
+                    delta += (1.35 if op_on > 0 else 0.85) * float(o.value_for(seat))
+                elif op_on > 0 and d1 <= 2:
+                    delta += 0.45 / (1.0 + 0.5 * d1)
+    return delta
+
+
+# 32. Endgame VP-lead lock vs comeback aggression (Turns 4-5) (EXTENDED)
+def _g_endgame_lock_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 1.0 if int(snap.turn) >= max(3, TURNS_PER_GAME - 1) else 0.0
+
+
+def _g_endgame_lock_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    opp = 1 - seat
+    my_vp = float(snap.vp.get(str(seat), snap.vp.get(seat, 0)) or 0)
+    op_vp = float(snap.vp.get(str(opp), snap.vp.get(opp, 0)) or 0)
+    mine = [f for f in snap.mine() if f.pos is not None]
+    enemies = [e for e in snap.enemies() if e.pos is not None]
+    if my_vp >= op_vp:
+        # Ahead or tied late: value surviving frames & keeping stripped frames alive
+        safe_alive = sum(1.0 if not any(f.is_stripped(z) for z in ZONES) else 0.45 for f in mine)
+        return 1.3 * (my_vp - op_vp) + 0.9 * safe_alive
+    # Behind late: value stripping/killing enemy frames & contesting open objectives
+    opp_hurt = sum(1.2 if any(e.is_stripped(z) for z in ZONES) else 0.2 * sum(e.damage.values()) for e in enemies)
+    return 1.5 * (my_vp - op_vp) + 0.7 * opp_hurt - 1.1 * len(enemies)
+
+
+def _g_endgame_lock_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_endgame_lock_progress, snap, next_snap, seat, cat)
+    opp = 1 - seat
+    my_vp = float(snap.vp.get(str(seat), snap.vp.get(seat, 0)) or 0)
+    op_vp = float(snap.vp.get(str(opp), snap.vp.get(opp, 0)) or 0)
+    if cmd.kind == "move":
+        dest = _cmd_pos(cmd)
+        fr = _pending_frame(snap)
+        if dest is not None and fr is not None and my_vp > op_vp and any(fr.is_stripped(z) for z in ZONES):
+            # When protecting a late lead, pull a stripped frame away from lethal contact
+            enemies = [e for e in snap.enemies() if e.pos is not None]
+            if enemies:
+                d_new = min(snap.distance(dest, e.pos) for e in enemies)
+                d_old = min(snap.distance(fr.pos, e.pos) for e in enemies) if fr.pos is not None else d_new
+                if d_new > d_old and d_old <= 2:
+                    delta += 0.95
+    elif cmd.kind == "attack_target" and my_vp < op_vp:
+        if (cmd.payload or {}).get("kind") == "frame" and not _attack_stopped_by_super_block(snap, cmd, cat):
+            target = snap.frame(str((cmd.payload or {}).get("id", "")))
+            if target is not None and any(target.is_stripped(z) for z in ZONES):
+                delta += 1.15
+    return delta
+
+
+# 33. Hunt Fugitive / Relic-carrier / high-bounty targets & protect our own (EXTENDED)
+def _bounty_targets(snap: Snapshot, seat: int) -> tuple[list[FrameView], list[FrameView]]:
+    """Return `(enemy_bounties, my_bounties)` for active Fugitive / carrier objectives."""
+    enemy_b: list[FrameView] = []
+    my_b: list[FrameView] = []
+    seen: set[str] = set()
+    for o in snap.objectives:
+        if o.settled:
+            continue
+        fids = []
+        if o.carrier:
+            fids.append(o.carrier)
+        for t in snap.tokens_for(o):
+            if t.alive and t.carrier:
+                fids.append(t.carrier)
+        if getattr(o, "target", None):
+            fids.append(str(o.target))
+        for fid in fids:
+            if fid in seen:
+                continue
+            fr = snap.frame(fid)
+            if fr is not None and fr.alive:
+                seen.add(fid)
+                if fr.seat == seat:
+                    my_b.append(fr)
+                else:
+                    enemy_b.append(fr)
+    return enemy_b, my_b
+
+
+def _g_hunt_bounty_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    eb, mb = _bounty_targets(snap, seat)
+    return 1.0 if (eb or mb) else 0.0
+
+
+def _g_hunt_bounty_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    eb, mb = _bounty_targets(snap, seat)
+    score = 0.0
+    mine = [f for f in snap.mine() if f.pos is not None]
+    enemies = [e for e in snap.enemies() if e.pos is not None]
+    for e in eb:
+        score += 0.45 * sum(e.damage.values())
+        if any(e.is_stripped(z) for z in ZONES):
+            score += 1.6
+        if e.pos is not None and mine:
+            d = min(snap.distance(f.pos, e.pos) for f in mine)
+            score += 1.1 / (1.0 + 0.4 * d)
+    for m in mb:
+        score -= 0.45 * sum(m.damage.values())
+        if m.pos is not None and enemies:
+            d = min(snap.distance(m.pos, e.pos) for e in enemies)
+            if d <= 2:
+                score -= 0.9 / (1.0 + 0.5 * d)
+    return score
+
+
+def _g_hunt_bounty_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_hunt_bounty_progress, snap, next_snap, seat, cat)
+    eb, mb = _bounty_targets(snap, seat)
+    eb_ids = {e.id for e in eb}
+    if cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        tid = str((cmd.payload or {}).get("id", ""))
+        if tid in eb_ids and not _attack_stopped_by_super_block(snap, cmd, cat):
+            delta += 1.85
+    elif cmd.kind == "move":
+        dest = _cmd_pos(cmd)
+        fr = _pending_frame(snap)
+        if dest is not None and fr is not None:
+            if eb and fr.id not in {m.id for m in mb}:
+                d1 = min((snap.distance(dest, e.pos) for e in eb if e.pos is not None), default=99)
+                d0 = min((snap.distance(fr.pos, e.pos) for e in eb if e.pos is not None), default=99) if fr.pos is not None else d1
+                if d1 < d0:
+                    delta += 0.55 * (d0 - d1) / (1.0 + 0.35 * d1)
+    return delta
+
+
+# 34. Strip enemy block economy before heavy low-init finishers (EXTENDED)
+def _g_block_strip_seq_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 1.0 if snap.enemies() else 0.0
+
+
+def _g_block_strip_seq_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    # Reward having enemies with few remaining uncommitted/face-up blocks while we
+    # still have unresolved heavy attacks ready to land.
+    my_heavy = 0
+    for f in snap.mine():
+        for ref in f.committed:
+            if not ref.resolved and ref.key:
+                c = cat.get(ref.key)
+                if c is not None and c.is_attack and not c.feint and sum(c.attacks.values()) >= 3:
+                    my_heavy += 1
+    opp_drained = sum(1 for e in snap.enemies() if len(e.committed) + len(e.on_field) <= 1)
+    return 0.45 * opp_drained * max(1, my_heavy)
+
+
+def _g_block_strip_seq_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_block_strip_seq_progress, snap, next_snap, seat, cat)
+    if cmd.kind == "commit_actions":
+        cards = _commit_cards(cmd, snap, cat)
+        if len(cards) >= 2:
+            ranked = sorted(cards, key=lambda c: c.init, reverse=True)
+            fast, slow = ranked[0], ranked[-1]
+            # Fast stripper (multi-zone, guard_break, or feint at init >= 5)
+            # followed by a heavy real finisher (>= 3 damage) at lower init!
+            if fast.is_attack and slow.is_attack and not slow.feint and fast.init > slow.init:
+                if sum(slow.attacks.values()) >= 3 and (fast.feint or fast.guard_break or len(fast.attack_zones) >= 2):
+                    delta += 1.05
+    elif cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        target = snap.frame(str((cmd.payload or {}).get("id", "")))
+        card = _pending_card(snap, cat)
+        if target is not None and target.seat != seat and card is not None and not card.feint:
+            if not _attack_stopped_by_super_block(snap, cmd, cat):
+                # Prefer landing heavy swings on enemies already low on blocks
+                if sum(card.attacks.values()) >= 3 and len(target.committed) + len(target.on_field) <= 1:
+                    delta += 0.95
+    return delta
+
+
+# 35. Overwhelm a worn-down or super-block target with cross-zone multi-frame pressure (EXTENDED)
+def _g_overwhelm_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 1.0 if len(snap.mine()) >= 2 and snap.enemies() else 0.0
+
+
+def _g_overwhelm_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    enemies = [e for e in snap.enemies() if e.pos is not None]
+    mine = [f for f in snap.mine() if f.pos is not None]
+    if not enemies or len(mine) < 2:
+        return 0.0
+    best = 0.0
+    for e in enemies:
+        # Count distinct attack zones committed by our frames within threat distance of `e`
+        zones_cov: set[str] = set()
+        n_frames = 0
+        for f in mine:
+            d = snap.distance(f.pos, e.pos)
+            f_zones: set[str] = set()
+            for ref in f.committed:
+                if not ref.resolved and ref.key:
+                    c = cat.get(ref.key)
+                    if c is not None and c.is_attack and not c.feint:
+                        rng = max(1, c.max_range) + (S.RANGE_BONUS_FRAMES.get(f.name, 0) if c.is_ranged else 0)
+                        if d <= rng + max(0, f.movement + c.movement):
+                            f_zones.update(c.attack_zones)
+            if f_zones:
+                n_frames += 1
+                zones_cov.update(f_zones)
+        if n_frames >= 2 or len(zones_cov) >= 2:
+            vuln = 1.45 if (any(e.is_stripped(z) for z in ZONES) or _enemy_super_block_cards(e, cat)) else 1.0
+            sc = vuln * (0.55 * len(zones_cov) + 0.50 * max(0, n_frames - 1))
+            if sc > best:
+                best = sc
+    return best
+
+
+def _g_overwhelm_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_overwhelm_progress, snap, next_snap, seat, cat)
+    if cmd.kind == "commit_actions":
+        cards = _commit_cards(cmd, snap, cat)
+        az: set[str] = set()
+        for c in cards:
+            if c.is_attack and not c.feint:
+                az.update(c.attack_zones)
+        if len(az) >= 2:
+            delta += 0.55 * (len(az) - 1)
+    elif cmd.kind == "attack_target" and (cmd.payload or {}).get("kind") == "frame":
+        target = snap.frame(str((cmd.payload or {}).get("id", "")))
+        if target is not None and target.seat != seat and not _attack_stopped_by_super_block(snap, cmd, cat):
+            if sum(target.damage.values()) >= 2 or _enemy_super_block_cards(target, cat):
+                delta += 0.90
+    return delta
+
+
+# 36. Preserve unresolved offensive cards on choose_block & avoid crossfire block-shred (EXTENDED)
+def _g_preserve_offense_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 1.0 if snap.enemies() else 0.0
+
+
+def _g_preserve_offense_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    def _unresolved_off(frames_list) -> float:
+        tot = 0.0
+        for f in frames_list:
+            for ref in f.committed:
+                if not ref.resolved and ref.key:
+                    c = cat.get(ref.key)
+                    if c is not None and c.is_attack and not c.feint:
+                        tot += 0.55 + 0.25 * sum(c.attacks.values())
+        return tot
+
+    return 0.7 * (_unresolved_off(snap.mine()) - _unresolved_off(snap.enemies()))
+
+
+def _g_preserve_offense_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_preserve_offense_progress, snap, next_snap, seat, cat)
+    if cmd.kind == "choose_block":
+        uid = str((cmd.payload or {}).get("uid", ""))
+        pending = snap.pending or {}
+        chosen = next((o for o in (pending.get("options") or ()) if str(o.get("uid", "")) == uid), None)
+        if chosen is not None:
+            key = str(chosen.get("key", ""))
+            c = cat.get(key)
+            zones = list(pending.get("zones") or ())
+            if c is not None:
+                # Keeping a super block is massive value (0 cards lost!)
+                if any(c.blocks.get(z, 0) >= 2 for z in zones):
+                    delta += 2.0
+                elif chosen.get("resolved"):
+                    delta += 1.25
+                elif c.is_attack and not c.feint:
+                    # Penalize burning an unresolved high-damage offensive card
+                    delta -= 0.75 + 0.35 * sum(c.attacks.values())
+    elif cmd.kind == "move":
+        dest = _cmd_pos(cmd)
+        fr = _pending_frame(snap)
+        if dest is not None and fr is not None:
+            # Count how many unresolved non-feint attacks this frame still wants to fire
+            unres = sum(
+                1 for ref in fr.committed
+                if not ref.resolved and ref.key and (cat.get(ref.key) is not None) and cat.get(ref.key).is_attack
+            )
+            if unres >= 1:
+                threat_e = sum(
+                    1 for e in snap.enemies()
+                    if e.pos is not None and snap.distance(dest, e.pos) <= 2
+                )
+                if threat_e >= 2:
+                    delta -= 0.65 * (threat_e - 1)
+    return delta
+
+
+# 37. Claim unobstructed ranged sightlines onto enemies & objectives (EXTENDED)
+def _is_ranged_frame(frame: FrameView, cat: Catalogue) -> bool:
+    if frame.name in S.NO_RANGED_FRAMES:
+        return False
+    for ref in frame.committed + frame.on_field:
+        if ref.key:
+            c = cat.get(ref.key)
+            if c is not None and c.is_ranged and c.max_range >= 4:
+                return True
+    for _, k in frame.hand:
+        c = cat.get(k)
+        if c is not None and c.is_ranged and c.max_range >= 4:
+            return True
+    return False
+
+
+def _g_ranged_los_active(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    return 1.0 if any(_is_ranged_frame(f, cat) for f in snap.mine()) else 0.0
+
+
+def _g_ranged_los_progress(snap: Snapshot, seat: int, cat: Catalogue) -> float:
+    enemies = [e for e in snap.enemies() if e.pos is not None]
+    if not enemies or snap.board is None:
+        return 0.0
+    score = 0.0
+    for f in snap.mine():
+        if f.pos is None or not _is_ranged_frame(f, cat):
+            continue
+        rng = 7 + S.RANGE_BONUS_FRAMES.get(f.name, 0)
+        los_cnt = 0
+        min_d = 99
+        for e in enemies:
+            d = snap.distance(f.pos, e.pos)
+            if d < min_d:
+                min_d = d
+            if 2 <= d <= rng and S.has_los(snap, f.pos, e):
+                los_cnt += 1
+        score += 0.55 * min(2, los_cnt)
+        if min_d <= 1:
+            score -= 0.45
+    return score
+
+
+def _g_ranged_los_align(
+    snap: Snapshot, seat: int, cmd: Command, next_snap: Optional[Snapshot], cat: Catalogue
+) -> float:
+    delta = _state_delta(_g_ranged_los_progress, snap, next_snap, seat, cat)
+    if cmd.kind in ("move", "deploy") and snap.board is not None:
+        dest = _cmd_pos(cmd)
+        fr = _pending_frame(snap)
+        if dest is not None and fr is not None and _is_ranged_frame(fr, cat):
+            enemies = [e for e in snap.enemies() if e.pos is not None]
+            rng = 7 + S.RANGE_BONUS_FRAMES.get(fr.name, 0)
+            clear_e = sum(
+                1 for e in enemies
+                if 2 <= snap.distance(dest, e.pos) <= rng and S.has_los(snap, dest, e)
+            )
+            if clear_e > 0:
+                delta += 0.70 * min(2, clear_e)
+            elif enemies:
+                delta -= 0.55
+    return delta
+
+
 class GoalRegistry:
     """Extensible registry of NetFrame strategic sub-goals."""
 
@@ -1279,6 +2116,45 @@ DEFAULT_GOALS: tuple[SubGoal, ...] = (
     SubGoal("punish_exposed_enemies", "Punish Exposed Enemies", "combat",
             "Attack enemies that have already exhausted their committed blocks.",
             1.70, True, frozenset(), _g_punish_exposed_active, _g_punish_exposed_progress, _g_punish_exposed_align),
+    SubGoal("break_or_bypass_super_blocks", "Break or Bypass Super Blocks", "combat",
+            "Force discard of face-up super blocks via non-super zones/Guard Break or pivot away.",
+            2.10, True, frozenset(), _g_break_super_active, _g_break_super_progress, _g_break_super_align),
+    SubGoal("exploit_elevation_zone_shift", "Elevation Zone Shift", "positioning",
+            "Use elevation deltas to shift melee strikes into damaged/open zones and avoid off-band whiffs.",
+            1.80, True, frozenset(), _g_elev_zone_shift_active, _g_elev_zone_shift_progress, _g_elev_zone_shift_align),
+    SubGoal("avoid_slow_whiff_commits", "Avoid Slow Whiff Commits", "discipline",
+            "Avoid committing slow negative-movement attacks out of reliable reach or LoS.",
+            2.00, True, frozenset(), _g_slow_whiff_active, _g_slow_whiff_progress, _g_slow_whiff_align),
+    SubGoal("frontload_pilot_drone_economy", "Frontload Pilot & Drone Tempo", "economy",
+            "Prioritize pilots, drones, and extra-action economy in Turns 1-3 for compound value.",
+            2.20, True, frozenset(), _g_frontload_econ_active, _g_frontload_econ_progress, _g_frontload_econ_align),
+    SubGoal("defend_own_objective_tokens", "Defend Own Siege Tokens", "objectives",
+            "Intercept and focus enemies threatening our defendable siege/objective tokens.",
+            2.35, True, frozenset(), _g_defend_tokens_active, _g_defend_tokens_progress, _g_defend_tokens_align),
+    SubGoal("prioritize_vp_over_drone_chasing", "VP Targets Over Drones", "combat",
+            "Avoid wasting heavy swings on 0-VP enemy drones when frames or objective tokens are in range.",
+            2.15, True, frozenset(), _g_vp_over_drones_active, _g_vp_over_drones_progress, _g_vp_over_drones_align),
+    SubGoal("contest_recurring_objectives_early", "Contest Recurring Objectives", "objectives",
+            "Claim and deny recurring/multi-VP control objectives before they snowball across turns.",
+            2.30, True, frozenset(), _g_recurring_obj_active, _g_recurring_obj_progress, _g_recurring_obj_align),
+    SubGoal("press_advantage_and_lock_vp_lead", "Endgame VP Lead Lock", "objectives",
+            "Protect surviving frames and objective holds when leading late; escalate kills when behind.",
+            2.10, True, frozenset(), _g_endgame_lock_active, _g_endgame_lock_progress, _g_endgame_lock_align),
+    SubGoal("hunt_high_value_and_fugitive_targets", "Hunt Bounty & Carriers", "objectives",
+            "Focus and pursue enemy Fugitive/Relic carriers while screening our own bounty frames.",
+            2.45, True, frozenset(), _g_hunt_bounty_active, _g_hunt_bounty_progress, _g_hunt_bounty_align),
+    SubGoal("strip_enemy_blocks_before_heavy_hit", "Block-Strip Sequencing", "combat",
+            "Pair fast block-strippers ahead of heavy finishers and hammer block-drained targets.",
+            2.05, True, frozenset(), _g_block_strip_seq_active, _g_block_strip_seq_progress, _g_block_strip_seq_align),
+    SubGoal("overwhelm_cross_zone_focus", "Cross-Zone Overwhelm", "combat",
+            "Converge multiple frames and distinct attack zones onto worn-down or super-block targets.",
+            2.15, True, frozenset(), _g_overwhelm_active, _g_overwhelm_progress, _g_overwhelm_align),
+    SubGoal("preserve_unresolved_offense_on_block", "Preserve Offense On Block", "survival",
+            "Keep super/resolved blockers over burning unresolved attacks and avoid multi-enemy block-shred crossfire.",
+            2.20, True, frozenset(), _g_preserve_offense_active, _g_preserve_offense_progress, _g_preserve_offense_align),
+    SubGoal("claim_clear_ranged_sightlines", "Clear Ranged Sightlines", "positioning",
+            "Position ranged frames on unobstructed sightlines onto enemies at safe standoff.",
+            1.95, True, frozenset(), _g_ranged_los_active, _g_ranged_los_progress, _g_ranged_los_align),
 )
 
 DEFAULT_GOAL_REGISTRY = GoalRegistry(DEFAULT_GOALS)

@@ -1,19 +1,19 @@
 card,is_opening_hand
-Wunderkid_Showboating,1
-Wunderkid_Net Speed,0
-Kinetic Hammer_Heavy Swing,1
-Kinetic Hammer_Batter,1
-Kinetic Hammer_Strike,0
-Plasma Rifle_Charged Shot,0
-Plasma Rifle_Vent,0
-Plasma Rifle_Plasma Stream,0
+Tactician_Ennervate,0
+Tactician_Fog of war,0
+Plasma Rifle_Plasma Stream,1
+Great Axe_Eviscerate,0
+Mace_Crush,0
 Plasma Rifle_Single Shot,0
-Great Axe_Eviscerate,1
+Mace_Break,1
 Great Axe_Split,0
+Plasma Rifle_Charged Shot,1
+Plasma Rifle_Vent,1
 Great Axe_Whirl,1
-Sword_Feint,0
-Sword_Lunge,0
-Sword_Parry,0
-Sword_Slice,0
-Booster_Accelerate,1
-Booster_Shoulder barge,1
+Mace_Beat,0
+Cannon_Cannon,0
+Mace_Batter,1
+Great Axe_Cleave,0
+Cannon_Fullbore,0
+Booster_Quick Step,0
+Booster_Jump,1

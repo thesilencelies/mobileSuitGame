@@ -136,16 +136,16 @@ _HEURISTIC_KEYS: tuple[str, ...] = (
 )
 
 _SAFE_BOUNDS: dict[str, tuple[float, float]] = {
-    "aggression": (0.6, 2.0),
-    "defense": (0.7, 2.0),
-    "concentration": (0.2, 2.0),
+    "aggression": (0.85, 2.0),
+    "defense": (0.75, 2.0),
+    "concentration": (0.35, 2.0),
     "survival": (6.5, 14.0),
-    "focus_fire": (0.3, 1.8),
-    "lethality": (0.0, 2.2),
+    "focus_fire": (0.65, 1.8),
+    "lethality": (0.70, 2.2),
     "reach": (0.08, 0.45),
-    "tempo": (0.7, 2.4),
+    "tempo": (0.95, 2.4),
     "caution": (0.85, 1.0),
-    "bait": (0.0, 1.4),
+    "bait": (0.0, 1.0),
     "objective_weight": (1.8, 3.8),
     "positioning": (0.6, 2.0),
     "approach": (0.5, 1.6),
@@ -786,28 +786,188 @@ def _match_utility(vp_self: int, vp_opp: int) -> float:
     return 0.55 * win + 0.45 * (0.5 + 0.5 * margin)
 
 
+def _behavioral_shaping(diag: Mapping[str, Any]) -> float:
+    """Small bounded failure-mode shaping in [-0.06, +0.04].
+
+    VP and wins always dominate, while clean play (fewer no-target whiffs, fewer
+    wasted super blocks, more broken super blocks, zero feint-on-token) breaks
+    ties systematically in favor of stronger tactical habits.
+    """
+    nt = float(diag.get("no_target", 0) or 0)
+    sb_w = float(diag.get("super_block_wasted", 0) or 0)
+    sb_b = float(diag.get("super_block_broken", 0) or 0)
+    f_tok = float(diag.get("feint_on_token", 0) or 0)
+    adj = -0.008 * nt - 0.012 * sb_w + 0.010 * sb_b - 0.040 * f_tok
+    return max(-0.06, min(0.04, adj))
+
+
+HALL_OF_FAME_PATH = REPORTS_DIR / "hall_of_fame.json"
+
+
+def _load_hall_of_fame() -> dict[str, list[dict[str, Any]]]:
+    if HALL_OF_FAME_PATH.is_file():
+        try:
+            raw = json.loads(HALL_OF_FAME_PATH.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                return {str(k): list(v) for k, v in raw.items() if isinstance(v, list)}
+        except Exception:
+            pass
+    return {}
+
+
+def _record_hall_of_fame(cat: str, payload: Mapping[str, Any], max_entries: int = 3) -> None:
+    hof = _load_hall_of_fame()
+    entries = list(hof.get(cat) or [])
+    sig = json.dumps(
+        {k: payload.get(k) for k in ("params", "activeGoals", "goalWeights", "activeFeatures", "evalWeights", "hyperparams")},
+        sort_keys=True,
+    )
+    entries = [
+        e for e in entries
+        if json.dumps(
+            {k: e.get(k) for k in ("params", "activeGoals", "goalWeights", "activeFeatures", "evalWeights", "hyperparams")},
+            sort_keys=True,
+        ) != sig
+    ]
+    entries.insert(0, copy.deepcopy(dict(payload)))
+    hof[cat] = entries[:max_entries]
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    HALL_OF_FAME_PATH.write_text(json.dumps(hof, indent=2) + "\n", encoding="utf-8")
+
+
+def _hof_side_specs(exclude_cat: str) -> list[dict[str, Any]]:
+    hof = _load_hall_of_fame()
+    specs: list[dict[str, Any]] = []
+    for cat in ALL_CATEGORIES:
+        if cat == exclude_cat:
+            continue
+        entries = hof.get(cat) or []
+        if entries:
+            g = _genome_from_payload(cat, entries[0], f"hof_{cat}")
+            if g is not None:
+                specs.append(g.to_side_spec(fast_mc=False))
+                continue
+        saved = _genome_from_saved(cat, f"hof_saved_{cat}")
+        if saved is not None:
+            specs.append(saved.to_side_spec(fast_mc=False))
+    return specs
+
+
+def _genome_from_payload(cat: str, saved: Mapping[str, Any], genome_id: str) -> Optional[AIGenome]:
+    g = _default_genome(cat, genome_id)
+    if cat == "heuristic" and isinstance(saved.get("params"), dict):
+        for k in _HEURISTIC_KEYS:
+            if k in saved["params"]:
+                g.heuristic_params[k] = _clamp_heur(k, float(saved["params"][k]))
+        return g
+    if cat in ("goal_oriented", "monte_carlo_goal"):
+        if isinstance(saved.get("activeGoals"), list):
+            g.active_goals = [x.id for x in DEFAULT_GOAL_REGISTRY.get_by_ids(saved["activeGoals"])]
+        if isinstance(saved.get("goalWeights"), dict):
+            for k, v in saved["goalWeights"].items():
+                if DEFAULT_GOAL_REGISTRY.get(k) is not None:
+                    g.goal_weights[k] = _clamp_goal_w(k, float(v))
+        if isinstance(saved.get("hyperparams"), dict):
+            g.hyperparams.update(saved["hyperparams"])
+        return g
+    if cat == "monte_carlo":
+        if isinstance(saved.get("activeFeatures"), list):
+            valid = set(ALL_FEATURE_NAMES)
+            g.active_features = sorted(
+                (set(str(f) for f in saved["activeFeatures"]) & valid) | set(ESSENTIAL_FEATURES)
+            )
+        if isinstance(saved.get("evalWeights"), dict):
+            for k, v in saved["evalWeights"].items():
+                if k in DEFAULT_BOARD_EVAL_WEIGHTS:
+                    g.eval_weights[k] = _clamp_eval_w(float(v))
+        if isinstance(saved.get("hyperparams"), dict):
+            g.hyperparams.update(saved["hyperparams"])
+        return g
+    return None
+
+
+def _make_novel_gene_explorers(
+    cat: str, base_parent: AIGenome, round_num: int, rng: random.Random
+) -> list[AIGenome]:
+    """Seed focused 1-to-2 gene explorers for goals/features absent from `base_parent`.
+
+    Testing +1/+2 newly added genes at a time (instead of dumping every missing
+    gene simultaneously) avoids tanh dilution and lets models cleanly adopt
+    individual high-value goals and evaluation heuristics on CRN seeds.
+    """
+    explorers: list[AIGenome] = []
+    if cat in ("goal_oriented", "monte_carlo_goal"):
+        all_ids = DEFAULT_GOAL_REGISTRY.all_goal_ids(include_extended=True)
+        missing = [gid for gid in all_ids if gid not in base_parent.active_goals]
+        if missing:
+            # Explorer A: incumbent + newest 2 missing goals
+            newest = missing[-2:]
+            g_new = copy.deepcopy(base_parent)
+            g_new.genome_id = f"{cat}_r{round_num}_novel_new"
+            g_new.fitness = 0.0
+            g_new.active_goals = [x.id for x in DEFAULT_GOAL_REGISTRY.get_by_ids(list(base_parent.active_goals) + newest)]
+            for gid in newest:
+                sg = DEFAULT_GOAL_REGISTRY.get(gid)
+                if sg is not None:
+                    g_new.goal_weights[gid] = _clamp_goal_w(gid, sg.default_weight)
+            explorers.append(g_new)
+            # Explorer B: incumbent + 1 randomly sampled missing goal (preferring recent half)
+            if len(missing) >= 2:
+                pool_b = missing[len(missing) // 2 :]
+                pick_g = rng.choice(pool_b)
+                g_one = copy.deepcopy(base_parent)
+                g_one.genome_id = f"{cat}_r{round_num}_novel_one"
+                g_one.fitness = 0.0
+                g_one.active_goals = [x.id for x in DEFAULT_GOAL_REGISTRY.get_by_ids(list(base_parent.active_goals) + [pick_g])]
+                sg = DEFAULT_GOAL_REGISTRY.get(pick_g)
+                if sg is not None:
+                    g_one.goal_weights[pick_g] = _clamp_goal_w(pick_g, sg.default_weight)
+                explorers.append(g_one)
+    elif cat == "monte_carlo":
+        missing_f = [f for f in ALL_FEATURE_NAMES if f not in base_parent.active_features]
+        if missing_f:
+            newest_f = missing_f[-2:]
+            g_new = copy.deepcopy(base_parent)
+            g_new.genome_id = f"{cat}_r{round_num}_novel_new"
+            g_new.fitness = 0.0
+            g_new.active_features = sorted(set(base_parent.active_features) | set(newest_f))
+            for feat in newest_f:
+                g_new.eval_weights[feat] = _clamp_eval_w(DEFAULT_BOARD_EVAL_WEIGHTS.get(feat, 0.7))
+            explorers.append(g_new)
+            if len(missing_f) >= 2:
+                pool_b = missing_f[len(missing_f) // 2 :]
+                pick_f = rng.choice(pool_b)
+                g_one = copy.deepcopy(base_parent)
+                g_one.genome_id = f"{cat}_r{round_num}_novel_one"
+                g_one.fitness = 0.0
+                g_one.active_features = sorted(set(base_parent.active_features) | {pick_f})
+                g_one.eval_weights[pick_f] = _clamp_eval_w(DEFAULT_BOARD_EVAL_WEIGHTS.get(pick_f, 0.7))
+                explorers.append(g_one)
+    return explorers
+
+
 # ---------------------------------------------------------------------------
-# AI Round (50 generations across all 4 models)
+# AI Round (CRN co-evolution across all 4 models + Hall-of-Fame playoff)
 # ---------------------------------------------------------------------------
 
 def run_ai_round(
     *,
     round_num: int,
     generations: int = 50,
-    pop_size: int = 4,
+    pop_size: int = 5,
     workers: int = 14,
     search_width: int = 18,
     seed: int = 100,
     quiet: bool = False,
 ) -> dict[str, Any]:
-    """Run one 50-generation co-evolution round over all 4 AI models."""
+    """Run one CRN co-evolution round over all 4 AI models."""
     t0 = time.perf_counter()
     rng = random.Random(seed + round_num * 997)
     squads = _load_winning_human_squads(3) + _ga_squads(3)
     if len(squads) < 4:
         squads = list(HUMAN_ANCHOR_SQUADS_3V3)
 
-    # Seed populations from saved champions + default anchor + mutations
+    # Seed populations: incumbent champion + novel-gene explorers + mutations
     pops: dict[str, list[AIGenome]] = {}
     for cat in ALL_CATEGORIES:
         saved = _genome_from_saved(cat, f"{cat}_r{round_num}_saved")
@@ -815,8 +975,12 @@ def run_ai_round(
         members: list[AIGenome] = []
         if saved is not None:
             members.append(saved)
-        members.append(default_g)
         base_parent = saved if saved is not None else default_g
+        for exp_g in _make_novel_gene_explorers(cat, base_parent, round_num, rng):
+            if len(members) < pop_size - 1:
+                members.append(exp_g)
+        if saved is None or len(members) < pop_size - 1:
+            members.append(default_g)
         while len(members) < pop_size:
             members.append(
                 _mutate_ai_genome(base_parent, f"{cat}_r{round_num}_init{len(members)}", rng, sigma=0.22)
@@ -826,7 +990,7 @@ def run_ai_round(
     champions: dict[str, AIGenome] = {cat: copy.deepcopy(pops[cat][0]) for cat in ALL_CATEGORIES}
     history: list[dict[str, Any]] = []
     total_games = 0
-    human_cps = [cp.to_dict() for cp in load_partial_replay_checkpoints(target_turns=(2, 3), max_checkpoints=8)]
+    human_cps = [cp.to_dict() for cp in load_partial_replay_checkpoints(target_turns=(2, 3), max_checkpoints=12)]
     align_cache: dict[str, float] = {}
 
     def log(msg: str) -> None:
@@ -835,7 +999,7 @@ def run_ai_round(
 
     log(
         f"[AI Round {round_num}] Starting {generations} gens × {len(ALL_CATEGORIES)} models "
-        f"(pop={pop_size}/model, squads={len(squads)}, human_cps={len(human_cps)}, sw={search_width}, workers={workers})"
+        f"(pop={pop_size}/model, CRN=paired, squads={len(squads)}, human_cps={len(human_cps)}, sw={search_width}, workers={workers})"
     )
 
     with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init) as ex:
@@ -845,6 +1009,11 @@ def run_ai_round(
             align_tasks: list[dict[str, Any]] = []
             terrain_a = OBJECTIVE_MIXES[(gen * 2) % len(OBJECTIVE_MIXES)]
             terrain_b = OBJECTIVE_MIXES[(gen * 2 + 1) % len(OBJECTIVE_MIXES)]
+            # Shared CRN matchup for the entire generation so every candidate in
+            # a population is compared on identical seeds, squads, and terrains!
+            sq_gen_a = list(squads[gen % len(squads)])
+            sq_gen_b = list(squads[(gen + 1) % len(squads)])
+            gen_seed = seed * 10000 + round_num * 1000 + gen * 73
 
             # Snapshot current top representative per category for other-play
             reps = {cat: pops[cat][0] for cat in ALL_CATEGORIES}
@@ -853,12 +1022,10 @@ def run_ai_round(
                 other_cats = [c for c in ALL_CATEGORIES if c != cat]
                 other_cat = other_cats[gen % len(other_cats)]
                 other_rep = reps[other_cat]
+                anchor_opp = {"kind": "duelist"} if (gen % 3 == 2) else {"kind": "baseline"}
 
                 for idx, g in enumerate(pops[cat]):
-                    sq_a = list(squads[(gen + idx) % len(squads)])
-                    sq_b = list(squads[(gen + idx + 1) % len(squads)])
                     g_spec = g.to_side_spec(fast_mc=True)
-                    base_seed = seed * 10000 + round_num * 1000 + gen * 73 + idx * 7
                     if g.genome_id not in align_cache:
                         align_tasks.append({
                             "tag": g.genome_id,
@@ -868,55 +1035,56 @@ def run_ai_round(
                             "seed": seed + round_num * 31,
                         })
 
-                    # 1 anchor game: alternate untuned baseline & human-style duelist
-                    anchor_opp = {"kind": "duelist"} if (gen % 3 == 2) else {"kind": "baseline"}
-                    if (gen + idx) % 2 == 0:
-                        tasks.append({
-                            "tag": ("base", cat, idx, 0),
-                            "side0": g_spec, "side1": anchor_opp,
-                            "decks0": sq_a, "decks1": sq_b,
-                            "terrain": terrain_a, "seed": base_seed + 1, "search_width": search_width,
-                        })
-                    else:
-                        tasks.append({
-                            "tag": ("base", cat, idx, 1),
-                            "side0": anchor_opp, "side1": g_spec,
-                            "decks0": sq_b, "decks1": sq_a,
-                            "terrain": terrain_b, "seed": base_seed + 2, "search_width": search_width,
-                        })
+                    # Mirrored paired CRN anchor games: BOTH seats on IDENTICAL
+                    # (decks0, decks1, terrain, seed) so seat-0 and squad
+                    # advantages cancel out to exact zero!
+                    tasks.append({
+                        "tag": ("base", cat, idx, 0),
+                        "side0": g_spec, "side1": anchor_opp,
+                        "decks0": sq_gen_a, "decks1": sq_gen_b,
+                        "terrain": terrain_a, "seed": gen_seed + 1,
+                        "search_width": search_width, "diagnostics": True,
+                    })
+                    tasks.append({
+                        "tag": ("base", cat, idx, 1),
+                        "side0": anchor_opp, "side1": g_spec,
+                        "decks0": sq_gen_a, "decks1": sq_gen_b,
+                        "terrain": terrain_a, "seed": gen_seed + 1,
+                        "search_width": search_width, "diagnostics": True,
+                    })
 
-                    # 1 other-category game (alternating seat by gen)
+                    # Shared-seed other-category game (alternating seat by gen)
                     opp_spec = other_rep.to_side_spec(fast_mc=True)
-                    if (gen + idx) % 2 == 1:
+                    if gen % 2 == 0:
                         tasks.append({
                             "tag": ("other", cat, idx, 0),
                             "side0": g_spec, "side1": opp_spec,
-                            "decks0": sq_a, "decks1": sq_b,
-                            "terrain": terrain_b, "seed": base_seed + 3, "search_width": search_width,
+                            "decks0": sq_gen_a, "decks1": sq_gen_b,
+                            "terrain": terrain_b, "seed": gen_seed + 3,
+                            "search_width": search_width, "diagnostics": True,
                         })
                     else:
                         tasks.append({
                             "tag": ("other", cat, idx, 1),
                             "side0": opp_spec, "side1": g_spec,
-                            "decks0": sq_b, "decks1": sq_a,
-                            "terrain": terrain_a, "seed": base_seed + 3, "search_width": search_width,
+                            "decks0": sq_gen_b, "decks1": sq_gen_a,
+                            "terrain": terrain_a, "seed": gen_seed + 3,
+                            "search_width": search_width, "diagnostics": True,
                         })
 
-                # Intra-category self-play pairing (disjoint pairs covering all pop_size)
+                # Intra-category self-play pairing
                 perm = list(range(pop_size))
                 rng.shuffle(perm)
                 for p_i in range(0, len(perm) - 1, 2):
                     i0, i1 = perm[p_i], perm[p_i + 1]
-                    sq_a = list(squads[(gen + i0) % len(squads)])
-                    sq_b = list(squads[(gen + i1 + 2) % len(squads)])
                     tasks.append({
                         "tag": ("self", cat, i0, i1),
                         "side0": pops[cat][i0].to_side_spec(fast_mc=True),
                         "side1": pops[cat][i1].to_side_spec(fast_mc=True),
-                        "decks0": sq_a, "decks1": sq_b,
+                        "decks0": sq_gen_a, "decks1": sq_gen_b,
                         "terrain": terrain_a if p_i % 4 == 0 else terrain_b,
-                        "seed": seed * 10000 + round_num * 1000 + gen * 73 + 50 + p_i,
-                        "search_width": search_width,
+                        "seed": gen_seed + 50 + p_i,
+                        "search_width": search_width, "diagnostics": True,
                     })
 
             if align_tasks:
@@ -926,14 +1094,15 @@ def run_ai_round(
             results = list(ex.map(_eval_game_worker, tasks))
             total_games += len(results)
 
-            # Aggregate per-candidate metrics
+            # Aggregate per-candidate metrics + bounded failure-mode shaping
             acc: dict[tuple[str, int], dict[str, list[float]]] = {
-                (cat, i): {"base": [], "other": [], "self": [], "vp": []}
+                (cat, i): {"base": [], "other": [], "self": [], "vp": [], "diag": []}
                 for cat in ALL_CATEGORIES for i in range(pop_size)
             }
             for res in results:
                 tag = res["tag"]
                 vp0, vp1 = res["vp"]
+                diags = res.get("diag", ({}, {}))
                 kind_t = tag[0]
                 if kind_t in ("base", "other"):
                     _, cat, idx, seat = tag
@@ -941,12 +1110,15 @@ def run_ai_round(
                     op_vp = vp1 if seat == 0 else vp0
                     acc[(cat, idx)][kind_t].append(_match_utility(my_vp, op_vp))
                     acc[(cat, idx)]["vp"].append(float(my_vp - op_vp))
+                    acc[(cat, idx)]["diag"].append(_behavioral_shaping(diags[seat]))
                 elif kind_t == "self":
                     _, cat, idx0, idx1 = tag
                     acc[(cat, idx0)]["self"].append(_match_utility(vp0, vp1))
                     acc[(cat, idx0)]["vp"].append(float(vp0 - vp1))
+                    acc[(cat, idx0)]["diag"].append(_behavioral_shaping(diags[0]))
                     acc[(cat, idx1)]["self"].append(_match_utility(vp1, vp0))
                     acc[(cat, idx1)]["vp"].append(float(vp1 - vp0))
+                    acc[(cat, idx1)]["diag"].append(_behavioral_shaping(diags[1]))
 
             gen_summary: dict[str, Any] = {"gen": gen + 1, "categories": {}}
             for cat in ALL_CATEGORIES:
@@ -955,14 +1127,15 @@ def run_ai_round(
                     bs = statistics.fmean(b["base"]) if b["base"] else 0.5
                     os_ = statistics.fmean(b["other"]) if b["other"] else 0.5
                     ss = statistics.fmean(b["self"]) if b["self"] else 0.5
+                    ds = statistics.fmean(b["diag"]) if b["diag"] else 0.0
                     ha = align_cache.get(g.genome_id, 0.5)
                     g.baseline_score = bs
                     g.other_score = os_
                     g.self_score = ss
                     g.vp_margin = statistics.fmean(b["vp"]) if b["vp"] else 0.0
-                    # Human-anchored smooth rolling fitness (prevents inbred self-play drift)
-                    new_fit = 0.38 * bs + 0.25 * os_ + 0.25 * ss + 0.12 * ha
-                    g.fitness = (0.55 * g.fitness + 0.45 * new_fit) if g.fitness > 0.0 else new_fit
+                    # CRN human-anchored + failure-mode-shaped fitness
+                    new_fit = 0.36 * bs + 0.28 * os_ + 0.22 * ss + 0.14 * ha + ds
+                    g.fitness = (0.50 * g.fitness + 0.50 * new_fit) if g.fitness > 0.0 else new_fit
 
                 pops[cat].sort(key=lambda x: x.fitness, reverse=True)
                 best = pops[cat][0]
@@ -1001,23 +1174,28 @@ def run_ai_round(
                 )
                 log(f"  gen {gen+1:2d}/{generations} ({time.perf_counter()-t_gen:.1f}s): {parts}")
 
-        # Finalist playoff on fresh seeds (16 games: baseline + duelist) + human partial
-        # replay checks (8 mid-game continuations) + full human decision alignment so
-        # noisy self-play spikes never displace a stronger human-anchored champion.
-        log(f"[AI Round {round_num}] Running fresh-seed + human partial-replay finalist playoff...")
+        # Finalist playoff: 24 paired fresh-seed games (8 baseline, 6 duelist,
+        # 10 Hall-of-Fame cross-model champions) + 12 human partial replays
+        # (including all exact Dec 2026 checkpoints) + 120-sample human alignment,
+        # with champion hysteresis so noisy spikes never regress a proven champion.
+        log(f"[AI Round {round_num}] Running 24-game Hall-of-Fame + 12-checkpoint human partial-replay finalist playoff...")
         playoff_tasks: list[dict[str, Any]] = []
         pr_tasks: list[dict[str, Any]] = []
         po_align_tasks: list[dict[str, Any]] = []
         finalists_by_cat: dict[str, list[AIGenome]] = {}
         for cat in ALL_CATEGORIES:
-            cands = [pops[cat][0]]
-            if champions[cat].genome_id != pops[cat][0].genome_id:
-                cands.append(champions[cat])
+            cands: list[AIGenome] = []
+            seen_ids: set[str] = set()
+            for cand in (pops[cat][0], champions[cat], pops[cat][1] if len(pops[cat]) > 1 else None):
+                if cand is not None and cand.genome_id not in seen_ids:
+                    cands.append(cand)
+                    seen_ids.add(cand.genome_id)
             pre = _genome_from_saved(cat, f"{cat}_pre")
             if pre is not None:
                 cands.append(pre)
             cands.append(_default_genome(cat, f"{cat}_default"))
             finalists_by_cat[cat] = cands
+            hof_opps = _hof_side_specs(cat)
             for f_idx, cand in enumerate(cands):
                 spec = cand.to_side_spec(fast_mc=False)
                 po_align_tasks.append({
@@ -1027,28 +1205,38 @@ def run_ai_round(
                     "max_examples": 120,
                     "seed": seed + round_num * 97,
                 })
-                for g_i in range(16):
-                    sq_a = list(squads[g_i % len(squads)])
-                    sq_b = list(squads[(g_i + 1) % len(squads)])
-                    ter = OBJECTIVE_MIXES[g_i % len(OBJECTIVE_MIXES)]
-                    pseed = seed * 99991 + round_num * 3000 + g_i * 13
-                    opp_spec = {"kind": "duelist"} if g_i >= 10 else {"kind": "baseline"}
+                for g_i in range(24):
+                    pair_i = g_i // 2
+                    sq_a = list(squads[pair_i % len(squads)])
+                    sq_b = list(squads[(pair_i + 1) % len(squads)])
+                    ter = OBJECTIVE_MIXES[pair_i % len(OBJECTIVE_MIXES)]
+                    pseed = seed * 99991 + round_num * 3000 + pair_i * 13
+                    if pair_i < 4:
+                        opp_spec = {"kind": "baseline"}
+                    elif pair_i < 7:
+                        opp_spec = {"kind": "duelist"}
+                    elif hof_opps:
+                        opp_spec = hof_opps[(pair_i - 7) % len(hof_opps)]
+                    else:
+                        opp_spec = {"kind": "duelist"}
                     if g_i % 2 == 0:
                         playoff_tasks.append({
                             "tag": (cat, f_idx, 0),
                             "side0": spec, "side1": opp_spec,
                             "decks0": sq_a, "decks1": sq_b,
-                            "terrain": ter, "seed": pseed, "search_width": 24,
+                            "terrain": ter, "seed": pseed,
+                            "search_width": 24, "diagnostics": True,
                         })
                     else:
                         playoff_tasks.append({
                             "tag": (cat, f_idx, 1),
                             "side0": opp_spec, "side1": spec,
-                            "decks0": sq_b, "decks1": sq_a,
-                            "terrain": ter, "seed": pseed, "search_width": 24,
+                            "decks0": sq_a, "decks1": sq_b,
+                            "terrain": ter, "seed": pseed,
+                            "search_width": 24, "diagnostics": True,
                         })
-                # 8 partial-replay checks from saved human mid-game checkpoints
-                for cp_i, cp in enumerate(human_cps[:8]):
+                # 12 partial-replay checks from saved human mid-game checkpoints
+                for cp_i, cp in enumerate(human_cps[:12]):
                     cand_seat = cp["ai_seat"] if cp_i % 2 == 0 else cp["human_seat"]
                     opp_spec = {"kind": "duelist"} if cand_seat == cp["ai_seat"] else {"kind": "baseline"}
                     pr_tasks.append({
@@ -1071,20 +1259,20 @@ def run_ai_round(
         saved_paths: dict[str, str] = {}
         final_champs: dict[str, Any] = {}
         for cat in ALL_CATEGORIES:
-            best_cand = finalists_by_cat[cat][0]
-            best_combined = -999.0
-            best_pr_u = 0.5
-            best_ha = 0.5
+            scored_cands: list[tuple[float, float, float, float, float, AIGenome]] = []
+            pre_score: Optional[float] = None
             for f_idx, cand in enumerate(finalists_by_cat[cat]):
                 sub = [r for r in po_res if r["tag"][0] == cat and r["tag"][1] == f_idx]
-                utils, vps = [], []
+                utils, vps, d_sh = [], [], []
                 for r in sub:
                     s = r["tag"][2]
                     my_vp, op_vp = (r["vp"][0], r["vp"][1]) if s == 0 else (r["vp"][1], r["vp"][0])
                     utils.append(_match_utility(my_vp, op_vp))
                     vps.append(my_vp - op_vp)
+                    d_sh.append(_behavioral_shaping(r.get("diag", ({}, {}))[s]))
                 po_u = statistics.fmean(utils) if utils else 0.5
                 po_vp = statistics.fmean(vps) if vps else 0.0
+                po_diag = statistics.fmean(d_sh) if d_sh else 0.0
 
                 pr_sub = [r for r in pr_res if r["tag"][0] == cat and r["tag"][1] == f_idx]
                 pr_utils = []
@@ -1094,19 +1282,29 @@ def run_ai_round(
                     pr_utils.append(_match_utility(mv, ov))
                 pr_u = statistics.fmean(pr_utils) if pr_utils else po_u
                 ha = po_align_res.get((cat, f_idx), 0.5)
-                combined = 0.55 * po_u + 0.30 * pr_u + 0.15 * ha
-                if combined > best_combined:
-                    best_combined = combined
-                    best_pr_u = pr_u
-                    best_ha = ha
-                    best_cand = cand
-                    best_cand.baseline_score = po_u
-                    best_cand.vp_margin = po_vp
+                combined = 0.55 * po_u + 0.30 * pr_u + 0.15 * ha + 0.5 * po_diag
+                if cand.genome_id == f"{cat}_pre":
+                    pre_score = combined
+                scored_cands.append((combined, po_u, po_vp, pr_u, ha, cand))
+
+            # Apply champion hysteresis so noise never displaces a proven incumbent
+            best_row = max(scored_cands, key=lambda row: row[0])
+            if pre_score is not None:
+                pre_row = next((r for r in scored_cands if r[5].genome_id == f"{cat}_pre"), None)
+                if pre_row is not None and best_row[5].genome_id != f"{cat}_pre":
+                    margin_needed = 0.025 if best_row[5].genome_id.endswith("_default") else 0.008
+                    if best_row[0] < pre_score + margin_needed:
+                        best_row = pre_row
+
+            _, po_u, po_vp, best_pr_u, best_ha, best_cand = best_row
+            best_cand.baseline_score = po_u
+            best_cand.vp_margin = po_vp
             champions[cat] = best_cand
             payload = best_cand.export_saved_payload(round_num, round_num * generations)
             payload["meta"]["partialReplayScore"] = round(best_pr_u, 4)
             payload["meta"]["humanAlignment"] = round(best_ha, 4)
             p = save_model_params(cat, payload, version=round_num)
+            _record_hall_of_fame(cat, payload)
             saved_paths[cat] = str(p)
             final_champs[cat] = payload
             log(
@@ -1297,22 +1495,24 @@ def run_deck_round(
             ter_b = OBJECTIVE_MIXES[(gen * 2 + 1) % len(OBJECTIVE_MIXES)]
 
             tasks: list[dict[str, Any]] = []
-            # 2 anchor games per squad (swapped seats, identical AI) + disjoint self-play pairs
+            # Paired CRN anchor games: every squad in generation `gen` faces the
+            # exact same anchor squad, terrain, and RNG seed (swapped seats) so
+            # deck selection is not drowned out by seed/matchup variance.
+            gen_anch = list(anchors[gen % len(anchors)])
+            gen_bseed = seed * 10000 + round_num * 2000 + gen * 89
             for idx, sq in enumerate(population):
-                anch = list(anchors[(gen + idx) % len(anchors)])
-                bseed = seed * 10000 + round_num * 2000 + gen * 89 + idx * 5
                 ud = sq.unit_dicts()
                 tasks.append({
                     "tag": ("anchor", idx, 0),
                     "side0": ai_spec, "side1": ai_spec,
-                    "decks0": ud, "decks1": anch,
-                    "terrain": ter_a, "seed": bseed + 1, "search_width": search_width,
+                    "decks0": ud, "decks1": gen_anch,
+                    "terrain": ter_a, "seed": gen_bseed + 1, "search_width": search_width,
                 })
                 tasks.append({
                     "tag": ("anchor", idx, 1),
                     "side0": ai_spec, "side1": ai_spec,
-                    "decks0": anch, "decks1": ud,
-                    "terrain": ter_b, "seed": bseed + 2, "search_width": search_width,
+                    "decks0": gen_anch, "decks1": ud,
+                    "terrain": ter_b, "seed": gen_bseed + 2, "search_width": search_width,
                 })
             dperm = list(range(pop_size))
             rng.shuffle(dperm)
@@ -1683,13 +1883,15 @@ def run_audit(
         model_specs[cat] = g.to_side_spec(fast_mc=False)
 
     tasks: list[dict[str, Any]] = []
-    # 1. Each of the 4 models vs untuned baseline heuristic (shipped vs shipped)
+    # 1. Each of the 4 models vs untuned baseline heuristic (mirrored seat-swap pairs
+    #    on identical squads/terrain/seed so seat & roster asymmetry cancel to zero!)
     for cat in ALL_CATEGORIES:
         for g_i in range(games_per_matchup):
-            sq_a = list(shipped[g_i % len(shipped)])
-            sq_b = list(shipped[(g_i + 1) % len(shipped)])
-            ter = OBJECTIVE_MIXES[g_i % len(OBJECTIVE_MIXES)]
-            gseed = seed * 1000 + round_num * 100 + g_i
+            pair_i = g_i // 2
+            sq_a = list(shipped[pair_i % len(shipped)])
+            sq_b = list(shipped[(pair_i + 1) % len(shipped)])
+            ter = OBJECTIVE_MIXES[pair_i % len(OBJECTIVE_MIXES)]
+            gseed = seed * 1000 + round_num * 100 + pair_i
             if g_i % 2 == 0:
                 tasks.append({
                     "tag": ("model_vs_base", cat, 0),
@@ -1701,16 +1903,17 @@ def run_audit(
                 tasks.append({
                     "tag": ("model_vs_base", cat, 1),
                     "side0": {"kind": "baseline"}, "side1": model_specs[cat],
-                    "decks0": sq_b, "decks1": sq_a,
+                    "decks0": sq_a, "decks1": sq_b,
                     "terrain": ter, "seed": gseed, "search_width": search_width, "diagnostics": True,
                 })
 
-        # 2. Each of the 4 models vs human-style Duelist opponent
+        # 2. Each of the 4 models vs human-style Duelist opponent (mirrored pairs)
         for g_i in range(max(4, games_per_matchup // 2)):
-            sq_a = list(shipped[g_i % len(shipped)])
-            sq_b = list(shipped[(g_i + 2) % len(shipped)])
-            ter = OBJECTIVE_MIXES[g_i % len(OBJECTIVE_MIXES)]
-            gseed = seed * 3000 + round_num * 100 + g_i
+            pair_i = g_i // 2
+            sq_a = list(shipped[pair_i % len(shipped)])
+            sq_b = list(shipped[(pair_i + 2) % len(shipped)])
+            ter = OBJECTIVE_MIXES[pair_i % len(OBJECTIVE_MIXES)]
+            gseed = seed * 3000 + round_num * 100 + pair_i
             if g_i % 2 == 0:
                 tasks.append({
                     "tag": ("model_vs_duelist", cat, 0),
@@ -1722,23 +1925,23 @@ def run_audit(
                 tasks.append({
                     "tag": ("model_vs_duelist", cat, 1),
                     "side0": {"kind": "duelist"}, "side1": model_specs[cat],
-                    "decks0": sq_b, "decks1": sq_a,
+                    "decks0": sq_a, "decks1": sq_b,
                     "terrain": ter, "seed": gseed, "search_width": search_width, "diagnostics": True,
                 })
 
-    # 3. GA evolved decks vs Shipped decks (same-frame mirror across all 4 models
-    #    so deck strength is not confounded with frame-roster differences)
+    # 3. GA evolved decks vs Shipped decks (mirrored same-frame pairs across all 4 models)
     for g_i in range(games_per_matchup):
-        m_cat = ALL_CATEGORIES[g_i % len(ALL_CATEGORIES)]
-        sq_sh = list(shipped[g_i % len(shipped)])
+        pair_i = g_i // 2
+        m_cat = ALL_CATEGORIES[pair_i % len(ALL_CATEGORIES)]
+        sq_sh = list(shipped[pair_i % len(shipped)])
         sq_ga = [
             f"{cardlib.GA_DECK_PREFIX}ga_{d.split('_')[-1].lower()}"
             if (cardlib.GA_DECK_DIR / f"ga_{d.split('_')[-1].lower()}.csv").is_file()
             else d
             for d in sq_sh
         ]
-        ter = OBJECTIVE_MIXES[g_i % len(OBJECTIVE_MIXES)]
-        gseed = seed * 2000 + round_num * 100 + g_i
+        ter = OBJECTIVE_MIXES[pair_i % len(OBJECTIVE_MIXES)]
+        gseed = seed * 2000 + round_num * 100 + pair_i
         if g_i % 2 == 0:
             tasks.append({
                 "tag": ("ga_deck_vs_shipped", m_cat, 0),
@@ -1840,6 +2043,14 @@ def run_audit(
         "topWhiffCards": global_whiffs.most_common(12),
     }
 
+    active_genes = {}
+    for cat in ALL_CATEGORIES:
+        g_cur = _genome_from_saved(cat, f"{cat}_genes") or _default_genome(cat, f"{cat}_genes")
+        if cat in ("goal_oriented", "monte_carlo_goal"):
+            active_genes[cat] = list(g_cur.active_goals)
+        elif cat == "monte_carlo":
+            active_genes[cat] = list(g_cur.active_features)
+
     report = {
         "round": round_num,
         "elapsedSeconds": round(time.perf_counter() - t0, 2),
@@ -1849,6 +2060,7 @@ def run_audit(
         "humanDecisionAlignment": align_results,
         "gaDecksVsShipped": deck_report,
         "commonFailureModes": failure_summary,
+        "activeGenes": active_genes,
     }
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     out = REPORTS_DIR / f"round_{round_num:02d}_audit.json"
@@ -1862,10 +2074,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Alternating AI & Deck GA Meta-Trainer")
     sub = parser.add_subparsers(dest="mode", required=True)
 
-    p_ai = sub.add_parser("ai", help="Run a 50-gen AI model co-evolution round")
+    p_ai = sub.add_parser("ai", help="Run a CRN AI model co-evolution round")
     p_ai.add_argument("--round", type=int, required=True)
     p_ai.add_argument("--generations", type=int, default=50)
-    p_ai.add_argument("--pop-size", type=int, default=4)
+    p_ai.add_argument("--pop-size", type=int, default=5)
     p_ai.add_argument("--workers", type=int, default=14)
     p_ai.add_argument("--search-width", type=int, default=18)
     p_ai.add_argument("--seed", type=int, default=100)

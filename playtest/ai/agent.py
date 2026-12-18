@@ -1058,6 +1058,11 @@ class Agent:
         # unplayed Booster never gives free PAIR_ASSIST credit to other cards.
         own_hit: dict[int, bool] = {}
         single_opp: dict[int, float] = {}
+        min_e_dist = (
+            min((snap.distance(frame.pos, e.pos) for e in snap.enemies() if e.pos is not None), default=99)
+            if frame.pos is not None
+            else 99
+        )
         for i in live:
             card = cards[i]
             if card is None or not card.is_attack or card.summons:
@@ -1066,7 +1071,23 @@ class Agent:
                 continue
             own = opportunity_of(i, budgets[i], climb_frees[i])
             own_hit[i] = own > 0
-            single_opp[i] = 1.0 if own > 0 else max(0.0, float(params.reach))
+            slow_immobile_melee = (not card.is_ranged) and card.init <= 4 and budgets[i] <= 1
+            if own > 0:
+                if slow_immobile_melee and budgets[i] == 0:
+                    single_opp[i] = 0.60
+                elif slow_immobile_melee and min_e_dist > 1:
+                    single_opp[i] = 0.72
+                else:
+                    single_opp[i] = 1.0
+            else:
+                base_reach = max(0.0, float(params.reach))
+                low_mob_ranged = card.is_ranged and budgets[i] <= 1 and card.movement <= -2
+                if slow_immobile_melee:
+                    single_opp[i] = base_reach * 0.45
+                elif low_mob_ranged:
+                    single_opp[i] = base_reach * 0.55
+                else:
+                    single_opp[i] = base_reach
 
         # -- positional worth of the movement each card buys ---------------
         # Deliberately cheap: objectives, high ground and closing distance, all

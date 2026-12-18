@@ -453,7 +453,16 @@ def mutate_deck(
                 cur = [k for k in cur if catalogue[k].group != drop_grp]
                 candidates = [g for g in pools.weapons_by_group if g not in slots]
                 if candidates:
-                    new_grp = rng.choice(candidates)
+                    # Give legal drone groups a fair selection boost so Deck GA
+                    # does not starve frames at 0 drones when drones exist in pool.
+                    drone_cands = [
+                        g for g in candidates
+                        if any(c.card_type == "drone" for c in pools.weapons_by_group[g])
+                    ]
+                    if drone_cands and rng.random() < 0.25:
+                        new_grp = rng.choice(drone_cands)
+                    else:
+                        new_grp = rng.choice(candidates)
                     new_cards = list(pools.weapons_by_group[new_grp])
                     for _copy in range(min(drop_slots, 2)):
                         cur.extend(c.key for c in new_cards)

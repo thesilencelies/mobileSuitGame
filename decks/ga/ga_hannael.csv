@@ -1,22 +1,22 @@
 card,is_opening_hand
-Engineer_Barricade,0
-Engineer_Precision Tuning,0
-Kinetic Hammer_Batter,0
-Kinetic Hammer_Heavy Swing,1
-Kinetic Hammer_Slam,1
-Kinetic Hammer_Strike,1
-Chain_Catch,0
-Chain_Tangle,1
-Chain_Throttle,0
-Chain_Whip,0
-Assault Rifle_Aimed Fire,1
-Assault Rifle_Burst Fire,0
-Assault Rifle_Covering Fire,0
-Assault Rifle_From the hip,0
-Booster_Quick Step,1
-Booster_Explosive Exit,0
-Frame_Shield,1
-Engineer_Gravity Well,0
-Booster_Evasive Maneuvers,0
-Engineer_System Override,0
-Basic_Kick,0
+Specialist_Combo strike,1
+Specialist_Snipers aim,1
+Specialist_Practiced Technique,1
+Specialist_Rebound,0
+Mace_Batter,0
+Mace_Beat,1
+Mace_Break,1
+Mace_Crush,1
+Cannon_Airburst,0
+Cannon_Cannon,0
+Cannon_Fullbore,0
+Cannon_Pummel,0
+Chainsaw_Disembowel,0
+Chainsaw_Grind,0
+Chainsaw_Rip,0
+Chainsaw_Tear,0
+Booster_Accelerate,1
+Booster_Boomerang,0
+Booster_Jump,0
+Frame_Shield,0
+Booster_Accelerate,0

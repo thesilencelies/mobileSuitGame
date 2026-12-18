@@ -1,19 +1,19 @@
 card,is_opening_hand
-Tactician_Displace,1
-Tactician_Tactical broadcast,1
-Tactician_Ennervate,0
-Assault Rifle_From the hip,1
-Sniper Rifle_Headshot,1
-Sniper Rifle_Patience's Reward,0
-Spear_Impale,0
-Assault Rifle_Aimed Fire,1
-Spear_Jab,0
-Spear_Thrust,0
-Spear_Sweep,0
-Assault Rifle_Covering Fire,0
-Sniper Rifle_Calibrated Hit,1
-Assault Rifle_Burst Fire,0
-Booster_Evasive Maneuvers,0
+Specialist_Rebound,1
+Specialist_Cage Fight,1
+Specialist_Snipers aim,0
+Axe_Chop,0
+Axe_Hook,0
+Axe_Split,1
+Axe_Throw,0
+Cannon_Airburst,0
+Cannon_Cannon,0
+Cannon_Fullbore,1
+Cannon_Pummel,0
+Mace_Beat,1
+Mace_Batter,0
+Mace_Crush,1
+Mace_Break,1
 Booster_Jump,0
-Tactician_Outfox,0
-Sniper Rifle_Heartpiercer,1
+Booster_Accelerate,0
+Specialist_Combo strike,0
