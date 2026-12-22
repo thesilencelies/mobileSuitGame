@@ -1330,25 +1330,50 @@ def test_defence_never_describes_a_card_this_seat_cannot_see() -> None:
     assert checks > 40, f"only made {checks} checks"
 
 
-def test_initiative_map_covers_only_cards_this_seat_can_identify() -> None:
+def test_initiative_map_reveals_effective_initiative_after_planning_without_leaking_ids() -> None:
+    """Once planning ends, every committed card's effective initiative is public,
+    keyed under the view's opaque id for face-down opponent cards so raw deck-order
+    uids and card keys are never exposed. During planning, opponent face-down
+    initiatives stay hidden so planning remains simultaneous."""
+    from playtest.engine.serialize import hidden_id
+    from playtest.server import readouts
+
     client = Client(Registry())
     registry = client.registry
     game_id, view = start(client, seed=99)
     rng = random.Random(9)
+    saw_public_facedown = False
     for _ in range(200):
         session = registry.get(game_id)
         state = session.state
-        for uid, value in (view.get("initiative") or {}).items():
-            inst = state.cards[uid]
-            frame = state.frames[inst.owner]
+        init_map = view.get("initiative") or {}
+        for uid, value in init_map.items():
             assert isinstance(value, int)
-            assert frame.seat == session.human_seat or not inst.face_down, (
-                f"initiative leaked for face-down AI card {uid}")
+            if uid in state.cards:
+                inst = state.cards[uid]
+                frame = state.frames[inst.owner]
+                assert frame.seat == session.human_seat or not inst.face_down, (
+                    f"raw uid leaked in initiative map for face-down AI card {uid}")
+        for frame in state.frames.values():
+            if frame.seat == session.human_seat:
+                continue
+            for real_uid in frame.committed:
+                inst = state.cards[real_uid]
+                if inst.location != "committed" or not inst.face_down or inst.is_echo:
+                    continue
+                opaque = hidden_id(state, session.human_seat, real_uid)
+                assert real_uid not in init_map
+                if state.phase == "planning":
+                    assert opaque not in init_map
+                else:
+                    saw_public_facedown = True
+                    assert init_map[opaque] == readouts.initiative_of(state, frame, real_uid)
         pending = view.get("pending")
         if view["over"] or not pending:
             break
         kind, payload = auto_payload(pending, rng)
         view = send(client, game_id, kind, payload)
+    assert saw_public_facedown, "never observed a face-down AI card in action phase"
 
 
 # --------------------------------------------------------------------------

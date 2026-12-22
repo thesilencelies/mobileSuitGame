@@ -14,6 +14,7 @@ from typing import Any, Mapping, Optional
 
 from . import effects_state as fx
 from . import hazards as hazardlib
+from . import keywords as kw
 from . import objectives as objectivelib
 from .state import CardInstance, FrameState, GameState, victory_points
 from .types import Card, PendingDecision, Team, ZONES, team_name
@@ -42,6 +43,10 @@ def _card_json(
 
     The uid is redacted on exactly the same condition as the key: a card this
     seat may not identify must not carry an id it can decode.
+
+    Once planning ends, every committed non-echo card's effective initiative
+    is public (marked on the face-down card with a die or tracker on tabletop),
+    while its identity (`key` and raw `uid`) remains hidden until revealed.
     """
     inst = state.cards[uid]
     visible = reveal or not inst.face_down
@@ -56,6 +61,18 @@ def _card_json(
         out["exhausted"] = True
     if visible:
         out["key"] = inst.key
+    if (
+        not inst.is_echo
+        and (visible or state.phase != "planning")
+        and inst.owner in state.frames
+        and inst.key in state.catalogue
+    ):
+        out["initiative"] = kw.effective_initiative(
+            state,
+            state.frames[inst.owner],
+            state.catalogue[inst.key],
+            inst.init_index,
+        )
     return out
 
 

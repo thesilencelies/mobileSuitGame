@@ -582,6 +582,9 @@ def test_view_for_hides_the_other_seats_hand_and_deck_order():
                     saw_planning_commit = True
                     assert card["faceDown"] is True
                     assert "key" not in card, "face-down commitments are redacted"
+                    assert "initiative" not in card, (
+                        "opponent initiatives stay hidden during simultaneous planning"
+                    )
 
     view = view_for(state, 0)
     mine = [f for f in view["frames"] if f["seat"] == 0]
@@ -600,6 +603,9 @@ def test_view_for_hides_the_other_seats_hand_and_deck_order():
             if card["faceDown"]:
                 face_down_theirs += 1
                 assert "key" not in card, "face-down commitments are redacted"
+                assert isinstance(card.get("initiative"), int), (
+                    "effective initiative is public once planning ends"
+                )
             else:
                 face_up_theirs += 1
     assert face_up_theirs <= 1

@@ -138,25 +138,33 @@ class Session:
         return out
 
     def _initiative(self) -> dict[str, int]:
-        """`{uid: initiative}` for every committed card this seat can identify.
+        """`{view_uid: initiative}` for every committed card with public initiative.
 
-        The *effective* number -- what the engine will actually queue on -- for
-        the cards whose identity this seat already has. A face-down card the
-        seat may not read is absent rather than guessed at: its uid in the view
-        is an opaque stand-in anyway.
+        The *effective* number -- what the engine will actually queue on.
+        During planning, face-down opponent cards stay absent so simultaneous
+        planning stays simultaneous. Once planning ends, every committed
+        non-echo card's effective initiative is public, keyed under the opaque
+        `hidden_id` for face-down opponent cards so raw deck-order uids are
+        never exposed.
         """
+        from ..engine.serialize import hidden_id
+
         out: dict[str, int] = {}
         for frame in self.state.frames.values():
             own = frame.seat == self.human_seat
             for uid in frame.committed:
                 inst = self.state.cards.get(uid)
-                if inst is None or inst.location != "committed":
+                if inst is None or inst.location != "committed" or inst.is_echo:
                     continue
-                if inst.face_down and not own:
+                visible = own or not inst.face_down
+                if not visible and self.state.phase == "planning":
                     continue
                 value = readouts.initiative_of(self.state, frame, uid)
                 if value is not None:
-                    out[uid] = value
+                    view_uid = uid if visible else hidden_id(
+                        self.state, self.human_seat, uid
+                    )
+                    out[view_uid] = value
         return out
 
     def snapshot(

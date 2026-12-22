@@ -177,15 +177,23 @@ export function thumb(key, opts = {}) {
   return el;
 }
 
-/** A face-down card back, for the opponent's committed actions. */
-export function faceDown(label = 'face down') {
+/** A face-down card back, for the opponent's committed actions.
+ *
+ *  Once planning ends, each face-down action's effective initiative is public,
+ *  so show that number on the back (like a die or tracker on the table).
+ */
+export function faceDown(label = 'face down', initiative = null) {
   const el = document.createElement('div');
   el.className = 'cardt';
   const fb = document.createElement('div');
   fb.className = 'fallback';
-  fb.innerHTML = `<b>?</b><span>${escapeHtml(label)}</span>`;
+  const hasInit = typeof initiative === 'number';
+  fb.innerHTML = `<b>${hasInit ? String(initiative) : '?'}</b><span>${escapeHtml(label)}</span>`;
   fb.style.background =
     'repeating-linear-gradient(45deg, #1b222c, #1b222c 6px, #222b37 6px, #222b37 12px)';
+  if (hasInit) {
+    el.title = `Effective initiative ${initiative} (face down)`;
+  }
   el.appendChild(fb);
   return el;
 }

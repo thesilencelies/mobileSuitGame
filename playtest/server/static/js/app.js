@@ -1323,8 +1323,13 @@ function cardRow(frame, { showAside = true } = {}) {
   strip.className = 'cardrow';
   for (const [card, tag] of rows) {
     if (!card.key) {
-      const back = C.faceDown(frame.seat === app.view.seat
-        ? 'face down' : 'hidden');
+      const eff = typeof card.initiative === 'number'
+        ? card.initiative
+        : ((app.view && app.view.initiative) || {})[card.uid];
+      const back = C.faceDown(
+        frame.seat === app.view.seat ? 'face down' : (typeof eff === 'number' ? 'init' : 'hidden'),
+        typeof eff === 'number' ? eff : null,
+      );
       back.style.flex = "0 0 44px";
       back.style.width = "44px";
       strip.appendChild(back);
@@ -2361,11 +2366,14 @@ function renderLadder() {
       entries.push({ frame, seat, card, state: 'resolved' });
     }
   }
-  // The engine's own numbers, for every card whose identity this seat has:
-  // printed initiative after Stunned/Stimmed and frame abilities. This is the
-  // order the queue will actually run in, not the one on the card faces.
+  // The engine's own numbers for every committed card whose effective
+  // initiative is public (after Stunned/Stimmed and frame abilities). This is
+  // the order the queue will actually run in, not the one on the card faces.
   const effective = view.initiative || {};
   const initOf = (entry) => {
+    if (typeof entry.card.initiative === 'number') {
+      return entry.card.initiative;
+    }
     if (Object.prototype.hasOwnProperty.call(effective, entry.card.uid)) {
       return effective[entry.card.uid];
     }
@@ -2390,8 +2398,9 @@ function renderLadder() {
   const note = document.createElement('p');
   note.className = 'hint';
   note.textContent = 'Highest initiative resolves first; ties alternate from the '
-    + 'priority marker. The numbers are the engine\'s own — printed value after '
-    + '∓2 for Stunned/Stimmed and any frame ability. A card you cannot see shows "?".';
+    + 'priority marker. Every committed card\'s effective initiative (after ∓2 for '
+    + 'Stunned/Stimmed and any frame ability) is public once planning ends, while '
+    + 'card identity stays hidden until revealed.';
   host.appendChild(note);
 
   if (!entries.length) {
@@ -2433,7 +2442,7 @@ function renderLadder() {
     if (entry.state === 'hidden') {
       tags.push(entry.seat === 'mine'
         ? 'face down — the AI cannot see it'
-        : 'face down — hidden until it resolves');
+        : 'face down — identity hidden until it resolves');
     }
     if (isNow) tags.push('RESOLVING NOW');
     if (entry.card.key && C.isNotImplemented(entry.card.key)) tags.push('text not implemented');

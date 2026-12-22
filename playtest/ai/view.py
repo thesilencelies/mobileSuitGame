@@ -200,6 +200,7 @@ class CardRef:
     face_down: bool
     echo: bool = False
     exhausted: bool = False
+    initiative: Optional[int] = None
 
     @property
     def known(self) -> bool:
@@ -283,6 +284,7 @@ def _card_refs(entries: Iterable[Mapping[str, Any]]) -> list[CardRef]:
             face_down=bool(e.get("faceDown")),
             echo=bool(e.get("echo")),
             exhausted=bool(e.get("exhausted")),
+            initiative=(int(e["initiative"]) if isinstance(e.get("initiative"), int) else None),
         )
         for e in entries
     ]

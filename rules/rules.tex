@@ -520,12 +520,13 @@ If a frame has been defeated, at the end of the planning phase the player can re
 \subsection{Status update}
 At the end of the planning phase, one status token of each type is removed from each frame.
 
+Once all actions are chosen and status counters are updated, each player marks the effective initiative of each of their face-down actions (for example with a die or tracker) so every action's initiative is public before the action phase begins.
+
 
 \section{Action}
-Cards and actions are resolved in order of the initiative value, starting with the highest.
+Cards and actions are resolved in order of their effective initiative value, starting with the highest.
 
-To work out which card has the highest initiative left, each player declares the highest remaining initiative amongst their 
-remaining cards at the start of the phase and after each card resolution.
+Each face-down action's effective initiative (its printed initiative modified by statuses and frame abilities) is public throughout the action phase, marked on the card with a die or tracker and updated whenever a status or effect changes it during the turn. Cards remain face down until they resolve or are revealed to block.
 In the event of a tie the cards are resolved alternately, moving clockwise from the player with the priority marker.
 
 Card resolution consists of 3 steps: movement, effect, and attack, in any order. You cannot split the movement up.
@@ -1210,9 +1211,9 @@ Each turn: \textbf{Planning} $\to$ \textbf{Action} $\to$ \textbf{Cleanup}.
   \item  draw 7 ($\pm$ status)
   \item choose 2 face-down
   \item discard others
-  \item remove one of each status counter.
+  \item remove one of each status counter, then mark each action's effective initiative publicly.
 \end{qreflist}
-\item \textbf{Action}: resolve by initiative, highest first.
+\item \textbf{Action}: resolve by public effective initiative, highest first.
   \begin{qreflist}
   \item ties: alternate clockwise from the priority marker;
   \item each card $=$ Movement, Effect, Attack in any order.
