@@ -290,11 +290,11 @@ def test_adam_actions_get_plus_one_initiative():
     assert kw.effective_initiative(state, other, pierce) == 7
 
 
-def test_initiative_falls_by_one_when_the_high_zone_is_at_its_last_hit():
+def test_initiative_is_unchanged_when_the_high_zone_is_stripped():
     state = make_state()
     frame = add_frame(state, 0, "Kuwagata", Pos(1, 1))
-    frame.damage["High"] = 4                             # armour 4 -> debuff applies when all armour gone
-    assert kw.effective_initiative(state, frame, CATALOGUE["Spear_Thrust"]) == 6
+    frame.damage["High"] = 4                             # armour 4 -> stripped, no stat penalty
+    assert kw.effective_initiative(state, frame, CATALOGUE["Spear_Thrust"]) == 7
 
 
 def test_percival_softens_the_movement_cost_of_multi_block_attacks():

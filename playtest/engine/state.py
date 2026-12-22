@@ -42,7 +42,7 @@ Location = str  # "deck" | "hand" | "committed" | "discard" | "aside"
 
 
 # --------------------------------------------------------------------------
-# Durability: debuffs apply when all armour is gone in a zone (damage >= armour).
+# Durability: all armour in a zone is gone when damage >= armour.
 # A frame is destroyed if it takes damage in a zone again after losing all armour.
 # --------------------------------------------------------------------------
 
@@ -53,7 +53,7 @@ def zone_destroyed(damage: int, armour: int) -> bool:
 
 
 def zone_at_last_hit(damage: int, armour: int) -> bool:
-    """True when all armour is gone in this zone and debuff applies."""
+    """True when all armour is gone in this zone (next hit destroys the frame)."""
     return damage >= armour
 
 
@@ -250,23 +250,16 @@ class FrameState:
     @property
     def base_movement(self) -> int:
         move = self.spec.movement + self.status_mod("slowed", "boosted")
-        if self.zone_last_hit("Low"):
-            move -= 1
         move += int(self.turn_flags.get("movement_bonus", 0))
         return max(0, move)
 
     @property
     def initiative_mod(self) -> int:
-        mod = self.status_mod("stunned", "stimmed")
-        if self.zone_last_hit("High"):
-            mod -= 1
-        return mod
+        return self.status_mod("stunned", "stimmed")
 
     @property
     def draw_count(self) -> int:
         count = self.base_draw + self.status_mod("dazed", "lucid")
-        if self.zone_last_hit("Mid"):
-            count -= 1
         return max(0, count)
 
 

@@ -26,14 +26,12 @@ TileGrid = Sequence[Sequence[Tile]]
 # Line-of-sight tuning
 # --------------------------------------------------------------------------
 
-#: Sample points per axis across the *attacker's* tile. The line's far end is
-#: always the target's centre point (rules.tex:474), so a query tests ``n * n``
-#: candidate lines, short-circuited on the first clear one. ``1`` degenerates to
-#: the naive centre-to-centre test.
-LOS_SAMPLES_PER_AXIS = 5
+#: Sample points per axis across the *attacker's* tile. Line of sight is
+#: centre-to-centre (``1``), testing the single straight segment from the
+#: centre of the attacker's tile to the centre of the target's tile.
+LOS_SAMPLES_PER_AXIS = 1
 
-#: Source samples sit this far inside the tile edge, so every candidate line
-#: starts strictly inside the attacker's tile rather than on its boundary.
+#: Edge inset used only if a caller explicitly requests ``samples > 1``.
 LOS_EDGE_INSET = 0.02
 
 _EPS = 1e-9
@@ -360,32 +358,17 @@ class Board:
         flying_target: bool = False,
         samples: Optional[int] = None,
     ) -> bool:
-        """LoS: clear if *any* line from the attacker's tile to the target's
+        """LoS: clear if the line from the attacker's centre to the target's
         centre is unobstructed.
 
-        The rule is "draw a line starting from anywhere on the attacking frame
-        to the center of the target" (rules.tex:474), so it is permissive at the
-        source -- the attacker's whole tile counts as its extent -- but pinned
-        at the far end to one point, the centre of the target's tile. All four
-        obstruction kinds are line-based: an obstruction matters only when the
-        line actually crosses it.
+        All four obstruction kinds are line-based: an obstruction matters only
+        when the centre-to-centre segment crosses the *interior* of an
+        obstructing tile; grazing an edge or clipping a corner is not a
+        crossing.
 
-        **Approximation.** The source extent is sampled on an ``n x n`` grid of
-        interior points (``n`` = :data:`LOS_SAMPLES_PER_AXIS`, inset from the
-        edges by :data:`LOS_EDGE_INSET` so no sample sits on a grid line), and
-        each sample-to-target-centre segment is tested. A segment is obstructed
-        when it crosses the *interior* of an obstructing tile; grazing an edge
-        or clipping a corner is not a crossing, which is what makes "shoot along
-        the row" resolve the way the first worked figure does. Samples are tried
-        centre first, then corners, stopping at the first clear line.
-
-        The approximation is one-sided: every line it accepts is a genuinely
-        unobstructed line, so it never invents line of sight. It can only miss
-        one -- a source point too fine for the grid to land on. At n=5 the
-        samples include the tile corners, which is where the extreme lines are.
-
-        All three worked figures (rules.tex:488-538) agree with this model; see
-        ``tests/test_board.py`` for all six of their verdicts.
+        ``samples`` defaults to :data:`LOS_SAMPLES_PER_AXIS` (``1``, i.e.
+        centre-to-centre). Passing ``samples > 1`` tests an ``n x n`` grid of
+        source points across the attacker's tile for callers that want it.
         """
         if not (self.in_bounds(attacker) and self.in_bounds(target)):
             return False

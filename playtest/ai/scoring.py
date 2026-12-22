@@ -68,8 +68,7 @@ ZONE_WEAR_WEIGHT = 0.45
 #: of everything that frame would have done for the rest of the game.
 KILL_VALUE = 7.0
 
-#: Value of pushing a zone to its last hit (the -1 initiative/cards/movement
-#: penalty, plus being one hit from death).
+#: Value of pushing a zone to its last hit (being one hit from death).
 LAST_HIT_VALUE = 1.2
 
 #: Cost of one mark of hazard damage, per turn still to be played, for a tile
@@ -544,12 +543,8 @@ def effective_init(frame: FrameView, card: CardInfo, index: int = 0) -> int:
         value += 2
     if frame.statuses.get("stunned", 0) > 0:
         value -= 2
-    if frame.last_hit.get("High"):
-        value -= 1
-    if frame.name == "Adam" and "pierce" in {
-        card.dtypes.get(z) for z in card.attack_zones
-    }:
-        value += 2
+    if frame.name == "Adam":
+        value += 1
     return value
 
 

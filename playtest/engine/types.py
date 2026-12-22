@@ -168,11 +168,12 @@ class BoardProtocol(Protocol):
         occupied: frozenset[Pos] = frozenset(),
         flying_attacker: bool = False,
     ) -> bool:
-        """Permissive LoS: clear if *any* line between the tiles is unobstructed.
+        """Centre-to-centre LoS: clear if the line between tile centres is unobstructed.
 
-        Obstructions (rules.tex:426): impassable terrain; terrain higher than the
-        attacker; obstacles adjacent to the target; terrain higher than the target
-        adjacent to the target. A tile holding a frame counts one elevation higher.
+        Obstructions: impassable terrain; terrain higher than the attacker;
+        obstacles adjacent to the target at the target's elevation; terrain
+        higher than the target adjacent to the target. A tile holding a frame
+        counts one elevation higher.
         """
 
 

@@ -40,8 +40,8 @@ from ._helpers import add_frame, give, make_state
 
 
 def test_fenrir_armour_depletion_and_destruction():
-    """Fenrir (3/4/3) takes 4 High damage -> survives at -1 init (all armour gone).
-    A subsequent hit in High destroys him."""
+    """Fenrir (3/4/3) takes 4 High damage -> survives with all High armour gone
+    and no stat penalty. A subsequent hit in High destroys him."""
     state = make_state()
     frame = add_frame(state, 0, "Fenrir", Pos(1, 1))
 
@@ -49,7 +49,7 @@ def test_fenrir_armour_depletion_and_destruction():
     assert frame.alive
     assert frame.zone_last_hit("High")
     assert not frame.zone_last_hit("Mid")
-    assert frame.initiative_mod == -1
+    assert frame.initiative_mod == 0
 
     # Taking damage in High again destroys him
     deal_damage(state, frame, "High", 1)
@@ -68,7 +68,7 @@ def test_an_armour_four_zone_loses_armour_on_fourth_hit_and_dies_on_fifth():
     deal_damage(state, frame, "Mid", 1)
     assert frame.alive, "losing all armour does not destroy"
     assert frame.zone_last_hit("Mid"), "at 4 damage all armour is gone"
-    assert frame.draw_count == BASE_DRAW - 1 == 6
+    assert frame.draw_count == BASE_DRAW
 
     # 5th hit (damage taken again after losing all armour) destroys
     deal_damage(state, frame, "Mid", 1)
@@ -84,12 +84,16 @@ def test_zone_helpers_at_the_boundary():
     assert zone_at_last_hit(5, 4)
 
 
-def test_low_zone_last_hit_costs_a_point_of_movement():
+def test_stripped_zones_do_not_penalize_stats():
     state = make_state()
     frame = add_frame(state, 0, "Kuwagata", Pos(1, 1))
     assert frame.base_movement == 4
-    frame.damage["Low"] = 4                              # armour 4 -> debuff at 4
-    assert frame.base_movement == 3
+    frame.damage["High"] = 4
+    frame.damage["Mid"] = 4
+    frame.damage["Low"] = 4
+    assert frame.initiative_mod == 0
+    assert frame.draw_count == BASE_DRAW
+    assert frame.base_movement == 4
 
 
 # --------------------------------------------------------------------------

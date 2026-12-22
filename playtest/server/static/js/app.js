@@ -2362,9 +2362,8 @@ function renderLadder() {
     }
   }
   // The engine's own numbers, for every card whose identity this seat has:
-  // printed initiative after Stunned/Stimmed, a High zone on its last hit and
-  // frame abilities. This is the order the queue will actually run in, not the
-  // one on the card faces.
+  // printed initiative after Stunned/Stimmed and frame abilities. This is the
+  // order the queue will actually run in, not the one on the card faces.
   const effective = view.initiative || {};
   const initOf = (entry) => {
     if (Object.prototype.hasOwnProperty.call(effective, entry.card.uid)) {
@@ -2392,8 +2391,7 @@ function renderLadder() {
   note.className = 'hint';
   note.textContent = 'Highest initiative resolves first; ties alternate from the '
     + 'priority marker. The numbers are the engine\'s own — printed value after '
-    + '−1 for a High zone on its last hit, ∓2 for Stunned/Stimmed and any frame '
-    + 'ability. A card you cannot see shows "?".';
+    + '∓2 for Stunned/Stimmed and any frame ability. A card you cannot see shows "?".';
   host.appendChild(note);
 
   if (!entries.length) {

@@ -194,20 +194,22 @@ def test_path_to_self_is_trivial():
 
 
 def test_los_figure_one_sports_field(cards):
-    """rules.tex:492. A on the ground, another frame beside it.
+    """rules.tex Figure 1. A on the ground, another frame beside it.
 
-    Top target in sight; middle target blocked by the intervening frame (a tile
-    with a frame counts one elevation higher); bottom target blocked by an
-    elevation-1 tile, which is higher than the attacker.
+    Bottom-left target in sight; middle target blocked by the intervening frame
+    (a tile with a frame counts one elevation higher); bottom-right target
+    blocked by an elevation-1 tile, which is higher than the attacker.
     """
     board = single_card_board(cards, "Sports Field")
     attacker = printed(0, 2)
     occupied = frozenset({printed(1, 2)})           # the neutral frame in the way
 
-    top, middle, bottom = printed(2, 3), printed(2, 2), printed(2, 0)
-    assert board.has_line_of_sight(attacker, top, occupied=occupied)
+    clear, middle, bottom = printed(0, 0), printed(2, 2), printed(2, 0)
+    assert board.has_line_of_sight(attacker, clear, occupied=occupied)
     assert not board.has_line_of_sight(attacker, middle, occupied=occupied)
     assert not board.has_line_of_sight(attacker, bottom, occupied=occupied)
+    # Under centre-to-centre LoS, the line to (2, 3) crosses the frame at (1, 2).
+    assert not board.has_line_of_sight(attacker, printed(2, 3), occupied=occupied)
 
     # the figure's red crosses: the frame, and the e1 tile higher than A
     assert printed(1, 2) in board.line_of_sight_blockers(
@@ -284,12 +286,9 @@ def test_los_figure_three_warehouse(cards):
 # --------------------------------------------------------------------------
 
 
-def test_los_is_permissive_at_the_source():
-    """A blocker on the centre line that a line from A's corner misses.
-
-    Both lines end at the same point -- the target's centre -- so this is the
-    source permissiveness of rules.tex:474 doing the work, not the far end.
-    """
+def test_los_is_centre_to_centre():
+    """A blocker crossed by the centre-to-centre line blocks sight, even if a
+    corner-to-centre line from the attacker's tile would have missed it."""
     board = board_from_codes([
         ["", "", "", ""],
         ["", "e1", "", ""],
@@ -297,10 +296,10 @@ def test_los_is_permissive_at_the_source():
     ])
     attacker, target = Pos(0, 1), Pos(3, 0)
     assert board.line_of_sight_blockers(attacker, target) == frozenset({Pos(1, 1)})
-    # the centre-to-centre line clips the raised tile...
-    assert not board.has_line_of_sight(attacker, target, samples=1)
-    # ...but a line from the attacker's far corner leaves the row before it
-    assert board.has_line_of_sight(attacker, target)
+    # Centre-to-centre line clips the raised tile, so LoS is blocked.
+    assert not board.has_line_of_sight(attacker, target)
+    # Explicitly requesting multi-sample source peeking still works if asked.
+    assert board.has_line_of_sight(attacker, target, samples=5)
 
 
 def test_the_line_must_end_at_the_target_centre():

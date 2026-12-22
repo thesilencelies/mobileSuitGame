@@ -91,8 +91,7 @@ def initiative_of(state: GameState, frame: FrameState, uid: str) -> Optional[int
     """A committed card's initiative *as the engine will use it*, or None.
 
     The printed number is on the card; this is the one that actually decides
-    the queue, after Stunned/Stimmed, a High zone on its last hit and frame
-    abilities such as Adam's pierce bonus.
+    the queue, after Stunned/Stimmed and frame abilities such as Adam's +1.
     """
     inst = state.cards.get(uid)
     if inst is None:
